@@ -1,0 +1,8 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+# 之後可加：backend (Go+Gin+GORM)、db (PostgreSQL)

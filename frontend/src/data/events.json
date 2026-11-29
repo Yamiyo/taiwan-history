@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ev-001", "era": "原住民時期", "year": -3000,
+    "title": "長濱文化與史前台灣", "summary": "範例事件：台東長濱八仙洞遺址顯示台灣很早就有人居住。",
+    "lat": 23.1, "lng": 121.4, "severity": "normal",
+    "sources": [{ "title": "國立臺灣史前文化博物館", "url": "https://www.nmp.gov.tw/" }],
+    "photos": []
+  },
+  {
+    "id": "ev-002", "era": "中華民國時期", "year": 1999,
+    "title": "921 大地震（範例）", "summary": "範例事件：1999 年南投集集發生芮氏規模 7.3 地震。",
+    "lat": 23.85, "lng": 120.82, "severity": "major",
+    "sources": [{ "title": "中央氣象署", "url": "https://www.cwa.gov.tw/" }],
+    "photos": [{ "url": "", "credit": "待補", "license": "待補" }]
+  }
+]
