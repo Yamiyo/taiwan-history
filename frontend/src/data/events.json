@@ -2,7 +2,7 @@
   {
     "id": "ev-001", "era": "原住民時期", "year": -3000,
     "title": "長濱文化與史前台灣", "summary": "範例事件：台東長濱八仙洞遺址顯示台灣很早就有人居住。",
-    "lat": 23.1, "lng": 121.4, "severity": "normal",
+    "lat": 23.12, "lng": 121.37, "severity": "normal",
     "sources": [{ "title": "國立臺灣史前文化博物館", "url": "https://www.nmp.gov.tw/" }],
     "photos": []
   },
