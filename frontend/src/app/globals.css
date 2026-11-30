@@ -11,10 +11,41 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: "Noto Serif TC", serif; transition: background .6s, color .6s; }
-.page { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; height: 100vh; }
 .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 2px solid var(--line); background: var(--bg-soft); }
 .btn { background: var(--seal); color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
-.stage { position: relative; }
+.stage { position: relative; min-height: 0; overflow: hidden; }
 .timeline { display: flex; gap: 8px; padding: 14px 20px; overflow-x: auto; background: var(--bg-soft); border-top: 2px solid var(--line); }
 .tick { flex: none; padding: 8px 12px; border: 2px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .tick[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* 時間軸 */
+.tl { display: flex; align-items: stretch; gap: 6px; padding: 8px 10px; background: var(--bg-soft); border-top: 2px solid var(--line); }
+.tl-arrow { flex: none; width: 40px; font-size: 28px; border: 2px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.tl-arrow:disabled { opacity: .3; cursor: default; }
+.tl-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; touch-action: pan-y; user-select: none; scrollbar-width: thin; border-radius: 8px; }
+.tl-scroll:active { cursor: grabbing; }
+.tl-scroll:focus-visible, .tl-dot:focus-visible, .tl-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tl-track { position: relative; height: 175px; }
+.tl-era { position: absolute; top: 0; height: 28px; opacity: .85; border-right: 2px solid var(--bg-soft); font-size: 13px; line-height: 28px; text-align: center; color: #2a1d12; white-space: nowrap; overflow: hidden; }
+[data-mode="solemn"] .tl-era { filter: grayscale(.85) brightness(.55); color: #ddd; }
+.tl-axis { position: absolute; left: 0; right: 0; top: 104px; height: 2px; background: var(--line); }
+.tl-dot { position: absolute; top: 104px; transform: translate(-50%, -50%); border: 0; background: none; padding: 0; color: var(--ink); cursor: pointer; font-family: inherit; }
+.tl-mark { display: block; width: 18px; height: 18px; margin: 0 auto; border-radius: 50%; background: var(--orange); border: 2px solid var(--line); font-style: normal; font-size: 10px; line-height: 14px; color: #fff; transition: transform .2s; }
+.tl-dot.major .tl-mark { border-radius: 3px; background: var(--seal); border-color: #7d2230; box-shadow: 0 0 0 2px rgba(178,58,72,.35); }
+.tl-dot.on .tl-mark { transform: scale(1.6); background: var(--accent); }
+.tl-dot.major.on .tl-mark { background: var(--seal); }
+.tl-label { position: absolute; left: 50%; transform: translateX(-50%); bottom: 20px; width: 110px; font-size: 12px; line-height: 1.3; text-align: center; }
+.tl-dot.low .tl-label { bottom: auto; top: 22px; }
+.tl-dot.on .tl-label { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .tl-mark, body { transition: none; } }
+
+/* 事件卡 */
+.card { position: absolute; left: 12px; bottom: 12px; max-width: min(360px, calc(100% - 24px)); padding: 12px 14px; background: var(--bg-soft); border: 2px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.card h2 { margin: 0 0 4px; font-size: 18px; }
+.card .meta { font-size: 12px; opacity: .8; margin-bottom: 6px; }
+.card p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.card a { color: var(--accent); }
+.card .stamp { display: inline-block; margin-left: 6px; padding: 0 6px; border: 2px solid var(--seal); color: var(--seal); border-radius: 3px; font-size: 12px; }
+.card.major { border-color: var(--seal); }

@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import events from "@/data/events.json";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { EVENTS as events } from "@/lib/events";
 import { CENTER, HM, POLYGON, SCALE, elevationAt, heightToScene, latLngToScene } from "@/lib/geo";
 
 type Mode = "normal" | "solemn";
@@ -72,7 +73,7 @@ function makeTexture(mode: Mode) {
   return tex;
 }
 
-function Island({ mode }: { mode: Mode }) {
+function Island({ mode, selectedId, onSelect }: { mode: Mode; selectedId: string; onSelect: (id: string) => void }) {
   const map = useMemo(() => makeTexture(mode), [mode]);
   const terrain = useMemo(() => {
     const SX = 192, SY = Math.round((SX * PLANE_D) / PLANE_W);
@@ -104,18 +105,57 @@ function Island({ mode }: { mode: Mode }) {
         const [x, y, z] = latLngToScene(e.lat, e.lng);
         const c = e.severity === "major" ? cssVar("--seal", "#B23A48") : cssVar("--orange", "#F08A5D");
         return (
-          <group key={e.id} position={[x, y, z]}>
-            <mesh position={[0, 0.32, 0]}><sphereGeometry args={[0.13, 16, 12]} /><meshStandardMaterial color={c} /></mesh>
-            <mesh position={[0, 0.13, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.08, 0.26, 12]} /><meshStandardMaterial color={c} /></mesh>
-          </group>
+          <Marker key={e.id} pos={[x, y, z]} color={c} on={e.id === selectedId} label={e.title} onClick={() => onSelect(e.id)} />
         );
       })}
     </group>
   );
 }
 
+function Marker({ pos, color, on, label, onClick }: { pos: [number, number, number]; color: string; on: boolean; label: string; onClick: () => void }) {
+  const g = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (!g.current) return;
+    const s = on ? 1.7 + Math.sin(clock.elapsedTime * 4) * 0.08 : 1;
+    g.current.scale.lerp(new THREE.Vector3(s, s, s), 0.2);
+  });
+  return (
+    <group position={pos} onClick={(ev) => { ev.stopPropagation(); onClick(); }} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
+      <group ref={g} name={label}>
+        <mesh position={[0, 0.32, 0]}><sphereGeometry args={[0.13, 16, 12]} /><meshStandardMaterial color={color} emissive={on ? color : "#000"} emissiveIntensity={on ? 0.6 : 0} /></mesh>
+        <mesh position={[0, 0.13, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.08, 0.26, 12]} /><meshStandardMaterial color={color} /></mesh>
+      </group>
+    </group>
+  );
+}
+
+/** 選中事件時，把 OrbitControls 的 target 與相機位置平滑移到標點；到位後交還使用者操作 */
+function CameraRig({ selectedId, controls }: { selectedId: string; controls: React.RefObject<OrbitControlsImpl | null> }) {
+  const goal = useRef<{ t: THREE.Vector3; p: THREE.Vector3 } | null>(null);
+  const reduce = useRef(false);
+  useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
+  useEffect(() => {
+    const e = events.find((x) => x.id === selectedId), c = controls.current;
+    if (!e || !c) return;
+    const t = new THREE.Vector3(...latLngToScene(e.lat, e.lng, 0.2));
+    const p = t.clone().add(new THREE.Vector3(0, 4.2, 3.6));
+    if (reduce.current) { c.target.copy(t); c.object.position.copy(p); c.update(); return; }
+    goal.current = { t, p };
+  }, [selectedId, controls]);
+  useFrame(() => {
+    const c = controls.current, g = goal.current;
+    if (!c || !g) return;
+    c.target.lerp(g.t, 0.08);
+    c.object.position.lerp(g.p, 0.08);
+    c.update();
+    if (c.target.distanceTo(g.t) < 0.01 && c.object.position.distanceTo(g.p) < 0.02) goal.current = null;
+  });
+  return null;
+}
+
 // 之後可換成 Blender 匯出的 glTF（public/models/）；目前由真實海岸線與高程資料生成
-export default function Taiwan() {
+export default function Taiwan({ selectedId, onSelect }: { selectedId: string; onSelect: (id: string) => void }) {
+  const controls = useRef<OrbitControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   useEffect(() => {
     const read = () => setMode(document.documentElement.dataset.mode === "solemn" ? "solemn" : "normal");
@@ -128,8 +168,9 @@ export default function Taiwan() {
     <Canvas camera={{ position: [0, 10, 6.5], fov: 45 }}>
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 6, 3]} intensity={1.1} />
-      <Island mode={mode} />
-      <OrbitControls enablePan={false} minDistance={5} maxDistance={16} />
+      <Island mode={mode} selectedId={selectedId} onSelect={onSelect} />
+      <CameraRig selectedId={selectedId} controls={controls} />
+      <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={5} maxDistance={16} />
     </Canvas>
   );
 }

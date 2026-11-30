@@ -1,16 +1,44 @@
 [
   {
-    "id": "ev-001", "era": "原住民時期", "year": -3000,
-    "title": "長濱文化與史前台灣", "summary": "範例事件：台東長濱八仙洞遺址顯示台灣很早就有人居住。",
+    "id": "ev-001", "era": "原住民／史前", "year": -3000, "placeholder": true,
+    "title": "長濱文化與史前台灣（佔位）", "summary": "佔位資料，僅供測試連動：台東長濱八仙洞一帶。正式內容於下一階段撰寫。",
     "lat": 23.12, "lng": 121.37, "severity": "normal",
-    "sources": [{ "title": "國立臺灣史前文化博物館", "url": "https://www.nmp.gov.tw/" }],
+    "sources": [{ "title": "國立臺灣史前文化博物館（佔位）", "url": "https://www.nmp.gov.tw/" }],
     "photos": []
   },
   {
-    "id": "ev-002", "era": "中華民國時期", "year": 1999,
-    "title": "921 大地震（範例）", "summary": "範例事件：1999 年南投集集發生芮氏規模 7.3 地震。",
+    "id": "ev-003", "era": "荷西時期", "year": 1630, "placeholder": true,
+    "title": "荷西時期事件（佔位）", "summary": "佔位資料，僅供測試連動：台南安平一帶。正式內容於下一階段撰寫。",
+    "lat": 23.0, "lng": 120.16, "severity": "normal",
+    "sources": [{ "title": "中央研究院台灣史研究所（佔位）", "url": "https://www.ith.sinica.edu.tw/" }],
+    "photos": []
+  },
+  {
+    "id": "ev-004", "era": "清治時期", "year": 1800, "placeholder": true,
+    "title": "清治時期事件（佔位）", "summary": "佔位資料，僅供測試連動：台北盆地一帶。正式內容於下一階段撰寫。",
+    "lat": 25.04, "lng": 121.5, "severity": "normal",
+    "sources": [{ "title": "中央研究院台灣史研究所（佔位）", "url": "https://www.ith.sinica.edu.tw/" }],
+    "photos": []
+  },
+  {
+    "id": "ev-005", "era": "日治時期", "year": 1920, "placeholder": true,
+    "title": "日治時期事件（佔位）", "summary": "佔位資料，僅供測試連動：台中一帶。正式內容於下一階段撰寫。",
+    "lat": 24.15, "lng": 120.67, "severity": "normal",
+    "sources": [{ "title": "中央研究院台灣史研究所（佔位）", "url": "https://www.ith.sinica.edu.tw/" }],
+    "photos": []
+  },
+  {
+    "id": "ev-006", "era": "二二八與戒嚴", "year": 1960, "placeholder": true,
+    "title": "戒嚴時期重大事件（佔位）", "summary": "佔位資料，僅供測試嚴肅模式：花蓮一帶。正式內容於下一階段撰寫。",
+    "lat": 23.98, "lng": 121.6, "severity": "major",
+    "sources": [{ "title": "國家人權博物館（佔位）", "url": "https://www.nhrm.gov.tw/" }],
+    "photos": []
+  },
+  {
+    "id": "ev-002", "era": "九二一地震", "year": 1999, "placeholder": true,
+    "title": "921 大地震（佔位）", "summary": "佔位資料，僅供測試嚴肅模式：南投集集一帶。正式內容於下一階段撰寫。",
     "lat": 23.85, "lng": 120.82, "severity": "major",
-    "sources": [{ "title": "中央氣象署", "url": "https://www.cwa.gov.tw/" }],
+    "sources": [{ "title": "中央氣象署（佔位）", "url": "https://www.cwa.gov.tw/" }],
     "photos": [{ "url": "", "credit": "待補", "license": "待補" }]
   }
 ]

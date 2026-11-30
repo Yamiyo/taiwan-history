@@ -1,7 +1,7 @@
 {
   "name": "taiwan-history-frontend",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "test": "node --test scripts/timeline.test.mjs" },
   "dependencies": {
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
