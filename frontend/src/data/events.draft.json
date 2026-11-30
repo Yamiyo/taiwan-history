@@ -20,34 +20,58 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "eastcoast226",
         "title": "東部海岸國家風景區：八仙洞遊客服務中心（1968 年首次發現舊石器時代文化）",
         "url": "https://www.eastcoast-nsa.gov.tw/ja/attractions/detail/226/",
         "kind": "official",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
-      },
-      {
-        "key": "nmp",
-        "title": "國立臺灣史前文化博物館",
-        "url": "https://www.nmp.gov.tw/",
-        "kind": "official",
-        "content_checked": false,
-        "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_changbin",
         "title": "Changbin culture（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Changbin_culture",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "liu_prehist",
+        "title": "吳三連台灣史料基金會「台灣之窗」：台灣的史前文化（劉益昌；有列長濱文化，未提八仙洞）",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010319",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "eastcoast_hist_en",
+        "title": "東部海岸國家風景區：History（長濱文化、八仙洞、1968–1980 臺大調查）",
+        "url": "https://www.eastcoast-nsa.gov.tw/en/travel/history/",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "mofa_sg_5685",
+        "title": "外交部駐新加坡代表處：台灣最早人類新研究（引用國立臺灣史前文化博物館的長濱文化年代）",
+        "url": "https://www.roc-taiwan.org/sg_en/post/5685.html",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -74,7 +98,8 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "sshm_tw",
@@ -83,7 +108,8 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -110,25 +136,28 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "panorama1624",
         "title": "1624年に何が起きたのか？ オランダが台湾に残した足跡（台湾光華雑誌）",
         "url": "https://www.taiwan-panorama.com/ja/Articles/Details?CatId=10&Guid=2ce1583e-cdaa-4090-a6b6-6204e08c036a&postname=1624%E5%B9%B4%E3%81%AB%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%9F%20-%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E3%81%8C%E5%8F%B0%E6%B9%BE%E3%81%AB%E6%AE%8B%E3%81%97%E3%81%9F%E8%B6%B3%E8%B7%A1",
         "kind": "official",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_zeelandia",
         "title": "Fort Zeelandia (Taiwan)（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Fort_Zeelandia_(Taiwan)",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -150,21 +179,43 @@
     "sources": [
       {
         "key": "borao",
-        "title": "Borao 教授（台大）：西班牙人在台灣 San Salvador 文獻（PDF）",
+        "title": "和平島聖薩爾瓦多城遺址探地雷達調查報告（台大網站 PDF；提到 1626 年占領、1642 年荷蘭人取代，非鮑曉鷗專文）",
         "url": "http://homepage.ntu.edu.tw/~borao/2Profesores/San%20Salvador.pdf",
         "kind": "academic",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "taiwanworld",
         "title": "臺灣華語文學習中心：島嶼歷史（提到和平島 San Salvador）",
         "url": "https://taiwancenter.taiwan-world.net/material/others/islandHistory",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "borao_overview",
+        "title": "鮑曉鷗（José Eugenio Borao，臺灣大學）：西班牙人在台灣活動考述（1626-1642）",
+        "url": "https://homepage.ntu.edu.tw/~borao/2Profesores/Paper%20Macao%20Overview.pdf",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "rchss_voc_survey",
+        "title": "中研院人社中心：荷蘭東印度公司人員在臺灣周邊海域的水文調查活動（1636–1668）（摘要 PDF，提到 1642 年擊敗佔領雞籠的西班牙人）",
+        "url": "https://www.rchss.sinica.edu.tw/files_news/33-01-2021/2a.pdf",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -192,16 +243,28 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_siege",
         "title": "Siege of Fort Zeelandia（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Siege_of_Fort_Zeelandia",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "dai_koxinga",
+        "title": "吳三連台灣史料基金會「台灣之窗」：國姓爺的歷史與傳說（戴寶村）",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010430",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -228,16 +291,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_confucian",
         "title": "Tainan Confucian Temple（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Taiwan_Confucian_Temple",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -264,16 +329,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_sandomingo",
         "title": "Fort San Domingo（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Fort_San_Domingo",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -301,16 +368,18 @@
         "kind": "academic",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_mudan",
         "title": "Japanese invasion of Taiwan (1874)（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Japanese_invasion_of_Taiwan_(1874)",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -354,9 +423,30 @@
         "title": "Western Trunk line（Wikipedia；縱貫線 1908 全線通車）",
         "url": "https://en.wikipedia.org/wiki/Western_Trunk_line",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "moc_ntm",
+        "title": "文化部：國立臺灣博物館（說明博物館設立是為慶祝南北縱貫鐵路全線通車）",
+        "url": "https://www.moc.gov.tw/jp/News_Content2.aspx?n=347&s=13642",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "tt_trunk",
+        "title": "Taipei Times：Taiwan in time: The two fathers of Taiwan’s railroads?（縱貫線 1908 年完工）",
+        "url": "https://www.taipeitimes.com/News/feat/archives/2016/08/14/2003653075",
+        "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -384,16 +474,18 @@
         "kind": "academic",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_wushe",
         "title": "Wushe Incident（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Wushe_Incident",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -447,9 +539,10 @@
         "title": "1935 新竹-台中地震報告（中研院地球所歷史地震資料，網頁存檔 PDF）",
         "url": "https://web.archive.org/web/20161118184732/http://tec.earth.sinica.edu.tw/archive/historical%20earthquake/1935_husinchu_earthquake/1935husinchutaichung.pdf",
         "kind": "academic",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "longteng",
@@ -458,16 +551,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_1935",
         "title": "1935 Shinchiku-Taichū earthquake（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/1935_Shinchiku-Taich%C5%AB_earthquake",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -523,7 +618,8 @@
         "kind": "academic",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "f228",
@@ -532,16 +628,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_228",
         "title": "February 28 incident（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/February_28_incident",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -597,7 +695,8 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "nhrm_vr",
@@ -606,16 +705,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_wt",
         "title": "White Terror (Taiwan)（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/White_Terror_(Taiwan)",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -662,16 +763,18 @@
         "kind": "academic",
         "content_checked": false,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "status-only"
       },
       {
         "key": "w_kaohsiung",
         "title": "Kaohsiung Incident（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Kaohsiung_Incident",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "nhrm_vr",
@@ -680,7 +783,8 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -735,7 +839,8 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "tw_lift",
@@ -744,16 +849,18 @@
         "kind": "academic",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_martial",
         "title": "Martial law in Taiwan（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Martial_law_in_Taiwan",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -788,18 +895,20 @@
         "title": "Wild Lily student movement（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Wild_Lily_student_movement",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "zh_lily",
         "title": "野百合學運（中文維基百科）",
         "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E5%AD%B8%E9%81%8B",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "moc_flower",
@@ -808,7 +917,28 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "li_hsiaofeng",
+        "title": "吳三連台灣史料基金會「台灣之窗」：從主宰人民到人民作主（李筱峰；學運→國是會議→資深民代退職）",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "iacs_wildlily",
+        "title": "Inter-Asia Cultural Studies 6(4)：My Wild Lily: a self-criticism from a participant in the March 1990 student movement（DOI；站方擋機器人 HTTP 403，內容未讀）",
+        "url": "https://doi.org/10.1080/14649370500316927",
+        "kind": "academic",
+        "content_checked": false,
+        "http": 403,
+        "status": "blocked-bot-403",
+        "verified": "unverified"
       }
     ],
     "photos": [],
@@ -836,25 +966,28 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "ncree",
         "title": "1999 集集地震災害報告（國家地震工程研究中心 PDF）",
         "url": "https://www.ncree.org/GetFile.ashx?id=10001458",
         "kind": "academic",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_jiji",
         "title": "1999 Jiji earthquake（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/1999_Jiji_earthquake",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -910,16 +1043,18 @@
         "kind": "official",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_jiji",
         "title": "1999 Jiji earthquake（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/1999_Jiji_earthquake",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -950,22 +1085,34 @@
     "severity": "normal",
     "sources": [
       {
-        "key": "thsrc",
-        "title": "台灣高鐵（官方網站首頁；歷史沿革頁待確認）",
-        "url": "https://www.thsrc.com.tw/",
-        "kind": "official",
-        "content_checked": false,
-        "http": 200,
-        "status": "ok"
-      },
-      {
         "key": "w_thsr",
         "title": "Taiwan High Speed Rail（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "ihra_thsr",
+        "title": "國際高速鐵路協會（IHRA）：Overview of Taiwan High Speed Rail（2007 年 1 月有限營運、3 月台北—左營商業營運）",
+        "url": "http://www.ihra-hsr.org/en/hsr/_pdf/taiwan_high_speed_rail.pdf",
+        "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "jrtr_hsr_asia",
+        "title": "Japan Railway & Transport Review 48：High-Speed Railways in Asia（2007/1/5 試營運、2/1 正式營運）",
+        "url": "https://www.ejrcf.or.jp/jrtr/jrtr48/pdf/f40_Shi.pdf",
+        "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -993,34 +1140,38 @@
         "kind": "academic",
         "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "yzu",
         "title": "環境殖民到環境難民（元智大學《社會科學期刊》PDF，討論小林村）",
         "url": "https://www.sc.hs.yzu.edu.tw/Uploads/files/SCJ_9-1.pdf",
         "kind": "academic",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
         "key": "w_morakot",
         "title": "Typhoon Morakot（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Typhoon_Morakot",
         "kind": "reference",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       },
       {
-        "key": "cwa",
-        "title": "中央氣象署（首頁；颱風資料庫入口，細部頁面待確認）",
-        "url": "https://www.cwa.gov.tw/",
+        "key": "ndc_morakot",
+        "title": "國家發展委員會：回國報告（引用莫拉克造成 677 人死亡、22 人失蹤）",
+        "url": "https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C10202957/001",
         "kind": "official",
-        "content_checked": false,
+        "content_checked": true,
         "http": 200,
-        "status": "ok"
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [

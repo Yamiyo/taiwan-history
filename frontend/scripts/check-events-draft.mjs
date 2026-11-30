@@ -20,6 +20,7 @@ for (const e of events) {
   check(`${tag}：year 落在所屬時代`, ERAS[eraIndexOf(e.year)].name === e.era, `(year ${e.year})`);
   check(`${tag}：>= 1 個來源`, e.sources.length >= 1, `(${e.sources.length})`);
   check(`${tag}：來源皆有 http 狀態`, e.sources.every((s) => s.http !== undefined && s.url.startsWith("http")));
+  check(`${tag}：來源皆標 verified`, e.sources.every((s) => ["content", "status-only", "unverified"].includes(s.verified)));
   check(`${tag}：座標在島內`, insideTaiwan(e.lat, e.lng), `(${e.lat}, ${e.lng})`);
   check(`${tag}：有中英文標題與摘要`, !!(e.title && e.title_en && e.summary && e.summary_en));
   if (e.severity === "major") {

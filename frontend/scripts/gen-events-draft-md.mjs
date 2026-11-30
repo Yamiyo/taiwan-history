@@ -4,10 +4,11 @@ const ev = JSON.parse(readFileSync(new URL("../src/data/events.draft.json", impo
 const kindZh = { official: "官方", academic: "學術", reference: "百科/參考" };
 const today = new Date().toISOString().slice(0, 10);
 const nSrc = ev.reduce((n, e) => n + e.sources.length, 0);
-const nNoContent = ev.reduce((n, e) => n + e.sources.filter((s) => !s.content_checked).length, 0);
+const nContent = ev.reduce((n, e) => n + e.sources.filter((s) => s.verified === "content").length, 0);
+const nNoContent = nSrc - nContent;
 const nBad = ev.reduce((n, e) => n + e.sources.filter((s) => s.http !== 200).length, 0);
 let md = `# 台灣歷史事件草稿（供使用者審閱）\n\n> 狀態：**草稿，尚未寫入 \`frontend/src/data/events.json\`**。資料檔：\`frontend/src/data/events.draft.json\`；檢查：\`node --experimental-strip-types frontend/scripts/check-events-draft.mjs\`。產生日期 ${today}。\n\n`;
-md += `## 總表\n\n共 ${ev.length} 件，主要（major）${ev.filter((e) => e.severity === "major").length} 件。來源 ${nSrc} 筆：HTTP 非 200 的有 ${nBad} 筆；只確認 HTTP 200、尚未讀過內容的有 ${nNoContent} 筆。\n\n`;
+md += `## 總表\n\n共 ${ev.length} 件，主要（major）${ev.filter((e) => e.severity === "major").length} 件。來源 ${nSrc} 筆：HTTP 非 200 的有 ${nBad} 筆；內容已讀（verified: content）${nContent} 筆，其餘 ${nNoContent} 筆為 status-only 或 unverified（見 docs/sources-review.md）。\n\n`;
 md += `| # | 時代 | 年份 | 事件 | 地點 | 嚴重度 | 來源數 | 照片候選 |\n|---|---|---|---|---|---|---|---|\n`;
 for (const e of ev) md += `| ${e.id} | ${e.era} | ${e.year_label} | ${e.title} | ${e.location}（${e.lat}, ${e.lng}） | ${e.severity} | ${e.sources.length} | ${e.photos.length} |\n`;
 md += `\n來源狀態說明：\`http\` 是我用 HEAD/GET 取得的狀態碼；\`內容已讀\` 表示我確認頁面文字有出現該事件的關鍵字。台灣大百科（nrch.culture.tw）舊連結現在會顯示 not-found，所以沒有採用；國家文化資產網（nchdb）是前端渲染頁面，無法自動確認內容，也沒有採用。\n\n## 逐件詳細\n\n`;
@@ -17,7 +18,7 @@ for (const e of ev) {
   md += `${e.summary}\n\nEnglish: ${e.summary_en}\n\n`;
   if (e.reflection) md += `**想一想：** ${e.reflection}\n\n`;
   md += `來源：\n\n`;
-  for (const s of e.sources) md += `- [${s.title}](${s.url})　\`${kindZh[s.kind]}\`　http ${s.http}　${s.content_checked ? "內容已讀" : "內容未讀"}\n`;
+  for (const s of e.sources) md += `- [${s.title}](${s.url})　\`${kindZh[s.kind]}\`　http ${s.http}　verified: ${s.verified}\n`;
   md += `\n照片候選：${e.photos.length ? "（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）" : "無"}\n\n`;
   for (const p of e.photos) md += `- [${p.file}](${p.url})　作者/來源：${p.credit}　授權：${p.license}　授權已確認：否${p.note ? `　備註：${p.note}` : ""}\n`;
   if (e.photos.length) md += `\n`;

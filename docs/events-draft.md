@@ -4,29 +4,29 @@
 
 ## 總表
 
-共 20 件，主要（major）10 件。來源 51 筆：HTTP 非 200 的有 0 筆；只確認 HTTP 200、尚未讀過內容的有 30 筆。
+共 20 件，主要（major）10 件。來源 61 筆：HTTP 非 200 的有 1 筆；內容已讀（verified: content）59 筆，其餘 2 筆為 status-only 或 unverified（見 docs/sources-review.md）。
 
 | # | 時代 | 年份 | 事件 | 地點 | 嚴重度 | 來源數 | 照片候選 |
 |---|---|---|---|---|---|---|---|
-| d-01 | 原住民／史前 | 約 3 萬年前至約 5 千年前 | 長濱文化與八仙洞 | 台東縣長濱鄉八仙洞（23.4012, 121.4728） | normal | 4 | 0 |
+| d-01 | 原住民／史前 | 約 3 萬年前至約 5 千年前 | 長濱文化與八仙洞 | 台東縣長濱鄉八仙洞（23.4012, 121.4728） | normal | 6 | 0 |
 | d-02 | 原住民／史前 | 約 1,800 至 500 年前 | 十三行遺址：鐵器時代的淡水河口 | 新北市八里區十三行博物館一帶（25.1569, 121.4044） | normal | 2 | 0 |
 | d-03 | 荷西時期 | 1624 年起（城堡 1624–1634 興建） | 荷蘭人在大員築城（熱蘭遮城） | 台南市安平區安平古堡（23.0011, 120.1645） | normal | 3 | 0 |
-| d-04 | 荷西時期 | 1626–1642 | 西班牙人占領北台灣（聖薩爾瓦多城） | 基隆市中正區和平島（25.1462, 121.7497） | normal | 2 | 0 |
-| d-05 | 鄭氏時期 | 1661–1662 | 鄭成功攻台與荷蘭投降 | 台南市中西區赤崁樓（普羅民遮城舊址）（22.9975, 120.2026） | major | 2 | 0 |
+| d-04 | 荷西時期 | 1626–1642 | 西班牙人占領北台灣（聖薩爾瓦多城） | 基隆市中正區和平島（25.1462, 121.7497） | normal | 4 | 0 |
+| d-05 | 鄭氏時期 | 1661–1662 | 鄭成功攻台與荷蘭投降 | 台南市中西區赤崁樓（普羅民遮城舊址）（22.9975, 120.2026） | major | 3 | 0 |
 | d-06 | 鄭氏時期 | 1665 | 台灣第一座孔廟：全臺首學 | 台南市中西區南門路 孔子廟（22.9905, 120.2043） | normal | 2 | 0 |
 | d-07 | 清治時期 | 1862 | 淡水開港與紅毛城 | 新北市淡水區紅毛城（25.1754, 121.4329） | normal | 2 | 0 |
 | d-08 | 清治時期 | 1871–1874 | 牡丹社事件 | 屏東縣牡丹鄉石門古戰場（22.1113, 120.7606） | major | 2 | 2 |
-| d-09 | 日治時期 | 1908 | 縱貫鐵路全線通車 | 台中市（台中車站一帶；通車典禮在台中公園）（24.137, 120.6868） | normal | 1 | 0 |
+| d-09 | 日治時期 | 1908 | 縱貫鐵路全線通車 | 台中市（台中車站一帶；通車典禮在台中公園）（24.137, 120.6868） | normal | 3 | 0 |
 | d-10 | 日治時期 | 1930–1931 | 霧社事件 | 南投縣仁愛鄉霧社（24.0212, 121.1323） | major | 2 | 3 |
 | d-11 | 日治時期 | 1935 年 4 月 21 日 | 新竹－台中大地震 | 苗栗縣三義、大安溪中游一帶（震央）（24.35, 120.82） | major | 3 | 3 |
 | d-12 | 二二八與戒嚴 | 1947 年 2 月 27 日起 | 二二八事件 | 台北市大同區南京西路（天馬茶房一帶）（25.054, 121.5122） | major | 3 | 3 |
 | d-13 | 二二八與戒嚴 | 1949–1987（以 1950 年代為主） | 白色恐怖與景美看守所 | 新北市新店區（白色恐怖景美紀念園區）（24.9883, 121.5322） | major | 3 | 2 |
 | d-14 | 二二八與戒嚴 | 1979 年 12 月 10 日 | 美麗島事件 | 高雄市新興區（今美麗島站一帶）（22.6313, 120.302） | major | 3 | 3 |
 | d-15 | 民主化 | 1987 年 7 月 15 日 | 解除戒嚴 | 台北市中正區總統府（25.0399, 121.512） | normal | 3 | 1 |
-| d-16 | 民主化 | 1990 年 3 月 16–22 日 | 三月學運（野百合） | 台北市中正區中正紀念堂廣場（25.0344, 121.5217） | normal | 3 | 0 |
+| d-16 | 民主化 | 1990 年 3 月 16–22 日 | 三月學運（野百合） | 台北市中正區中正紀念堂廣場（25.0344, 121.5217） | normal | 5 | 0 |
 | d-17 | 九二一地震 | 1999 年 9 月 21 日 01:47 | 九二一大地震 | 南投縣集集鎮附近（震央）（23.85, 120.82） | major | 3 | 3 |
 | d-18 | 九二一地震 | 1999 年 9 月 21 日起 | 車籠埔斷層與地震教育園區 | 台中市霧峰區 921地震教育園區（24.0423, 120.6996） | major | 2 | 1 |
-| d-19 | 現代 | 2007 年 1 月 5 日 | 台灣高鐵通車 | 高雄市左營區高鐵左營站（22.6874, 120.3074） | normal | 2 | 0 |
+| d-19 | 現代 | 2007 年 1 月 5 日 | 台灣高鐵通車 | 高雄市左營區高鐵左營站（22.6874, 120.3074） | normal | 3 | 0 |
 | d-20 | 現代 | 2009 年 8 月 7–9 日 | 莫拉克颱風與八八水災 | 高雄市甲仙區小林（小林村）（23.1625, 120.6444） | major | 4 | 2 |
 
 來源狀態說明：`http` 是我用 HEAD/GET 取得的狀態碼；`內容已讀` 表示我確認頁面文字有出現該事件的關鍵字。台灣大百科（nrch.culture.tw）舊連結現在會顯示 not-found，所以沒有採用；國家文化資產網（nchdb）是前端渲染頁面，無法自動確認內容，也沒有採用。
@@ -44,10 +44,12 @@ English: The Baxian Caves in Taitung hold some of the earliest known traces of h
 
 來源：
 
-- [東部海岸國家風景區：八仙洞（交通部觀光署）](https://www.eastcoast-nsa.gov.tw/ja/attractions/detail/136/)　`官方`　http 200　內容已讀
-- [東部海岸國家風景區：八仙洞遊客服務中心（1968 年首次發現舊石器時代文化）](https://www.eastcoast-nsa.gov.tw/ja/attractions/detail/226/)　`官方`　http 200　內容未讀
-- [國立臺灣史前文化博物館](https://www.nmp.gov.tw/)　`官方`　http 200　內容未讀
-- [Changbin culture（Wikipedia）](https://en.wikipedia.org/wiki/Changbin_culture)　`百科/參考`　http 200　內容未讀
+- [東部海岸國家風景區：八仙洞（交通部觀光署）](https://www.eastcoast-nsa.gov.tw/ja/attractions/detail/136/)　`官方`　http 200　verified: content
+- [東部海岸國家風景區：八仙洞遊客服務中心（1968 年首次發現舊石器時代文化）](https://www.eastcoast-nsa.gov.tw/ja/attractions/detail/226/)　`官方`　http 200　verified: content
+- [Changbin culture（Wikipedia）](https://en.wikipedia.org/wiki/Changbin_culture)　`百科/參考`　http 200　verified: content
+- [吳三連台灣史料基金會「台灣之窗」：台灣的史前文化（劉益昌；有列長濱文化，未提八仙洞）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010319)　`學術`　http 200　verified: content
+- [東部海岸國家風景區：History（長濱文化、八仙洞、1968–1980 臺大調查）](https://www.eastcoast-nsa.gov.tw/en/travel/history/)　`官方`　http 200　verified: content
+- [外交部駐新加坡代表處：台灣最早人類新研究（引用國立臺灣史前文化博物館的長濱文化年代）](https://www.roc-taiwan.org/sg_en/post/5685.html)　`官方`　http 200　verified: content
 
 照片候選：無
 
@@ -64,8 +66,8 @@ English: The Shisanhang site in Bali, New Taipei, shows an Iron Age community th
 
 來源：
 
-- [新北市立十三行博物館](https://www.sshm.ntpc.gov.tw/)　`官方`　http 200　內容已讀
-- [十三行博物館（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=3545&sNo=0003091)　`官方`　http 200　內容已讀
+- [新北市立十三行博物館](https://www.sshm.ntpc.gov.tw/)　`官方`　http 200　verified: content
+- [十三行博物館（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=3545&sNo=0003091)　`官方`　http 200　verified: content
 
 照片候選：無
 
@@ -82,9 +84,9 @@ English: In 1624 the Dutch East India Company began building Fort Zeelandia at A
 
 來源：
 
-- [安平古堡（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=147&sNo=0003016)　`官方`　http 200　內容已讀
-- [1624年に何が起きたのか？ オランダが台湾に残した足跡（台湾光華雑誌）](https://www.taiwan-panorama.com/ja/Articles/Details?CatId=10&Guid=2ce1583e-cdaa-4090-a6b6-6204e08c036a&postname=1624%E5%B9%B4%E3%81%AB%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%9F%20-%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E3%81%8C%E5%8F%B0%E6%B9%BE%E3%81%AB%E6%AE%8B%E3%81%97%E3%81%9F%E8%B6%B3%E8%B7%A1)　`官方`　http 200　內容未讀
-- [Fort Zeelandia (Taiwan)（Wikipedia）](https://en.wikipedia.org/wiki/Fort_Zeelandia_(Taiwan))　`百科/參考`　http 200　內容未讀
+- [安平古堡（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=147&sNo=0003016)　`官方`　http 200　verified: content
+- [1624年に何が起きたのか？ オランダが台湾に残した足跡（台湾光華雑誌）](https://www.taiwan-panorama.com/ja/Articles/Details?CatId=10&Guid=2ce1583e-cdaa-4090-a6b6-6204e08c036a&postname=1624%E5%B9%B4%E3%81%AB%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%9F%20-%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E3%81%8C%E5%8F%B0%E6%B9%BE%E3%81%AB%E6%AE%8B%E3%81%97%E3%81%9F%E8%B6%B3%E8%B7%A1)　`官方`　http 200　verified: content
+- [Fort Zeelandia (Taiwan)（Wikipedia）](https://en.wikipedia.org/wiki/Fort_Zeelandia_(Taiwan))　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -101,8 +103,10 @@ English: In 1626 Spain built Fort San Salvador on Heping Island, Keelung, until 
 
 來源：
 
-- [Borao 教授（台大）：西班牙人在台灣 San Salvador 文獻（PDF）](http://homepage.ntu.edu.tw/~borao/2Profesores/San%20Salvador.pdf)　`學術`　http 200　內容未讀
-- [臺灣華語文學習中心：島嶼歷史（提到和平島 San Salvador）](https://taiwancenter.taiwan-world.net/material/others/islandHistory)　`百科/參考`　http 200　內容未讀
+- [和平島聖薩爾瓦多城遺址探地雷達調查報告（台大網站 PDF；提到 1626 年占領、1642 年荷蘭人取代，非鮑曉鷗專文）](http://homepage.ntu.edu.tw/~borao/2Profesores/San%20Salvador.pdf)　`學術`　http 200　verified: content
+- [臺灣華語文學習中心：島嶼歷史（提到和平島 San Salvador）](https://taiwancenter.taiwan-world.net/material/others/islandHistory)　`百科/參考`　http 200　verified: content
+- [鮑曉鷗（José Eugenio Borao，臺灣大學）：西班牙人在台灣活動考述（1626-1642）](https://homepage.ntu.edu.tw/~borao/2Profesores/Paper%20Macao%20Overview.pdf)　`學術`　http 200　verified: content
+- [中研院人社中心：荷蘭東印度公司人員在臺灣周邊海域的水文調查活動（1636–1668）（摘要 PDF，提到 1642 年擊敗佔領雞籠的西班牙人）](https://www.rchss.sinica.edu.tw/files_news/33-01-2021/2a.pdf)　`學術`　http 200　verified: content
 
 照片候選：無
 
@@ -121,8 +125,9 @@ English: In 1661 Koxinga landed near Tainan and besieged Fort Zeelandia for abou
 
 來源：
 
-- [安平古堡（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=147&sNo=0003016)　`官方`　http 200　內容已讀
-- [Siege of Fort Zeelandia（Wikipedia）](https://en.wikipedia.org/wiki/Siege_of_Fort_Zeelandia)　`百科/參考`　http 200　內容未讀
+- [安平古堡（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=147&sNo=0003016)　`官方`　http 200　verified: content
+- [Siege of Fort Zeelandia（Wikipedia）](https://en.wikipedia.org/wiki/Siege_of_Fort_Zeelandia)　`百科/參考`　http 200　verified: content
+- [吳三連台灣史料基金會「台灣之窗」：國姓爺的歷史與傳說（戴寶村）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010430)　`學術`　http 200　verified: content
 
 照片候選：無
 
@@ -139,8 +144,8 @@ English: Built in 1665 under the Zheng regime, the Tainan Confucian Temple is re
 
 來源：
 
-- [台南孔子廟（內政部 臺灣宗教文化地圖）](https://taiwangods.moi.gov.tw/html/landscape_jp/1_0011.aspx?i=74)　`官方`　http 200　內容已讀
-- [Tainan Confucian Temple（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_Confucian_Temple)　`百科/參考`　http 200　內容未讀
+- [台南孔子廟（內政部 臺灣宗教文化地圖）](https://taiwangods.moi.gov.tw/html/landscape_jp/1_0011.aspx?i=74)　`官方`　http 200　verified: content
+- [Tainan Confucian Temple（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_Confucian_Temple)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -155,8 +160,8 @@ English: Tamsui opened as a treaty port in 1862, bringing foreign trade, consuls
 
 來源：
 
-- [淡水紅毛城及其週遭歷史建築群（文化部文資局 台灣世界遺產潛力點）](http://twh.boch.gov.tw/taiwan/intro.aspx?id=8&lang=zh_tw)　`官方`　http 200　內容已讀
-- [Fort San Domingo（Wikipedia）](https://en.wikipedia.org/wiki/Fort_San_Domingo)　`百科/參考`　http 200　內容未讀
+- [淡水紅毛城及其週遭歷史建築群（文化部文資局 台灣世界遺產潛力點）](http://twh.boch.gov.tw/taiwan/intro.aspx?id=8&lang=zh_tw)　`官方`　http 200　verified: content
+- [Fort San Domingo（Wikipedia）](https://en.wikipedia.org/wiki/Fort_San_Domingo)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -175,8 +180,8 @@ English: In 1874 Japan sent troops to southern Taiwan after the 1871 deaths of R
 
 來源：
 
-- [從東亞國際情勢的觀點談「牡丹社事件」／林呈蓉（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010611)　`學術`　http 200　內容已讀
-- [Japanese invasion of Taiwan (1874)（Wikipedia）](https://en.wikipedia.org/wiki/Japanese_invasion_of_Taiwan_(1874))　`百科/參考`　http 200　內容未讀
+- [從東亞國際情勢的觀點談「牡丹社事件」／林呈蓉（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010611)　`學術`　http 200　verified: content
+- [Japanese invasion of Taiwan (1874)（Wikipedia）](https://en.wikipedia.org/wiki/Japanese_invasion_of_Taiwan_(1874))　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -196,7 +201,9 @@ English: In 1908 the Keelung–Kaohsiung trunk railway was completed, linking th
 
 來源：
 
-- [Western Trunk line（Wikipedia；縱貫線 1908 全線通車）](https://en.wikipedia.org/wiki/Western_Trunk_line)　`百科/參考`　http 200　內容未讀
+- [Western Trunk line（Wikipedia；縱貫線 1908 全線通車）](https://en.wikipedia.org/wiki/Western_Trunk_line)　`百科/參考`　http 200　verified: content
+- [文化部：國立臺灣博物館（說明博物館設立是為慶祝南北縱貫鐵路全線通車）](https://www.moc.gov.tw/jp/News_Content2.aspx?n=347&s=13642)　`官方`　http 200　verified: content
+- [Taipei Times：Taiwan in time: The two fathers of Taiwan’s railroads?（縱貫線 1908 年完工）](https://www.taipeitimes.com/News/feat/archives/2016/08/14/2003653075)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -215,8 +222,8 @@ English: In 1930 Seediq villagers rose against Japanese colonial rule at Wushe; 
 
 來源：
 
-- [反抗與歸順－臺灣原住民的歷史容顏／詹素娟（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20011105)　`學術`　http 200　內容已讀
-- [Wushe Incident（Wikipedia）](https://en.wikipedia.org/wiki/Wushe_Incident)　`百科/參考`　http 200　內容未讀
+- [反抗與歸順－臺灣原住民的歷史容顏／詹素娟（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20011105)　`學術`　http 200　verified: content
+- [Wushe Incident（Wikipedia）](https://en.wikipedia.org/wiki/Wushe_Incident)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -239,9 +246,9 @@ English: A magnitude ~7 earthquake struck Miaoli and Taichung on 21 April 1935, 
 
 來源：
 
-- [1935 新竹-台中地震報告（中研院地球所歷史地震資料，網頁存檔 PDF）](https://web.archive.org/web/20161118184732/http://tec.earth.sinica.edu.tw/archive/historical%20earthquake/1935_husinchu_earthquake/1935husinchutaichung.pdf)　`學術`　http 200　內容未讀
-- [龍騰斷橋（交通部觀光署；1935 地震毀損的鐵橋）](https://jp.taiwan.net.tw/m1.aspx?id=C100_342&sNo=0003110)　`官方`　http 200　內容已讀
-- [1935 Shinchiku-Taichū earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1935_Shinchiku-Taich%C5%AB_earthquake)　`百科/參考`　http 200　內容未讀
+- [1935 新竹-台中地震報告（中研院地球所歷史地震資料，網頁存檔 PDF）](https://web.archive.org/web/20161118184732/http://tec.earth.sinica.edu.tw/archive/historical%20earthquake/1935_husinchu_earthquake/1935husinchutaichung.pdf)　`學術`　http 200　verified: content
+- [龍騰斷橋（交通部觀光署；1935 地震毀損的鐵橋）](https://jp.taiwan.net.tw/m1.aspx?id=C100_342&sNo=0003110)　`官方`　http 200　verified: content
+- [1935 Shinchiku-Taichū earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1935_Shinchiku-Taich%C5%AB_earthquake)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -264,9 +271,9 @@ English: A street incident in Taipei on 27 February 1947 grew into island-wide u
 
 來源：
 
-- [二二八事件／李筱峰（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010228)　`學術`　http 200　內容已讀
-- [二二八事件紀念基金會：Preface](https://www.228.org.tw/en/preface)　`官方`　http 200　內容已讀
-- [February 28 incident（Wikipedia）](https://en.wikipedia.org/wiki/February_28_incident)　`百科/參考`　http 200　內容未讀
+- [二二八事件／李筱峰（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010228)　`學術`　http 200　verified: content
+- [二二八事件紀念基金會：Preface](https://www.228.org.tw/en/preface)　`官方`　http 200　verified: content
+- [February 28 incident（Wikipedia）](https://en.wikipedia.org/wiki/February_28_incident)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -289,9 +296,9 @@ English: During martial law (1949–1987) many people were arrested and tried fo
 
 來源：
 
-- [白色恐怖景美紀念園區（國家人權博物館）](https://www.nhrm.gov.tw/w/nhrm/JMParks)　`官方`　http 200　內容已讀
-- [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　內容已讀
-- [White Terror (Taiwan)（Wikipedia）](https://en.wikipedia.org/wiki/White_Terror_(Taiwan))　`百科/參考`　http 200　內容未讀
+- [白色恐怖景美紀念園區（國家人權博物館）](https://www.nhrm.gov.tw/w/nhrm/JMParks)　`官方`　http 200　verified: content
+- [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　verified: content
+- [White Terror (Taiwan)（Wikipedia）](https://en.wikipedia.org/wiki/White_Terror_(Taiwan))　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -313,9 +320,9 @@ English: A human-rights day rally in Kaohsiung on 10 December 1979 ended in clas
 
 來源：
 
-- [中研院台史所《台灣史研究》14 卷 1 期全文 PDF（zh.wikipedia〈美麗島事件〉列為參考；篇名待人工確認）](https://www.ith.sinica.edu.tw/quarterly_download.php?name=fulltext_14_1_4.pdf&filename=126716683712.pdf)　`學術`　http 200　內容未讀
-- [Kaohsiung Incident（Wikipedia）](https://en.wikipedia.org/wiki/Kaohsiung_Incident)　`百科/參考`　http 200　內容未讀
-- [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　內容已讀
+- [中研院台史所《台灣史研究》14 卷 1 期全文 PDF（zh.wikipedia〈美麗島事件〉列為參考；篇名待人工確認）](https://www.ith.sinica.edu.tw/quarterly_download.php?name=fulltext_14_1_4.pdf&filename=126716683712.pdf)　`學術`　http 200　verified: status-only
+- [Kaohsiung Incident（Wikipedia）](https://en.wikipedia.org/wiki/Kaohsiung_Incident)　`百科/參考`　http 200　verified: content
+- [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -336,9 +343,9 @@ English: Taiwan ended 38 years of martial law on 15 July 1987, opening the way t
 
 來源：
 
-- [臺灣地區解嚴令（全國法規資料庫）](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=A0000016)　`官方`　http 200　內容已讀
-- [從主宰人民到人民作主／李筱峰（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521)　`學術`　http 200　內容已讀
-- [Martial law in Taiwan（Wikipedia）](https://en.wikipedia.org/wiki/Martial_law_in_Taiwan)　`百科/參考`　http 200　內容未讀
+- [臺灣地區解嚴令（全國法規資料庫）](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=A0000016)　`官方`　http 200　verified: content
+- [從主宰人民到人民作主／李筱峰（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521)　`學術`　http 200　verified: content
+- [Martial law in Taiwan（Wikipedia）](https://en.wikipedia.org/wiki/Martial_law_in_Taiwan)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -357,9 +364,11 @@ English: In March 1990 thousands of students rallied at Chiang Kai-shek Memorial
 
 來源：
 
-- [Wild Lily student movement（Wikipedia）](https://en.wikipedia.org/wiki/Wild_Lily_student_movement)　`百科/參考`　http 200　內容未讀
-- [野百合學運（中文維基百科）](https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E5%AD%B8%E9%81%8B)　`百科/參考`　http 200　內容未讀
-- [中正記念堂の常設展「自由花蕊」（文化部）](https://www.moc.gov.tw/jp/News_Content2.aspx?n=342&s=248046)　`官方`　http 200　內容已讀
+- [Wild Lily student movement（Wikipedia）](https://en.wikipedia.org/wiki/Wild_Lily_student_movement)　`百科/參考`　http 200　verified: content
+- [野百合學運（中文維基百科）](https://zh.wikipedia.org/wiki/%E4%B8%89%E6%9C%88%E5%AD%B8%E9%81%8B)　`百科/參考`　http 200　verified: content
+- [中正記念堂の常設展「自由花蕊」（文化部）](https://www.moc.gov.tw/jp/News_Content2.aspx?n=342&s=248046)　`官方`　http 200　verified: content
+- [吳三連台灣史料基金會「台灣之窗」：從主宰人民到人民作主（李筱峰；學運→國是會議→資深民代退職）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521)　`學術`　http 200　verified: content
+- [Inter-Asia Cultural Studies 6(4)：My Wild Lily: a self-criticism from a participant in the March 1990 student movement（DOI；站方擋機器人 HTTP 403，內容未讀）](https://doi.org/10.1080/14649370500316927)　`學術`　http 403　verified: unverified
 
 照片候選：無
 
@@ -378,9 +387,9 @@ English: A magnitude 7.3 earthquake near Jiji, Nantou on 21 September 1999 kille
 
 來源：
 
-- [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　內容已讀
-- [1999 集集地震災害報告（國家地震工程研究中心 PDF）](https://www.ncree.org/GetFile.ashx?id=10001458)　`學術`　http 200　內容未讀
-- [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　內容未讀
+- [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　verified: content
+- [1999 集集地震災害報告（國家地震工程研究中心 PDF）](https://www.ncree.org/GetFile.ashx?id=10001458)　`學術`　http 200　verified: content
+- [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -403,8 +412,8 @@ English: The Chelungpu Fault ruptured through a school in Wufeng, Taichung; the 
 
 來源：
 
-- [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　內容已讀
-- [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　內容未讀
+- [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　verified: content
+- [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
@@ -423,8 +432,9 @@ English: Taiwan High Speed Rail opened in January 2007, cutting the trip from Ta
 
 來源：
 
-- [台灣高鐵（官方網站首頁；歷史沿革頁待確認）](https://www.thsrc.com.tw/)　`官方`　http 200　內容未讀
-- [Taiwan High Speed Rail（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail)　`百科/參考`　http 200　內容未讀
+- [Taiwan High Speed Rail（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail)　`百科/參考`　http 200　verified: content
+- [國際高速鐵路協會（IHRA）：Overview of Taiwan High Speed Rail（2007 年 1 月有限營運、3 月台北—左營商業營運）](http://www.ihra-hsr.org/en/hsr/_pdf/taiwan_high_speed_rail.pdf)　`百科/參考`　http 200　verified: content
+- [Japan Railway & Transport Review 48：High-Speed Railways in Asia（2007/1/5 試營運、2/1 正式營運）](https://www.ejrcf.or.jp/jrtr/jrtr48/pdf/f40_Shi.pdf)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -443,10 +453,10 @@ English: Typhoon Morakot brought extreme rain to southern Taiwan in August 2009;
 
 來源：
 
-- [京都大學防災研究所：小林村崩塌（2009）](https://www.dpri.kyoto-u.ac.jp/SpecialHP/second/detail/index.php?id=5-1-2015016)　`學術`　http 200　內容已讀
-- [環境殖民到環境難民（元智大學《社會科學期刊》PDF，討論小林村）](https://www.sc.hs.yzu.edu.tw/Uploads/files/SCJ_9-1.pdf)　`學術`　http 200　內容未讀
-- [Typhoon Morakot（Wikipedia）](https://en.wikipedia.org/wiki/Typhoon_Morakot)　`百科/參考`　http 200　內容未讀
-- [中央氣象署（首頁；颱風資料庫入口，細部頁面待確認）](https://www.cwa.gov.tw/)　`官方`　http 200　內容未讀
+- [京都大學防災研究所：小林村崩塌（2009）](https://www.dpri.kyoto-u.ac.jp/SpecialHP/second/detail/index.php?id=5-1-2015016)　`學術`　http 200　verified: content
+- [環境殖民到環境難民（元智大學《社會科學期刊》PDF，討論小林村）](https://www.sc.hs.yzu.edu.tw/Uploads/files/SCJ_9-1.pdf)　`學術`　http 200　verified: content
+- [Typhoon Morakot（Wikipedia）](https://en.wikipedia.org/wiki/Typhoon_Morakot)　`百科/參考`　http 200　verified: content
+- [國家發展委員會：回國報告（引用莫拉克造成 677 人死亡、22 人失蹤）](https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C10202957/001)　`官方`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
 
