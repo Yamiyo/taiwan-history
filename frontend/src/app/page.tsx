@@ -34,6 +34,20 @@ export default function Home() {
         </button>
       </header>
       <section className="stage">
+        {/* 古地圖經緯線（SVG pattern，比 CSS repeating-gradient 省繪製） */}
+        <svg className="graticule" aria-hidden="true">
+          <defs><pattern id="grat" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="currentColor" strokeWidth="1" /></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#grat)" />
+        </svg>
+        {/* 古地圖羅盤玫瑰（內嵌 SVG，自繪無版權問題） */}
+        <svg className="compass" viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth=".8">
+            <circle r="36" /><circle r="28" strokeDasharray="1 2" />
+            <path d="M0-48 6-6 48 0 6 6 0 48-6 6-48 0-6-6Z" fill="currentColor" fillOpacity=".35" />
+            <path d="M-26-26 0-4 26-26 4 0 26 26 0 4-26 26-4 0Z" strokeWidth=".5" />
+          </g>
+          <text x="-3" y="-40" fontSize="8" fill="currentColor">N</text>
+        </svg>
         <Taiwan selectedId={selectedId} onSelect={select} />
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
