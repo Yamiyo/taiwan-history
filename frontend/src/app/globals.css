@@ -71,3 +71,14 @@ body, .header, .tl, .card, .tl-arrow, .tl-mark, .tl-axis, .tl-dot, .tl-label, .t
 @media (prefers-reduced-motion: reduce) {
   body, .header, .tl, .card, .tl-arrow, .tl-mark, .tl-axis, .tl-dot, .tl-label, .tl-era, .btn, .tick, .compass { transition: none !important; }
 }
+
+/* 載入提示：置中、水彩古地圖配色（var(--ink) 在嚴肅模式為墨色） */
+.island-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; pointer-events: none; color: var(--ink); text-align: center; transition: opacity .6s; z-index: 1; }
+.island-loading p { margin: 0; font-size: 16px; line-height: 1.5; }
+.island-loading small { font-size: 12px; opacity: .75; }
+.island-loading.done { opacity: 0; }
+.island-loading.failed { pointer-events: auto; }
+.island-loading .spin { opacity: .6; }
+.island-loading .fallback-map { width: min(160px, 40%); height: auto; border: 2px solid var(--line); border-radius: 8px; }
+@keyframes island-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .island-loading .spin { animation: none; } .island-loading { transition: none; } }

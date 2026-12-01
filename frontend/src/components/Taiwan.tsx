@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -278,10 +278,30 @@ function warmGpu() {
 }
 
 // 之後可換成 Blender 匯出的 glTF（public/models/）；目前由真實海岸線與高程資料生成
-export default function Taiwan({ selectedId, onSelect }: { selectedId: string; onSelect: (id: string) => void }) {
+/** 第一幀（含地形、貼圖、標點）送出後通知外層：島真的畫出來了 */
+function FirstFrame({ live, onFrame }: { live: boolean; onFrame: () => void }) {
+  const done = useRef(false);
+  useFrame(() => {
+    if (!live || done.current) return;
+    done.current = true;
+    requestAnimationFrame(() => onFrame()); // 此幀繪製完成、下一個 rAF 時才算已出現
+  });
+  return null;
+}
+
+class CanvasBoundary extends Component<{ onError: () => void; children: ReactNode }, { bad: boolean }> {
+  state = { bad: false };
+  static getDerivedStateFromError() { return { bad: true }; }
+  componentDidCatch() { this.props.onError(); }
+  render() { return this.state.bad ? null : this.props.children; }
+}
+
+export default function Taiwan({ selectedId, onSelect, onIsland }: { selectedId: string; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   const [ready, setReady] = useState(false);
+  const onFrame = useCallback(() => onIsland("ready"), [onIsland]);
+  const onBad = useCallback(() => onIsland("failed"), [onIsland]);
   useEffect(() => { let live = true; warmGpu().then(() => live && setReady(true)); return () => { live = false; }; }, []);
   const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth <= 820); // 手機：不用 MSAA、dpr 1，省下大量填色成本
   useEffect(() => {
@@ -297,13 +317,16 @@ export default function Taiwan({ selectedId, onSelect }: { selectedId: string; o
   const onWarm = useCallback(() => setLive(true), []);
   if (!ready) return null;
   return (
+    <CanvasBoundary onError={onBad}>
     <Canvas frameloop={live ? "always" : "never"} dpr={[1, narrow ? 1 : 1.5]} gl={{ antialias: !narrow, powerPreference: "high-performance" }} camera={{ position: [0, 10, 6.5], fov: 45 }} onCreated={({ gl }) => { gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; /* 正式版不查著色器錯誤訊息，避免逐一同步等待編譯 */ }}>
       <ambientLight intensity={1.15} />
       <directionalLight position={[-3, 6, 3]} intensity={0.8} />
       <Island mode={mode} selectedId={selectedId} onSelect={onSelect} onReady={onReady} />
+      <FirstFrame live={live} onFrame={onFrame} />
       <Warmup go={loaded} onDone={onWarm} />
       <CameraRig selectedId={selectedId} controls={controls} />
       <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={5} maxDistance={16} />
     </Canvas>
+    </CanvasBoundary>
   );
 }

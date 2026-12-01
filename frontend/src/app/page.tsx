@@ -1,13 +1,61 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Timeline from "@/components/Timeline";
 import { EVENTS } from "@/lib/events";
 import { formatYear } from "@/lib/timeline";
 
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
+type Island = "loading" | "ready" | "failed";
+
+/** 島出現前的載入提示；失敗時改顯示靜態地圖與說明。role=status 供讀屏朗讀 */
+function IslandLoading() {
+  const [state, setState] = useState<Island>("loading");
+  // 狀態只存在這個小元件內：Home 不因島出現而重繪（重繪整個時間軸會拉高 TBT）
+  useEffect(() => {
+    const on = (e: Event) => setState((s) => (s === "ready" ? s : (e as CustomEvent<"ready" | "failed">).detail));
+    window.addEventListener("island-state", on);
+    const t = setTimeout(() => setState((s) => (s === "loading" ? "failed" : s)), 60000); // 保底：60 秒仍未出現就顯示備援圖，不永遠轉圈
+    return () => { window.removeEventListener("island-state", on); clearTimeout(t); };
+  }, []);
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (state !== "ready") return;
+    const t = setTimeout(() => setGone(true), 700); // 等淡出結束再移除
+    return () => clearTimeout(t);
+  }, [state]);
+  if (gone) return null;
+  return (
+    <div className={`island-loading${state === "ready" ? " done" : ""}${state === "failed" ? " failed" : ""}`} role="status" aria-live="polite">
+      {state === "failed" ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="fallback-map" src="/terrain/map.png" alt="台灣地形靜態地圖 Static terrain map of Taiwan" width={256} height={457} />
+          <p>無法顯示 3D 地圖，請改用支援 WebGL 的瀏覽器。<br /><small>3D map unavailable; showing a static map.</small></p>
+        </>
+      ) : (
+        <>
+          <svg className="spin" viewBox="-50 -50 100 100" width="72" height="72" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1.2">
+              <circle r="36" /><path d="M0-46 6-6 46 0 6 6 0 46-6 6-46 0-6-6Z" fill="currentColor" fillOpacity=".35" />
+            </g>
+          </svg>
+          <p>島嶼繪製中...<br /><small>Loading map...</small></p>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function Home() {
+  const onIsland = useCallback((s: "ready" | "failed") => {
+    if (s === "ready") {
+      performance.mark("island-ready");
+      document.documentElement.dataset.islandReady = "true";
+    }
+    window.dispatchEvent(new CustomEvent("island-state", { detail: s }));
+  }, []);
   const [selectedId, setSelectedId] = useState(EVENTS[0].id);
   const [mode, setMode] = useState<"normal" | "solemn">("normal");
   const ev = EVENTS.find((e) => e.id === selectedId)!;
@@ -48,7 +96,8 @@ export default function Home() {
           </g>
           <text x="-3" y="-40" fontSize="8" fill="currentColor">N</text>
         </svg>
-        <Taiwan selectedId={selectedId} onSelect={select} />
+        <Taiwan selectedId={selectedId} onSelect={select} onIsland={onIsland} />
+        <IslandLoading />
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
           <div className="meta">{formatYear(ev.year)}・{ev.era}</div>
