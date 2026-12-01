@@ -437,7 +437,7 @@ English: The Chelungpu Fault ruptured through a school in Wufeng, Taichung; the 
 - 時代：現代　年份：2007 年 1 月 5 日（時間軸 year=2007）　嚴重度：**normal**
 - 地點：高雄市左營區高鐵左營站　lat/lng：22.6874, 120.3074（已檢查在本島海岸多邊形內）
 
-2007 年 1 月 5 日，台灣高鐵板橋至左營先通車，3 月 2 日延伸到台北，營運速度每小時最高約 300 公里。西部走廊從南到北的旅程縮短到不到兩小時，連動了城市之間的通勤、產業與生活。高鐵也是台灣第一個以民間參與方式興建與營運的大型交通建設。
+2007 年 1 月 5 日，台灣高鐵板橋至左營先通車，3 月 2 日延伸到台北，營運速度每小時最高約 300 公里。西部走廊從南到北的旅程縮短到不到兩小時，連動了城市之間的通勤、產業與生活。高鐵以民間參與（BOT）方式興建與營運。
 
 English: Taiwan High Speed Rail opened between Banqiao and Zuoying on 5 January 2007 and reached Taipei on 2 March, cutting the trip from Taipei to Kaohsiung to under two hours.
 
