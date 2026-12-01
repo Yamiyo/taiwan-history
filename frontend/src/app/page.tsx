@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import Timeline from "@/components/Timeline";
 import { EVENTS } from "@/lib/events";
-import { formatYear } from "@/lib/timeline";
 
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
@@ -100,8 +99,24 @@ export default function Home() {
         <IslandLoading />
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
-          <div className="meta">{formatYear(ev.year)}・{ev.era}</div>
+          <div className="sub" lang="en">{ev.title_en}</div>
+          <div className="meta">{ev.year_label}・{ev.era}・{ev.location}</div>
           <p>{ev.summary}</p>
+          <p className="en" lang="en">{ev.summary_en}</p>
+          {ev.aka.length > 0 && <p className="aka">其他稱呼：{ev.aka.join("、")}</p>}
+          {ev.reflection && <p className="think"><strong>想一想：</strong>{ev.reflection}</p>}
+          {ev.photos.map((ph) => (
+            <figure key={ph.url}>
+              {/* 外連 Wikimedia Commons，不下載進 repo；懶載入 */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ph.url} alt={`${ev.title}：${ph.attribution}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+              <figcaption>
+                {ph.imagined && <b>後人想像畫，非當時紀錄。</b>} {ph.attribution}。授權：
+                <a href={ph.license_url} target="_blank" rel="noopener noreferrer">{ph.license}</a>
+                {"・"}<a href={ph.file_page} target="_blank" rel="noopener noreferrer">Commons 檔案頁</a>
+              </figcaption>
+            </figure>
+          ))}
           <ul>
             {ev.sources.map((s) => (
               <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>

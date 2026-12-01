@@ -1,0 +1,37 @@
+// node --experimental-strip-types scripts/check-events-live.mjs
+// 檢查上線用 src/data/events.json。
+import { insideTaiwan } from "../src/lib/geo.ts";
+import { ERAS, eraIndexOf } from "../src/lib/timeline.ts";
+import events from "../src/data/events.json" with { type: "json" };
+
+const BANNED = ["The_scene_of_the_Wushe_Incident", "228_Incident_h", "228%20Incident%20h", "The%20scene%20of%20the%20Wushe", "Remains%20of%20Xiaolin", "Remains_of_Xiaolin",
+  "Formosa%20-%20The%20Magazine", "Guang%20Fu%20921", "Guang_Fu_921", "921%20pic", "921_pic"];
+let fail = 0;
+const check = (name, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", name, extra); if (!ok) fail++; };
+
+check("事件數 = 20", events.length === 20, `(${events.length})`);
+check("id 不重複", new Set(events.map((e) => e.id)).size === events.length);
+check("無 placeholder", events.every((e) => !("placeholder" in e)));
+for (const era of ERAS) {
+  const n = events.filter((e) => e.era === era.name).length;
+  check(`時代「${era.name}」>= 2 件`, n >= 2, `(${n})`);
+}
+for (const e of events) {
+  const tag = `${e.id} ${e.title}`;
+  check(`${tag}：year 落在所屬時代`, ERAS[eraIndexOf(e.year)].name === e.era);
+  check(`${tag}：>= 1 個來源且為 https`, e.sources.length >= 1 && e.sources.every((s) => s.url.startsWith("http")));
+  check(`${tag}：座標在島內`, insideTaiwan(e.lat, e.lng), `(${e.lat}, ${e.lng})`);
+  check(`${tag}：中英標題摘要、其他稱呼`, !!(e.title && e.title_en && e.summary && e.summary_en) && e.aka.length >= 1);
+  check(`${tag}：照片皆有 attribution、授權連結、Commons 外連`, e.photos.every((p) => p.attribution && p.license && p.license_url.startsWith("https://") && p.url.startsWith("https://commons.wikimedia.org/")));
+  check(`${tag}：無禁用照片`, e.photos.every((p) => !BANNED.some((b) => p.url.includes(b))));
+  if (e.severity === "major") {
+    check(`${tag}：major 有想一想`, !!e.reflection);
+    check(`${tag}：major >= 1 張 ok 照片`, e.photos.length >= 1, `(${e.photos.length})`);
+  }
+}
+const all = JSON.stringify(events);
+check("無「約 680 人上下」舊句", !all.includes("680 人上下"));
+check("d-19 已改先通車句", events.find((e) => e.id === "d-19").summary.includes("板橋至左營先通車"));
+check("d-05 想像畫已標", events.find((e) => e.id === "d-05").photos.some((p) => p.imagined));
+console.log(`major ${events.filter((e) => e.severity === "major").length} 件，照片 ${events.reduce((n, e) => n + e.photos.length, 0)} 張`);
+process.exit(fail ? 1 : 0);
