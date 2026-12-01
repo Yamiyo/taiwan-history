@@ -22,6 +22,17 @@ const PALETTE: Record<Mode, [number, string][]> = {
   normal: [[0, "#d3de92"], [150, "#b2cb6e"], [700, "#83a95d"], [1500, "#8d8a55"], [2300, "#9c8466"], [3000, "#b9ab9a"], [3500, "#e4dfd6"], [3952, "#ffffff"]],
   solemn: [[0, "#4b453d"], [700, "#5e574d"], [1500, "#766e62"], [2500, "#958c7d"], [3500, "#bdb4a4"], [3952, "#d9d2c4"]],
 };
+// 每像素建 THREE.Color 很慢（約百萬次）：改為每 1 公尺一格的查表，只算一次
+const LUT: Partial<Record<Mode, Float32Array>> = {};
+function lut(mode: Mode) {
+  let t = LUT[mode];
+  if (!t) {
+    t = new Float32Array(3 * 4001);
+    for (let m = 0; m <= 4000; m++) t.set(ramp(mode, m), m * 3);
+    LUT[mode] = t;
+  }
+  return t;
+}
 function ramp(mode: Mode, m: number): [number, number, number] {
   const s = PALETTE[mode];
   let i = 0;
@@ -36,7 +47,9 @@ function cssVar(name: string, fallback: string) {
 }
 
 /** 水彩古地圖風貼圖：高度配色 + 簡易山影 + 海岸墨線，海岸以多邊形裁切成透明 */
-function makeTexture(mode: Mode) {
+/** 讓出主執行緒，避免單一長任務（Lighthouse TBT） */
+const tick = () => new Promise<void>((r) => setTimeout(r, 0));
+async function makeTexture(mode: Mode) {
   const TW = 768, TH = Math.round((TW * PLANE_D) / PLANE_W);
   const cv = document.createElement("canvas");
   cv.width = TW; cv.height = TH;
@@ -45,14 +58,23 @@ function makeTexture(mode: Mode) {
   const lng = (px: number) => B.lngMin + (px / TW) * (B.lngMax - B.lngMin);
   const lat = (py: number) => B.latMax - (py / TH) * (B.latMax - B.latMin);
   const cache = new Float32Array(TW * TH);
-  for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) cache[y * TW + x] = elevationAt(lat(y + 0.5), lng(x + 0.5));
+  let t0 = performance.now();
+  for (let y = 0; y < TH; y++) {
+    for (let x = 0; x < TW; x++) cache[y * TW + x] = elevationAt(lat(y + 0.5), lng(x + 0.5));
+    if (performance.now() - t0 > 20) { await tick(); t0 = performance.now(); }
+  }
   const g = (x: number, y: number) => cache[Math.min(TH - 1, Math.max(0, y)) * TW + Math.min(TW - 1, Math.max(0, x))];
-  for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+  const L = lut(mode);
+  for (let y = 0; y < TH; y++) {
+   if (performance.now() - t0 > 20) { await tick(); t0 = performance.now(); }
+   for (let x = 0; x < TW; x++) {
     const m = g(x, y);
     const shade = 1 + Math.max(-0.35, Math.min(0.35, (g(x - 2, y - 2) - g(x + 2, y + 2)) / 900)); // 西北光源
-    const [r, gg, b] = ramp(mode, m);
+    const li = Math.min(4000, Math.max(0, Math.round(m))) * 3;
+    const r = L[li], gg = L[li + 1], b = L[li + 2];
     const o = (y * TW + x) * 4;
     img.data[o] = Math.min(255, r * 255 * shade); img.data[o + 1] = Math.min(255, gg * 255 * shade); img.data[o + 2] = Math.min(255, b * 255 * shade); img.data[o + 3] = 255;
+   }
   }
   ctx.putImageData(img, 0, 0);
   const path = new Path2D();
@@ -74,7 +96,12 @@ function makeTexture(mode: Mode) {
 }
 
 function Island({ mode, selectedId, onSelect }: { mode: Mode; selectedId: string; onSelect: (id: string) => void }) {
-  const map = useMemo(() => makeTexture(mode), [mode]);
+  const [map, setMap] = useState<THREE.CanvasTexture | null>(null);
+  useEffect(() => {
+    let live = true;
+    makeTexture(mode).then((t) => live && setMap(t));
+    return () => { live = false; };
+  }, [mode]);
   const terrain = useMemo(() => {
     const SX = 192, SY = Math.round((SX * PLANE_D) / PLANE_W);
     const geo = new THREE.PlaneGeometry(PLANE_W, PLANE_D, SX, SY);
@@ -96,7 +123,7 @@ function Island({ mode, selectedId, onSelect }: { mode: Mode; selectedId: string
   return (
     <group>
       <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[PLANE_CX, 0, PLANE_CZ]}>
-        <meshStandardMaterial map={map} transparent alphaTest={0.5} roughness={1} />
+        <meshStandardMaterial map={map ?? undefined} visible={!!map} transparent alphaTest={0.5} roughness={1} />
       </mesh>
       <mesh geometry={slab} rotation={[-Math.PI / 2, 0, 0]}>
         <meshStandardMaterial color={mode === "normal" ? "#b89868" : "#2a241e"} roughness={1} />
@@ -165,7 +192,7 @@ export default function Taiwan({ selectedId, onSelect }: { selectedId: string; o
     return () => mo.disconnect();
   }, []);
   return (
-    <Canvas camera={{ position: [0, 10, 6.5], fov: 45 }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 10, 6.5], fov: 45 }}>
       <ambientLight intensity={0.9} />
       <directionalLight position={[-3, 6, 3]} intensity={1.1} />
       <Island mode={mode} selectedId={selectedId} onSelect={onSelect} />
