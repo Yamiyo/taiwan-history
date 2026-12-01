@@ -1,6 +1,6 @@
 # 台灣歷史事件草稿（供使用者審閱）
 
-> 狀態：**草稿，尚未寫入 `frontend/src/data/events.json`**。資料檔：`frontend/src/data/events.draft.json`；檢查：`node --experimental-strip-types frontend/scripts/check-events-draft.mjs`。產生日期 2026-11-30。
+> 狀態：**草稿，尚未寫入 `frontend/src/data/events.json`**。資料檔：`frontend/src/data/events.draft.json`；檢查：`node --experimental-strip-types frontend/scripts/check-events-draft.mjs`。產生日期 2026-12-01。
 
 ## 總表
 
@@ -12,7 +12,7 @@
 | d-02 | 原住民／史前 | 約 1,800 至 500 年前 | 十三行遺址：鐵器時代的淡水河口 | 新北市八里區十三行博物館一帶（25.1569, 121.4044） | normal | 2 | 0 |
 | d-03 | 荷西時期 | 1624 年起（城堡 1624–1634 興建） | 荷蘭人在大員築城（熱蘭遮城） | 台南市安平區安平古堡（23.0011, 120.1645） | normal | 3 | 0 |
 | d-04 | 荷西時期 | 1626–1642 | 西班牙人占領北台灣（聖薩爾瓦多城） | 基隆市中正區和平島（25.1462, 121.7497） | normal | 4 | 0 |
-| d-05 | 鄭氏時期 | 1661–1662 | 鄭成功攻台與荷蘭投降 | 台南市中西區赤崁樓（普羅民遮城舊址）（22.9975, 120.2026） | major | 3 | 0 |
+| d-05 | 鄭氏時期 | 1661–1662 | 鄭成功攻台與荷蘭投降 | 台南市中西區赤崁樓（普羅民遮城舊址）（22.9975, 120.2026） | major | 3 | 2 |
 | d-06 | 鄭氏時期 | 1665 | 台灣第一座孔廟：全臺首學 | 台南市中西區南門路 孔子廟（22.9905, 120.2043） | normal | 2 | 0 |
 | d-07 | 清治時期 | 1862 | 淡水開港與紅毛城 | 新北市淡水區紅毛城（25.1754, 121.4329） | normal | 2 | 0 |
 | d-08 | 清治時期 | 1871–1874 | 牡丹社事件 | 屏東縣牡丹鄉石門古戰場（22.1113, 120.7606） | major | 2 | 2 |
@@ -129,7 +129,10 @@ English: In 1661 Koxinga landed near Tainan and besieged Fort Zeelandia for abou
 - [Siege of Fort Zeelandia（Wikipedia）](https://en.wikipedia.org/wiki/Siege_of_Fort_Zeelandia)　`百科/參考`　http 200　verified: content
 - [吳三連台灣史料基金會「台灣之窗」：國姓爺的歷史與傳說（戴寶村）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010430)　`學術`　http 200　verified: content
 
-照片候選：無
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
+
+- [Zeelandia from Dutch.jpg](https://commons.wikimedia.org/wiki/File:Zeelandia_from_Dutch.jpg)　作者/來源：Johannes Vingboons, c. 1635（荷蘭國家檔案館 Nationaal Archief）　授權：Public domain（PD-Art，作者卒於 1670）　複核：ok　標示：約翰·芬伯翁（Johannes Vingboons）《熱蘭遮城鳥瞰圖》c.1635，荷蘭國家檔案館藏，公有領域　備註：《熱蘭遮城與長官官邸鳥瞰圖》，荷蘭時期熱蘭遮城古圖，替代照片
+- [De zelfopoffering van predikant Hambroeck op Formosa, 1662, SK-A-4269.jpg](https://commons.wikimedia.org/wiki/File:De_zelfopoffering_van_predikant_Hambroeck_op_Formosa,_1662,_SK-A-4269.jpg)　作者/來源：Jan Willem Pieneman, 1810（荷蘭國立博物館 Rijksmuseum）　授權：CC0（Rijksmuseum 公有領域釋出）　複核：ok　標示：揚·威廉·皮內曼（J. W. Pieneman）《牧師韓布魯克的自我犧牲》1810，荷蘭國立博物館 SK-A-4269，CC0　備註：《牧師韓布魯克的自我犧牲》，描繪 1661 年熱蘭遮城圍城，替代照片；為後世想像畫作，使用時須註明非當時紀錄
 
 備註：是否列為 major（戰爭）請使用者決定。座標為赤崁樓約略位置。學術來源偏弱，建議補中研院或國史館文獻。尚未找到照片候選（當時無照片，可考慮古地圖或繪畫）。
 
@@ -183,10 +186,10 @@ English: In 1874 Japan sent troops to southern Taiwan after the 1871 deaths of R
 - [從東亞國際情勢的觀點談「牡丹社事件」／林呈蓉（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010611)　`學術`　http 200　verified: content
 - [Japanese invasion of Taiwan (1874)（Wikipedia）](https://en.wikipedia.org/wiki/Japanese_invasion_of_Taiwan_(1874))　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [TaiwanShuppei.jpg](https://commons.wikimedia.org/wiki/File:TaiwanShuppei.jpg)　作者/來源：Yoshitoshi Tsukioka（月岡芳年）, 1874　授權：Public domain（Commons 標示）　授權已確認：否　備註：1874 年日本版畫，作者已逝超過百年
-- [Taiwanese aborigine leader臺灣排灣族頭目卓杞篤(Tokitok or Tauketok, 左) - 西鄉從道(中) - 一色(Isa, 右)於1874.jpg](https://commons.wikimedia.org/wiki/File:Taiwanese_aborigine_leader%E8%87%BA%E7%81%A3%E6%8E%92%E7%81%A3%E6%97%8F%E9%A0%AD%E7%9B%AE%E5%8D%93%E6%9D%9E%E7%AF%A4(Tokitok_or_Tauketok,_%E5%B7%A6)_-_%E8%A5%BF%E9%84%89%E5%BE%9E%E9%81%93(%E4%B8%AD)_-_%E4%B8%80%E8%89%B2(Isa,_%E5%8F%B3)%E6%96%BC1874.jpg)　作者/來源：Unknown author, 1874　授權：Public domain（Commons 標示）　授權已確認：否　備註：排灣族頭目卓杞篤與西鄉從道會面
+- [TaiwanShuppei.jpg](https://commons.wikimedia.org/wiki/File:TaiwanShuppei.jpg)　作者/來源：Yoshitoshi Tsukioka（月岡芳年）, 1874　授權：Public domain（Commons 標示）　複核：ok　標示：月岡芳年《台灣新聞：牡丹征伐石門進撃》，1874，早稻田大學圖書館藏，公有領域　備註：1874 年日本版畫，作者已逝超過百年
+- [Taiwanese aborigine leader臺灣排灣族頭目卓杞篤(Tokitok or Tauketok, 左) - 西鄉從道(中) - 一色(Isa, 右)於1874.jpg](https://commons.wikimedia.org/wiki/File:Taiwanese_aborigine_leader%E8%87%BA%E7%81%A3%E6%8E%92%E7%81%A3%E6%97%8F%E9%A0%AD%E7%9B%AE%E5%8D%93%E6%9D%9E%E7%AF%A4(Tokitok_or_Tauketok,_%E5%B7%A6)_-_%E8%A5%BF%E9%84%89%E5%BE%9E%E9%81%93(%E4%B8%AD)_-_%E4%B8%80%E8%89%B2(Isa,_%E5%8F%B3)%E6%96%BC1874.jpg)　作者/來源：Unknown author, 1874　授權：Public domain（Commons 標示）　複核：ok　標示：J. W. Davidson《The Island of Formosa, Past and Present》(1903) 插圖，原攝影者不詳，公有領域　備註：排灣族頭目卓杞篤與西鄉從道會面
 
 備註：死亡人數（約 54 人）為多數文獻的說法，細節仍有爭論。用語「事件」與「出兵／征台之役」各有立場，請使用者決定。座標取自中文維基百科〈石門古戰場〉。
 
@@ -225,11 +228,11 @@ English: In 1930 Seediq villagers rose against Japanese colonial rule at Wushe; 
 - [反抗與歸順－臺灣原住民的歷史容顏／詹素娟（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20011105)　`學術`　http 200　verified: content
 - [Wushe Incident（Wikipedia）](https://en.wikipedia.org/wiki/Wushe_Incident)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [View of Musha.JPG](https://commons.wikimedia.org/wiki/File:View_of_Musha.JPG)　作者/來源：Unknown author, 1930　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [The scene of the Wushe Incident.JPG](https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG)　作者/來源：Unknown author, 1930-10　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [Mona Rudao and Seediq tribal leaders.jpg](https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg)　作者/來源：Unknown photographer, before 1930　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [View of Musha.JPG](https://commons.wikimedia.org/wiki/File:View_of_Musha.JPG)　作者/來源：Unknown author, 1930　授權：Public domain（Commons 標示）　複核：ok　標示：《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [The scene of the Wushe Incident.JPG](https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG)　作者/來源：Unknown author, 1930-10　授權：Public domain（Commons 標示）　複核：needs-review　標示：《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Mona Rudao and Seediq tribal leaders.jpg](https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg)　作者/來源：Unknown photographer, before 1930　授權：Public domain（Commons 標示）　複核：ok　標示：《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：死亡人數各方說法不同，草稿只寫「一百多位日本人」。賽德克族傷亡數字請使用者決定要不要寫。座標取自中文維基百科〈霧社〉。
 
@@ -250,11 +253,11 @@ English: A magnitude ~7 earthquake struck Miaoli and Taichung on 21 April 1935, 
 - [龍騰斷橋（交通部觀光署；1935 地震毀損的鐵橋）](https://jp.taiwan.net.tw/m1.aspx?id=C100_342&sNo=0003110)　`官方`　http 200　verified: content
 - [1935 Shinchiku-Taichū earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1935_Shinchiku-Taich%C5%AB_earthquake)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [Damaged railroad in the 1935 Taichu-Shichiku earthquake.jpg](https://commons.wikimedia.org/wiki/File:Damaged_railroad_in_the_1935_Taichu-Shichiku_earthquake.jpg)　作者/來源：臺灣總督府, c. 1935　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [Relief team of Red Cross in Seisuigai (1935 Taichu-Shinchiku earthquake).jpg](https://commons.wikimedia.org/wiki/File:Relief_team_of_Red_Cross_in_Seisuigai_(1935_Taichu-Shinchiku_earthquake).jpg)　作者/來源：台灣總督府, c. 1935　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [1935 Shinchiku-Taichū earthquake.jpg](https://commons.wikimedia.org/wiki/File:1935_Shinchiku-Taich%C5%AB_earthquake.jpg)　作者/來源：Unknown author, 1935　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Damaged railroad in the 1935 Taichu-Shichiku earthquake.jpg](https://commons.wikimedia.org/wiki/File:Damaged_railroad_in_the_1935_Taichu-Shichiku_earthquake.jpg)　作者/來源：臺灣總督府, c. 1935　授權：Public domain（Commons 標示）　複核：ok　標示：臺灣總督府《昭和十年臺灣震災誌》（1936），公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Relief team of Red Cross in Seisuigai (1935 Taichu-Shinchiku earthquake).jpg](https://commons.wikimedia.org/wiki/File:Relief_team_of_Red_Cross_in_Seisuigai_(1935_Taichu-Shinchiku_earthquake).jpg)　作者/來源：台灣總督府, c. 1935　授權：Public domain（Commons 標示）　複核：ok　標示：臺灣總督府《昭和十年臺灣震災誌》（1936），公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [1935 Shinchiku-Taichū earthquake.jpg](https://commons.wikimedia.org/wiki/File:1935_Shinchiku-Taich%C5%AB_earthquake.jpg)　作者/來源：Unknown author, 1935　授權：Public domain（Commons 標示）　複核：ok　標示：《臺中震災寫真帖》（1935），攝影者不詳，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：放在「日治時期」；你的時代只有一個「九二一地震」專區，所以這場天災歸在日治。規模與死亡人數各資料略有差異（3,276 至 3,279 人）。
 
@@ -275,11 +278,11 @@ English: A street incident in Taipei on 27 February 1947 grew into island-wide u
 - [二二八事件紀念基金會：Preface](https://www.228.org.tw/en/preface)　`官方`　http 200　verified: content
 - [February 28 incident（Wikipedia）](https://en.wikipedia.org/wiki/February_28_incident)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [228 Incident h.jpg](https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg)　作者/來源：Unknown, 1947　授權：Public domain（Commons 標示）　授權已確認：否　備註：來源與拍攝者不明，需確認是否真為公有領域
-- [1947年3月，陸軍整編第21師進駐台南 (cropped).png](https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png)　作者/來源：魏雲樓, 1947-03-11　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [1947年3月7日台灣新生報 (cropped).png](https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%B0%E7%81%A3%E6%96%B0%E7%94%9F%E5%A0%B1_(cropped).png)　作者/來源：Unknown, 1947-03-07　授權：Public domain（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [228 Incident h.jpg](https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg)　作者/來源：Unknown, 1947　授權：Public domain（Commons 標示）　複核：needs-review　備註：來源與拍攝者不明，需確認是否真為公有領域
+- [1947年3月，陸軍整編第21師進駐台南 (cropped).png](https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png)　作者/來源：魏雲樓, 1947-03-11　授權：Public domain（Commons 標示）　複核：ok　標示：魏雲樓攝，《二二八事變始末記》（國防部新聞局掃蕩週報社，1947），國家圖書館臺灣記憶典藏，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [1947年3月7日台灣新生報 (cropped).png](https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%B0%E7%81%A3%E6%96%B0%E7%94%9F%E5%A0%B1_(cropped).png)　作者/來源：Unknown, 1947-03-07　授權：Public domain（Commons 標示）　複核：ok　標示：《台灣新生報》1947 年 3 月 7 日，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：傷亡數字有爭議，請使用者決定是否寫出範圍。座標取自中文維基百科〈天馬茶房〉。二二八紀念館在二二八和平公園（25.0417, 121.5147），可作為備選地點。
 
@@ -300,10 +303,10 @@ English: During martial law (1949–1987) many people were arrested and tried fo
 - [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　verified: content
 - [White Terror (Taiwan)（Wikipedia）](https://en.wikipedia.org/wiki/White_Terror_(Taiwan))　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [新店二十張景美軍事看守所.JPG](https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%BA%97%E4%BA%8C%E5%8D%81%E5%BC%B5%E6%99%AF%E7%BE%8E%E8%BB%8D%E4%BA%8B%E7%9C%8B%E5%AE%88%E6%89%80.JPG)　作者/來源：Alice, 2013-08-13　授權：CC BY-SA 3.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [警總軍法處第一法庭.JPG](https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG)　作者/來源：賴亮名, 2014-08-24　授權：CC BY-SA 4.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [新店二十張景美軍事看守所.JPG](https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%BA%97%E4%BA%8C%E5%8D%81%E5%BC%B5%E6%99%AF%E7%BE%8E%E8%BB%8D%E4%BA%8B%E7%9C%8B%E5%AE%88%E6%89%80.JPG)　作者/來源：Alice, 2013-08-13　授權：CC BY-SA 3.0（Commons 標示）　複核：ok　標示：Alice / Wikimedia Commons，CC BY-SA 3.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [警總軍法處第一法庭.JPG](https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG)　作者/來源：賴亮名, 2014-08-24　授權：CC BY-SA 4.0（Commons 標示）　複核：ok　標示：賴亮名 / Wikimedia Commons，CC BY-SA 4.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：座標取自英文維基百科〈Jing-Mei White Terror Memorial Park〉。綠島等離島也是重要地點，但 lat/lng 在本島外，未列入。年份取 1950 作為時間軸位置，使用者可改。
 
@@ -324,11 +327,11 @@ English: A human-rights day rally in Kaohsiung on 10 December 1979 ended in clas
 - [Kaohsiung Incident（Wikipedia）](https://en.wikipedia.org/wiki/Kaohsiung_Incident)　`百科/參考`　http 200　verified: content
 - [言論自由展覽總說（國家人權博物館 VR360）](https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/)　`官方`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [警總軍法處第一法庭.JPG](https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG)　作者/來源：賴亮名, 2014-08-24　授權：CC BY-SA 4.0（Commons 標示）　授權已確認：否　備註：1980 年軍法大審所在地，現屬國家人權博物館景美園區
-- [美麗島雜誌社高雄服務處原址.JPG](https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C%E7%A4%BE%E9%AB%98%E9%9B%84%E6%9C%8D%E5%8B%99%E8%99%95%E5%8E%9F%E5%9D%80.JPG)　作者/來源：祥龍　授權：CC BY 3.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [美麗島雜誌 Formosa - The Magazine of TAIWAN's Democratic Movement.jpg](https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C_Formosa_-_The_Magazine_of_TAIWAN%27s_Democratic_Movement.jpg)　作者/來源：Christopher Adams, 2011-10-11　授權：CC BY 2.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [警總軍法處第一法庭.JPG](https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG)　作者/來源：賴亮名, 2014-08-24　授權：CC BY-SA 4.0（Commons 標示）　複核：ok　標示：賴亮名 / Wikimedia Commons，CC BY-SA 4.0　備註：1980 年軍法大審所在地，現屬國家人權博物館景美園區
+- [美麗島雜誌社高雄服務處原址.JPG](https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C%E7%A4%BE%E9%AB%98%E9%9B%84%E6%9C%8D%E5%8B%99%E8%99%95%E5%8E%9F%E5%9D%80.JPG)　作者/來源：祥龍　授權：CC BY 3.0（Commons 標示）　複核：ok　標示：祥龍 / Wikimedia Commons，CC BY 3.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [美麗島雜誌 Formosa - The Magazine of TAIWAN's Democratic Movement.jpg](https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C_Formosa_-_The_Magazine_of_TAIWAN%27s_Democratic_Movement.jpg)　作者/來源：Christopher Adams, 2011-10-11　授權：CC BY 2.0（Commons 標示）　複核：needs-review　標示：Christopher Adams / Flickr，CC BY 2.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：座標為美麗島站（現址）的約略位置，實際集會地點在附近，請使用者決定。ith 來源是 PDF，篇名未能自動確認。
 
@@ -347,9 +350,9 @@ English: Taiwan ended 38 years of martial law on 15 July 1987, opening the way t
 - [從主宰人民到人民作主／李筱峰（吳三連台灣史料基金會）](https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521)　`學術`　http 200　verified: content
 - [Martial law in Taiwan（Wikipedia）](https://en.wikipedia.org/wiki/Martial_law_in_Taiwan)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [台湾解严令.jpg](https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E6%B9%BE%E8%A7%A3%E4%B8%A5%E4%BB%A4.jpg)　作者/來源：Promulgated by President Chiang Ching-kuo, 1987-07-14　授權：Public domain（Commons 標示）　授權已確認：否　備註：政府公告，需確認公有領域依據
+- [台湾解严令.jpg](https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E6%B9%BE%E8%A7%A3%E4%B8%A5%E4%BB%A4.jpg)　作者/來源：Promulgated by President Chiang Ching-kuo, 1987-07-14　授權：Public domain（Commons 標示）　複核：needs-review　備註：政府公告，需確認公有領域依據
 
 備註：座標約略（總統府），未從來源取得。解嚴令適用地區，我寫「本島與澎湖」；金馬到 1992 年才解嚴，請使用者決定是否補充。
 
@@ -391,11 +394,11 @@ English: A magnitude 7.3 earthquake near Jiji, Nantou on 21 September 1999 kille
 - [1999 集集地震災害報告（國家地震工程研究中心 PDF）](https://www.ncree.org/GetFile.ashx?id=10001458)　`學術`　http 200　verified: content
 - [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [921 pic.jpg](https://commons.wikimedia.org/wiki/File:921_pic.jpg)　作者/來源：陳小愛, 2009-09-21　授權：CC BY 3.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [Guang Fu 921.JPG](https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG)　作者/來源：Hsu.shihhung, 2003-05-03　授權：CC BY 2.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [Destroyed Shihkang Station Platform after 921 Earthquake.jpg](https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg)　作者/來源：SSR2000, 2013-10-10　授權：CC BY-SA 3.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [921 pic.jpg](https://commons.wikimedia.org/wiki/File:921_pic.jpg)　作者/來源：陳小愛, 2009-09-21　授權：CC BY 3.0（Commons 標示）　複核：ok　標示：陳小愛 / Wikimedia Commons，CC BY 3.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Guang Fu 921.JPG](https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG)　作者/來源：Hsu.shihhung, 2003-05-03　授權：CC BY 2.0（Commons 標示）　複核：needs-review　標示：Hsu.shihhung / Wikimedia Commons，CC BY 2.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Destroyed Shihkang Station Platform after 921 Earthquake.jpg](https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg)　作者/來源：SSR2000, 2013-10-10　授權：CC BY-SA 3.0（Commons 標示）　複核：ok　標示：SSR2000 / Wikimedia Commons，CC BY-SA 3.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：震央座標採中央氣象署公布值 23.85N, 120.82E（此數值見於日文辭典網站 kotobank；氣象署原始頁面尚未確認）。死亡人數以 2,415 人為最常見數字，已寫成約 2,400。
 
@@ -415,9 +418,9 @@ English: The Chelungpu Fault ruptured through a school in Wufeng, Taichung; the 
 - [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　verified: content
 - [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [2. 車籠埔斷層保存園區.jpg](https://commons.wikimedia.org/wiki/File:2._%E8%BB%8A%E7%B1%A0%E5%9F%94%E6%96%B7%E5%B1%A4%E4%BF%9D%E5%AD%98%E5%9C%92%E5%8D%80.jpg)　作者/來源：Hugo1986515　授權：CC BY-SA 3.0（Commons 標示）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [2. 車籠埔斷層保存園區.jpg](https://commons.wikimedia.org/wiki/File:2._%E8%BB%8A%E7%B1%A0%E5%9F%94%E6%96%B7%E5%B1%A4%E4%BF%9D%E5%AD%98%E5%9C%92%E5%8D%80.jpg)　作者/來源：Hugo1986515　授權：CC BY-SA 3.0（Commons 標示）　複核：ok　標示：Hugo1986515 / Wikimedia Commons，CC BY-SA 3.0　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：座標取自英文維基百科〈921 Earthquake Museum of Taiwan〉。severity 是否 major 請使用者決定（此點偏教育紀念）。
 
@@ -458,10 +461,10 @@ English: Typhoon Morakot brought extreme rain to southern Taiwan in August 2009;
 - [Typhoon Morakot（Wikipedia）](https://en.wikipedia.org/wiki/Typhoon_Morakot)　`百科/參考`　http 200　verified: content
 - [國家發展委員會：回國報告（引用莫拉克造成 677 人死亡、22 人失蹤）](https://report.ndc.gov.tw/ReportFront/PageSystem/reportFileDownload/C10202957/001)　`官方`　http 200　verified: content
 
-照片候選：（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）
+照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
-- [Remains of Xiaolin 31aug09.jpg](https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg)　作者/來源：VOA Photo/Chen Su, 2009-08-31　授權：Public domain（Commons 標示；美國政府作品）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
-- [Morakot aug 9 2009.jpg](https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg)　作者/來源：NASA / MODIS Rapid Response Team, 2009-08-09　授權：Public domain（Commons 標示；NASA）　授權已確認：否　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Remains of Xiaolin 31aug09.jpg](https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg)　作者/來源：VOA Photo/Chen Su, 2009-08-31　授權：Public domain（Commons 標示；美國政府作品）　複核：needs-review　標示：VOA Photo / Chen Su，2009，公有領域（美國政府作品）　備註：Commons 頁面標示；尚未人工複核原始出處與授權
+- [Morakot aug 9 2009.jpg](https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg)　作者/來源：NASA / MODIS Rapid Response Team, 2009-08-09　授權：Public domain（Commons 標示；NASA）　複核：ok　標示：NASA / MODIS Rapid Response Team, NASA GSFC，2009-08-09，公有領域　備註：Commons 頁面標示；尚未人工複核原始出處與授權
 
 備註：座標取自中文維基百科〈小林村〉。小林村罹難人數常見「四百多至近五百」（官方認定與失蹤統計不同）。
 

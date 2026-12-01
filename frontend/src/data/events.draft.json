@@ -267,7 +267,38 @@
         "verified": "content"
       }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Zeelandia_from_Dutch.jpg",
+        "file": "Zeelandia from Dutch.jpg",
+        "credit": "Johannes Vingboons, c. 1635（荷蘭國家檔案館 Nationaal Archief）",
+        "license": "Public domain（PD-Art，作者卒於 1670）",
+        "license_confirmed": true,
+        "note": "《熱蘭遮城與長官官邸鳥瞰圖》，荷蘭時期熱蘭遮城古圖，替代照片",
+        "http": 200,
+        "license_status": "ok",
+        "attribution": "約翰·芬伯翁（Johannes Vingboons）《熱蘭遮城鳥瞰圖》c.1635，荷蘭國家檔案館藏，公有領域",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Zeelandia_from_Dutch.jpg",
+        "license_basis": "作者 Vingboons 卒於 1670，逾 350 年；2D 古畫忠實複製（PD-Art）；來源 Nationaal Archief。",
+        "license_type": "PD-Art",
+        "license_checked": "2026-12-01"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:De_zelfopoffering_van_predikant_Hambroeck_op_Formosa,_1662,_SK-A-4269.jpg",
+        "file": "De zelfopoffering van predikant Hambroeck op Formosa, 1662, SK-A-4269.jpg",
+        "credit": "Jan Willem Pieneman, 1810（荷蘭國立博物館 Rijksmuseum）",
+        "license": "CC0（Rijksmuseum 公有領域釋出）",
+        "license_confirmed": true,
+        "note": "《牧師韓布魯克的自我犧牲》，描繪 1661 年熱蘭遮城圍城，替代照片；為後世想像畫作，使用時須註明非當時紀錄",
+        "http": 200,
+        "license_status": "ok",
+        "attribution": "揚·威廉·皮內曼（J. W. Pieneman）《牧師韓布魯克的自我犧牲》1810，荷蘭國立博物館 SK-A-4269，CC0",
+        "file_page": "https://commons.wikimedia.org/wiki/File:De_zelfopoffering_van_predikant_Hambroeck_op_Formosa,_1662,_SK-A-4269.jpg",
+        "license_basis": "1810 年油畫，作者卒於 1853；Rijksmuseum 於 Commons 以 CC0 釋出。",
+        "license_type": "CC0",
+        "license_checked": "2026-12-01"
+      }
+    ],
     "note": "是否列為 major（戰爭）請使用者決定。座標為赤崁樓約略位置。學術來源偏弱，建議補中研院或國史館文獻。尚未找到照片候選（當時無照片，可考慮古地圖或繪畫）。"
   },
   {
@@ -388,18 +419,30 @@
         "file": "TaiwanShuppei.jpg",
         "credit": "Yoshitoshi Tsukioka（月岡芳年）, 1874",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "1874 年日本版畫，作者已逝超過百年",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-old",
+        "attribution": "月岡芳年《台灣新聞：牡丹征伐石門進撃》，1874，早稻田大學圖書館藏，公有領域",
+        "license_basis": "作者月岡芳年卒於 1892，逾 100 年；Commons 模板 PD-old-auto-expired (deathyear=1892)；版畫原作非近年拍攝複製（2D 作品忠實複製）。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:TaiwanShuppei.jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_aborigine_leader%E8%87%BA%E7%81%A3%E6%8E%92%E7%81%A3%E6%97%8F%E9%A0%AD%E7%9B%AE%E5%8D%93%E6%9D%9E%E7%AF%A4(Tokitok_or_Tauketok,_%E5%B7%A6)_-_%E8%A5%BF%E9%84%89%E5%BE%9E%E9%81%93(%E4%B8%AD)_-_%E4%B8%80%E8%89%B2(Isa,_%E5%8F%B3)%E6%96%BC1874.jpg",
         "file": "Taiwanese aborigine leader臺灣排灣族頭目卓杞篤(Tokitok or Tauketok, 左) - 西鄉從道(中) - 一色(Isa, 右)於1874.jpg",
         "credit": "Unknown author, 1874",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "排灣族頭目卓杞篤與西鄉從道會面",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-old",
+        "attribution": "J. W. Davidson《The Island of Formosa, Past and Present》(1903) 插圖，原攝影者不詳，公有領域",
+        "license_basis": "出自 1903 年出版之書（archive.org 有全文），美國 1931 前出版即公有領域；Commons 模板 PD-Old-100。Commons 直接來源為部落格轉載，但書本出處可查。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Taiwanese_aborigine_leader%E8%87%BA%E7%81%A3%E6%8E%92%E7%81%A3%E6%97%8F%E9%A0%AD%E7%9B%AE%E5%8D%93%E6%9D%9E%E7%AF%A4(Tokitok_or_Tauketok,_%E5%B7%A6)_-_%E8%A5%BF%E9%84%89%E5%BE%9E%E9%81%93(%E4%B8%AD)_-_%E4%B8%80%E8%89%B2(Isa,_%E5%8F%B3)%E6%96%BC1874.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "死亡人數（約 54 人）為多數文獻的說法，細節仍有爭論。用語「事件」與「出兵／征台之役」各有立場，請使用者決定。座標取自中文維基百科〈石門古戰場〉。"
@@ -494,9 +537,15 @@
         "file": "View of Musha.JPG",
         "credit": "Unknown author, 1930",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
+        "license_basis": "1931 年出版之寫真帖，日本老照片（PD-Japan-oldphoto，日本 1958 前發表，美國亦屬公有領域）。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:View_of_Musha.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG",
@@ -505,16 +554,28 @@
         "license": "Public domain（Commons 標示）",
         "license_confirmed": false,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
+        "license_basis": "授權依據同上，可用。但日文圖說為「公學校官舍，校長以下數十人死亡，屍體收容直後」，屬傷亡現場照片，需使用者決定是否顯示（見文件）。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg",
         "file": "Mona Rudao and Seediq tribal leaders.jpg",
         "credit": "Unknown photographer, before 1930",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
+        "license_basis": "出自 1931 年寫真帖，日本老照片（PD-Japan-oldphoto，日本 1958 前發表，美國亦屬公有領域）。拍攝日期「1930 前」是 Commons 估計，出版年 1931 明確。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "死亡人數各方說法不同，草稿只寫「一百多位日本人」。賽德克族傷亡數字請使用者決定要不要寫。座標取自中文維基百科〈霧社〉。"
@@ -571,27 +632,45 @@
         "file": "Damaged railroad in the 1935 Taichu-Shichiku earthquake.jpg",
         "credit": "臺灣總督府, c. 1935",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "臺灣總督府《昭和十年臺灣震災誌》（1936），公有領域",
+        "license_basis": "臺灣總督府 1936 年出版之書，日本老照片（PD-Japan-oldphoto，日本 1958 前發表，美國亦屬公有領域）；團體著作，亦已逾 50 年。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Damaged_railroad_in_the_1935_Taichu-Shichiku_earthquake.jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Relief_team_of_Red_Cross_in_Seisuigai_(1935_Taichu-Shinchiku_earthquake).jpg",
         "file": "Relief team of Red Cross in Seisuigai (1935 Taichu-Shinchiku earthquake).jpg",
         "credit": "台灣總督府, c. 1935",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "臺灣總督府《昭和十年臺灣震災誌》（1936），公有領域",
+        "license_basis": "同上，出自 1936 年出版之震災誌，日本老照片（PD-Japan-oldphoto，日本 1958 前發表，美國亦屬公有領域）。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Relief_team_of_Red_Cross_in_Seisuigai_(1935_Taichu-Shinchiku_earthquake).jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:1935_Shinchiku-Taich%C5%AB_earthquake.jpg",
         "file": "1935 Shinchiku-Taichū earthquake.jpg",
         "credit": "Unknown author, 1935",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Japan-oldphoto",
+        "attribution": "《臺中震災寫真帖》（1935），攝影者不詳，公有領域",
+        "license_basis": "1935 年攝影，日本老照片（PD-Japan-oldphoto，日本 1958 前發表，美國亦屬公有領域）。直接取自「台灣回憶探險團」網站轉載，出版社與出版日 Commons 未載；因 1935 年攝影，即使當年未出版，日本法下亦已逾期，結論不變。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:1935_Shinchiku-Taich%C5%AB_earthquake.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "放在「日治時期」；你的時代只有一個「九二一地震」專區，所以這場天災歸在日治。規模與死亡人數各資料略有差異（3,276 至 3,279 人）。"
@@ -650,25 +729,43 @@
         "license": "Public domain（Commons 標示）",
         "license_confirmed": false,
         "note": "來源與拍攝者不明，需確認是否真為公有領域",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "license_type": "PD-Taiwan-1996",
+        "attribution": "",
+        "license_basis": "Commons 模板 PD-Taiwan-1996，但攝影者不明、首次發表日不明；來源是 2004 年國民黨電子報（kmt.org.tw）轉載。若 1947 年未曾公開發表，則「發表後 50 年」不成立。需查原始出版（如《台灣新生報》或官方檔案）才可用。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png",
         "file": "1947年3月，陸軍整編第21師進駐台南 (cropped).png",
         "credit": "魏雲樓, 1947-03-11",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Taiwan",
+        "attribution": "魏雲樓攝，《二二八事變始末記》（國防部新聞局掃蕩週報社，1947），國家圖書館臺灣記憶典藏，公有領域",
+        "license_basis": "1947 年出版之書，攝影著作發表後 50 年即消滅（1997），2002 年 URAA 日已屬公有，美國亦公有。來源可查（臺灣記憶）。注意：圖為軍隊進駐，屬官方視角宣傳圖，使用時需中性說明。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%B0%E7%81%A3%E6%96%B0%E7%94%9F%E5%A0%B1_(cropped).png",
         "file": "1947年3月7日台灣新生報 (cropped).png",
         "credit": "Unknown, 1947-03-07",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-Taiwan",
+        "attribution": "《台灣新生報》1947 年 3 月 7 日，公有領域",
+        "license_basis": "1947 年報紙（法人著作，發表後 50 年消滅），PD-Taiwan。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%887%E6%97%A5%E5%8F%B0%E7%81%A3%E6%96%B0%E7%94%9F%E5%A0%B1_(cropped).png",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "傷亡數字有爭議，請使用者決定是否寫出範圍。座標取自中文維基百科〈天馬茶房〉。二二八紀念館在二二八和平公園（25.0417, 121.5147），可作為備選地點。"
@@ -725,18 +822,30 @@
         "file": "新店二十張景美軍事看守所.JPG",
         "credit": "Alice, 2013-08-13",
         "license": "CC BY-SA 3.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY-SA 3.0",
+        "attribution": "Alice / Wikimedia Commons，CC BY-SA 3.0",
+        "license_basis": "自攝（Wiki Loves Monuments 2013），Commons 頁面與授權模板 cc-by-sa-3.0 一致。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%BA%97%E4%BA%8C%E5%8D%81%E5%BC%B5%E6%99%AF%E7%BE%8E%E8%BB%8D%E4%BA%8B%E7%9C%8B%E5%AE%88%E6%89%80.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG",
         "file": "警總軍法處第一法庭.JPG",
         "credit": "賴亮名, 2014-08-24",
         "license": "CC BY-SA 4.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY-SA 4.0",
+        "attribution": "賴亮名 / Wikimedia Commons，CC BY-SA 4.0",
+        "license_basis": "自攝，Commons 授權模板 cc-by-sa-4.0。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "座標取自英文維基百科〈Jing-Mei White Terror Memorial Park〉。綠島等離島也是重要地點，但 lat/lng 在本島外，未列入。年份取 1950 作為時間軸位置，使用者可改。"
@@ -793,18 +902,30 @@
         "file": "警總軍法處第一法庭.JPG",
         "credit": "賴亮名, 2014-08-24",
         "license": "CC BY-SA 4.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "1980 年軍法大審所在地，現屬國家人權博物館景美園區",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY-SA 4.0",
+        "attribution": "賴亮名 / Wikimedia Commons，CC BY-SA 4.0",
+        "license_basis": "自攝，Commons 授權模板 cc-by-sa-4.0。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C%E7%A4%BE%E9%AB%98%E9%9B%84%E6%9C%8D%E5%8B%99%E8%99%95%E5%8E%9F%E5%9D%80.JPG",
         "file": "美麗島雜誌社高雄服務處原址.JPG",
         "credit": "祥龍",
         "license": "CC BY 3.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY 3.0",
+        "attribution": "祥龍 / Wikimedia Commons，CC BY 3.0",
+        "license_basis": "自攝，Commons 授權模板 cc-by-3.0（另有 GFDL 舊授權遷移標註）。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C%E7%A4%BE%E9%AB%98%E9%9B%84%E6%9C%8D%E5%8B%99%E8%99%95%E5%8E%9F%E5%9D%80.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C_Formosa_-_The_Magazine_of_TAIWAN%27s_Democratic_Movement.jpg",
@@ -813,7 +934,13 @@
         "license": "CC BY 2.0（Commons 標示）",
         "license_confirmed": false,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "license_type": "CC BY 2.0",
+        "attribution": "Christopher Adams / Flickr，CC BY 2.0",
+        "license_basis": "拍攝者授權 CC BY 2.0 屬實（有 FlickreviewR），但畫面是 1979 年《美麗島雜誌》封面，封面本身仍可能受著作權保護；Commons 用 De minimis 標示，但封面是主體，理由薄弱。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%BA%97%E5%B3%B6%E9%9B%9C%E8%AA%8C_Formosa_-_The_Magazine_of_TAIWAN%27s_Democratic_Movement.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "座標為美麗島站（現址）的約略位置，實際集會地點在附近，請使用者決定。ith 來源是 PDF，篇名未能自動確認。"
@@ -871,7 +998,9 @@
         "license": "Public domain（Commons 標示）",
         "license_confirmed": false,
         "note": "政府公告，需確認公有領域依據",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "file_page": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E6%B9%BE%E8%A7%A3%E4%B8%A5%E4%BB%A4.jpg"
       }
     ],
     "note": "座標約略（總統府），未從來源取得。解嚴令適用地區，我寫「本島與澎湖」；金馬到 1992 年才解嚴，請使用者決定是否補充。"
@@ -996,9 +1125,15 @@
         "file": "921 pic.jpg",
         "credit": "陳小愛, 2009-09-21",
         "license": "CC BY 3.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY 3.0",
+        "attribution": "陳小愛 / Wikimedia Commons，CC BY 3.0",
+        "license_basis": "自攝，授權模板 cc-by-3.0，分類 Chichi earthquake。畫面內容未目視確認，上線前請看一眼。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:921_pic.jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG",
@@ -1007,16 +1142,28 @@
         "license": "CC BY 2.0（Commons 標示）",
         "license_confirmed": false,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "license_type": "CC BY 2.0",
+        "attribution": "Hsu.shihhung / Wikimedia Commons，CC BY 2.0",
+        "license_basis": "授權模板 cc-by-2.0、自攝。但頁面帶「Images which had their watermark removed」分類，浮水印被移除，需確認攝影者確實同意授權。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg",
         "file": "Destroyed Shihkang Station Platform after 921 Earthquake.jpg",
         "credit": "SSR2000, 2013-10-10",
         "license": "CC BY-SA 3.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY-SA 3.0",
+        "attribution": "SSR2000 / Wikimedia Commons，CC BY-SA 3.0",
+        "license_basis": "自攝，授權模板 cc-by-sa-3.0（含 GFDL 遷移標註），內容為 921 斷層錯動後的石岡車站月台，相關。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "震央座標採中央氣象署公布值 23.85N, 120.82E（此數值見於日文辭典網站 kotobank；氣象署原始頁面尚未確認）。死亡人數以 2,415 人為最常見數字，已寫成約 2,400。"
@@ -1063,9 +1210,15 @@
         "file": "2. 車籠埔斷層保存園區.jpg",
         "credit": "Hugo1986515",
         "license": "CC BY-SA 3.0（Commons 標示）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "CC BY-SA 3.0",
+        "attribution": "Hugo1986515 / Wikimedia Commons，CC BY-SA 3.0",
+        "license_basis": "自攝，授權模板 cc-by-sa-3.0。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:2._%E8%BB%8A%E7%B1%A0%E5%9F%94%E6%96%B7%E5%B1%A4%E4%BF%9D%E5%AD%98%E5%9C%92%E5%8D%80.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "座標取自英文維基百科〈921 Earthquake Museum of Taiwan〉。severity 是否 major 請使用者決定（此點偏教育紀念）。"
@@ -1182,16 +1335,28 @@
         "license": "Public domain（Commons 標示；美國政府作品）",
         "license_confirmed": false,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "needs-review",
+        "license_type": "PD-USGov-VOA",
+        "attribution": "VOA Photo / Chen Su，2009，公有領域（美國政府作品）",
+        "license_basis": "模板 PD-USGov-VOA。但 Commons 說明：VOA 轉載 AP、AFP 等圖片並非公有領域，需確認 Chen Su 是 VOA 員工而非特約或通訊社。目前無法由頁面證實。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg",
+        "license_checked": "2026-12-01"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg",
         "file": "Morakot aug 9 2009.jpg",
         "credit": "NASA / MODIS Rapid Response Team, 2009-08-09",
         "license": "Public domain（Commons 標示；NASA）",
-        "license_confirmed": false,
+        "license_confirmed": true,
         "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
-        "http": 200
+        "http": 200,
+        "license_status": "ok",
+        "license_type": "PD-USGov-NASA",
+        "attribution": "NASA / MODIS Rapid Response Team, NASA GSFC，2009-08-09，公有領域",
+        "license_basis": "NASA 衛星影像，模板 PD-USGov-NASA；原始出處 earthobservatory.nasa.gov 可查。內容是颱風衛星雲圖，不是災情照片。",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg",
+        "license_checked": "2026-12-01"
       }
     ],
     "note": "座標取自中文維基百科〈小林村〉。小林村罹難人數常見「四百多至近五百」（官方認定與失蹤統計不同）。"

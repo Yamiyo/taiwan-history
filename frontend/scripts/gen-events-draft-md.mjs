@@ -19,8 +19,8 @@ for (const e of ev) {
   if (e.reflection) md += `**想一想：** ${e.reflection}\n\n`;
   md += `來源：\n\n`;
   for (const s of e.sources) md += `- [${s.title}](${s.url})　\`${kindZh[s.kind]}\`　http ${s.http}　verified: ${s.verified}\n`;
-  md += `\n照片候選：${e.photos.length ? "（僅列候選，未下載；授權欄位來自 Commons 頁面標示，尚未人工複核）" : "無"}\n\n`;
-  for (const p of e.photos) md += `- [${p.file}](${p.url})　作者/來源：${p.credit}　授權：${p.license}　授權已確認：否${p.note ? `　備註：${p.note}` : ""}\n`;
+  md += `\n照片候選：${e.photos.length ? "（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）" : "無"}\n\n`;
+  for (const p of e.photos) md += `- [${p.file}](${p.url})　作者/來源：${p.credit}　授權：${p.license}　複核：${p.license_status ?? "未複核"}${p.attribution ? `　標示：${p.attribution}` : ""}${p.note ? `　備註：${p.note}` : ""}\n`;
   if (e.photos.length) md += `\n`;
   if (e.note) md += `備註：${e.note}\n\n`;
 }
