@@ -4,19 +4,19 @@
 
 ## 總表
 
-共 20 件，主要（major）10 件。來源 61 筆：HTTP 非 200 的有 1 筆；內容已讀（verified: content）59 筆，其餘 2 筆為 status-only 或 unverified（見 docs/sources-review.md）。
+共 20 件，主要（major）10 件。來源 70 筆：HTTP 非 200 的有 1 筆；內容已讀（verified: content）68 筆，其餘 2 筆為 status-only 或 unverified（見 docs/sources-review.md）。
 
 | # | 時代 | 年份 | 事件 | 地點 | 嚴重度 | 來源數 | 照片候選 |
 |---|---|---|---|---|---|---|---|
 | d-01 | 原住民／史前 | 約 3 萬年前至約 5 千年前 | 長濱文化與八仙洞 | 台東縣長濱鄉八仙洞（23.4012, 121.4728） | normal | 6 | 0 |
-| d-02 | 原住民／史前 | 約 1,800 至 500 年前 | 十三行遺址：鐵器時代的淡水河口 | 新北市八里區十三行博物館一帶（25.1569, 121.4044） | normal | 2 | 0 |
+| d-02 | 原住民／史前 | 約 1,800 至 500 年前 | 十三行遺址：鐵器時代的淡水河口 | 新北市八里區十三行博物館一帶（25.1569, 121.4044） | normal | 4 | 0 |
 | d-03 | 荷西時期 | 1624 年起（城堡 1624–1634 興建） | 荷蘭人在大員築城（熱蘭遮城） | 台南市安平區安平古堡（23.0011, 120.1645） | normal | 3 | 0 |
 | d-04 | 荷西時期 | 1626–1642 | 西班牙人占領北台灣（聖薩爾瓦多城） | 基隆市中正區和平島（25.1462, 121.7497） | normal | 4 | 0 |
 | d-05 | 鄭氏時期 | 1661–1662 | 鄭成功攻台與荷蘭投降 | 台南市中西區赤崁樓（普羅民遮城舊址）（22.9975, 120.2026） | major | 3 | 2 |
-| d-06 | 鄭氏時期 | 1665 | 台灣第一座孔廟：全臺首學 | 台南市中西區南門路 孔子廟（22.9905, 120.2043） | normal | 2 | 0 |
+| d-06 | 鄭氏時期 | 1665 | 台灣第一座孔廟：全臺首學 | 台南市中西區南門路 孔子廟（22.9905, 120.2043） | normal | 4 | 0 |
 | d-07 | 清治時期 | 1862 | 淡水開港與紅毛城 | 新北市淡水區紅毛城（25.1754, 121.4329） | normal | 2 | 0 |
 | d-08 | 清治時期 | 1871–1874 | 牡丹社事件 | 屏東縣牡丹鄉石門古戰場（22.1113, 120.7606） | major | 2 | 2 |
-| d-09 | 日治時期 | 1908 | 縱貫鐵路全線通車 | 台中市（台中車站一帶；通車典禮在台中公園）（24.137, 120.6868） | normal | 3 | 0 |
+| d-09 | 日治時期 | 1908 | 縱貫鐵路全線通車 | 台中市（台中車站一帶；通車典禮在台中公園）（24.137, 120.6868） | normal | 5 | 0 |
 | d-10 | 日治時期 | 1930–1931 | 霧社事件 | 南投縣仁愛鄉霧社（24.0212, 121.1323） | major | 2 | 3 |
 | d-11 | 日治時期 | 1935 年 4 月 21 日 | 新竹－台中大地震 | 苗栗縣三義、大安溪中游一帶（震央）（24.35, 120.82） | major | 3 | 3 |
 | d-12 | 二二八與戒嚴 | 1947 年 2 月 27 日起 | 二二八事件 | 台北市大同區南京西路（天馬茶房一帶）（25.054, 121.5122） | major | 3 | 3 |
@@ -25,8 +25,8 @@
 | d-15 | 民主化 | 1987 年 7 月 15 日 | 解除戒嚴 | 台北市中正區總統府（25.0399, 121.512） | normal | 3 | 1 |
 | d-16 | 民主化 | 1990 年 3 月 16–22 日 | 三月學運（野百合） | 台北市中正區中正紀念堂廣場（25.0344, 121.5217） | normal | 5 | 0 |
 | d-17 | 九二一地震 | 1999 年 9 月 21 日 01:47 | 九二一大地震 | 南投縣集集鎮附近（震央）（23.85, 120.82） | major | 3 | 3 |
-| d-18 | 九二一地震 | 1999 年 9 月 21 日起 | 車籠埔斷層與地震教育園區 | 台中市霧峰區 921地震教育園區（24.0423, 120.6996） | major | 2 | 1 |
-| d-19 | 現代 | 2007 年 1 月 5 日 | 台灣高鐵通車 | 高雄市左營區高鐵左營站（22.6874, 120.3074） | normal | 3 | 0 |
+| d-18 | 九二一地震 | 1999 年 9 月 21 日起 | 車籠埔斷層與地震教育園區 | 台中市霧峰區 921地震教育園區（24.0423, 120.6996） | major | 4 | 1 |
+| d-19 | 現代 | 2007 年 1 月 5 日 | 台灣高鐵通車 | 高雄市左營區高鐵左營站（22.6874, 120.3074） | normal | 4 | 0 |
 | d-20 | 現代 | 2009 年 8 月 7–9 日 | 莫拉克颱風與八八水災 | 高雄市甲仙區小林（小林村）（23.1625, 120.6444） | major | 4 | 2 |
 
 來源狀態說明：`http` 是我用 HEAD/GET 取得的狀態碼；`內容已讀` 表示我確認頁面文字有出現該事件的關鍵字。台灣大百科（nrch.culture.tw）舊連結現在會顯示 not-found，所以沒有採用；國家文化資產網（nchdb）是前端渲染頁面，無法自動確認內容，也沒有採用。
@@ -68,6 +68,8 @@ English: The Shisanhang site in Bali, New Taipei, shows an Iron Age community th
 
 - [新北市立十三行博物館](https://www.sshm.ntpc.gov.tw/)　`官方`　http 200　verified: content
 - [十三行博物館（交通部觀光署）](https://jp.taiwan.net.tw/m1.aspx?id=3545&sNo=0003091)　`官方`　http 200　verified: content
+- [中央研究院 台灣研究：十三行類型（史前文化介紹；網頁存檔）](https://web.archive.org/web/20051226232323/http://twstudy.sinica.edu.tw/twstudy/history/text/point4_8_1.html)　`學術`　http 200　verified: content
+- [臺灣考古學報第 1 期：Formosa and the Silk Road（國定十三行遺址出土青銅腰牌，Hoppál 2022）](http://www.ast.org.tw/wp-content/uploads/2022/10/01-20220930P115TO136.pdf)　`學術`　http 200　verified: content
 
 照片候選：無
 
@@ -149,6 +151,8 @@ English: Built in 1665 under the Zheng regime, the Tainan Confucian Temple is re
 
 - [台南孔子廟（內政部 臺灣宗教文化地圖）](https://taiwangods.moi.gov.tw/html/landscape_jp/1_0011.aspx?i=74)　`官方`　http 200　verified: content
 - [Tainan Confucian Temple（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_Confucian_Temple)　`百科/參考`　http 200　verified: content
+- [Taipei Times：Chen Yung-hua: The man, a temple and his grave（陳永華設立台灣第一所孔廟學校）](https://www.taipeitimes.com/News/feat/archives/2019/06/28/2003717717)　`百科/參考`　http 200　verified: content
+- [外交部駐外館處 Taiwan Embassy 檔案：Temples of Tainan（Duffy；孔廟 1665 年鄭經時期建）](https://www.taiwanembassy.org/uploads/sites/147/2012/02/3992083471.pdf)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -175,7 +179,7 @@ English: Tamsui opened as a treaty port in 1862, bringing foreign trade, consuls
 - 時代：清治時期　年份：1871–1874（時間軸 year=1874）　嚴重度：**major**
 - 地點：屏東縣牡丹鄉石門古戰場　lat/lng：22.1113, 120.7606（已檢查在本島海岸多邊形內）
 
-1871 年，琉球宮古島的船民因船難漂到台灣南部，其中約 54 人在與當地排灣族人的衝突中死亡。1874 年日本以此為理由出兵台灣，在石門一帶與排灣族人交戰，雙方都有傷亡，也有不少日軍死於疾病。事件後清朝與日本談判，日方撤軍，這件事也影響了琉球的歸屬與東亞的國際關係。
+1871 年，琉球宮古島的船民因船難漂到台灣南部，其中約 54 人（估計）在與當地排灣族人的衝突中死亡。1874 年日本以此為理由出兵台灣，在石門一帶與排灣族人交戰，雙方都有傷亡，也有不少日軍死於疾病。事件後清朝與日本談判，日方撤軍，這件事也影響了琉球的歸屬與東亞的國際關係。
 
 English: In 1874 Japan sent troops to southern Taiwan after the 1871 deaths of Ryukyuan sailors, fighting Paiwan villagers at Shimen.
 
@@ -207,6 +211,8 @@ English: In 1908 the Keelung–Kaohsiung trunk railway was completed, linking th
 - [Western Trunk line（Wikipedia；縱貫線 1908 全線通車）](https://en.wikipedia.org/wiki/Western_Trunk_line)　`百科/參考`　http 200　verified: content
 - [文化部：國立臺灣博物館（說明博物館設立是為慶祝南北縱貫鐵路全線通車）](https://www.moc.gov.tw/jp/News_Content2.aspx?n=347&s=13642)　`官方`　http 200　verified: content
 - [Taipei Times：Taiwan in time: The two fathers of Taiwan’s railroads?（縱貫線 1908 年完工）](https://www.taipeitimes.com/News/feat/archives/2016/08/14/2003653075)　`百科/參考`　http 200　verified: content
+- [臺中市文化資產處：中山公園湖心亭（1908 年為縱貫鐵路全線通車典禮在臺中公園建亭）](https://www.tchac.taichung.gov.tw/building?uid=33&pid=15)　`官方`　http 200　verified: content
+- [臺中公園（中文維基百科；1908 年「臺灣縱貫鐵路全通式」會場選在臺中公園）](https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%85%AC%E5%9C%92)　`百科/參考`　http 200　verified: content
 
 照片候選：無
 
@@ -217,7 +223,7 @@ English: In 1908 the Keelung–Kaohsiung trunk railway was completed, linking th
 - 時代：日治時期　年份：1930–1931（時間軸 year=1930）　嚴重度：**major**
 - 地點：南投縣仁愛鄉霧社　lat/lng：24.0212, 121.1323（已檢查在本島海岸多邊形內）
 
-1930 年 10 月 27 日，南投霧社一帶的賽德克族人因不滿高壓統治與強制勞動，起事攻擊日本警察與居民，造成一百多位日本人死亡。日本政府出動軍警鎮壓，賽德克族人傷亡慘重。隔年又發生第二次霧社事件，倖存者被強制遷居。這件事促使日本檢討對原住民的統治政策。
+1930 年 10 月 27 日，南投霧社一帶的賽德克族人因不滿高壓統治與強制勞動，起事攻擊日本警察與居民，造成一百多位日本人死亡（估計，常見說法約 134 人）。日本政府出動軍警鎮壓，賽德克族人傷亡慘重。隔年又發生第二次霧社事件，倖存者被強制遷居。這件事促使日本檢討對原住民的統治政策。
 
 English: In 1930 Seediq villagers rose against Japanese colonial rule at Wushe; the suppression and its aftermath cost many Seediq lives.
 
@@ -241,7 +247,7 @@ English: In 1930 Seediq villagers rose against Japanese colonial rule at Wushe; 
 - 時代：日治時期　年份：1935 年 4 月 21 日（時間軸 year=1935）　嚴重度：**major**
 - 地點：苗栗縣三義、大安溪中游一帶（震央）　lat/lng：24.35, 120.82（已檢查在本島海岸多邊形內）
 
-1935 年 4 月 21 日清晨，苗栗與台中山區發生規模約 7 的地震，是台灣有紀錄以來死亡人數最多的地震之一，約 3,300 人死亡，上萬人受傷，許多房屋與鐵路橋梁毀損。這場地震後，人們開始更重視建築耐震與地震研究。
+1935 年 4 月 21 日清晨，苗栗與台中山區發生規模約 7 的地震，是台灣有紀錄以來死亡人數最多的地震之一，約 3,300 人死亡（估計，各統計為 3,276 至 3,279 人），上萬人受傷，許多房屋與鐵路橋梁毀損。這場地震後，人們開始更重視建築耐震與地震研究。
 
 English: A magnitude ~7 earthquake struck Miaoli and Taichung on 21 April 1935, killing about 3,300 people.
 
@@ -266,7 +272,7 @@ English: A magnitude ~7 earthquake struck Miaoli and Taichung on 21 April 1935, 
 - 時代：二二八與戒嚴　年份：1947 年 2 月 27 日起（時間軸 year=1947）　嚴重度：**major**
 - 地點：台北市大同區南京西路（天馬茶房一帶）　lat/lng：25.054, 121.5122（已檢查在本島海岸多邊形內）
 
-1947 年 2 月 27 日晚上，台北的專賣局查緝員在查緝私菸時打傷一名婦人，並開槍誤殺路人。隔天民眾聚集抗議，遭到開槍後，衝突迅速擴散到全島。之後軍隊從中國大陸增援，進行鎮壓與清查，許多民眾、知識分子與地方領袖遇害或失蹤。死亡與失蹤人數的估計差異很大，常見的研究範圍約從一萬八千到兩萬八千人。
+1947 年 2 月 27 日晚上，台北的專賣局查緝員在查緝私菸時打傷一名婦人，並開槍誤殺路人。隔天民眾聚集抗議，遭到開槍後，衝突迅速擴散到全島。之後軍隊從中國大陸增援，進行鎮壓與清查，許多民眾、知識分子與地方領袖遇害或失蹤。死亡與失蹤人數的估計差異很大，常見的研究估計約為一萬八千到兩萬八千人（估計，仍有爭議）。
 
 English: A street incident in Taipei on 27 February 1947 grew into island-wide unrest, followed by a military crackdown that killed many.
 
@@ -382,9 +388,9 @@ English: In March 1990 thousands of students rallied at Chiang Kai-shek Memorial
 - 時代：九二一地震　年份：1999 年 9 月 21 日 01:47（時間軸 year=1999）　嚴重度：**major**
 - 地點：南投縣集集鎮附近（震央）　lat/lng：23.85, 120.82（已檢查在本島海岸多邊形內）
 
-1999 年 9 月 21 日凌晨 1 點 47 分，南投集集附近發生規模 7.3（芮氏）的地震，沿車籠埔斷層錯動。全台約 2,400 人死亡、數十人失蹤，上萬人受傷，數萬棟房屋全倒或半倒。這是戰後台灣傷亡最重的災害，也促成了建築、防災與重建制度的許多改變。
+1999 年 9 月 21 日凌晨 1 點 47 分，南投集集附近發生規模 7.3（芮氏規模；美國地質調查所等採矩規模 7.7）的地震，沿車籠埔斷層錯動。全台約 2,400 人死亡（估計，常見數字為 2,415 人）、數十人失蹤，上萬人受傷，數萬棟房屋全倒或半倒。這是戰後台灣傷亡最重的災害，也促成了建築、防災與重建制度的許多改變。
 
-English: A magnitude 7.3 earthquake near Jiji, Nantou on 21 September 1999 killed about 2,400 people and became the deadliest disaster in post-war Taiwan.
+English: A magnitude 7.3 (Richter; Mw 7.7 by USGS) earthquake near Jiji, Nantou on 21 September 1999 killed about 2,400 people and became the deadliest disaster in post-war Taiwan.
 
 **想一想：** 房子倒塌時，最先救人的往往是鄰居。我們社區做好準備了嗎？
 
@@ -417,6 +423,8 @@ English: The Chelungpu Fault ruptured through a school in Wufeng, Taichung; the 
 
 - [921地震教育園區簡介（國立自然科學博物館）](https://www.nmns.edu.tw/park_921/about/data/introduction/)　`官方`　http 200　verified: content
 - [1999 Jiji earthquake（Wikipedia）](https://en.wikipedia.org/wiki/1999_Jiji_earthquake)　`百科/參考`　http 200　verified: content
+- [國立自然科學博物館 921 地震教育園區：戶外跑道保存介紹（隆起的操場跑道）](https://www.nmns.edu.tw/park_921/about/data/Running-Track/)　`官方`　http 200　verified: content
+- [國立自然科學博物館 921 地震教育園區：毀損教室區保存介紹（車籠埔斷層穿過光復國中校區）](https://www.nmns.edu.tw/park_921/about/data/Damaged-Classrooms/)　`官方`　http 200　verified: content
 
 照片候選：（僅列候選，未下載；授權複核結果見 docs/photo-license-review.md）
 
@@ -429,15 +437,16 @@ English: The Chelungpu Fault ruptured through a school in Wufeng, Taichung; the 
 - 時代：現代　年份：2007 年 1 月 5 日（時間軸 year=2007）　嚴重度：**normal**
 - 地點：高雄市左營區高鐵左營站　lat/lng：22.6874, 120.3074（已檢查在本島海岸多邊形內）
 
-2007 年 1 月，台灣高鐵從台北到高雄左營通車，營運速度每小時最高約 300 公里。西部走廊從南到北的旅程縮短到不到兩小時，連動了城市之間的通勤、產業與生活。高鐵也是台灣第一個以民間參與方式興建與營運的大型交通建設。
+2007 年 1 月 5 日，台灣高鐵板橋至左營先通車，3 月 2 日延伸到台北，營運速度每小時最高約 300 公里。西部走廊從南到北的旅程縮短到不到兩小時，連動了城市之間的通勤、產業與生活。高鐵也是台灣第一個以民間參與方式興建與營運的大型交通建設。
 
-English: Taiwan High Speed Rail opened in January 2007, cutting the trip from Taipei to Kaohsiung to under two hours.
+English: Taiwan High Speed Rail opened between Banqiao and Zuoying on 5 January 2007 and reached Taipei on 2 March, cutting the trip from Taipei to Kaohsiung to under two hours.
 
 來源：
 
 - [Taiwan High Speed Rail（Wikipedia）](https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail)　`百科/參考`　http 200　verified: content
 - [國際高速鐵路協會（IHRA）：Overview of Taiwan High Speed Rail（2007 年 1 月有限營運、3 月台北—左營商業營運）](http://www.ihra-hsr.org/en/hsr/_pdf/taiwan_high_speed_rail.pdf)　`百科/參考`　http 200　verified: content
 - [Japan Railway & Transport Review 48：High-Speed Railways in Asia（2007/1/5 試營運、2/1 正式營運）](https://www.ejrcf.or.jp/jrtr/jrtr48/pdf/f40_Shi.pdf)　`百科/參考`　http 200　verified: content
+- [賓州大學華頓知識庫：Taiwan's High-speed Rail: It's Been a Rapid Learning Curve（2007 年 1 月載客、約 300 km/h、BOT）](https://knowledge.wharton.upenn.edu/article/taiwans-high-speed-rail-its-been-a-rapid-learning-curve/)　`學術`　http 200　verified: content
 
 照片候選：無
 
@@ -448,9 +457,9 @@ English: Taiwan High Speed Rail opened in January 2007, cutting the trip from Ta
 - 時代：現代　年份：2009 年 8 月 7–9 日（時間軸 year=2009）　嚴重度：**major**
 - 地點：高雄市甲仙區小林（小林村）　lat/lng：23.1625, 120.6444（已檢查在本島海岸多邊形內）
 
-2009 年 8 月，莫拉克颱風在南部山區短時間帶來超過兩千毫米的雨量，引發大範圍淹水、土石流與堰塞湖。高雄甲仙的小林村在 8 月 9 日清晨被土石掩埋，四百多人罹難。全台死亡與失蹤人數約 680 人上下，各機關統計略有不同。災後重建與遷村也引發關於山林、原住民族與土地利用的長期討論。
+2009 年 8 月，莫拉克颱風在南部山區短時間帶來超過兩千毫米的雨量，引發大範圍淹水、土石流與堰塞湖。高雄甲仙的小林村在 8 月 9 日清晨被土石掩埋，約 400 至 490 人罹難或失蹤，各來源不同（估計）。全台 677 人死亡、22 人失蹤（國發會）。災後重建與遷村也引發關於山林、原住民族與土地利用的長期討論。
 
-English: Typhoon Morakot brought extreme rain to southern Taiwan in August 2009; a landslide buried Xiaolin Village, and about 680 people died or went missing overall.
+English: Typhoon Morakot brought extreme rain to southern Taiwan in August 2009; a landslide buried Xiaolin Village, and 677 people died and 22 went missing nationwide (NDC).
 
 **想一想：** 當一場雨就能改變整座山，我們與山林之間該怎麼相處？誰最需要被保護？
 
