@@ -5,21 +5,68 @@
       "group_id": "siraya",
       "name": "新港社",
       "name_native": "Sinkan",
-      "name_historic": ["Sinckan"],
+      "name_historic": [
+        "Sinckan"
+      ],
       "name_en": "Sinkan",
-      "location": { "lat": 23.055, "lng": 120.308 },
+      "location": {
+        "lat": 23.055,
+        "lng": 120.308
+      },
       "region": "台南新市一帶",
       "still_exists": false,
       "description": "西拉雅四大社之一，17 世紀位於今台南新市一帶，是荷蘭人最早往來、也最密切的部落。荷蘭牧師在此傳教並設立學校，以羅馬字教寫西拉雅語。族人後來沿用這套文字書寫土地契約，留下「新港文書」。",
       "migration_history": "清代以後部分族人東遷，今台南左鎮等地仍有西拉雅後裔與文化活動。",
       "notable_events": [
-        { "year": 1636, "event": "新港社設立學校", "description": "荷蘭牧師尤羅伯（Robertus Junius）在新港社開辦學校，教授羅馬字" }
+        {
+          "year": 1636,
+          "event": "新港社設立學校",
+          "description": "荷蘭牧師尤羅伯（Robertus Junius）在新港社開辦學校，教授羅馬字"
+        }
       ],
       "events": [],
-      "related_tribes": ["soulang-tribe"],
+      "related_tribes": [
+        "soulang-tribe",
+        "siraya-mattau",
+        "siraya-backloun",
+        "siraya-tikoalang"
+      ],
       "sources": [
-        { "title": "新港社（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/新港社" },
-        { "title": "新港文書（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/新港文書" }
+        {
+          "title": "新港社（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/新港社",
+          "strength": "reference"
+        },
+        {
+          "title": "新港文書（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/新港文書",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "清乾隆年間（約）",
+          "year_start": 1736,
+          "year_end": 1795,
+          "approximate": true,
+          "from": {
+            "name": "新市（新港社）",
+            "lat": 23.0785,
+            "lng": 120.296
+          },
+          "to": {
+            "name": "高雄內門",
+            "lat": 22.9434,
+            "lng": 120.4624
+          },
+          "reason": "新港社頭目大里撓協助平定黃教之亂有功，獲賜姓與封地，帶領部分族人遷到今高雄市內門區。年份只知「乾隆年間」。",
+          "source": {
+            "title": "西拉雅族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/西拉雅族",
+            "strength": "reference"
+          }
+        }
       ]
     },
     {
@@ -28,16 +75,31 @@
       "name": "蕭壟社",
       "name_native": "Soulang",
       "name_en": "Soulang",
-      "location": { "lat": 23.165, "lng": 120.18 },
+      "location": {
+        "lat": 23.165,
+        "lng": 120.18
+      },
       "region": "台南佳里一帶",
       "still_exists": false,
       "description": "西拉雅四大社之一，位於今台南佳里一帶，荷蘭時期為人口較多的大社。佳里北頭洋一帶至今保有公廨與夜祭等西拉雅信仰傳統。",
-      "cultural_sites": ["北頭洋立長宮（公廨）"],
+      "cultural_sites": [
+        "北頭洋立長宮（公廨）"
+      ],
       "events": [],
-      "related_tribes": ["sinkan-tribe"],
+      "related_tribes": [
+        "sinkan-tribe",
+        "siraya-mattau",
+        "siraya-backloun",
+        "siraya-tikoalang"
+      ],
       "sources": [
-        { "title": "蕭壠社（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/蕭壠社" }
-      ]
+        {
+          "title": "蕭壠社（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/蕭壠社",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
       "id": "fataan-tribe",
@@ -45,17 +107,40 @@
       "name": "馬太鞍部落",
       "name_native": "Fata'an",
       "name_en": "Fata'an",
-      "location": { "lat": 23.66, "lng": 121.425 },
+      "location": {
+        "lat": 23.66,
+        "lng": 121.425
+      },
       "region": "花蓮光復",
       "still_exists": true,
       "description": "花蓮縣光復鄉的阿美族大部落，部落名稱來自當地一種樹豆植物。部落周邊濕地發展出「巴拉告」（Palakaw）生態捕魚法：在水中堆疊竹管與樹枝，形成讓魚蝦棲息的多層空間。",
-      "notable_practices": ["巴拉告（Palakaw）生態捕魚", "豐年祭"],
-      "cultural_sites": ["馬太鞍濕地"],
+      "notable_practices": [
+        "巴拉告（Palakaw）生態捕魚",
+        "豐年祭"
+      ],
+      "cultural_sites": [
+        "馬太鞍濕地"
+      ],
       "events": [],
-      "related_tribes": ["tafalong-tribe"],
+      "related_tribes": [
+        "tafalong-tribe",
+        "amis-malan",
+        "amis-atolan",
+        "amis-cikasuan"
+      ],
       "sources": [
-        { "title": "馬太鞍部落（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/馬太鞍" }
-      ]
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "馬太鞍部落（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/馬太鞍",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
       "id": "tafalong-tribe",
@@ -63,100 +148,3131 @@
       "name": "太巴塱部落",
       "name_native": "Tafalong",
       "name_en": "Tafalong",
-      "location": { "lat": 23.64, "lng": 121.44 },
+      "location": {
+        "lat": 23.64,
+        "lng": 121.44
+      },
       "region": "花蓮光復",
       "still_exists": true,
       "description": "花蓮縣光復鄉的阿美族大部落，與馬太鞍部落相鄰。部落保存祖祠（Kakita'an），並以紅糯米的種植聞名。",
-      "cultural_sites": ["太巴塱祖祠（Kakita'an）"],
+      "cultural_sites": [
+        "太巴塱祖祠（Kakita'an）"
+      ],
       "events": [],
-      "related_tribes": ["fataan-tribe"],
+      "related_tribes": [
+        "fataan-tribe",
+        "amis-malan",
+        "amis-atolan",
+        "amis-cikasuan"
+      ],
       "sources": [
-        { "title": "太巴塱部落（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/太巴塱" }
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "太巴塱部落（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/太巴塱",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
+    },
+    {
+      "id": "mudan-tribe",
+      "group_id": "paiwan",
+      "name": "牡丹社",
+      "name_native": "Sinvaudjan",
+      "name_en": "Mudan",
+      "location": {
+        "lat": 22.13,
+        "lng": 120.77
+      },
+      "region": "屏東牡丹",
+      "still_exists": true,
+      "description": "屏東牡丹鄉的排灣族部落。1871 年琉球船民漂流上岸後與當地族人發生衝突，1874 年日本以此為由出兵，在石門一帶與牡丹社等部落交戰，史稱牡丹社事件。",
+      "events": [
+        "d-08"
+      ],
+      "related_tribes": [
+        "paiwan-kuljaljau",
+        "paiwan-tjaljakavus",
+        "paiwan-tjuwaqau"
+      ],
+      "sources": [
+        {
+          "title": "排灣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/67E3CC5AE2F10A8BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "牡丹社事件（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/牡丹社事件",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
+    },
+    {
+      "id": "puyuma-nanwang",
+      "group_id": "puyuma",
+      "name": "南王部落",
+      "name_native": "Puyuma",
+      "name_en": "Nanwang",
+      "location": {
+        "lat": 22.776,
+        "lng": 121.118
+      },
+      "region": "台東市",
+      "still_exists": true,
+      "description": "台東市區旁的卑南族部落，族名「卑南」就來自這個部落的名稱 Puyuma。部落保存少年會所與成年會所，每年舉行猴祭與大獵祭，也培育出許多知名歌手。",
+      "events": [],
+      "related_tribes": [
+        "puyuma-katipul",
+        "puyuma-chulu"
+      ],
+      "sources": [
+        {
+          "title": "卑南族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/913F9B9D35D49AC3D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "卑南族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/卑南族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "18 世紀",
+          "year_start": 1701,
+          "year_end": 1800,
+          "approximate": true,
+          "from": {
+            "name": "台東平原（卑南）",
+            "lat": 22.7102,
+            "lng": 121.0607
+          },
+          "to": {
+            "name": "恆春半島",
+            "lat": 22.0027,
+            "lng": 120.7447
+          },
+          "reason": "部分氏族遷居恆春半島並在當地發展，稱為「斯卡羅」（sukaro）。官方頁面未寫原因與確切起點，起點取台東平原。",
+          "source": {
+            "title": "卑南族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/913F9B9D35D49AC3D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
       ]
     },
     {
-      "id": "mudan-tribe", "group_id": "paiwan", "name": "牡丹社", "name_native": "Sinvaudjan", "name_en": "Mudan",
-      "location": { "lat": 22.13, "lng": 120.77 }, "region": "屏東牡丹", "still_exists": true,
-      "description": "屏東牡丹鄉的排灣族部落。1871 年琉球船民漂流上岸後與當地族人發生衝突，1874 年日本以此為由出兵，在石門一帶與牡丹社等部落交戰，史稱牡丹社事件。",
-      "events": ["d-08"], "related_tribes": [],
-      "sources": [{ "title": "牡丹社事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/牡丹社事件" }]
-    },
-    {
-      "id": "puyuma-nanwang", "group_id": "puyuma", "name": "南王部落", "name_native": "Puyuma", "name_en": "Nanwang",
-      "location": { "lat": 22.776, "lng": 121.118 }, "region": "台東市", "still_exists": true,
-      "description": "台東市區旁的卑南族部落，族名「卑南」就來自這個部落的名稱 Puyuma。部落保存少年會所與成年會所，每年舉行猴祭與大獵祭，也培育出許多知名歌手。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "卑南族（維基百科）", "url": "https://zh.wikipedia.org/wiki/卑南族" }]
-    },
-    {
-      "id": "rukai-kochapogan", "group_id": "rukai", "name": "舊好茶部落", "name_native": "Kucapungane", "name_en": "Old Haocha",
-      "location": { "lat": 22.75, "lng": 120.73 }, "region": "屏東霧台", "still_exists": false,
+      "id": "rukai-kochapogan",
+      "group_id": "rukai",
+      "name": "舊好茶部落",
+      "name_native": "Kucapungane",
+      "name_en": "Old Haocha",
+      "location": {
+        "lat": 22.75,
+        "lng": 120.73
+      },
+      "region": "屏東霧台",
+      "still_exists": false,
       "description": "魯凱族的舊部落，保存大量傳統石板屋，被列為國定古蹟。1970 年代後族人陸續遷到新好茶，2009 年莫拉克颱風後又遷到禮納里永久屋；舊好茶是族人尋根的重要地方。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "好茶村（維基百科）", "url": "https://zh.wikipedia.org/wiki/好茶村" }]
+      "events": [],
+      "related_tribes": [
+        "rukai-tona",
+        "rukai-wutai",
+        "rukai-dongxing"
+      ],
+      "sources": [
+        {
+          "title": "魯凱族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/409F703B4E592A82D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "好茶村（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/好茶村",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1970 年代",
+          "year_start": 1970,
+          "year_end": 1979,
+          "approximate": true,
+          "from": {
+            "name": "舊好茶",
+            "lat": 22.6767,
+            "lng": 120.7667
+          },
+          "to": {
+            "name": "新好茶（隘寮南溪岸）",
+            "lat": 22.6767,
+            "lng": 120.7667
+          },
+          "reason": "族人搬遷到隘寮南溪旁的新好茶村。舊好茶原址座標取好茶村附近，兩點相近。",
+          "source": {
+            "title": "好茶村（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/好茶村",
+            "strength": "reference"
+          }
+        },
+        {
+          "period": "2010 年",
+          "year_start": 2010,
+          "year_end": 2010,
+          "approximate": false,
+          "from": {
+            "name": "新好茶",
+            "lat": 22.6767,
+            "lng": 120.7667
+          },
+          "to": {
+            "name": "禮納里部落（瑪家農場）",
+            "lat": 22.7023,
+            "lng": 120.6458
+          },
+          "reason": "2009 年莫拉克（八八）風災淹沒新好茶，2010 年與三地門鄉大社村、瑪家鄉瑪家村的居民一同遷到禮納里。",
+          "source": {
+            "title": "好茶村（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/好茶村",
+            "strength": "reference"
+          }
+        }
+      ]
     },
     {
-      "id": "tsou-tapangu", "group_id": "tsou", "name": "達邦社", "name_native": "Tapangu", "name_en": "Tapangu",
-      "location": { "lat": 23.45, "lng": 120.75 }, "region": "嘉義阿里山", "still_exists": true,
+      "id": "tsou-tapangu",
+      "group_id": "tsou",
+      "name": "達邦社",
+      "name_native": "Tapangu",
+      "name_en": "Tapangu",
+      "location": {
+        "lat": 23.45,
+        "lng": 120.75
+      },
+      "region": "嘉義阿里山",
+      "still_exists": true,
       "description": "鄒族兩大社之一（另一為特富野），部落中央有男子會所 Kuba，每年在此舉行戰祭（Mayasvi），祭儀中會整修會所屋頂、迎接天神。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "鄒族（維基百科）", "url": "https://zh.wikipedia.org/wiki/鄒族" }]
+      "events": [],
+      "related_tribes": [
+        "tsou-tfuya",
+        "tsou-jiumei"
+      ],
+      "sources": [
+        {
+          "title": "鄒族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/AE6EE12F5F284D59D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "鄒族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/鄒族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
-      "id": "saisiyat-xiangtianhu", "group_id": "saisiyat", "name": "向天湖部落", "name_native": "Rareme:an", "name_en": "Xiangtianhu",
-      "location": { "lat": 24.57, "lng": 121.0 }, "region": "苗栗南庄", "still_exists": true,
+      "id": "saisiyat-xiangtianhu",
+      "group_id": "saisiyat",
+      "name": "向天湖部落",
+      "name_native": "Rareme:an",
+      "name_en": "Xiangtianhu",
+      "location": {
+        "lat": 24.57,
+        "lng": 121
+      },
+      "region": "苗栗南庄",
+      "still_exists": true,
       "description": "苗栗南庄的賽夏族部落，位在山中湖泊旁，是南群矮靈祭的舉辦地之一。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "賽夏族（維基百科）", "url": "https://zh.wikipedia.org/wiki/賽夏族" }]
+      "events": [],
+      "related_tribes": [
+        "saisiyat-dayi",
+        "saisiyat-donghe",
+        "saisiyat-baishou"
+      ],
+      "sources": [
+        {
+          "title": "賽夏族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "賽夏族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/賽夏族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
-      "id": "tao-iraraley", "group_id": "tao", "name": "朗島部落", "name_native": "Iraraley", "name_en": "Iraraley",
-      "location": { "lat": 22.078, "lng": 121.53 }, "region": "台東蘭嶼", "still_exists": true,
+      "id": "tao-iraraley",
+      "group_id": "tao",
+      "name": "朗島部落",
+      "name_native": "Iraraley",
+      "name_en": "Iraraley",
+      "location": {
+        "lat": 22.078,
+        "lng": 121.53
+      },
+      "region": "台東蘭嶼",
+      "still_exists": true,
       "description": "蘭嶼北岸的達悟族部落，保存傳統地下屋與飛魚季的祭儀。每年春天的招魚祭，族人在海邊殺雞、以血祈求飛魚到來。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "達悟族（維基百科）", "url": "https://zh.wikipedia.org/wiki/達悟族" }]
+      "events": [],
+      "related_tribes": [
+        "tao-imowrod",
+        "tao-ivalino",
+        "tao-iranmeylek"
+      ],
+      "sources": [
+        {
+          "title": "雅美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "達悟族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/達悟族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
-      "id": "thao-ita", "group_id": "thao", "name": "伊達邵", "name_native": "Ita Thau", "name_en": "Ita Thao",
-      "location": { "lat": 23.85, "lng": 120.93 }, "region": "南投日月潭", "still_exists": true,
-      "description": "日月潭邊的邵族主要聚落，舊稱德化社。日治時期日月潭水位上升後，族人從被淹沒的舊部落遷到這裡；「伊達邵」意為「我們邵族人」。",
-      "events": ["r3-30"], "related_tribes": [],
-      "sources": [{ "title": "邵族（維基百科）", "url": "https://zh.wikipedia.org/wiki/邵族" }]
+      "id": "thao-ita",
+      "group_id": "thao",
+      "name": "伊達邵",
+      "name_native": "Ita Thau",
+      "name_en": "Ita Thao",
+      "location": {
+        "lat": 23.85,
+        "lng": 120.93
+      },
+      "region": "南投日月潭",
+      "still_exists": true,
+      "description": "日月潭邊的邵族主要聚落，舊稱卜吉社，日治時期也稱德化社。日治時期興建日月潭水力發電工程，水庫淹沒區的族人被強制遷到卜吉社居住；「伊達邵」意為「我們邵族人」。傳統祖靈信仰以祖靈籃（Ulalaluan）為供奉對象。",
+      "events": [
+        "r3-30"
+      ],
+      "related_tribes": [
+        "thao-toushe",
+        "thao-dapinglin"
+      ],
+      "sources": [
+        {
+          "title": "邵族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "邵族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/邵族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "name_historic": [
+        "卜吉社",
+        "德化社"
+      ],
+      "migrations": [
+        {
+          "period": "傳說（年代不詳）",
+          "year_start": null,
+          "year_end": null,
+          "approximate": true,
+          "from": {
+            "name": "嘉南平原一帶",
+            "lat": 23.7051,
+            "lng": 120.5373
+          },
+          "to": {
+            "name": "日月潭（土亭仔 Puzi）",
+            "lat": 23.8665,
+            "lng": 120.9113
+          },
+          "reason": "傳說祖先原居嘉南平原，狩獵時追逐白鹿進入中央山脈，白鹿躍入日月潭，族人因此定居。起點只是方向示意，座標約略。",
+          "source": {
+            "title": "邵族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        },
+        {
+          "period": "日治時期",
+          "year_start": null,
+          "year_end": null,
+          "approximate": true,
+          "from": {
+            "name": "日月潭水社一帶",
+            "lat": 23.8665,
+            "lng": 120.9113
+          },
+          "to": {
+            "name": "卜吉社（伊達邵）",
+            "lat": 23.85,
+            "lng": 120.93
+          },
+          "reason": "興建日月潭水庫發電工程，水庫淹沒區的族人被強制遷到卜吉社集中居住。",
+          "source": {
+            "title": "邵族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
     },
     {
-      "id": "kavalan-kaliawan", "group_id": "kavalan", "name": "加禮宛", "name_native": "Kaliawan", "name_en": "Kaliawan",
-      "location": { "lat": 24.03, "lng": 121.60 }, "region": "花蓮新城一帶", "still_exists": false,
-      "description": "19 世紀從宜蘭南遷的噶瑪蘭人在花蓮奇萊平原北部建立的聚落。1878 年加禮宛人與撒奇萊雅族聯合抵抗清軍，戰敗後被迫遷散到東海岸，這就是加禮宛事件。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "加禮宛事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/加禮宛事件" }]
+      "id": "kavalan-kaliawan",
+      "group_id": "kavalan",
+      "name": "加禮宛",
+      "name_native": "Kaliawan",
+      "name_en": "Kaliawan",
+      "location": {
+        "lat": 24.03,
+        "lng": 121.6
+      },
+      "region": "花蓮新城一帶",
+      "still_exists": false,
+      "description": "19 世紀從宜蘭乘船南渡的噶瑪蘭人，在花蓮奇萊平原北部以加禮宛社為核心形成的大小六個聚落。1878 年加禮宛人與撒奇萊雅族聯合抵抗清軍（加禮宛戰役），戰敗後勢力銳減，部分族人流散到東海岸，或隱居在阿美族部落中超過一世紀。",
+      "events": [],
+      "related_tribes": [
+        "kavalan-wujie",
+        "kavalan-xinshe",
+        "kavalan-lide"
+      ],
+      "sources": [
+        {
+          "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "加禮宛事件（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/加禮宛事件",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "約 19 世紀初起",
+          "year_start": 1801,
+          "year_end": 1850,
+          "approximate": true,
+          "from": {
+            "name": "宜蘭五結加禮宛",
+            "lat": 24.6783,
+            "lng": 121.831
+          },
+          "to": {
+            "name": "花蓮新城加禮宛",
+            "lat": 24.0203,
+            "lng": 121.6148
+          },
+          "reason": "漢人入墾蘭陽平原，社會與生態環境改變，族人從宜蘭乘船南渡到花蓮平原（「約」：官方頁面只寫「十九世紀」）。",
+          "source": {
+            "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        },
+        {
+          "period": "1878 年起",
+          "year_start": 1878,
+          "year_end": 1878,
+          "approximate": false,
+          "from": {
+            "name": "花蓮新城加禮宛",
+            "lat": 24.0203,
+            "lng": 121.6148
+          },
+          "to": {
+            "name": "豐濱新社",
+            "lat": 23.6454,
+            "lng": 121.5225
+          },
+          "reason": "加禮宛戰役（達固湖灣事件）戰敗，部分族人流散到東海岸。終點取今日噶瑪蘭族聚落之一的新社，非單一路線。",
+          "source": {
+            "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
     },
     {
-      "id": "seediq-mehebu", "group_id": "seediq", "name": "馬赫坡社", "name_native": "Mehebu", "name_en": "Mehebu",
-      "location": { "lat": 24.03, "lng": 121.16 }, "region": "南投仁愛（霧社附近）", "still_exists": false,
-      "description": "德固達雅群的部落，頭目莫那魯道在 1930 年率六社族人發動霧社事件。事件後倖存的族人被強制遷往川中島（今清流部落），馬赫坡舊址今為廬山一帶。",
-      "events": ["d-10"], "related_tribes": [],
-      "sources": [{ "title": "霧社事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/霧社事件" }]
+      "id": "seediq-mehebu",
+      "group_id": "seediq",
+      "name": "馬赫坡社",
+      "name_native": "Mehebu",
+      "name_en": "Mehebu",
+      "location": {
+        "lat": 24.03,
+        "lng": 121.16
+      },
+      "region": "南投仁愛（霧社附近）",
+      "still_exists": false,
+      "description": "德克達雅群的部落，頭目莫那魯道在 1930 年率六社族人發動霧社事件。事件後，霧社以東的族人被強制遷到北港溪中游的清流、中原一帶（今仁愛鄉互助村，即「川中島」）。",
+      "events": [
+        "d-10"
+      ],
+      "related_tribes": [
+        "seediq-qingliu",
+        "seediq-chunyang",
+        "seediq-wushe"
+      ],
+      "sources": [
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "霧社事件（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/霧社事件",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "霧社事件後",
+          "year_start": 1931,
+          "year_end": 1931,
+          "approximate": true,
+          "from": {
+            "name": "馬赫坡社",
+            "lat": 24.0215,
+            "lng": 121.132
+          },
+          "to": {
+            "name": "清流（川中島）",
+            "lat": 24.0692,
+            "lng": 120.9534
+          },
+          "reason": "1930 年霧社事件後，霧社以東的族人被強制遷到北港溪中游的清流、中原。年份「約」1931：官方頁面只寫「霧社事件後」。起點取霧社一帶。",
+          "source": {
+            "title": "賽德克族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
     },
     {
-      "id": "ketagalan-pattow", "group_id": "ketagalan", "name": "北投社", "name_native": "Pattauw", "name_en": "Pattauw",
-      "location": { "lat": 25.13, "lng": 121.50 }, "region": "台北北投", "still_exists": false,
+      "id": "ketagalan-pattow",
+      "group_id": "ketagalan",
+      "name": "北投社",
+      "name_native": "Pattauw",
+      "name_en": "Pattauw",
+      "location": {
+        "lat": 25.13,
+        "lng": 121.5
+      },
+      "region": "台北北投",
+      "still_exists": false,
       "description": "凱達格蘭族的社，地名「北投」就源自社名 Pattauw，常見說法意為「女巫」，與當地硫磺溫泉蒸氣有關。17 世紀已以硫磺與外人交易。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "北投區（維基百科）", "url": "https://zh.wikipedia.org/wiki/北投區" }]
+      "events": [],
+      "related_tribes": [
+        "ketagalan-taparri",
+        "ketagalan-kimassau",
+        "ketagalan-parits"
+      ],
+      "sources": [
+        {
+          "title": "北投社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/北投社",
+          "strength": "reference"
+        },
+        {
+          "title": "凱達格蘭族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/凱達格蘭族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
-      "id": "taokas-teckcham", "group_id": "taokas", "name": "竹塹社", "name_native": "Teckcham", "name_en": "Teckcham",
-      "location": { "lat": 24.82, "lng": 120.99 }, "region": "新竹", "still_exists": false,
-      "description": "道卡斯族的大社，新竹舊名「竹塹」即由此而來。清代漢人入墾後，族人陸續遷往新埔、關西一帶。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "竹塹社（維基百科）", "url": "https://zh.wikipedia.org/wiki/竹塹社" }]
+      "id": "taokas-teckcham",
+      "group_id": "taokas",
+      "name": "竹塹社",
+      "name_native": "Teckcham",
+      "name_en": "Teckcham",
+      "location": {
+        "lat": 24.82,
+        "lng": 120.99
+      },
+      "region": "新竹",
+      "still_exists": false,
+      "description": "道卡斯族人口最多的社，新竹舊名「竹塹」即由此而來，舊時分布在頭前溪南岸今新竹市中心一帶。1733 年淡水廳移駐竹塹，竹塹社人被遷到北門外的舊社，舊社因頭前溪常氾濫，又往北遷到新社。族人協助清軍有功，清廷訂屯番制。日治時期土地租權喪失，傳統文化逐漸失傳。",
+      "events": [],
+      "related_tribes": [
+        "taokas-auran",
+        "taokas-tunsiau",
+        "taokas-taikasi"
+      ],
+      "sources": [
+        {
+          "title": "竹塹社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/竹塹社",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。"
     },
     {
-      "id": "pazeh-aboan", "group_id": "pazeh", "name": "岸裡社", "name_native": "Aboan", "name_en": "Aboan",
-      "location": { "lat": 24.27, "lng": 120.70 }, "region": "台中神岡、豐原一帶", "still_exists": false,
-      "description": "巴宰族最有勢力的社群，18 世紀與漢人合作開鑿水圳、開墾台中盆地，也曾協助清朝平定民變。19 世紀許多族人遷往埔里盆地。",
-      "events": [], "related_tribes": [],
-      "sources": [{ "title": "岸裡社（維基百科）", "url": "https://zh.wikipedia.org/wiki/岸裡社" }]
+      "id": "pazeh-aboan",
+      "group_id": "pazeh",
+      "name": "岸裡社",
+      "name_native": "Aboan",
+      "name_en": "Aboan",
+      "location": {
+        "lat": 24.27,
+        "lng": 120.7
+      },
+      "region": "台中神岡、豐原一帶",
+      "still_exists": false,
+      "description": "巴宰族人數與勢力最大的社，社址在今台中神岡。1699 年協助清朝平定吞霄社事變，1715 年歸附清政府；1723 年社的通事張達京以「割地換水」與漢人合作興建水圳。1823 年起，埔里的邵族邀請平埔族群入墾埔里，許多岸裡社族人遷往埔里盆地。",
+      "events": [],
+      "related_tribes": [
+        "pazeh-aboan-puli",
+        "pazeh-ali"
+      ],
+      "sources": [
+        {
+          "title": "岸裡社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/岸裡社",
+          "strength": "reference"
+        },
+        {
+          "title": "巴宰族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴宰族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為示意位置（以現今地名中心點估計），不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1823 年起",
+          "year_start": 1823,
+          "year_end": 1830,
+          "approximate": false,
+          "from": {
+            "name": "台中岸裡社",
+            "lat": 24.2493,
+            "lng": 120.6972
+          },
+          "to": {
+            "name": "埔里愛蘭",
+            "lat": 23.9735,
+            "lng": 120.9434
+          },
+          "reason": "台中盆地土地被漢人墾占，加上埔里邵族邀請平埔族群入墾，許多族人遷到埔里盆地。",
+          "source": {
+            "title": "巴宰族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/巴宰族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amis-malan",
+      "group_id": "amis",
+      "name": "馬蘭部落",
+      "name_native": "Falangaw",
+      "name_en": "Malan",
+      "location": {
+        "lat": 22.7621,
+        "lng": 121.1386
+      },
+      "region": "台東市中心里",
+      "still_exists": true,
+      "description": "台東市的阿美族部落，1887 至 1892 年間由頭目谷拉斯·馬亨亨建社。男子每三年為一個階層（kapot），各階層有獨特名稱、分工負責部落事務；近年族人重建集會所。",
+      "events": [],
+      "related_tribes": [
+        "fataan-tribe",
+        "tafalong-tribe",
+        "amis-atolan",
+        "amis-cikasuan"
+      ],
+      "sources": [
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "馬蘭部落（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/馬蘭部落",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標取自維基百科條目。"
+    },
+    {
+      "id": "amis-atolan",
+      "group_id": "amis",
+      "name": "都蘭部落",
+      "name_native": "'Atolan",
+      "name_en": "Dulan",
+      "location": {
+        "lat": 22.8764,
+        "lng": 121.2276
+      },
+      "region": "台東東河（都蘭）",
+      "still_exists": true,
+      "description": "位於台東縣東河鄉，前臨太平洋、後靠海岸山脈的都蘭山，名稱由阿美語 'atolan 音譯而來。觀光發展後有不少漢人到此開店，但部落仍保存許多阿美族的傳統生活習俗。",
+      "events": [],
+      "related_tribes": [
+        "fataan-tribe",
+        "tafalong-tribe",
+        "amis-malan",
+        "amis-cikasuan"
+      ],
+      "sources": [
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "都蘭 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/都蘭_(臺灣)",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。 因地圖海岸線較粗，座標已略向內陸微調（約 0 公里內）以落在陸地上。"
+    },
+    {
+      "id": "amis-cikasuan",
+      "group_id": "amis",
+      "name": "七腳川社",
+      "name_native": "Cikasuan",
+      "name_en": "Cikasuan",
+      "location": {
+        "lat": 23.9814,
+        "lng": 121.5642
+      },
+      "region": "花蓮吉安（太昌村一帶）",
+      "still_exists": false,
+      "description": "南勢阿美族的大社，原址在今花蓮縣吉安鄉太昌村。1878 年加禮宛戰役中協助清軍，之後成為奇萊平原最大的部落。1908 年（明治 41 年）七腳川戰爭（七腳川事件）後，日本人毀社，族人流散各地。",
+      "events": [],
+      "related_tribes": [
+        "fataan-tribe",
+        "tafalong-tribe",
+        "amis-malan",
+        "amis-atolan"
+      ],
+      "sources": [
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "七腳川社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/七腳川社",
+          "strength": "reference"
+        },
+        {
+          "title": "日本侵略七腳川戰役（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/日本侵略七腳川戰役",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標以吉安鄉一帶估計，原址太昌村的精確位置未查證。"
+    },
+    {
+      "id": "atayal-smangus",
+      "group_id": "atayal",
+      "name": "斯馬庫斯（新光部落）",
+      "name_native": "Smangus",
+      "name_en": "Smangus",
+      "location": {
+        "lat": 24.5735,
+        "lng": 121.309
+      },
+      "region": "新竹尖石鄉秀巒村",
+      "still_exists": true,
+      "description": "位於塔克金溪左岸、海拔約 1700 公尺的泰雅族部落，俗稱新光部落，屬 Knazi（基那吉）支族。另有玉峰村的「司馬庫斯」同名但屬 Mrqwang（馬里光）支族，兩地不同。",
+      "events": [],
+      "related_tribes": [
+        "atayal-simakus",
+        "atayal-pinsbukan"
+      ],
+      "sources": [
+        {
+          "title": "泰雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "斯馬庫斯部落（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/斯馬庫斯部落",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標取自 OpenStreetMap「鎮西堡・新光部落」標記；地名在地圖與文獻中常互相混用，位置僅供參考。"
+    },
+    {
+      "id": "atayal-simakus",
+      "group_id": "atayal",
+      "name": "司馬庫斯",
+      "name_native": "Smangus",
+      "name_en": "Smangus (Yufeng)",
+      "location": {
+        "lat": 24.5787,
+        "lng": 121.3343
+      },
+      "region": "新竹尖石鄉玉峰村",
+      "still_exists": true,
+      "description": "位於新竹縣尖石鄉玉峰村的泰雅族部落，屬 Mrqwang（馬里光）支族，與秀巒村的斯馬庫斯（新光部落）同名但不同地。",
+      "events": [],
+      "related_tribes": [
+        "atayal-smangus",
+        "atayal-pinsbukan"
+      ],
+      "sources": [
+        {
+          "title": "泰雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "斯馬庫斯部落（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/斯馬庫斯部落",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標取自 OpenStreetMap「司馬庫斯」標記。"
+    },
+    {
+      "id": "atayal-pinsbukan",
+      "group_id": "atayal",
+      "name": "瑞岩（Pinsbukan）",
+      "name_native": "Pinsbukan",
+      "name_en": "Pinsbukan (Ruiyan)",
+      "location": {
+        "lat": 24.1248,
+        "lng": 121.1583
+      },
+      "region": "南投仁愛鄉發祥村",
+      "still_exists": true,
+      "description": "泰雅族賽考列克群認為這裡是祖先從大石頭裂開走出的起源地，稱為賓斯布干（Pinsbukan）；澤敖列群則認為起源地在新竹五峰的大霸尖山。十八世紀起，泰雅族從這一帶沿北港溪上游往大甲溪移動，再向北擴散。",
+      "events": [],
+      "related_tribes": [
+        "atayal-smangus",
+        "atayal-simakus"
+      ],
+      "sources": [
+        {
+          "title": "泰雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "18 世紀（約）",
+          "year_start": 1701,
+          "year_end": 1800,
+          "approximate": true,
+          "from": {
+            "name": "瑞岩（Pinsbukan）",
+            "lat": 24.1248,
+            "lng": 121.1583
+          },
+          "to": {
+            "name": "大甲溪流域（台中和平）",
+            "lat": 24.1748,
+            "lng": 120.8835
+          },
+          "reason": "漢人沿西部平原往淺山拓墾，平埔族群遷入埔里；泰雅族人為尋找狩獵與耕作的土地，從北港溪上游往大甲溪移動。",
+          "source": {
+            "title": "泰雅族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        },
+        {
+          "period": "18 世紀至 19 世紀末（約）",
+          "year_start": 1701,
+          "year_end": 1899,
+          "approximate": true,
+          "from": {
+            "name": "大甲溪流域（台中和平）",
+            "lat": 24.1748,
+            "lng": 120.8835
+          },
+          "to": {
+            "name": "桃園復興一帶",
+            "lat": 24.8154,
+            "lng": 121.3519
+          },
+          "reason": "拓墾遷移持續到十九世紀末，陸續在中北部山區溪流中上游建立散村式部落（桃園、新竹、苗栗、新北等；終點僅取桃園復興為代表）。",
+          "source": {
+            "title": "泰雅族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        },
+        {
+          "period": "18 世紀至 19 世紀末（約）",
+          "year_start": 1701,
+          "year_end": 1899,
+          "approximate": true,
+          "from": {
+            "name": "大甲溪流域（台中和平）",
+            "lat": 24.1748,
+            "lng": 120.8835
+          },
+          "to": {
+            "name": "宜蘭大同一帶",
+            "lat": 24.6771,
+            "lng": 121.6079
+          },
+          "reason": "同上；泰雅族也遷到宜蘭山區（終點僅取宜蘭大同為代表）。",
+          "source": {
+            "title": "泰雅族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paiwan-kuljaljau",
+      "group_id": "paiwan",
+      "name": "古樓部落",
+      "name_native": "Kuljaljau",
+      "name_en": "Kuljaljau",
+      "location": {
+        "lat": 22.5466,
+        "lng": 120.6514
+      },
+      "region": "屏東來義鄉古樓村",
+      "still_exists": true,
+      "description": "大武山兩側排灣族的祖居地老聚落之一（古樓，Kuljaljau）。這些祖居地的文化中保有五年祭、男女平權與長嗣繼承的制度。",
+      "events": [],
+      "related_tribes": [
+        "mudan-tribe",
+        "paiwan-tjaljakavus",
+        "paiwan-tjuwaqau"
+      ],
+      "sources": [
+        {
+          "title": "排灣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/67E3CC5AE2F10A8BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "paiwan-tjaljakavus",
+      "group_id": "paiwan",
+      "name": "來義部落",
+      "name_native": "Tjalja'avus",
+      "name_en": "Laiyi",
+      "location": {
+        "lat": 22.5259,
+        "lng": 120.6336
+      },
+      "region": "屏東來義鄉",
+      "still_exists": true,
+      "description": "來義（Tjalja'avus）是大武山兩側排灣族的祖居地之一。來義鄉的排灣族約 6 千 9 百人，是全台排灣族人口最多的鄉鎮級行政區（維基百科引述的人口數）。",
+      "events": [],
+      "related_tribes": [
+        "mudan-tribe",
+        "paiwan-kuljaljau",
+        "paiwan-tjuwaqau"
+      ],
+      "sources": [
+        {
+          "title": "排灣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/67E3CC5AE2F10A8BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "來義鄉（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/來義鄉",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "paiwan-tjuwaqau",
+      "group_id": "paiwan",
+      "name": "達瓦蘭社群（三地門）",
+      "name_native": "Tjuwaqau",
+      "name_en": "Dawalan (Sandimen)",
+      "location": {
+        "lat": 22.7884,
+        "lng": 120.6818
+      },
+      "region": "屏東三地門鄉",
+      "still_exists": true,
+      "description": "排灣族拉瓦爾（Ravar）群以三地門鄉的達瓦蘭社群為核心，視「達瓦蘭」為部落起源。拉瓦爾群有配戴百合花的風俗、長男繼承的制度，雕刻與陶壺藝術相當出色。三地門鄉也有魯凱族居民。",
+      "events": [],
+      "related_tribes": [
+        "mudan-tribe",
+        "paiwan-kuljaljau",
+        "paiwan-tjaljakavus"
+      ],
+      "sources": [
+        {
+          "title": "排灣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/67E3CC5AE2F10A8BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "三地門鄉（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/三地門鄉",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為三地門鄉的中心點，不是達瓦蘭社群的確切位置。"
+    },
+    {
+      "id": "bunun-luanshan",
+      "group_id": "bunun",
+      "name": "鸞山部落",
+      "name_native": "Sazasa",
+      "name_en": "Luanshan",
+      "location": {
+        "lat": 22.9034,
+        "lng": 121.1672
+      },
+      "region": "台東延平鄉鸞山村",
+      "still_exists": true,
+      "description": "位在海岸山脈南端都蘭山山腳、卑南大溪與鹿野溪匯流處的布農族部落，布農語稱 Sazasa，意思是「一個甘蔗會長得高、動物會活躍、人會活得很好的地方」。部落領域現為開放式森林博物館。",
+      "events": [],
+      "related_tribes": [
+        "bunun-mayuan",
+        "bunun-dili"
+      ],
+      "sources": [
+        {
+          "title": "布農族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "鸞山部落（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/鸞山部落",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "bunun-mayuan",
+      "group_id": "bunun",
+      "name": "馬遠部落",
+      "name_native": "",
+      "name_en": "Mayuan",
+      "location": {
+        "lat": 23.6099,
+        "lng": 121.3043
+      },
+      "region": "花蓮萬榮鄉馬遠村",
+      "still_exists": true,
+      "description": "丹社群（Takiivatan）的主要部落之一，丹社群原居南投信義鄉的丹大溪流域，十八世紀初起越過中央山脈往東遷，部分到達花蓮萬榮、卓溪，也有族人到東部海岸平原（長濱、瑞穗奇美）。",
+      "events": [],
+      "related_tribes": [
+        "bunun-luanshan",
+        "bunun-dili"
+      ],
+      "sources": [
+        {
+          "title": "布農族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "18 世紀初起（約）",
+          "year_start": 1701,
+          "year_end": 1750,
+          "approximate": true,
+          "from": {
+            "name": "信義鄉地利村（丹大溪流域）",
+            "lat": 23.7847,
+            "lng": 121.1212
+          },
+          "to": {
+            "name": "萬榮鄉馬遠村",
+            "lat": 23.6099,
+            "lng": 121.3043
+          },
+          "reason": "布農族自十八世紀初，從南投山區越過中央山脈往花蓮方向移動，之後再到台東、高雄交界山區。官方頁面未寫單一部落的個別原因與年份。",
+          "source": {
+            "title": "布農族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bunun-dili",
+      "group_id": "bunun",
+      "name": "地利部落",
+      "name_native": "",
+      "name_en": "Dili",
+      "location": {
+        "lat": 23.7847,
+        "lng": 121.1212
+      },
+      "region": "南投信義鄉地利村",
+      "still_exists": true,
+      "description": "丹社群原居的丹大溪流域有部落位在信義鄉地利村。布農族分六個亞群，丹社群是其中之一，後來部分族人東遷到花蓮與台東。",
+      "events": [],
+      "related_tribes": [
+        "bunun-luanshan",
+        "bunun-mayuan"
+      ],
+      "sources": [
+        {
+          "title": "布農族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "puyuma-katipul",
+      "group_id": "puyuma",
+      "name": "知本部落",
+      "name_native": "Katipul",
+      "name_en": "Chihpen",
+      "location": {
+        "lat": 22.7102,
+        "lng": 121.0607
+      },
+      "region": "台東市知本里",
+      "still_exists": true,
+      "description": "卑南族起源有「竹生」與「石生」兩種說法，「石生」傳說以知本社為中心；各部落是由卑南、知本兩社為核心，經遷徙後發展出來。",
+      "events": [],
+      "related_tribes": [
+        "puyuma-nanwang",
+        "puyuma-chulu"
+      ],
+      "sources": [
+        {
+          "title": "卑南族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/913F9B9D35D49AC3D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "puyuma-chulu",
+      "group_id": "puyuma",
+      "name": "初鹿部落",
+      "name_native": "",
+      "name_en": "Chulu",
+      "location": {
+        "lat": 22.8674,
+        "lng": 121.0841
+      },
+      "region": "台東卑南鄉初鹿村",
+      "still_exists": true,
+      "description": "卑南族主要部落之一，古稱北絲鬮。班鳩部落已併入初鹿。卑南族現今以台東平原的台東市、卑南鄉一帶為核心。",
+      "events": [],
+      "related_tribes": [
+        "puyuma-nanwang",
+        "puyuma-katipul"
+      ],
+      "sources": [
+        {
+          "title": "卑南族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/913F9B9D35D49AC3D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "rukai-tona",
+      "group_id": "rukai",
+      "name": "多納部落",
+      "name_native": "Tona",
+      "name_en": "Duona",
+      "location": {
+        "lat": 22.9106,
+        "lng": 120.7163
+      },
+      "region": "高雄茂林區",
+      "still_exists": true,
+      "description": "魯凱族「下三社」群的部落之一，位在高雄茂林濁口溪流域，另有萬山與茂林兩部落。下三社與東、西魯凱群的語言和社會制度差異最大；口述歷史認為祖先發源自大、小鬼湖一帶。",
+      "events": [],
+      "related_tribes": [
+        "rukai-kochapogan",
+        "rukai-wutai",
+        "rukai-dongxing"
+      ],
+      "sources": [
+        {
+          "title": "魯凱族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/409F703B4E592A82D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "rukai-wutai",
+      "group_id": "rukai",
+      "name": "霧台部落",
+      "name_native": "",
+      "name_en": "Wutai",
+      "location": {
+        "lat": 22.7414,
+        "lng": 120.742
+      },
+      "region": "屏東霧台鄉",
+      "still_exists": true,
+      "description": "西魯凱群居住在屏東隘寮溪流域的霧台鄉，鄉內有好茶、阿禮、吉露、霧臺、神山、大武、佳暮、谷川八個部落。魯凱族以百合花為族花，代表聖潔與勇氣，配戴要經過認可。",
+      "events": [],
+      "related_tribes": [
+        "rukai-kochapogan",
+        "rukai-tona",
+        "rukai-dongxing"
+      ],
+      "sources": [
+        {
+          "title": "魯凱族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/409F703B4E592A82D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為霧台鄉的中心點。"
+    },
+    {
+      "id": "rukai-dongxing",
+      "group_id": "rukai",
+      "name": "東興（東魯凱群）",
+      "name_native": "",
+      "name_en": "Dongxing",
+      "location": {
+        "lat": 22.7576,
+        "lng": 120.9606
+      },
+      "region": "台東卑南鄉東興新村",
+      "still_exists": true,
+      "description": "東魯凱群位於台東卑南大南溪上游，部落在卑南鄉東興新村。東魯凱群傳承的「外來說」認為祖先從海外登陸東海岸，落腳在中央山脈東西兩側。",
+      "events": [],
+      "related_tribes": [
+        "rukai-kochapogan",
+        "rukai-tona",
+        "rukai-wutai"
+      ],
+      "sources": [
+        {
+          "title": "魯凱族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/409F703B4E592A82D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "tsou-tfuya",
+      "group_id": "tsou",
+      "name": "特富野社",
+      "name_native": "Tfuya",
+      "name_en": "Tfuya",
+      "location": {
+        "lat": 23.4621,
+        "lng": 120.7572
+      },
+      "region": "嘉義阿里山鄉",
+      "still_exists": true,
+      "description": "鄒族達邦、特富野兩大社之一，位在嘉義縣阿里山鄉。早在十七世紀荷蘭人的紀錄裡，就已有達邦、特富野部落。",
+      "events": [],
+      "related_tribes": [
+        "tsou-tapangu",
+        "tsou-jiumei"
+      ],
+      "sources": [
+        {
+          "title": "鄒族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/AE6EE12F5F284D59D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "tsou-jiumei",
+      "group_id": "tsou",
+      "name": "久美（魯夫都群）",
+      "name_native": "",
+      "name_en": "Jiumei",
+      "location": {
+        "lat": 23.6153,
+        "lng": 120.8847
+      },
+      "region": "南投信義鄉久美",
+      "still_exists": true,
+      "description": "鄒族三大社之一的魯夫都群所在，位在南投縣信義鄉久美。鄒族分布在嘉義阿里山、曾文溪與濁水溪上游，並有部分人往南遷到高雄那瑪夏。",
+      "events": [],
+      "related_tribes": [
+        "tsou-tapangu",
+        "tsou-tfuya"
+      ],
+      "sources": [
+        {
+          "title": "鄒族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/AE6EE12F5F284D59D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標取 OpenStreetMap 的久美國小附近，約略位置。"
+    },
+    {
+      "id": "saisiyat-dayi",
+      "group_id": "saisiyat",
+      "name": "大隘",
+      "name_native": "",
+      "name_en": "Dayi",
+      "location": {
+        "lat": 24.6293,
+        "lng": 121.0968
+      },
+      "region": "新竹五峰鄉大隘村",
+      "still_exists": true,
+      "description": "新竹縣境內的賽夏族居住在五峰鄉上坪溪流域，部落在大隘村與花園村，周圍有不少泰雅族部落，文化上彼此影響。",
+      "events": [],
+      "related_tribes": [
+        "saisiyat-xiangtianhu",
+        "saisiyat-donghe",
+        "saisiyat-baishou"
+      ],
+      "sources": [
+        {
+          "title": "賽夏族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "saisiyat-donghe",
+      "group_id": "saisiyat",
+      "name": "東河",
+      "name_native": "",
+      "name_en": "Donghe",
+      "location": {
+        "lat": 24.5596,
+        "lng": 121.0416
+      },
+      "region": "苗栗南庄鄉東河村",
+      "still_exists": true,
+      "description": "苗栗縣境內的賽夏族居住在中港溪上游的東河、南河流域，部落集中在南庄鄉東河村、蓬萊村、南江村，周圍多為客家社區，吸收不少客家文化。",
+      "events": [],
+      "related_tribes": [
+        "saisiyat-xiangtianhu",
+        "saisiyat-dayi",
+        "saisiyat-baishou"
+      ],
+      "sources": [
+        {
+          "title": "賽夏族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "saisiyat-baishou",
+      "group_id": "saisiyat",
+      "name": "百壽",
+      "name_native": "",
+      "name_en": "Baishou",
+      "location": {
+        "lat": 24.5809,
+        "lng": 120.9545
+      },
+      "region": "苗栗獅潭鄉百壽村",
+      "still_exists": true,
+      "description": "賽夏族也居住在後龍溪上游的獅潭溪流域，部落在獅潭鄉百壽村等地。賽夏族以鵝公髻山為界，分屬新竹縣與苗栗縣。",
+      "events": [],
+      "related_tribes": [
+        "saisiyat-xiangtianhu",
+        "saisiyat-dayi",
+        "saisiyat-donghe"
+      ],
+      "sources": [
+        {
+          "title": "賽夏族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "tao-imowrod",
+      "group_id": "tao",
+      "name": "紅頭部落",
+      "name_native": "Imowrod",
+      "name_en": "Imowrod (Hongtou)",
+      "location": {
+        "lat": 22.0255,
+        "lng": 121.5537
+      },
+      "region": "台東蘭嶼鄉紅頭村",
+      "still_exists": true,
+      "description": "蘭嶼六個部落之一。紅頭部落的起源說法是：巨石裂開後男神從中走出，另一位男神從竹子中出現，兩神的子女結為夫婦，發展出雅美（達悟）人的社會與文化。",
+      "events": [],
+      "related_tribes": [
+        "tao-iraraley",
+        "tao-ivalino",
+        "tao-iranmeylek"
+      ],
+      "sources": [
+        {
+          "title": "雅美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "數百年前（傳說）",
+          "year_start": null,
+          "year_end": null,
+          "approximate": true,
+          "from": {
+            "name": "巴丹島（菲律賓）",
+            "lat": 20.4182,
+            "lng": 121.9577
+          },
+          "to": {
+            "name": "蘭嶼",
+            "lat": 22.0255,
+            "lng": 121.5537
+          },
+          "reason": "雅美人的移動傳說提到祖先曾居住在菲律賓北部的巴丹島，數百年前遷居蘭嶼。這是整個族群的傳說，並非紅頭部落獨有；十七、八世紀後兩地交流逐漸減少。",
+          "source": {
+            "title": "雅美族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tao-ivalino",
+      "group_id": "tao",
+      "name": "野銀部落",
+      "name_native": "Ivalino",
+      "name_en": "Ivalino (Yeyin)",
+      "location": {
+        "lat": 22.0383,
+        "lng": 121.5664
+      },
+      "region": "台東蘭嶼鄉野銀村",
+      "still_exists": true,
+      "description": "蘭嶼六個部落之一。1903 年美國商船遇颶風漂流到蘭嶼，雙方因語言不通互相誤解而發生攻擊；美國向日本提出抗議後，日本警方包圍野銀、漁人、東清三社並逮捕部分族人。",
+      "events": [],
+      "related_tribes": [
+        "tao-iraraley",
+        "tao-imowrod",
+        "tao-iranmeylek"
+      ],
+      "sources": [
+        {
+          "title": "雅美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "tao-iranmeylek",
+      "group_id": "tao",
+      "name": "東清部落",
+      "name_native": "Iranmeylek",
+      "name_en": "Iranmeylek (Dongqing)",
+      "location": {
+        "lat": 22.0588,
+        "lng": 121.5606
+      },
+      "region": "台東蘭嶼鄉東清村",
+      "still_exists": true,
+      "description": "蘭嶼六個部落之一。1903 年美國商船事件後，日本警方包圍野銀、漁人、東清三社。蘭嶼在 1967 年解除山地管制，才正式對外開放。",
+      "events": [],
+      "related_tribes": [
+        "tao-iraraley",
+        "tao-imowrod",
+        "tao-ivalino"
+      ],
+      "sources": [
+        {
+          "title": "雅美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。 因地圖海岸線較粗，座標已略向內陸微調（約 1 公里內）以落在陸地上。"
+    },
+    {
+      "id": "thao-toushe",
+      "group_id": "thao",
+      "name": "頭社",
+      "name_native": "",
+      "name_en": "Toushe",
+      "location": {
+        "lat": 23.831,
+        "lng": 120.8961
+      },
+      "region": "南投魚池鄉頭社",
+      "still_exists": true,
+      "description": "清領時代日月潭一帶稱「水沙連」，有頭社、水社、猫蘭社、審鹿社、埔社、眉社等社群，合稱水沙連六社。日治時期仍有族人住在頂（頭）社等部落。",
+      "events": [],
+      "related_tribes": [
+        "thao-ita",
+        "thao-dapinglin"
+      ],
+      "sources": [
+        {
+          "title": "邵族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "thao-dapinglin",
+      "group_id": "thao",
+      "name": "大坪林聚落",
+      "name_native": "",
+      "name_en": "Dapinglin",
+      "location": {
+        "lat": 23.7935,
+        "lng": 120.8747
+      },
+      "region": "南投水里鄉頂坎村",
+      "still_exists": true,
+      "description": "邵族主要居住在魚池鄉的伊達邵部落與水里鄉的大坪林聚落（頂坎村）。",
+      "events": [],
+      "related_tribes": [
+        "thao-ita",
+        "thao-toushe"
+      ],
+      "sources": [
+        {
+          "title": "邵族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "kavalan-wujie",
+      "group_id": "kavalan",
+      "name": "加禮宛（宜蘭五結）",
+      "name_native": "Kaliawan",
+      "name_en": "Kaliawan (Wujie)",
+      "location": {
+        "lat": 24.6879,
+        "lng": 121.8195
+      },
+      "region": "宜蘭五結鄉",
+      "still_exists": true,
+      "description": "噶瑪蘭族原有 30 多個部落在蘭陽平原。現今宜蘭縣五結鄉的加禮宛、流流、利澤簡等社，與壯圍鄉的奇立板、貓里霧罕等社，是噶瑪蘭族在宜蘭的主要分布地。19 世紀清朝設噶瑪蘭廳，以「加留餘埔」制度保障部落土地。",
+      "events": [],
+      "related_tribes": [
+        "kavalan-kaliawan",
+        "kavalan-xinshe",
+        "kavalan-lide"
+      ],
+      "sources": [
+        {
+          "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。 因地圖海岸線較粗，座標已略向內陸微調（約 2 公里內）以落在陸地上。"
+    },
+    {
+      "id": "kavalan-xinshe",
+      "group_id": "kavalan",
+      "name": "新社（豐濱）",
+      "name_native": "Sinsia",
+      "name_en": "Xinshe",
+      "location": {
+        "lat": 23.6492,
+        "lng": 121.5193
+      },
+      "region": "花蓮豐濱鄉新社村",
+      "still_exists": true,
+      "description": "加禮宛戰役後流散到東海岸的噶瑪蘭人所形成的部落之一。今日噶瑪蘭族在花蓮的主要分布地有新城嘉里村的加禮宛、豐濱新社村的新社與豐濱村的立德。",
+      "events": [],
+      "related_tribes": [
+        "kavalan-kaliawan",
+        "kavalan-wujie",
+        "kavalan-lide"
+      ],
+      "sources": [
+        {
+          "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。 因地圖海岸線較粗，座標已略向內陸微調（約 1 公里內）以落在陸地上。"
+    },
+    {
+      "id": "kavalan-lide",
+      "group_id": "kavalan",
+      "name": "立德（豐濱）",
+      "name_native": "",
+      "name_en": "Lide",
+      "location": {
+        "lat": 23.5733,
+        "lng": 121.5045
+      },
+      "region": "花蓮豐濱鄉豐濱村",
+      "still_exists": true,
+      "description": "噶瑪蘭族在花蓮東海岸的聚落之一，位在豐濱鄉豐濱村。族人近年向社會表達希望政府尊重噶瑪蘭族存在的主體性，2002 年才被認定為原住民族。",
+      "events": [],
+      "related_tribes": [
+        "kavalan-kaliawan",
+        "kavalan-wujie",
+        "kavalan-xinshe"
+      ],
+      "sources": [
+        {
+          "title": "噶瑪蘭族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。 因地圖海岸線較粗，座標已略向內陸微調（約 2 公里內）以落在陸地上。"
+    },
+    {
+      "id": "truku-truwan",
+      "group_id": "truku",
+      "name": "德鹿灣（Truku Truwan）",
+      "name_native": "Truku Truwan",
+      "name_en": "Truku Truwan",
+      "location": {
+        "lat": 24.1051,
+        "lng": 121.2616
+      },
+      "region": "南投仁愛鄉（今德鹿谷村一帶）",
+      "still_exists": true,
+      "description": "太魯閣族與賽德克族共同的歷史根源地，由三個溪谷構成的台地，傳統說法稱 Tru Ruku（三個居住的地方）。族人在這裡發展出共同的歷史記憶後，部分人往東越過中央山脈到花蓮。",
+      "events": [],
+      "related_tribes": [
+        "truku-jingguan",
+        "truku-qingfeng"
+      ],
+      "sources": [
+        {
+          "title": "太魯閣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F0736660B8023670D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "史前（傳說）",
+          "year_start": null,
+          "year_end": null,
+          "approximate": true,
+          "from": {
+            "name": "埔里西方愛蘭（Ayran）",
+            "lat": 23.9735,
+            "lng": 120.9434
+          },
+          "to": {
+            "name": "德鹿灣",
+            "lat": 24.1051,
+            "lng": 121.2616
+          },
+          "reason": "傳說祖先由海上漂流到西南沿海登陸，因與平原上的平埔族不合且寡不敵眾，被迫往中部山區遷移，先到埔里西方的愛蘭，經過好幾個世紀、共遷居十七個地方，最後到德鹿灣。座標與年代都是示意。",
+          "source": {
+            "title": "太魯閣族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F0736660B8023670D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        },
+        {
+          "period": "17–18 世紀",
+          "year_start": 1601,
+          "year_end": 1799,
+          "approximate": true,
+          "from": {
+            "name": "德鹿灣",
+            "lat": 24.1051,
+            "lng": 121.2616
+          },
+          "to": {
+            "name": "花蓮秀林（立霧溪流域）",
+            "lat": 24.1202,
+            "lng": 121.6261
+          },
+          "reason": "人口增加、耕地獵區有限，太魯閣族人越過中央山脈的奇萊山、能高山、合歡山到花蓮東部建立新家園，後來往立霧溪中下游發展。終點取秀林鄉為代表。",
+          "source": {
+            "title": "太魯閣族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F0736660B8023670D0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "truku-jingguan",
+      "group_id": "truku",
+      "name": "靜觀部落",
+      "name_native": "",
+      "name_en": "Jingguan",
+      "location": {
+        "lat": 24.0597,
+        "lng": 121.1918
+      },
+      "region": "南投仁愛鄉",
+      "still_exists": true,
+      "description": "德魯固（Truku）群早期居住在南投仁愛鄉靜觀一帶，遷居花蓮後主要在立霧溪流域；現今南投仍有仁愛鄉的松林、廬山、靜觀部落。",
+      "events": [],
+      "related_tribes": [
+        "truku-truwan",
+        "truku-qingfeng"
+      ],
+      "sources": [
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標取 OpenStreetMap 在仁愛鄉靜觀附近的標記，約略位置。"
+    },
+    {
+      "id": "truku-qingfeng",
+      "group_id": "truku",
+      "name": "慶豐部落",
+      "name_native": "",
+      "name_en": "Qingfeng",
+      "location": {
+        "lat": 23.9814,
+        "lng": 121.5642
+      },
+      "region": "花蓮吉安鄉慶豐村",
+      "still_exists": true,
+      "description": "太魯閣族的部落以花蓮縣秀林、萬榮、卓溪三鄉鎮為主要居住地，另有吉安鄉的慶豐、南華、福興三村。",
+      "events": [],
+      "related_tribes": [
+        "truku-truwan",
+        "truku-jingguan"
+      ],
+      "sources": [
+        {
+          "title": "太魯閣族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F0736660B8023670D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "sakizaya-hupu",
+      "group_id": "sakizaya",
+      "name": "北埔（Hupu'）",
+      "name_native": "Hupu'",
+      "name_en": "Beipu (Hualien)",
+      "location": {
+        "lat": 24.03,
+        "lng": 121.6036
+      },
+      "region": "花蓮新城鄉北埔村",
+      "still_exists": true,
+      "description": "撒奇萊雅族人數較多的部落之一。1878 年加禮宛戰役（達固湖灣事件）後，族人流散、遷徙並隱匿一世紀；2007 年被認定為原住民族，並以火神祭紀念這段歷史。",
+      "events": [],
+      "related_tribes": [
+        "sakizaya-guofu",
+        "sakizaya-maibul"
+      ],
+      "sources": [
+        {
+          "title": "撒奇萊雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/588FAD20D4E16D65D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "sakizaya-guofu",
+      "group_id": "sakizaya",
+      "name": "國福（Kasyusyuan）",
+      "name_native": "Kasyusyuan",
+      "name_en": "Guofu",
+      "location": {
+        "lat": 24.0089,
+        "lng": 121.5796
+      },
+      "region": "花蓮市國福里",
+      "still_exists": true,
+      "description": "撒奇萊雅族人數較多的部落之一，位於花蓮市。另有國福社區（Cupu'）、美崙（Pazik）、撒固兒（Sakul）等。事件後族人多居住在阿美族部落中，與阿美族互動密切。",
+      "events": [],
+      "related_tribes": [
+        "sakizaya-hupu",
+        "sakizaya-maibul"
+      ],
+      "sources": [
+        {
+          "title": "撒奇萊雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/588FAD20D4E16D65D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "sakizaya-maibul",
+      "group_id": "sakizaya",
+      "name": "馬立雲（Maibul）",
+      "name_native": "Maibul",
+      "name_en": "Maibul",
+      "location": {
+        "lat": 23.4727,
+        "lng": 121.3499
+      },
+      "region": "花蓮瑞穗鄉",
+      "still_exists": true,
+      "description": "撒奇萊雅族人數較多的部落之一，位在花東縱谷的瑞穗。加禮宛戰役後，族人除了在花蓮平原內移動，也在花東縱谷與海岸等地建立部落。",
+      "events": [],
+      "related_tribes": [
+        "sakizaya-hupu",
+        "sakizaya-guofu"
+      ],
+      "sources": [
+        {
+          "title": "撒奇萊雅族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/588FAD20D4E16D65D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "seediq-qingliu",
+      "group_id": "seediq",
+      "name": "清流部落（川中島）",
+      "name_native": "",
+      "name_en": "Qingliu",
+      "location": {
+        "lat": 24.0692,
+        "lng": 120.9534
+      },
+      "region": "南投仁愛鄉互助村",
+      "still_exists": true,
+      "description": "1930 年霧社事件後，霧社以東的德克達雅族人被強制遷到北港溪中游的清流、中原（今仁愛鄉互助村），這個遷居地一般稱為「川中島」。",
+      "events": [],
+      "related_tribes": [
+        "seediq-mehebu",
+        "seediq-chunyang",
+        "seediq-wushe"
+      ],
+      "sources": [
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        },
+        {
+          "title": "霧社事件（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/霧社事件",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "seediq-chunyang",
+      "group_id": "seediq",
+      "name": "春陽部落",
+      "name_native": "",
+      "name_en": "Chunyang",
+      "location": {
+        "lat": 24.0148,
+        "lng": 121.16
+      },
+      "region": "南投仁愛鄉春陽村",
+      "still_exists": true,
+      "description": "都達（Toda）群在南投的主要居住地為仁愛鄉精英、春陽村。十八世紀，都達族人曾越過合歡山北峰到花蓮陶賽溪上游定居。",
+      "events": [],
+      "related_tribes": [
+        "seediq-mehebu",
+        "seediq-qingliu",
+        "seediq-wushe"
+      ],
+      "sources": [
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "seediq-wushe",
+      "group_id": "seediq",
+      "name": "霧社（德克達雅）",
+      "name_native": "Tgdaya",
+      "name_en": "Wushe",
+      "location": {
+        "lat": 24.0215,
+        "lng": 121.132
+      },
+      "region": "南投仁愛鄉霧社",
+      "still_exists": true,
+      "description": "約十八世紀，族人從德鹿灣遷到對面較低地區的霧社，稱為德克達雅（Tgdaya）。清領時代與日治時期文獻把他們稱為霧社群。1930 年的霧社事件就發生在這一帶。",
+      "events": [],
+      "related_tribes": [
+        "seediq-mehebu",
+        "seediq-qingliu",
+        "seediq-chunyang"
+      ],
+      "sources": [
+        {
+          "title": "賽德克族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F35F3EBC7CE2E1BCD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "hlaalua-paiciana",
+      "group_id": "hlaalua",
+      "name": "排剪社",
+      "name_native": "Paiciana",
+      "name_en": "Paiciana",
+      "location": {
+        "lat": 23.1082,
+        "lng": 120.6837
+      },
+      "region": "高雄桃源區",
+      "still_exists": true,
+      "description": "拉阿魯哇族由排剪、美壠、塔蠟、雁爾四社組成。排剪社位在荖濃溪和埔頭溪河流處北側山腳台地，現為學校所在地。座標以桃源區建山里一帶估計。",
+      "events": [],
+      "related_tribes": [
+        "hlaalua-vilanganu"
+      ],
+      "sources": [
+        {
+          "title": "拉阿魯哇族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DE7E75BDD1F53F90D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標取 OpenStreetMap 在桃源區建山里一帶的標記，約略位置。"
+    },
+    {
+      "id": "hlaalua-vilanganu",
+      "group_id": "hlaalua",
+      "name": "美壠社",
+      "name_native": "Vilangana",
+      "name_en": "Vilangan",
+      "location": {
+        "lat": 23.1741,
+        "lng": 120.7523
+      },
+      "region": "高雄桃源區桃源里",
+      "still_exists": true,
+      "description": "拉阿魯哇族四社之一，位在荖濃溪東岸、塔羅流溪河口對岸的台地。近代部分社民移居那瑪夏的瑪雅里。聖貝祭（miatungusu）是族人最重要的祭儀。",
+      "events": [],
+      "related_tribes": [
+        "hlaalua-paiciana"
+      ],
+      "sources": [
+        {
+          "title": "拉阿魯哇族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DE7E75BDD1F53F90D0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "kana-dakanuwa",
+      "group_id": "kanakanavu",
+      "name": "達卡努瓦（那瑪夏）",
+      "name_native": "Kanakanavu",
+      "name_en": "Dakanuwa",
+      "location": {
+        "lat": 23.2771,
+        "lng": 120.6865
+      },
+      "region": "高雄那瑪夏區達卡努瓦里",
+      "still_exists": true,
+      "description": "卡那卡那富族居住在那瑪夏區，藤包山（Na'usurana）是族人最初的聚落所在，已有四百年以上的歷史。2009 年莫拉克風災中，有數戶卡族人受災，被安置到杉林的大愛園區。",
+      "events": [],
+      "related_tribes": [
+        "kana-mayaljuan"
+      ],
+      "sources": [
+        {
+          "title": "卡那卡那富族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/91A2A514F76BAEACD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "2009–2010 年",
+          "year_start": 2009,
+          "year_end": 2010,
+          "approximate": true,
+          "from": {
+            "name": "那瑪夏達卡努瓦",
+            "lat": 23.2771,
+            "lng": 120.6865
+          },
+          "to": {
+            "name": "杉林大愛園區",
+            "lat": 22.9648,
+            "lng": 120.5443
+          },
+          "reason": "2009 年莫拉克風災（八八風災），楠梓仙溪重創，數戶卡那卡那富族人受災，被安置到杉林區的大愛園區。",
+          "source": {
+            "title": "卡那卡那富族（原住民族委員會 族群介紹）",
+            "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/91A2A514F76BAEACD0636733C6861689/info.html?cumid=D0636733C6861689",
+            "strength": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kana-mayaljuan",
+      "group_id": "kanakanavu",
+      "name": "瑪雅里（那瑪夏）",
+      "name_native": "",
+      "name_en": "Maya",
+      "location": {
+        "lat": 23.256,
+        "lng": 120.7037
+      },
+      "region": "高雄那瑪夏區瑪雅里",
+      "still_exists": true,
+      "description": "現今卡那卡那富族人居住在那瑪夏區的達卡努瓦里、瑪雅里與大愛園區。瑪雅里也有拉阿魯哇族與布農族等族群。",
+      "events": [],
+      "related_tribes": [
+        "kana-dakanuwa"
+      ],
+      "sources": [
+        {
+          "title": "卡那卡那富族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/91A2A514F76BAEACD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "siraya-mattau",
+      "group_id": "siraya",
+      "name": "麻豆社",
+      "name_native": "",
+      "name_en": "Mattau",
+      "location": {
+        "lat": 23.1817,
+        "lng": 120.2482
+      },
+      "region": "台南麻豆",
+      "still_exists": false,
+      "description": "西拉雅四大社之一，分布範圍在急水溪上游以南到曾文溪之間，以麻豆為中心。荷蘭時代的人口調查約有一千三百人。",
+      "events": [],
+      "related_tribes": [
+        "sinkan-tribe",
+        "soulang-tribe",
+        "siraya-backloun",
+        "siraya-tikoalang"
+      ],
+      "sources": [
+        {
+          "title": "西拉雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/西拉雅族",
+          "strength": "reference"
+        },
+        {
+          "title": "麻豆區（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/麻豆區",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "siraya-backloun",
+      "group_id": "siraya",
+      "name": "目加溜灣社",
+      "name_native": "Backloun",
+      "name_en": "Backloun",
+      "location": {
+        "lat": 23.1531,
+        "lng": 120.2825
+      },
+      "region": "台南善化溪美里",
+      "still_exists": false,
+      "description": "西拉雅四大社之一，位在今台南善化區溪美里一帶，荷蘭人用羅馬字拼成 Backloun。分布範圍在曾文溪到鹽水溪之間，荷蘭時代的人口約八、九百人。",
+      "events": [],
+      "related_tribes": [
+        "sinkan-tribe",
+        "soulang-tribe",
+        "siraya-mattau",
+        "siraya-tikoalang"
+      ],
+      "sources": [
+        {
+          "title": "西拉雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/西拉雅族",
+          "strength": "reference"
+        },
+        {
+          "title": "目加溜灣社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/目加溜灣社",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "siraya-tikoalang",
+      "group_id": "siraya",
+      "name": "直加弄社",
+      "name_native": "",
+      "name_en": "Tikoalang",
+      "location": {
+        "lat": 23.1222,
+        "lng": 120.2373
+      },
+      "region": "台南安定",
+      "still_exists": false,
+      "description": "西拉雅族較小的社之一，1920 年改正地名時，「直加弄」改成「安定」。台南市在南科特定區把一條主要幹道命名為「直加弄大道」。",
+      "events": [],
+      "related_tribes": [
+        "sinkan-tribe",
+        "soulang-tribe",
+        "siraya-mattau",
+        "siraya-backloun"
+      ],
+      "sources": [
+        {
+          "title": "西拉雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/西拉雅族",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為安定區的中心點。"
+    },
+    {
+      "id": "ketagalan-taparri",
+      "group_id": "ketagalan",
+      "name": "大浪泵社",
+      "name_native": "Daronpon",
+      "name_en": "Daronpon",
+      "location": {
+        "lat": 25.066,
+        "lng": 121.5155
+      },
+      "region": "台北大同（大龍峒）",
+      "still_exists": false,
+      "description": "18 世紀前凱達格蘭族的一支部落，又名巴浪泵社。台北的地名「大龍峒」被認為是凱達格蘭語的音譯。",
+      "events": [],
+      "related_tribes": [
+        "ketagalan-pattow",
+        "ketagalan-kimassau",
+        "ketagalan-parits"
+      ],
+      "sources": [
+        {
+          "title": "大浪泵社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大浪泵社",
+          "strength": "reference"
+        },
+        {
+          "title": "凱達格蘭族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/凱達格蘭族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "ketagalan-kimassau",
+      "group_id": "ketagalan",
+      "name": "毛少翁社",
+      "name_native": "",
+      "name_en": "Kimassau",
+      "location": {
+        "lat": 25.0918,
+        "lng": 121.5242
+      },
+      "region": "台北士林",
+      "still_exists": false,
+      "description": "19 世紀末日本學者伊能嘉矩在淡北調查，記錄毛少翁社的衣著：上衣與身高等長的筒袖，合衽、用帶子束腰，女子用寬布纏腰為裙。毛少翁屬於巴賽族（Basay）一系。",
+      "events": [],
+      "related_tribes": [
+        "ketagalan-pattow",
+        "ketagalan-taparri",
+        "ketagalan-parits"
+      ],
+      "sources": [
+        {
+          "title": "凱達格蘭族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/凱達格蘭族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "ketagalan-parits",
+      "group_id": "ketagalan",
+      "name": "八里（十三行遺址）",
+      "name_native": "",
+      "name_en": "Bali",
+      "location": {
+        "lat": 25.157,
+        "lng": 121.4049
+      },
+      "region": "新北八里",
+      "still_exists": false,
+      "description": "新北市八里區的十三行遺址是目前最大的凱達格蘭族考古發現，由遺物推定族人可能在相當於漢朝的時間就已進入台灣。八里的地名被認為源自凱達格蘭語。",
+      "events": [],
+      "related_tribes": [
+        "ketagalan-pattow",
+        "ketagalan-taparri",
+        "ketagalan-kimassau"
+      ],
+      "sources": [
+        {
+          "title": "凱達格蘭族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/凱達格蘭族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "taokas-auran",
+      "group_id": "taokas",
+      "name": "後壠社",
+      "name_native": "Auran",
+      "name_en": "Auran",
+      "location": {
+        "lat": 24.6136,
+        "lng": 120.7919
+      },
+      "region": "苗栗後龍龍津里",
+      "still_exists": false,
+      "description": "道卡斯族後壠五社之一，位在今苗栗縣後龍鎮龍津里的南社和田厝，後龍之名就是從這個社而來。",
+      "events": [],
+      "related_tribes": [
+        "taokas-teckcham",
+        "taokas-tunsiau",
+        "taokas-taikasi"
+      ],
+      "sources": [
+        {
+          "title": "後壠社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/後壠社",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "taokas-tunsiau",
+      "group_id": "taokas",
+      "name": "吞霄社",
+      "name_native": "",
+      "name_en": "Tunsiau",
+      "location": {
+        "lat": 24.491,
+        "lng": 120.6841
+      },
+      "region": "苗栗通霄",
+      "still_exists": false,
+      "description": "1699 年吞霄社因漢人通事黃申徵派勞役太多而起事，殺通事，清軍調南部西拉雅四社為前鋒，並請岸裡社從後山夾攻，土官被擒後處死，史稱吞霄社事變。",
+      "events": [],
+      "related_tribes": [
+        "taokas-teckcham",
+        "taokas-auran",
+        "taokas-taikasi"
+      ],
+      "sources": [
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "taokas-taikasi",
+      "group_id": "taokas",
+      "name": "大甲西社",
+      "name_native": "",
+      "name_en": "Taikasi West",
+      "location": {
+        "lat": 24.3704,
+        "lng": 120.6192
+      },
+      "region": "台中大甲",
+      "still_exists": false,
+      "description": "1731 年底，大甲西社因清廷官吏指派勞役過多而起事，是清領時期平埔族群武力反抗規模最大的事件；事件後被改稱德化社。",
+      "events": [],
+      "related_tribes": [
+        "taokas-teckcham",
+        "taokas-auran",
+        "taokas-tunsiau"
+      ],
+      "sources": [
+        {
+          "title": "大甲西社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大甲西社",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "pazeh-aboan-puli",
+      "group_id": "pazeh",
+      "name": "烏牛欄（埔里愛蘭）",
+      "name_native": "",
+      "name_en": "Ukan (Ailan)",
+      "location": {
+        "lat": 23.9735,
+        "lng": 120.9434
+      },
+      "region": "南投埔里愛蘭",
+      "still_exists": true,
+      "description": "巴宰族遷入埔里後，住在烏牛欄台地（愛蘭台地）的多為巴宰族。1870 年代長老教會傳入，成立愛蘭教會。最後一位以巴宰語為母語的潘金玉在 2010 年過世；現在仍有教會教授巴宰語。",
+      "events": [],
+      "related_tribes": [
+        "pazeh-aboan",
+        "pazeh-ali"
+      ],
+      "sources": [
+        {
+          "title": "巴宰族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴宰族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "pazeh-ali",
+      "group_id": "pazeh",
+      "name": "阿里史社",
+      "name_native": "",
+      "name_en": "Ali",
+      "location": {
+        "lat": 24.2095,
+        "lng": 120.7052
+      },
+      "region": "台中潭子",
+      "still_exists": false,
+      "description": "16 世紀中，巴宰族的主要部落有岸裡社、烏牛欄社、朴仔籬社與阿里史社。1731 年大甲西社事件中，阿里史社（今台中潭子）也加入反抗。",
+      "events": [],
+      "related_tribes": [
+        "pazeh-aboan",
+        "pazeh-aboan-puli"
+      ],
+      "sources": [
+        {
+          "title": "巴宰族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴宰族",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "kaxabu-poalij",
+      "group_id": "kaxabu",
+      "name": "樸仔籬社",
+      "name_native": "Aboan Poalij",
+      "name_en": "Poalij",
+      "location": {
+        "lat": 24.275,
+        "lng": 120.7804
+      },
+      "region": "台中石岡、東勢、新社（大甲溪兩岸）",
+      "still_exists": false,
+      "description": "噶哈巫族原本主要分布在大甲溪兩岸，今台中市石岡、新社等地，主要部落就是樸仔籬社（荷蘭戶口表記為 Aboan Poalij）。",
+      "events": [],
+      "related_tribes": [
+        "kaxabu-shoucheng"
+      ],
+      "sources": [
+        {
+          "title": "噶哈巫族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/噶哈巫族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為石岡區的中心點。"
+    },
+    {
+      "id": "kaxabu-shoucheng",
+      "group_id": "kaxabu",
+      "name": "守城份",
+      "name_native": "Suwanlukus",
+      "name_en": "Shoucheng",
+      "location": {
+        "lat": 23.977,
+        "lng": 120.9917
+      },
+      "region": "南投埔里眉溪四庄",
+      "still_exists": true,
+      "description": "噶哈巫族今日居住在埔里眉溪兩岸的四個村莊：牛眠山、守城份、大湳、蜈蚣崙，俗稱「眉溪四庄」。座標取四庄中的蜈蚣崙附近，是四庄的約略位置。",
+      "events": [],
+      "related_tribes": [
+        "kaxabu-poalij"
+      ],
+      "sources": [
+        {
+          "title": "噶哈巫族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/噶哈巫族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1823 年起",
+          "year_start": 1823,
+          "year_end": 1830,
+          "approximate": false,
+          "from": {
+            "name": "台中新社（大甲溪台階地）",
+            "lat": 24.2341,
+            "lng": 120.8095
+          },
+          "to": {
+            "name": "埔里眉溪四庄",
+            "lat": 23.977,
+            "lng": 120.9917
+          },
+          "reason": "耕地狹小、粵籍移民逼近，加上郭百年事件後平埔族群在邵族引介下入墾埔里，噶哈巫族人從大甲溪沿岸的山頂社、大湳社、水底寮社等地遷到埔里盆地東北角。",
+          "source": {
+            "title": "噶哈巫族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/噶哈巫族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "papora-salu",
+      "group_id": "papora",
+      "name": "沙轆社",
+      "name_native": "Salu",
+      "name_en": "Salu",
+      "location": {
+        "lat": 24.2334,
+        "lng": 120.5662
+      },
+      "region": "台中沙鹿",
+      "still_exists": true,
+      "description": "拍瀑拉（巴布拉）族的社，地名「沙鹿」即由此而來；今日沙鹿洛泉里、居仁里仍有聚落。祖靈祭在農曆八月初二。",
+      "events": [],
+      "related_tribes": [
+        "papora-gomach",
+        "papora-shuili"
+      ],
+      "sources": [
+        {
+          "title": "拍瀑拉族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/拍瀑拉族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "papora-gomach",
+      "group_id": "papora",
+      "name": "牛罵社",
+      "name_native": "",
+      "name_en": "Gomach",
+      "location": {
+        "lat": 24.2811,
+        "lng": 120.6015
+      },
+      "region": "台中清水",
+      "still_exists": false,
+      "description": "拍瀑拉族早期聚落之一，位在今台中市清水區，1731 年大甲西社事件中也有牛罵頭社等十餘社參與。",
+      "events": [],
+      "related_tribes": [
+        "papora-salu",
+        "papora-shuili"
+      ],
+      "sources": [
+        {
+          "title": "拍瀑拉族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/拍瀑拉族",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "papora-shuili",
+      "group_id": "papora",
+      "name": "水裡社",
+      "name_native": "",
+      "name_en": "Shuili",
+      "location": {
+        "lat": 23.9682,
+        "lng": 120.9574
+      },
+      "region": "台中龍井（現存水裡城在埔里）",
+      "still_exists": true,
+      "description": "拍瀑拉族早期聚落之一，原在今台中龍井區；1823 年埔里受邀入墾後，拍瀑拉族集體遷往埔里，今日埔里大城里仍有水裡城、大肚城聚落。",
+      "events": [],
+      "related_tribes": [
+        "papora-salu",
+        "papora-gomach"
+      ],
+      "sources": [
+        {
+          "title": "拍瀑拉族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/拍瀑拉族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1823 年起",
+          "year_start": 1823,
+          "year_end": 1830,
+          "approximate": false,
+          "from": {
+            "name": "台中龍井（水裡社）",
+            "lat": 24.1987,
+            "lng": 120.5628
+          },
+          "to": {
+            "name": "埔里水裡城",
+            "lat": 23.9682,
+            "lng": 120.9574
+          },
+          "reason": "可耕地與部落被漢人強占、原鄉生存不易，加上埔里邵族邀請，拍瀑拉族如同另外 5 族一樣集體遷往埔里。",
+          "source": {
+            "title": "拍瀑拉族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/拍瀑拉族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "babuza-poasoa",
+      "group_id": "babuza",
+      "name": "半線社",
+      "name_native": "Poasoa",
+      "name_en": "Poasoa",
+      "location": {
+        "lat": 24.0704,
+        "lng": 120.5441
+      },
+      "region": "彰化市光南里",
+      "still_exists": false,
+      "description": "彰化舊名「半線」源自巴布薩族的半線社，社位在今彰化市光南里一帶。1723 年清朝在半線新設彰化縣。",
+      "events": [],
+      "related_tribes": [
+        "babuza-dabale",
+        "babuza-erlin"
+      ],
+      "sources": [
+        {
+          "title": "半线（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/半線",
+          "strength": "reference"
+        },
+        {
+          "title": "巴布薩族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴布薩族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "babuza-dabale",
+      "group_id": "babuza",
+      "name": "東螺社",
+      "name_native": "Dabale",
+      "name_en": "Dabale",
+      "location": {
+        "lat": 23.8914,
+        "lng": 120.4622
+      },
+      "region": "彰化埤頭",
+      "still_exists": true,
+      "description": "巴布薩族的社，在今彰化縣埤頭鄉；部分族人移居宜蘭，其餘在道光年間遷到埔里，今日埔里籃城里一帶仍有東螺聚落。",
+      "events": [],
+      "related_tribes": [
+        "babuza-poasoa",
+        "babuza-erlin"
+      ],
+      "sources": [
+        {
+          "title": "巴布薩族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴布薩族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為埤頭鄉的中心點。"
+    },
+    {
+      "id": "babuza-erlin",
+      "group_id": "babuza",
+      "name": "二林社",
+      "name_native": "",
+      "name_en": "Erlin",
+      "location": {
+        "lat": 23.8996,
+        "lng": 120.3744
+      },
+      "region": "彰化二林",
+      "still_exists": false,
+      "description": "巴布薩族重要聚落之一。1828 年（道光 8 年）後，二林社族人陸續遷入埔里盆地並建立恆吉城，今日當地的蔡、潘、劉、陳、許、林等姓是該社後裔。",
+      "events": [],
+      "related_tribes": [
+        "babuza-poasoa",
+        "babuza-dabale"
+      ],
+      "sources": [
+        {
+          "title": "巴布薩族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/巴布薩族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1828 年起",
+          "year_start": 1828,
+          "year_end": 1830,
+          "approximate": false,
+          "from": {
+            "name": "彰化二林",
+            "lat": 23.8996,
+            "lng": 120.3744
+          },
+          "to": {
+            "name": "埔里恆吉城",
+            "lat": 23.9714,
+            "lng": 120.9546
+          },
+          "reason": "平埔族群在 1823 年受邀入墾埔里後，二林社族人於 1828 年後陸續遷入埔里盆地，建立恆吉城。",
+          "source": {
+            "title": "巴布薩族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/巴布薩族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoanya-tirosen",
+      "group_id": "hoanya",
+      "name": "諸羅山社",
+      "name_native": "Tirosen",
+      "name_en": "Tirosen",
+      "location": {
+        "lat": 23.4808,
+        "lng": 120.4447
+      },
+      "region": "嘉義市西區番社里",
+      "still_exists": false,
+      "description": "洪雅族羅亞族的聚落，是嘉義舊名「諸羅山」的由來。鄭成功攻台時，荷蘭人曾在此集體避難。社址在今嘉義市西區番社里，福社宮仍祀有「番王爺」。",
+      "events": [],
+      "related_tribes": [
+        "hoanya-douliumen",
+        "hoanya-vorong"
+      ],
+      "sources": [
+        {
+          "title": "諸羅山社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/諸羅山社",
+          "strength": "reference"
+        },
+        {
+          "title": "洪雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/洪雅族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "hoanya-douliumen",
+      "group_id": "hoanya",
+      "name": "斗六門社",
+      "name_native": "Lloa",
+      "name_en": "Douliumen",
+      "location": {
+        "lat": 23.7051,
+        "lng": 120.5373
+      },
+      "region": "雲林斗六",
+      "still_exists": false,
+      "description": "洪雅族群中被記錄為自稱 Lloa（羅亞）的社，地名「斗六」即由此而來。有學者指出「洪雅」是由閩南語「番仔」轉化而來，洪雅是否為單一族群仍有爭議。",
+      "events": [],
+      "related_tribes": [
+        "hoanya-tirosen",
+        "hoanya-vorong"
+      ],
+      "sources": [
+        {
+          "title": "洪雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/洪雅族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為斗六市中心。"
+    },
+    {
+      "id": "hoanya-vorong",
+      "group_id": "hoanya",
+      "name": "貓羅社",
+      "name_native": "",
+      "name_en": "Vorong",
+      "location": {
+        "lat": 24.0136,
+        "lng": 120.629
+      },
+      "region": "彰化芬園",
+      "still_exists": false,
+      "description": "被語言學家歸為洪雅族群的社之一，在今彰化縣芬園鄉。1731 年大甲西社事件中，貓羅社也起而響應。",
+      "events": [],
+      "related_tribes": [
+        "hoanya-tirosen",
+        "hoanya-douliumen"
+      ],
+      "sources": [
+        {
+          "title": "洪雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/洪雅族",
+          "strength": "reference"
+        },
+        {
+          "title": "道卡斯族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/道卡斯族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。"
+    },
+    {
+      "id": "taivoan-tevorang",
+      "group_id": "taivoan",
+      "name": "大武壠社",
+      "name_native": "Tevorang",
+      "name_en": "Tevorang",
+      "location": {
+        "lat": 23.1222,
+        "lng": 120.4574
+      },
+      "region": "台南玉井",
+      "still_exists": false,
+      "description": "大武壠族傳統四大社之一，位於今台南市玉井區，是大武壠族名的由來。1636 年荷蘭軍隊攻擊後，族人從台南大內遷到玉井；約 1744 年受西拉雅族壓迫，再遷往楠梓仙溪流域。",
+      "events": [],
+      "related_tribes": [
+        "taivoan-siaolin",
+        "taivoan-dazhuang"
+      ],
+      "sources": [
+        {
+          "title": "大武壠社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大武壠社",
+          "strength": "reference"
+        },
+        {
+          "title": "大武壠族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大武壠族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1636 年",
+          "year_start": 1636,
+          "year_end": 1636,
+          "approximate": false,
+          "from": {
+            "name": "大內",
+            "lat": 23.1226,
+            "lng": 120.3563
+          },
+          "to": {
+            "name": "玉井",
+            "lat": 23.1222,
+            "lng": 120.4574
+          },
+          "reason": "荷蘭軍隊攻擊大武壠社，族人自台南大內遷到玉井，建立大武壠頭社、霄裡社、茄拔社、芒仔芒社四大社。",
+          "source": {
+            "title": "大武壠族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/大武壠族",
+            "strength": "reference"
+          }
+        },
+        {
+          "period": "約 1744 年（最晚）",
+          "year_start": 1744,
+          "year_end": 1744,
+          "approximate": true,
+          "from": {
+            "name": "玉井",
+            "lat": 23.1222,
+            "lng": 120.4574
+          },
+          "to": {
+            "name": "甲仙小林一帶",
+            "lat": 23.1485,
+            "lng": 120.6326
+          },
+          "reason": "受西拉雅族壓迫侵占，大武壠頭社族人最晚於 1744 年前後遷到楠梓仙溪流域的甲仙埔、阿里關、四社寮與小林等地。終點取小林附近。",
+          "source": {
+            "title": "大武壠社（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/大武壠社",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "taivoan-siaolin",
+      "group_id": "taivoan",
+      "name": "小林村",
+      "name_native": "",
+      "name_en": "Siaolin",
+      "location": {
+        "lat": 23.1625,
+        "lng": 120.6444
+      },
+      "region": "高雄甲仙區小林里",
+      "still_exists": false,
+      "description": "2009 年八八風災前，高雄小林村是大武壠族人口最多的部落，近二千人。2009 年莫拉克颱風造成獻肚山崩塌，部落被土石掩埋，近 500 名村民罹難；倖存者分別在甲仙五里埔、杉林日光小林與小林大愛三處重建。",
+      "events": [],
+      "related_tribes": [
+        "taivoan-tevorang",
+        "taivoan-dazhuang"
+      ],
+      "sources": [
+        {
+          "title": "大武壠族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大武壠族",
+          "strength": "reference"
+        },
+        {
+          "title": "小林村（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/小林里",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標取自維基百科「小林里」條目。"
+    },
+    {
+      "id": "taivoan-dazhuang",
+      "group_id": "taivoan",
+      "name": "大庄",
+      "name_native": "",
+      "name_en": "Dazhuang",
+      "location": {
+        "lat": 23.2527,
+        "lng": 121.3299
+      },
+      "region": "花蓮富里東里村",
+      "still_exists": true,
+      "description": "19 世紀中期起，西南平原的平埔族群東遷花東縱谷，建立大庄等聚落。大庄居民主要是大武壠族與馬卡道族，也有少數西拉雅族；19 世紀末因清朝橫徵暴斂爆發大庄事件。",
+      "events": [],
+      "related_tribes": [
+        "taivoan-tevorang",
+        "taivoan-siaolin"
+      ],
+      "sources": [
+        {
+          "title": "西拉雅族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/西拉雅族",
+          "strength": "reference"
+        },
+        {
+          "title": "大武壠族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/大武壠族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "19 世紀初起",
+          "year_start": 1801,
+          "year_end": 1866,
+          "approximate": true,
+          "from": {
+            "name": "高雄荖濃溪、楠梓仙溪流域",
+            "lat": 23.1485,
+            "lng": 120.6326
+          },
+          "to": {
+            "name": "花蓮大庄",
+            "lat": 23.2527,
+            "lng": 121.3299
+          },
+          "reason": "19 世紀初，部分高雄地區的大武壠族人沿新武呂溪遷到花東縱谷關山、池上至玉里一帶；1845 年起有族人由大庄召集荖濃溪一帶族人開墾。年份為估計範圍。",
+          "source": {
+            "title": "大武壠族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/大武壠族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "makatao-akau",
+      "group_id": "makatao",
+      "name": "阿猴社",
+      "name_native": "Akauw",
+      "name_en": "Akau",
+      "location": {
+        "lat": 22.6628,
+        "lng": 120.4916
+      },
+      "region": "屏東市",
+      "still_exists": false,
+      "description": "鳳山八社之一，位在今屏東市。學者認為由搭加里揚社改名，原居高雄岡山平原，1635 年搭加里揚之戰後逃到屏東平原。1829 年阿猴等社族人由潘氏族長帶領東遷，經巴塱衛到卑南，後來北上定居花蓮大庄。",
+      "events": [],
+      "related_tribes": [
+        "makatao-vurak",
+        "makatao-pangsoya"
+      ],
+      "sources": [
+        {
+          "title": "阿猴社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/阿猴社",
+          "strength": "reference"
+        },
+        {
+          "title": "馬卡道族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/馬卡道族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
+      "migrations": [
+        {
+          "period": "1635 年",
+          "year_start": 1635,
+          "year_end": 1636,
+          "approximate": false,
+          "from": {
+            "name": "岡山平原（堯港附近）",
+            "lat": 22.7974,
+            "lng": 120.2951
+          },
+          "to": {
+            "name": "屏東平原（阿猴）",
+            "lat": 22.6628,
+            "lng": 120.4916
+          },
+          "reason": "1635 年荷蘭人與新港社聯軍進攻搭加里揚社（搭加里揚之戰），戰敗後族人逃到屏東平原；原居地取岡山區代表。",
+          "source": {
+            "title": "阿猴社（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/阿猴社",
+            "strength": "reference"
+          }
+        },
+        {
+          "period": "1829 年",
+          "year_start": 1829,
+          "year_end": 1829,
+          "approximate": false,
+          "from": {
+            "name": "屏東平原",
+            "lat": 22.6628,
+            "lng": 120.4916
+          },
+          "to": {
+            "name": "巴塱衛（今大武）",
+            "lat": 22.3405,
+            "lng": 120.8902
+          },
+          "reason": "武洛、塔樓、阿猴三十戶上百人，在潘氏族長帶領下東遷，經巴塱衛到卑南。",
+          "source": {
+            "title": "馬卡道族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/馬卡道族",
+            "strength": "reference"
+          }
+        },
+        {
+          "period": "約 1836 年",
+          "year_start": 1836,
+          "year_end": 1836,
+          "approximate": true,
+          "from": {
+            "name": "巴塱衛（今大武）",
+            "lat": 22.3405,
+            "lng": 120.8902
+          },
+          "to": {
+            "name": "花蓮大庄（玉里長良）",
+            "lat": 23.2834,
+            "lng": 121.3001
+          },
+          "reason": "族人不堪卑南族欺凌，七年後舉族北上定居大庄（今花蓮玉里長良里舊庄）。",
+          "source": {
+            "title": "馬卡道族（維基百科）",
+            "url": "https://zh.wikipedia.org/wiki/馬卡道族",
+            "strength": "reference"
+          }
+        }
+      ]
+    },
+    {
+      "id": "makatao-vurak",
+      "group_id": "makatao",
+      "name": "武洛社",
+      "name_native": "Vurak",
+      "name_en": "Vurak",
+      "location": {
+        "lat": 22.7792,
+        "lng": 120.4945
+      },
+      "region": "屏東里港武洛",
+      "still_exists": false,
+      "description": "鳳山八社之一，在今屏東縣里港鄉武洛，鄰近大武山麓。1829 年武洛、塔樓、阿猴的族人隨潘氏族長東遷。",
+      "events": [],
+      "related_tribes": [
+        "makatao-akau",
+        "makatao-pangsoya"
+      ],
+      "sources": [
+        {
+          "title": "武洛社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/武洛社",
+          "strength": "reference"
+        },
+        {
+          "title": "馬卡道族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/馬卡道族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為里港鄉的中心點。"
+    },
+    {
+      "id": "makatao-pangsoya",
+      "group_id": "makatao",
+      "name": "放索社",
+      "name_native": "Pangsoya",
+      "name_en": "Pangsoya",
+      "location": {
+        "lat": 22.434,
+        "lng": 120.5151
+      },
+      "region": "屏東林邊",
+      "still_exists": false,
+      "description": "鳳山八社中最南端的社，位址在今屏東縣林邊鄉水利村、田厝村、崎峰村一帶。明末清初的航海手冊曾記載放索社位在下淡水溪的海港。1636 年主動與荷蘭東印度公司和解。",
+      "events": [],
+      "related_tribes": [
+        "makatao-akau",
+        "makatao-vurak"
+      ],
+      "sources": [
+        {
+          "title": "放索社（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/放索社",
+          "strength": "reference"
+        },
+        {
+          "title": "馬卡道族（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/馬卡道族",
+          "strength": "reference"
+        }
+      ],
+      "location_note": "座標為林邊鄉的中心點。"
     }
   ]
 }

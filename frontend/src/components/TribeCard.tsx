@@ -30,6 +30,20 @@ export default function TribeCard({ tribe, group, onViewGroup }: { tribe: Tribe;
         </section>
       )}
       {tribe.migration_history && <section className="dos-section"><h3>遷徙</h3><p>{tribe.migration_history}</p></section>}
+      {tribe.migrations && tribe.migrations.length > 0 && (
+        <section className="dos-section">
+          <h3>遷徙路線</h3>
+          <ol className="dos-chron">
+            {tribe.migrations.map((m, i) => (
+              <li key={i}>
+                <b>{m.period}{m.approximate ? "（約）" : ""}</b>
+                <span>{m.from.name} → {m.to.name}。{m.reason}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {tribe.location_note && <p className="dos-note"><small>{tribe.location_note}</small></p>}
       {(tribe.notable_practices?.length || tribe.cultural_sites?.length) ? (
         <section className="dos-section">
           <h3>文化與地點</h3>

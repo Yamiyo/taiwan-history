@@ -55,6 +55,20 @@ export interface IndigenousGroup {
   sources: Source[];
 }
 
+export interface MigrationPoint { name: string; lat: number; lng: number }
+
+/** 一段遷徙：可直接連成路線（from → to）。approximate=true 表示年代或起訖點只是約略 */
+export interface Migration {
+  period: string;          // 顯示用的年代文字，例：「1823 年起」
+  year_start: number | null;
+  year_end: number | null;
+  approximate: boolean;
+  from: MigrationPoint;
+  to: MigrationPoint;
+  reason: string;
+  source: Source;
+}
+
 export interface Tribe {
   id: string;
   group_id: string; // 所屬族群
@@ -72,6 +86,8 @@ export interface Tribe {
   };
   region: string;
   modern_location?: string;
+  /** 座標精確度說明（多數是現今對應地名的中心點，不是舊社的精確位址） */
+  location_note?: string;
 
   // 時間
   year_established?: number;
@@ -81,6 +97,8 @@ export interface Tribe {
   // 說明
   description: string;
   migration_history?: string;
+  /** 結構化的遷徙路線 */
+  migrations?: Migration[];
 
   // 人口
   population_historic?: string;
