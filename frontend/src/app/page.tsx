@@ -83,6 +83,7 @@ export default function Home() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("e");
     if (id && EVENTS.some((x) => x.id === id)) select(id);
+    if (new URLSearchParams(window.location.search).get("panel") === "names") setNamesOpen(true); // 截圖／分享用
     const era = new URLSearchParams(window.location.search).get("era"); // ?era=dutch-spanish 或 ?era=all
     if (era === ALL || eraById(era ?? "")) onEra(era!, "click");
     // eslint-disable-next-line react-hooks/exhaustive-deps
