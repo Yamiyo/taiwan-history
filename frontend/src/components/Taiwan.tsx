@@ -56,6 +56,47 @@ const IMPRINT_TEX = (() => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
 
+/** 離島名稱（中文＋英文）。一般模式深字白框；嚴肅模式（墨色）淺字深框。 */
+function islandTexture(zh: string, en: string, solemn: boolean) {
+  const c = document.createElement("canvas");
+  c.width = 320; c.height = 112;
+  const x = c.getContext("2d")!;
+  x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 10;
+  const halo = solemn ? "#1b2024" : "#ffffff", ink = solemn ? "#efe6d6" : "#24323c";
+  x.font = '900 52px "Huninn", "Noto Sans TC", sans-serif'; x.strokeStyle = halo; x.strokeText(zh, 160, 36); x.fillStyle = ink; x.fillText(zh, 160, 36);
+  x.font = '700 32px "Huninn", "Noto Sans TC", sans-serif'; x.strokeText(en, 160, 82); x.fillText(en, 160, 82);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+/** lat/lng 為標籤位置（放在島的南側海面上），不壓在島上 */
+const ISLAND_NAMES = [
+  { zh: "澎湖", en: "Penghu", lat: 23.1, lng: 119.49 },
+  { zh: "金門", en: "Kinmen", lat: 24.3, lng: 118.34 },
+  { zh: "馬祖", en: "Matsu", lat: 26.06, lng: 120.2 },
+  { zh: "綠島", en: "Green Island", lat: 22.55, lng: 121.48 },
+  { zh: "蘭嶼", en: "Orchid Island", lat: 21.87, lng: 121.55 },
+];
+/** 離島名稱 billboard：永遠面向鏡頭、不做深度測試（不被地形或標點擋住）、renderOrder 高；隨墨色（ink）換成水墨配色 */
+function IslandNames({ ink }: { ink: React.RefObject<number> }) {
+  const items = useMemo(() => (typeof document === "undefined" ? [] : ISLAND_NAMES.map((n) => {
+    const [x, , z] = latLngToScene(n.lat, n.lng);
+    return { ...n, pos: [x, 0.3, z] as [number, number, number], day: islandTexture(n.zh, n.en, false), night: islandTexture(n.zh, n.en, true) };
+  })), []);
+  const mats = useRef<(THREE.SpriteMaterial | null)[]>([]);
+  useFrame(() => {
+    const solemn = ink.current >= 0.5;
+    items.forEach((it, i) => { const m = mats.current[i], want = solemn ? it.night : it.day; if (m && m.map !== want) { m.map = want; m.needsUpdate = true; } });
+  });
+  return (
+    <>
+      {items.map((it, i) => (
+        <sprite key={it.zh} position={it.pos} scale={[1.0, 0.35, 1]} renderOrder={15}>
+          <spriteMaterial ref={(m) => { mats.current[i] = m; }} map={it.day} transparent depthTest={false} depthWrite={false} toneMapped={false} />
+        </sprite>
+      ))}
+    </>
+  );
+}
+
 function labelTexture(text: string, w = 256) {
   const c = document.createElement("canvas");
   c.width = w; c.height = 64;
@@ -126,6 +167,8 @@ function Island(props: IslandProps) {
   return (
     <group>
       {PATCHES.map((P) => <Terrain key={P.id} P={P} onBeforeCompile={onBeforeCompile} ink={ink} overlay={overlay} onReady={P.id === "main" ? onMain : undefined} onPick={onPickArea} />)}
+
+      <IslandNames ink={ink} />
 
       {/* 勢力、族群、舊地名的文字標籤 */}
       {pins && <MapLabels overlay={overlay} />}
@@ -205,7 +248,6 @@ function Terrain({ P, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Pat
       return g;
     });
   }, [P]);
-  const label = useMemo(() => (P.label ? labelTexture(P.label, 160) : null), [P]);
 
   useFrame(() => {
     const k = smooth(ink.current);
@@ -227,7 +269,6 @@ function Terrain({ P, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Pat
         <meshStandardMaterial vertexColors map={tex} alphaTest={0.5} roughness={0.88} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "clay-ink"} />
       </mesh>
       {slabs.map((g, i) => <mesh key={i} geometry={g} material={slabMats} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />)}
-      {label && <sprite position={[P.cx, 0.32, P.cz - P.d / 2 - 0.05]} scale={[0.5, 0.2, 1]}><spriteMaterial map={label} transparent depthWrite={false} /></sprite>}
     </group>
   );
 }
