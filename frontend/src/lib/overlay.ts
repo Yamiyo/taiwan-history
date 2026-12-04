@@ -103,8 +103,10 @@ export function paintOverlay(canvas: HTMLCanvasElement, B: Bbox, input: OverlayI
       ctx.fill(p, "evenodd");
       ctx.globalAlpha = 1;
     } else {
-      ctx.fillStyle = hexA(t.color, (on ? 0.55 : 0.35) * input.opacity);
-      ctx.fill(p, "evenodd");
+      if (!t.outline_only) {
+        ctx.fillStyle = hexA(t.color, (on ? 0.55 : 0.35) * input.opacity);
+        ctx.fill(p, "evenodd");
+      }
       ctx.strokeStyle = hexA(t.color, Math.min(1, 0.95 * input.opacity + 0.2));
       ctx.lineWidth = (on ? 5 : 3) * f;
       ctx.setLineDash(t.approximate ? [12 * f, 6 * f] : []);

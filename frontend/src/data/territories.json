@@ -14,24 +14,88 @@
       "approximate": true,
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[
-          [119.95, 23.20], [120.05, 23.55], [120.35, 23.62], [120.55, 23.30],
-          [120.60, 22.90], [120.50, 22.50], [120.35, 22.35], [120.20, 22.55],
-          [120.05, 22.90], [119.95, 23.20]
-        ]]
+        "coordinates": [
+          [
+            [
+              119.95,
+              23.2
+            ],
+            [
+              120.05,
+              23.55
+            ],
+            [
+              120.35,
+              23.62
+            ],
+            [
+              120.55,
+              23.3
+            ],
+            [
+              120.6,
+              22.9
+            ],
+            [
+              120.5,
+              22.5
+            ],
+            [
+              120.35,
+              22.35
+            ],
+            [
+              120.2,
+              22.55
+            ],
+            [
+              120.05,
+              22.9
+            ],
+            [
+              119.95,
+              23.2
+            ]
+          ]
+        ]
       },
-      "center": [120.42, 23.42],
+      "center": [
+        120.42,
+        23.42
+      ],
       "color": "#c0662b",
       "description": "1624 年荷蘭東印度公司在大員（今台南安平）建熱蘭遮城，之後在赤崁建普羅民遮城，以台南一帶為中心向嘉南平原擴展，與西拉雅族各社締結關係。1642 年逐出北部的西班牙人後，也掌握雞籠、淡水。1662 年向鄭成功投降。圖上範圍只畫出以台南為中心的主要控制區，為示意。",
       "capital": "大員（熱蘭遮城）",
       "places": [
-        { "name": "大員", "name_local": "Tayouan", "modern": "台南安平", "lat": 23.0016, "lng": 120.1606, "note": "熱蘭遮城所在" },
-        { "name": "赤崁", "name_local": "Saccam", "modern": "台南中西區", "lat": 22.9975, "lng": 120.2025, "note": "普羅民遮城（今赤崁樓）所在" }
+        {
+          "name": "大員",
+          "name_local": "Tayouan",
+          "modern": "台南安平",
+          "lat": 23.0016,
+          "lng": 120.1606,
+          "note": "熱蘭遮城所在"
+        },
+        {
+          "name": "赤崁",
+          "name_local": "Saccam",
+          "modern": "台南中西區",
+          "lat": 22.9975,
+          "lng": 120.2025,
+          "note": "普羅民遮城（今赤崁樓）所在"
+        }
       ],
       "events": [],
       "sources": [
-        { "title": "熱蘭遮城（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/熱蘭遮城" },
-        { "title": "荷蘭統治時期的台灣（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/荷蘭統治時期的臺灣" }
+        {
+          "title": "熱蘭遮城（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/熱蘭遮城",
+          "strength": "reference"
+        },
+        {
+          "title": "荷蘭統治時期的台灣（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/荷蘭統治時期的臺灣",
+          "strength": "reference"
+        }
       ]
     },
     {
@@ -48,23 +112,79 @@
       "approximate": true,
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[
-          [121.38, 25.12], [121.45, 25.30], [121.60, 25.30], [121.80, 25.20],
-          [121.92, 25.08], [121.75, 24.98], [121.55, 25.00], [121.40, 25.05],
-          [121.38, 25.12]
-        ]]
+        "coordinates": [
+          [
+            [
+              121.38,
+              25.12
+            ],
+            [
+              121.45,
+              25.3
+            ],
+            [
+              121.6,
+              25.3
+            ],
+            [
+              121.8,
+              25.2
+            ],
+            [
+              121.92,
+              25.08
+            ],
+            [
+              121.75,
+              24.98
+            ],
+            [
+              121.55,
+              25.0
+            ],
+            [
+              121.4,
+              25.05
+            ],
+            [
+              121.38,
+              25.12
+            ]
+          ]
+        ]
       },
-      "center": [121.62, 25.12],
+      "center": [
+        121.62,
+        25.12
+      ],
       "color": "#8e2f3e",
       "description": "1626 年西班牙人從馬尼拉北上，在雞籠的社寮島（今和平島）建聖薩爾瓦多城，1629 年前後在淡水建聖多明哥城，與北部的凱達格蘭族、噶瑪蘭族等接觸並傳教。1642 年被荷蘭人逐出。圖上範圍為示意。",
       "capital": "聖薩爾瓦多城（雞籠）",
       "places": [
-        { "name": "雞籠", "name_local": "Quelang", "modern": "基隆和平島", "lat": 25.159, "lng": 121.766, "note": "聖薩爾瓦多城所在" },
-        { "name": "淡水", "name_local": "Tamchui", "modern": "新北淡水", "lat": 25.1753, "lng": 121.4329, "note": "聖多明哥城（今紅毛城址）" }
+        {
+          "name": "雞籠",
+          "name_local": "Quelang",
+          "modern": "基隆和平島",
+          "lat": 25.159,
+          "lng": 121.766,
+          "note": "聖薩爾瓦多城所在"
+        },
+        {
+          "name": "淡水",
+          "name_local": "Tamchui",
+          "modern": "新北淡水",
+          "lat": 25.1753,
+          "lng": 121.4329,
+          "note": "聖多明哥城（今紅毛城址）"
+        }
       ],
       "events": [],
       "sources": [
-        { "title": "西班牙統治時期的台灣（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/西班牙統治時期的臺灣" }
+        {
+          "title": "西班牙統治時期的台灣（維基百科）",
+          "url": "https://zh.wikipedia.org/zh-tw/西班牙統治時期的臺灣",
+          "strength": "reference"
+        }
       ]
     },
     {
@@ -81,181 +201,3673 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [
-          [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
-          [[119.95, 23.20], [120.05, 23.55], [120.35, 23.62], [120.55, 23.30], [120.60, 22.90], [120.50, 22.50], [120.35, 22.35], [120.20, 22.55], [120.05, 22.90], [119.95, 23.20]],
-          [[121.38, 25.12], [121.45, 25.30], [121.60, 25.30], [121.80, 25.20], [121.92, 25.08], [121.75, 24.98], [121.55, 25.00], [121.40, 25.05], [121.38, 25.12]]
+          [
+            [
+              119.9,
+              21.8
+            ],
+            [
+              122.1,
+              21.8
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.9,
+              25.4
+            ],
+            [
+              119.9,
+              21.8
+            ]
+          ],
+          [
+            [
+              119.95,
+              23.2
+            ],
+            [
+              120.05,
+              23.55
+            ],
+            [
+              120.35,
+              23.62
+            ],
+            [
+              120.55,
+              23.3
+            ],
+            [
+              120.6,
+              22.9
+            ],
+            [
+              120.5,
+              22.5
+            ],
+            [
+              120.35,
+              22.35
+            ],
+            [
+              120.2,
+              22.55
+            ],
+            [
+              120.05,
+              22.9
+            ],
+            [
+              119.95,
+              23.2
+            ]
+          ],
+          [
+            [
+              121.38,
+              25.12
+            ],
+            [
+              121.45,
+              25.3
+            ],
+            [
+              121.6,
+              25.3
+            ],
+            [
+              121.8,
+              25.2
+            ],
+            [
+              121.92,
+              25.08
+            ],
+            [
+              121.75,
+              24.98
+            ],
+            [
+              121.55,
+              25.0
+            ],
+            [
+              121.4,
+              25.05
+            ],
+            [
+              121.38,
+              25.12
+            ]
+          ]
         ]
       },
-      "center": [121.05, 23.75],
+      "center": [
+        121.05,
+        23.75
+      ],
       "color": "#5a4632",
       "description": "荷西兩國的控制集中在西南平原與北部港口。島上大部分地區，包括中央山脈、東部縱谷與海岸，仍由各原住民族自主生活；荷蘭人雖曾派兵到東部探金、與部分部落結盟或交戰，但未建立穩定統治。斜線範圍為示意。",
       "events": [],
-      "sources": []
+      "sources": [
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ]
     },
-
     {
-      "id": "zheng-tianxing", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
-      "name": "天興縣（後改天興州）", "name_en": "Tianxing County", "type": "county",
-      "ruler": "鄭氏政權（承天府）", "ruler_en": "Zheng regime", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 23.50], [120.45, 23.75], [119.80, 23.75], [119.80, 23.03]]] },
-      "center": [120.38, 23.38], "color": "#2f5f7f",
-      "description": "鄭成功在 1661 年設承天府，以新港溪（今鹽水溪）為界，北為天興縣、南為萬年縣。1664 年鄭經改東都為東寧，兩縣升格為州。天興縣名義上管轄府城以北，實際開墾集中在今台南北部到嘉義一帶的平原。範圍為示意。",
+      "id": "zheng-tianxing",
+      "era_id": "zheng",
+      "year_start": 1662,
+      "year_end": 1683,
+      "name": "天興縣（後改天興州）",
+      "name_en": "Tianxing County",
+      "type": "county",
+      "ruler": "鄭氏政權（承天府）",
+      "ruler_en": "Zheng regime",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.55,
+              23.05
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.45,
+              23.75
+            ],
+            [
+              119.8,
+              23.75
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.38,
+        23.38
+      ],
+      "color": "#2f5f7f",
+      "description": "鄭成功在 1661 年設承天府（地圖自 1662 年的時代起點顯示），以新港溪（今鹽水溪）為界，北為天興縣、南為萬年縣。1664 年鄭經改東都為東寧，兩縣升格為州。天興縣名義上管轄府城以北，實際開墾集中在今台南北部到嘉義一帶的平原。範圍為示意。",
       "capital": "佳里興（今台南佳里）",
-      "places": [{ "name": "佳里興", "modern": "台南佳里", "lat": 23.17, "lng": 120.19, "note": "天興縣治" }],
-      "sources": [{ "title": "東寧王國（維基百科）", "url": "https://zh.wikipedia.org/wiki/東寧王國" }]
+      "places": [
+        {
+          "name": "佳里興",
+          "modern": "台南佳里",
+          "lat": 23.17,
+          "lng": 120.19,
+          "note": "天興縣治"
+        }
+      ],
+      "sources": [
+        {
+          "title": "明鄭時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/明鄭時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "承天府 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/承天府_(臺灣)",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "zheng-wannian", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
-      "name": "萬年縣（後改萬年州）", "name_en": "Wannian County", "type": "county",
-      "ruler": "鄭氏政權（承天府）", "ruler_en": "Zheng regime", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 22.60], [120.40, 22.35], [119.80, 22.35], [119.80, 23.03]]] },
-      "center": [120.42, 22.75], "color": "#4a7f9f",
+      "id": "zheng-wannian",
+      "era_id": "zheng",
+      "year_start": 1662,
+      "year_end": 1683,
+      "name": "萬年縣（後改萬年州）",
+      "name_en": "Wannian County",
+      "type": "county",
+      "ruler": "鄭氏政權（承天府）",
+      "ruler_en": "Zheng regime",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.55,
+              23.05
+            ],
+            [
+              120.6,
+              22.6
+            ],
+            [
+              120.4,
+              22.35
+            ],
+            [
+              119.8,
+              22.35
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.42,
+        22.75
+      ],
+      "color": "#4a7f9f",
       "description": "承天府城所在的南半部，包括今台南市區到高雄一帶。屯田的軍隊多分布在這裡，左營、前鎮等地名都與鄭氏的營盤有關。範圍為示意。",
       "capital": "承天府（赤崁，今台南）",
       "places": [
-        { "name": "承天府", "name_local": "東都→東寧", "modern": "台南中西區", "lat": 22.9975, "lng": 120.2026, "note": "府治，原荷蘭普羅民遮城" },
-        { "name": "安平鎮", "modern": "台南安平", "lat": 23.0016, "lng": 120.1606, "note": "原熱蘭遮城，鄭氏居所" }
+        {
+          "name": "承天府",
+          "name_local": "東都→東寧",
+          "modern": "台南中西區",
+          "lat": 22.9975,
+          "lng": 120.2026,
+          "note": "府治，原荷蘭普羅民遮城"
+        },
+        {
+          "name": "安平鎮",
+          "modern": "台南安平",
+          "lat": 23.0016,
+          "lng": 120.1606,
+          "note": "原熱蘭遮城，鄭氏居所"
+        }
       ],
-      "sources": [{ "title": "東寧王國（維基百科）", "url": "https://zh.wikipedia.org/wiki/東寧王國" }]
+      "sources": [
+        {
+          "title": "明鄭時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/明鄭時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "承天府 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/承天府_(臺灣)",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "zheng-autonomous", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
-      "name": "原住民族自主地域", "name_en": "Indigenous autonomous lands", "type": "uncontrolled",
-      "ruler": "各原住民族與部落", "ruler_en": "Indigenous peoples", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [
-        [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
-        [[119.90, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 23.50], [120.45, 23.75], [119.90, 23.75], [119.90, 23.03]],
-        [[119.90, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 22.60], [120.40, 22.35], [119.90, 22.35], [119.90, 23.03]]
-      ] },
-      "center": [121.05, 23.75], "color": "#5a4632",
+      "id": "zheng-autonomous",
+      "era_id": "zheng",
+      "year_start": 1662,
+      "year_end": 1683,
+      "name": "原住民族自主地域",
+      "name_en": "Indigenous autonomous lands",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.9,
+              21.8
+            ],
+            [
+              122.1,
+              21.8
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.9,
+              25.4
+            ],
+            [
+              119.9,
+              21.8
+            ]
+          ],
+          [
+            [
+              119.9,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.55,
+              23.05
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.45,
+              23.75
+            ],
+            [
+              119.9,
+              23.75
+            ],
+            [
+              119.9,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.9,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.55,
+              23.05
+            ],
+            [
+              120.6,
+              22.6
+            ],
+            [
+              120.4,
+              22.35
+            ],
+            [
+              119.9,
+              22.35
+            ],
+            [
+              119.9,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.05,
+        23.75
+      ],
+      "color": "#5a4632",
       "description": "鄭氏的統治集中在西南平原；北部雖派兵駐守雞籠、淡水，山區與東部仍由各原住民族自主生活。屯田向外擴張時，與大肚、沙轆等部落發生衝突。斜線範圍為示意。",
-      "sources": []
+      "sources": [
+        {
+          "title": "明鄭時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/明鄭時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
-
     {
-      "id": "qing-taiwan-county", "era_id": "qing", "year_start": 1684, "year_end": 1722,
-      "name": "台灣縣", "name_en": "Taiwan County", "type": "county",
-      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.45, 23.00], [120.45, 22.88], [120.20, 22.85], [119.80, 22.85], [119.80, 23.03]]] },
-      "center": [120.33, 22.93], "color": "#b8743c",
-      "description": "1684 年設台灣府，下轄台灣、鳳山、諸羅三縣（一府三縣）。台灣縣是府城所在，範圍大約是今台南市區一帶。地圖呈現的是 1684 年初設時的劃分；之後陸續增設彰化縣、淡水廳（1723）、噶瑪蘭廳（1812）、台北府（1875），1885 年建省。範圍為示意。",
+      "id": "qing-taiwan-county",
+      "era_id": "qing",
+      "year_start": 1684,
+      "year_end": 1886,
+      "name": "台灣縣",
+      "name_en": "Taiwan County",
+      "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              119.8,
+              22.85
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.33,
+        22.93
+      ],
+      "color": "#b8743c",
+      "description": "1684 年設台灣府，下轄台灣、鳳山、諸羅三縣（一府三縣）。台灣縣是府城所在，範圍大約是今台南市區一帶，名稱沿用到 1886 年；1887 年建省後，原台灣縣改稱安平縣，「台灣縣」之名移給新設的台中一帶。範圍為示意。",
       "capital": "台灣府城（今台南）",
-      "places": [{ "name": "台灣府城", "modern": "台南市中西區", "lat": 22.995, "lng": 120.205, "note": "府治與縣治" }],
-      "sources": [{ "title": "臺灣府（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣府" }]
+      "places": [
+        {
+          "name": "台灣府城",
+          "modern": "台南市中西區",
+          "lat": 22.995,
+          "lng": 120.205,
+          "note": "府治與縣治"
+        }
+      ],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "qing-fengshan", "era_id": "qing", "year_start": 1684, "year_end": 1722,
-      "name": "鳳山縣", "name_en": "Fengshan County", "type": "county",
-      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 22.85], [120.20, 22.85], [120.45, 22.88], [120.65, 22.60], [120.75, 22.00], [120.60, 21.80], [119.80, 21.80], [119.80, 22.85]]] },
-      "center": [120.45, 22.5], "color": "#c95b4a",
-      "description": "府城以南到恆春半島的平原地區。設縣初期縣署暫設在府城，之後在興隆莊（今高雄左營）建縣城。屏東平原上的鳳山八社（馬卡道族）與後來移入的客家人，都在這個縣的範圍內。範圍為示意。",
+      "id": "qing-fengshan",
+      "era_id": "qing",
+      "year_start": 1684,
+      "year_end": 1874,
+      "name": "鳳山縣",
+      "name_en": "Fengshan County",
+      "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              22.85
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.65,
+              22.6
+            ],
+            [
+              120.75,
+              22.0
+            ],
+            [
+              120.6,
+              21.8
+            ],
+            [
+              119.8,
+              21.8
+            ],
+            [
+              119.8,
+              22.85
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.45,
+        22.5
+      ],
+      "color": "#c95b4a",
+      "description": "府城以南到恆春半島的平原地區。設縣初期縣署暫設在府城，之後在興隆莊（今高雄左營）建縣城。屏東平原上的鳳山八社（馬卡道族）與後來移入的客家人，都在這個縣的範圍內。1875 年率芒溪以南劃出恆春縣，之後的鳳山縣範圍見 1875–1886 年的圖。本圖為 1684–1874 年，範圍為示意。",
       "capital": "興隆莊（今高雄左營；初期暫設府城）",
-      "places": [{ "name": "鳳山縣舊城", "modern": "高雄左營", "lat": 22.68, "lng": 120.29, "note": "興隆莊縣城" }],
-      "sources": [{ "title": "鳳山縣 (臺灣)（維基百科）", "url": "https://zh.wikipedia.org/wiki/鳳山縣_(臺灣)" }]
+      "places": [
+        {
+          "name": "鳳山縣舊城",
+          "modern": "高雄左營",
+          "lat": 22.68,
+          "lng": 120.29,
+          "note": "興隆莊縣城"
+        }
+      ],
+      "sources": [
+        {
+          "title": "鳳山縣 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/鳳山縣_(臺灣)",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "恆春縣（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/恆春縣",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "qing-zhuluo", "era_id": "qing", "year_start": 1684, "year_end": 1722,
-      "name": "諸羅縣", "name_en": "Zhuluo County", "type": "county",
-      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.45, 23.00], [120.60, 23.50], [120.75, 24.00], [121.00, 24.60], [121.40, 24.95], [121.90, 25.05], [122.10, 25.40], [119.80, 25.40], [119.80, 23.03]]] },
-      "center": [120.55, 23.75], "color": "#a68a3a",
-      "description": "府城以北的廣大範圍，名義上一路管到雞籠、淡水，但初期官府實際控制只到今嘉義一帶，中北部多由平埔族群居住。縣治 1704 年才遷到諸羅山（今嘉義），1787 年林爽文事件後改名嘉義。範圍為示意。",
+      "id": "qing-zhuluo",
+      "era_id": "qing",
+      "year_start": 1684,
+      "year_end": 1722,
+      "name": "諸羅縣",
+      "name_en": "Zhuluo County",
+      "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.75,
+              24.0
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.4,
+              24.95
+            ],
+            [
+              121.9,
+              25.05
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.55,
+        23.75
+      ],
+      "color": "#a68a3a",
+      "description": "府城以北的廣大範圍，名義上一路管到雞籠、淡水，但初期官府實際控制只到今嘉義一帶，中北部多由平埔族群居住。縣治 1704 年才遷到諸羅山（今嘉義），1723 年北部分出彰化縣與淡水廳，1787 年因林爽文事件改名嘉義縣（見 1723 年起的圖）。範圍為示意。",
       "capital": "諸羅山（今嘉義，1704 年遷入）",
-      "places": [{ "name": "諸羅山", "name_local": "Tirosen", "modern": "嘉義市", "lat": 23.48, "lng": 120.45, "note": "地名源自洪雅族諸羅山社" }],
-      "sources": [{ "title": "諸羅縣（維基百科）", "url": "https://zh.wikipedia.org/wiki/諸羅縣" }]
+      "places": [
+        {
+          "name": "諸羅山",
+          "name_local": "Tirosen",
+          "modern": "嘉義市",
+          "lat": 23.48,
+          "lng": 120.45,
+          "note": "地名源自洪雅族諸羅山社"
+        }
+      ],
+      "sources": [
+        {
+          "title": "諸羅縣（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/諸羅縣",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "qing-autonomous", "era_id": "qing", "year_start": 1684, "year_end": 1722,
-      "name": "番界外（原住民族地域）", "name_en": "Beyond the frontier line", "type": "uncontrolled",
-      "ruler": "各原住民族與部落", "ruler_en": "Indigenous peoples", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [
-        [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
-        [[119.90, 23.03], [120.20, 23.03], [120.45, 23.00], [120.45, 22.88], [120.20, 22.85], [119.90, 22.85], [119.90, 23.03]],
-        [[119.90, 22.85], [120.20, 22.85], [120.45, 22.88], [120.65, 22.60], [120.75, 22.00], [120.60, 21.80], [119.90, 21.80], [119.90, 22.85]],
-        [[119.90, 23.03], [120.20, 23.03], [120.45, 23.00], [120.60, 23.50], [120.75, 24.00], [121.00, 24.60], [121.40, 24.95], [121.90, 25.05], [122.10, 25.40], [119.90, 25.40], [119.90, 23.03]]
-      ] },
-      "center": [121.1, 23.6], "color": "#5a4632",
+      "id": "qing-autonomous",
+      "era_id": "qing",
+      "year_start": 1684,
+      "year_end": 1722,
+      "name": "番界外（原住民族地域）",
+      "name_en": "Beyond the frontier line",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.9,
+              21.8
+            ],
+            [
+              122.1,
+              21.8
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.9,
+              25.4
+            ],
+            [
+              119.9,
+              21.8
+            ]
+          ],
+          [
+            [
+              119.9,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              119.9,
+              22.85
+            ],
+            [
+              119.9,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.9,
+              22.85
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.65,
+              22.6
+            ],
+            [
+              120.75,
+              22.0
+            ],
+            [
+              120.6,
+              21.8
+            ],
+            [
+              119.9,
+              21.8
+            ],
+            [
+              119.9,
+              22.85
+            ]
+          ],
+          [
+            [
+              119.9,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.75,
+              24.0
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.4,
+              24.95
+            ],
+            [
+              121.9,
+              25.05
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.9,
+              25.4
+            ],
+            [
+              119.9,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.1,
+        23.6
+      ],
+      "color": "#5a4632",
       "description": "清朝以土牛溝、界碑劃定番界，禁止漢人越界開墾，界外的山區與東部由原住民族自主。番界隨著開墾不斷往山區推移，1875 年開山撫番後清朝才正式向東部與山區擴張統治。斜線範圍為示意。",
-      "sources": [{ "title": "開山撫番（維基百科）", "url": "https://zh.wikipedia.org/wiki/開山撫番" }]
+      "sources": [
+        {
+          "title": "開山撫番（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/開山撫番",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ]
     },
-
     {
-      "id": "japan-taihoku", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "台北州", "name_local": "Taihoku-shū", "name_en": "Taihoku Prefecture", "type": "prefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[121.30, 25.25], [121.36, 25.00], [121.50, 24.75], [121.45, 24.45], [121.75, 24.40], [122.30, 24.40], [122.30, 25.50], [121.30, 25.50], [121.30, 25.25]]] },
-      "center": [121.62, 24.85], "color": "#4f7cac",
+      "id": "japan-taihoku",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "台北州",
+      "name_local": "Taihoku-shū",
+      "name_en": "Taihoku Prefecture",
+      "type": "prefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.3,
+              25.25
+            ],
+            [
+              121.36,
+              25.0
+            ],
+            [
+              121.5,
+              24.75
+            ],
+            [
+              121.45,
+              24.45
+            ],
+            [
+              121.75,
+              24.4
+            ],
+            [
+              122.3,
+              24.4
+            ],
+            [
+              122.3,
+              25.5
+            ],
+            [
+              121.3,
+              25.5
+            ],
+            [
+              121.3,
+              25.25
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.62,
+        24.85
+      ],
+      "color": "#4f7cac",
       "description": "1920 年地方制度改正，台灣分為五州二廳，1926 年澎湖獨立成廳，成為五州三廳。台北州包含今台北、新北、基隆與宜蘭，州廳在台北。範圍為示意。",
       "capital": "台北",
-      "places": [{ "name": "台北", "name_local": "Taihoku", "modern": "台北市", "lat": 25.047, "lng": 121.514, "note": "台北州廳（今監察院）" }],
-      "sources": [{ "title": "臺北州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺北州" }]
+      "places": [
+        {
+          "name": "台北",
+          "name_local": "Taihoku",
+          "modern": "台北市",
+          "lat": 25.047,
+          "lng": 121.514,
+          "note": "台北州廳（今監察院）"
+        }
+      ],
+      "sources": [
+        {
+          "title": "臺北州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北州",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-shinchiku", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "新竹州", "name_local": "Shinchiku-shū", "name_en": "Shinchiku Prefecture", "type": "prefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[120.30, 24.38], [120.75, 24.33], [121.00, 24.30], [121.30, 24.40], [121.45, 24.45], [121.50, 24.75], [121.36, 25.00], [121.30, 25.25], [121.00, 25.40], [120.30, 25.00], [120.30, 24.38]]] },
-      "center": [121.1, 24.65], "color": "#6aa56e",
+      "id": "japan-shinchiku",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "新竹州",
+      "name_local": "Shinchiku-shū",
+      "name_en": "Shinchiku Prefecture",
+      "type": "prefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.3,
+              24.38
+            ],
+            [
+              120.75,
+              24.33
+            ],
+            [
+              121.0,
+              24.3
+            ],
+            [
+              121.3,
+              24.4
+            ],
+            [
+              121.45,
+              24.45
+            ],
+            [
+              121.5,
+              24.75
+            ],
+            [
+              121.36,
+              25.0
+            ],
+            [
+              121.3,
+              25.25
+            ],
+            [
+              121.0,
+              25.4
+            ],
+            [
+              120.3,
+              25.0
+            ],
+            [
+              120.3,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.1,
+        24.65
+      ],
+      "color": "#6aa56e",
       "description": "包含今桃園、新竹與苗栗，州廳在新竹。客家人口比例高，也是賽夏族與部分泰雅族的家園。範圍為示意。",
       "capital": "新竹",
-      "places": [{ "name": "新竹", "name_local": "Shinchiku", "modern": "新竹市", "lat": 24.80, "lng": 120.97, "note": "新竹州廳" }],
-      "sources": [{ "title": "新竹州（維基百科）", "url": "https://zh.wikipedia.org/wiki/新竹州" }]
+      "places": [
+        {
+          "name": "新竹",
+          "name_local": "Shinchiku",
+          "modern": "新竹市",
+          "lat": 24.8,
+          "lng": 120.97,
+          "note": "新竹州廳"
+        }
+      ],
+      "sources": [
+        {
+          "title": "新竹州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/新竹州",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-taichu", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "台中州", "name_local": "Taichū-shū", "name_en": "Taichū Prefecture", "type": "prefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.85], [120.45, 23.80], [120.75, 23.75], [120.90, 23.55], [121.00, 23.45], [121.20, 23.75], [121.30, 24.10], [121.45, 24.45], [121.30, 24.40], [121.00, 24.30], [120.75, 24.33], [120.30, 24.38], [119.80, 24.38], [119.80, 23.85]]] },
-      "center": [120.85, 24.05], "color": "#d9a441",
+      "id": "japan-taichu",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "台中州",
+      "name_local": "Taichū-shū",
+      "name_en": "Taichū Prefecture",
+      "type": "prefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.85
+            ],
+            [
+              120.45,
+              23.8
+            ],
+            [
+              120.75,
+              23.75
+            ],
+            [
+              120.9,
+              23.55
+            ],
+            [
+              121.0,
+              23.45
+            ],
+            [
+              121.2,
+              23.75
+            ],
+            [
+              121.3,
+              24.1
+            ],
+            [
+              121.45,
+              24.45
+            ],
+            [
+              121.3,
+              24.4
+            ],
+            [
+              121.0,
+              24.3
+            ],
+            [
+              120.75,
+              24.33
+            ],
+            [
+              120.3,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              23.85
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.85,
+        24.05
+      ],
+      "color": "#d9a441",
       "description": "包含今台中、彰化與南投，州廳在台中。霧社事件發生在台中州能高郡。範圍為示意。",
       "capital": "台中",
-      "places": [{ "name": "台中", "name_local": "Taichū", "modern": "台中市", "lat": 24.14, "lng": 120.68, "note": "台中州廳" }],
-      "sources": [{ "title": "臺中州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺中州" }]
+      "places": [
+        {
+          "name": "台中",
+          "name_local": "Taichū",
+          "modern": "台中市",
+          "lat": 24.14,
+          "lng": 120.68,
+          "note": "台中州廳"
+        }
+      ],
+      "sources": [
+        {
+          "title": "臺中州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺中州",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-tainan", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "台南州", "name_local": "Tainan-shū", "name_en": "Tainan Prefecture", "type": "prefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.85], [120.45, 23.80], [120.75, 23.75], [120.90, 23.55], [121.00, 23.45], [120.95, 23.38], [120.85, 23.30], [120.60, 23.15], [120.40, 22.95], [120.15, 22.90], [119.80, 22.90], [119.80, 23.85]]] },
-      "center": [120.45, 23.35], "color": "#c9643f",
+      "id": "japan-tainan",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "台南州",
+      "name_local": "Tainan-shū",
+      "name_en": "Tainan Prefecture",
+      "type": "prefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.85
+            ],
+            [
+              120.45,
+              23.8
+            ],
+            [
+              120.75,
+              23.75
+            ],
+            [
+              120.9,
+              23.55
+            ],
+            [
+              121.0,
+              23.45
+            ],
+            [
+              120.95,
+              23.38
+            ],
+            [
+              120.85,
+              23.3
+            ],
+            [
+              120.6,
+              23.15
+            ],
+            [
+              120.4,
+              22.95
+            ],
+            [
+              120.15,
+              22.9
+            ],
+            [
+              119.8,
+              22.9
+            ],
+            [
+              119.8,
+              23.85
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.45,
+        23.35
+      ],
+      "color": "#c9643f",
       "description": "包含今雲林、嘉義與台南，州廳在台南。嘉南大圳讓這裡成為最大的米倉。範圍為示意。",
       "capital": "台南",
-      "places": [{ "name": "台南", "name_local": "Tainan", "modern": "台南市", "lat": 22.99, "lng": 120.21, "note": "台南州廳（今國立台灣文學館）" }],
-      "sources": [{ "title": "臺南州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺南州" }]
+      "places": [
+        {
+          "name": "台南",
+          "name_local": "Tainan",
+          "modern": "台南市",
+          "lat": 22.99,
+          "lng": 120.21,
+          "note": "台南州廳（今國立台灣文學館）"
+        }
+      ],
+      "sources": [
+        {
+          "title": "臺南州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺南州",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-takao", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "高雄州", "name_local": "Takao-shū", "name_en": "Takao Prefecture", "type": "prefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 22.90], [120.15, 22.90], [120.40, 22.95], [120.60, 23.15], [120.85, 23.30], [120.95, 23.38], [120.95, 22.90], [120.88, 22.55], [120.95, 22.30], [121.30, 22.30], [121.30, 21.70], [119.80, 21.70], [119.80, 22.90]]] },
-      "center": [120.62, 22.62], "color": "#9b5fa8",
-      "description": "包含今高雄與屏東，州廳在高雄。1920 年「打狗」改名「高雄」（日語發音 Takao 與打狗相近）。範圍為示意。",
+      "id": "japan-takao",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "高雄州",
+      "name_local": "Takao-shū",
+      "name_en": "Takao Prefecture",
+      "type": "prefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              22.9
+            ],
+            [
+              120.15,
+              22.9
+            ],
+            [
+              120.4,
+              22.95
+            ],
+            [
+              120.6,
+              23.15
+            ],
+            [
+              120.85,
+              23.3
+            ],
+            [
+              120.95,
+              23.38
+            ],
+            [
+              120.95,
+              22.9
+            ],
+            [
+              120.88,
+              22.55
+            ],
+            [
+              120.95,
+              22.3
+            ],
+            [
+              121.3,
+              22.3
+            ],
+            [
+              121.3,
+              21.7
+            ],
+            [
+              119.8,
+              21.7
+            ],
+            [
+              119.8,
+              22.9
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.62,
+        22.62
+      ],
+      "color": "#9b5fa8",
+      "description": "包含今高雄與屏東，州廳在高雄。1920 年「打狗」改名「高雄」（日語發音 Takao 與打狗相近）。範圍為示意。 1920–1926 年澎湖是高雄州澎湖郡，1926 年起獨立為澎湖廳。",
       "capital": "高雄",
-      "places": [{ "name": "高雄", "name_local": "Takao（原名打狗）", "modern": "高雄市", "lat": 22.63, "lng": 120.30, "note": "高雄州廳" }],
-      "sources": [{ "title": "高雄州（維基百科）", "url": "https://zh.wikipedia.org/wiki/高雄州" }]
+      "places": [
+        {
+          "name": "高雄",
+          "name_local": "Takao（原名打狗）",
+          "modern": "高雄市",
+          "lat": 22.63,
+          "lng": 120.3,
+          "note": "高雄州廳"
+        }
+      ],
+      "sources": [
+        {
+          "title": "高雄州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/高雄州",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "澎湖郡（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/澎湖郡",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-karenko", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "花蓮港廳", "name_local": "Karenkō-chō", "name_en": "Karenkō Prefecture", "type": "subprefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[121.45, 24.45], [121.75, 24.40], [122.30, 24.40], [122.30, 23.15], [121.50, 23.15], [121.20, 23.25], [121.00, 23.45], [121.20, 23.75], [121.30, 24.10], [121.45, 24.45]]] },
-      "center": [121.42, 23.75], "color": "#3aa7a3",
+      "id": "japan-karenko",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "花蓮港廳",
+      "name_local": "Karenkō-chō",
+      "name_en": "Karenkō Prefecture",
+      "type": "subprefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.45,
+              24.45
+            ],
+            [
+              121.75,
+              24.4
+            ],
+            [
+              122.3,
+              24.4
+            ],
+            [
+              122.3,
+              23.15
+            ],
+            [
+              121.5,
+              23.15
+            ],
+            [
+              121.2,
+              23.25
+            ],
+            [
+              121.0,
+              23.45
+            ],
+            [
+              121.2,
+              23.75
+            ],
+            [
+              121.3,
+              24.1
+            ],
+            [
+              121.45,
+              24.45
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.42,
+        23.75
+      ],
+      "color": "#3aa7a3",
       "description": "今花蓮縣，廳舍在花蓮港。日治時期在這裡設立日本移民村（吉野、豐田、林田），也是太魯閣戰役的發生地。範圍為示意。",
       "capital": "花蓮港",
-      "places": [{ "name": "花蓮港", "name_local": "Karenkō", "modern": "花蓮市", "lat": 23.98, "lng": 121.60, "note": "花蓮港廳" }],
-      "sources": [{ "title": "花蓮港廳（維基百科）", "url": "https://zh.wikipedia.org/wiki/花蓮港廳" }]
+      "places": [
+        {
+          "name": "花蓮港",
+          "name_local": "Karenkō",
+          "modern": "花蓮市",
+          "lat": 23.98,
+          "lng": 121.6,
+          "note": "花蓮港廳"
+        }
+      ],
+      "sources": [
+        {
+          "title": "花蓮港廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/花蓮港廳",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
     },
     {
-      "id": "japan-taito", "era_id": "japan", "year_start": 1920, "year_end": 1945,
-      "name": "台東廳", "name_local": "Taitō-chō", "name_en": "Taitō Prefecture", "type": "subprefecture",
-      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
-      "geometry": { "type": "Polygon", "coordinates": [[[120.95, 23.38], [121.00, 23.45], [121.20, 23.25], [121.50, 23.15], [122.30, 23.15], [122.30, 21.80], [121.30, 21.80], [121.30, 22.30], [120.95, 22.30], [120.88, 22.55], [120.95, 22.90], [120.95, 23.38]]] },
-      "center": [121.05, 22.95], "color": "#7b8c3a",
+      "id": "japan-taito",
+      "era_id": "japan",
+      "year_start": 1920,
+      "year_end": 1945,
+      "name": "台東廳",
+      "name_local": "Taitō-chō",
+      "name_en": "Taitō Prefecture",
+      "type": "subprefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.95,
+              23.38
+            ],
+            [
+              121.0,
+              23.45
+            ],
+            [
+              121.2,
+              23.25
+            ],
+            [
+              121.5,
+              23.15
+            ],
+            [
+              122.3,
+              23.15
+            ],
+            [
+              122.3,
+              21.8
+            ],
+            [
+              121.3,
+              21.8
+            ],
+            [
+              121.3,
+              22.3
+            ],
+            [
+              120.95,
+              22.3
+            ],
+            [
+              120.88,
+              22.55
+            ],
+            [
+              120.95,
+              22.9
+            ],
+            [
+              120.95,
+              23.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.05,
+        22.95
+      ],
+      "color": "#7b8c3a",
       "description": "今台東縣，包含綠島（火燒島）與蘭嶼（紅頭嶼）。廳舍在台東。澎湖廳（1926 年起）不在這張貼圖範圍內，未畫出。範圍為示意。",
       "capital": "台東",
-      "places": [{ "name": "台東", "name_local": "Taitō（舊稱寶桑）", "modern": "台東市", "lat": 22.76, "lng": 121.14, "note": "台東廳" }],
-      "sources": [{ "title": "臺東廳（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺東廳" }]
+      "places": [
+        {
+          "name": "台東",
+          "name_local": "Taitō（舊稱寶桑）",
+          "modern": "台東市",
+          "lat": 22.76,
+          "lng": 121.14,
+          "note": "台東廳"
+        }
+      ],
+      "sources": [
+        {
+          "title": "臺東廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺東廳",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
+    },
+    {
+      "id": "zheng-chengtian",
+      "era_id": "zheng",
+      "year_start": 1662,
+      "year_end": 1683,
+      "name": "承天府",
+      "name_en": "Chengtian Prefecture",
+      "type": "prefecture",
+      "ruler": "鄭氏政權",
+      "ruler_en": "Zheng regime",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.75
+            ],
+            [
+              120.45,
+              23.75
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.55,
+              23.05
+            ],
+            [
+              120.6,
+              22.6
+            ],
+            [
+              120.4,
+              22.35
+            ],
+            [
+              119.8,
+              22.35
+            ],
+            [
+              119.8,
+              23.75
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.3,
+        23.0
+      ],
+      "color": "#1f4a66",
+      "description": "1661 年鄭成功攻下赤崁，設承天府，府衙在赤崁樓一帶，下轄天興、萬年兩縣（一府二縣）。1664 年鄭經改東都為東寧，廢府尹但保留承天府之名，兩縣升為州。這張圖只畫出府的外框（兩縣合起來的範圍），邊界為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "承天府 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/承天府_(臺灣)",
+          "strength": "reference"
+        },
+        {
+          "title": "明鄭時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/明鄭時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "赤崁（今台南）",
+      "outline_only": true,
+      "subdivisions": [
+        {
+          "id": "zheng-tianxing",
+          "name": "天興縣",
+          "center": [
+            120.38,
+            23.38
+          ]
+        },
+        {
+          "id": "zheng-wannian",
+          "name": "萬年縣",
+          "center": [
+            120.42,
+            22.75
+          ]
+        }
+      ],
+      "places": [
+        {
+          "name": "赤崁（承天府治）",
+          "modern": "台南中西區",
+          "lat": 22.9975,
+          "lng": 120.2026,
+          "note": "府衙設於赤崁樓一帶"
+        }
+      ]
+    },
+    {
+      "id": "zheng-penghu",
+      "era_id": "zheng",
+      "year_start": 1662,
+      "year_end": 1683,
+      "name": "澎湖安撫司",
+      "name_en": "Penghu Pacification Office",
+      "type": "subprefecture",
+      "ruler": "鄭氏政權",
+      "ruler_en": "Zheng regime",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.25,
+              23.1
+            ],
+            [
+              119.75,
+              23.1
+            ],
+            [
+              119.75,
+              23.85
+            ],
+            [
+              119.25,
+              23.85
+            ],
+            [
+              119.25,
+              23.1
+            ]
+          ]
+        ]
+      },
+      "center": [
+        119.57,
+        23.57
+      ],
+      "color": "#2f7f8f",
+      "description": "1661 年鄭成功設承天府時，另設一個「司」管理澎湖，稱澎湖安撫司；1664 年之後又增設南路、北路兩個安撫司。澎湖在鄭氏時期是通往大陸的海上門戶。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "明鄭時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/明鄭時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "承天府 (臺灣)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/承天府_(臺灣)",
+          "strength": "reference"
+        }
+      ]
+    },
+    {
+      "id": "qing-changhua",
+      "era_id": "qing",
+      "year_start": 1723,
+      "year_end": 1886,
+      "name": "彰化縣",
+      "name_en": "Changhua County",
+      "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.72
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              120.75,
+              23.85
+            ],
+            [
+              120.85,
+              24.15
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              23.72
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.4,
+        24.05
+      ],
+      "color": "#7a9a3a",
+      "description": "1723 年從諸羅縣虎尾溪以北分出，設彰化縣，縣治在半線（今彰化市）。北界在大甲溪以南，與淡水廳相鄰。1887 年後改歸台灣府，範圍另見 1887 年的圖。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "半線（今彰化市）"
+    },
+    {
+      "id": "qing-jiayi",
+      "era_id": "qing",
+      "year_start": 1723,
+      "year_end": 1886,
+      "name": "諸羅縣（1787 年改嘉義縣）",
+      "name_en": "Zhuluo / Jiayi County",
+      "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              119.8,
+              23.72
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.38,
+        23.4
+      ],
+      "color": "#a68a3a",
+      "description": "1723 年分出彰化縣與淡水廳後，諸羅縣縮小為今嘉義、雲林一帶，北界在虎尾溪。1787 年因林爽文事件中縣城軍民守城有功，奏請改名「嘉義」。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "諸羅山（今嘉義）"
+    },
+    {
+      "id": "qing-tamsui-ting",
+      "era_id": "qing",
+      "year_start": 1723,
+      "year_end": 1874,
+      "name": "淡水廳",
+      "name_en": "Tamsui Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.4,
+              24.95
+            ],
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.95,
+        24.85
+      ],
+      "color": "#4f7cac",
+      "description": "1723 年設淡水海防廳，起初只管北路防務；1731 年起大甲溪以北的行政事務也歸淡水廳。廳治在竹塹（今新竹）。1812 年噶瑪蘭廳設立後，宜蘭由噶瑪蘭廳管轄。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "竹塹（今新竹）"
+    },
+    {
+      "id": "qing-kavalan-ting",
+      "era_id": "qing",
+      "year_start": 1812,
+      "year_end": 1874,
+      "name": "噶瑪蘭廳",
+      "name_en": "Kavalan Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.1
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.7,
+              24.98
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.8,
+        24.75
+      ],
+      "color": "#3aa7a3",
+      "description": "1812 年清廷核准增設噶瑪蘭廳（今宜蘭），臺灣形成一府四縣三廳。噶瑪蘭本是噶瑪蘭族的世居地，漢人由吳沙等人入墾後官方才設官。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "五圍（今宜蘭市）"
+    },
+    {
+      "id": "qing-penghu-ting",
+      "era_id": "qing",
+      "year_start": 1727,
+      "year_end": 1886,
+      "name": "澎湖廳",
+      "name_en": "Penghu Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（台灣府，隸屬福建省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.25,
+              23.1
+            ],
+            [
+              119.75,
+              23.1
+            ],
+            [
+              119.75,
+              23.85
+            ],
+            [
+              119.25,
+              23.85
+            ],
+            [
+              119.25,
+              23.1
+            ]
+          ]
+        ]
+      },
+      "center": [
+        119.57,
+        23.57
+      ],
+      "color": "#2f7f8f",
+      "description": "1727 年清廷在澎湖增設通判，裁撤原來的巡檢，臺灣因此成為一府四縣一廳。澎湖廳之名沿用到 1895 年（1887 年起屬台南府）。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "媽宮（今馬公）"
+    },
+    {
+      "id": "qing-autonomous-mid-a",
+      "era_id": "qing",
+      "year_start": 1723,
+      "year_end": 1811,
+      "name": "番界外（原住民族地域）",
+      "name_en": "Beyond the frontier line",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.75,
+              21.7
+            ],
+            [
+              122.1,
+              21.7
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.75,
+              25.4
+            ],
+            [
+              119.75,
+              21.7
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              119.8,
+              22.85
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.8,
+              22.85
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.65,
+              22.6
+            ],
+            [
+              120.75,
+              22.0
+            ],
+            [
+              120.6,
+              21.8
+            ],
+            [
+              119.8,
+              21.8
+            ],
+            [
+              119.8,
+              22.85
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              119.8,
+              23.72
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.72
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              120.75,
+              23.85
+            ],
+            [
+              120.85,
+              24.15
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              23.72
+            ]
+          ],
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.4,
+              24.95
+            ],
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.1,
+        23.6
+      ],
+      "color": "#5a4632",
+      "description": "清朝以土牛溝、界碑劃定番界，界外的山區與東部仍由原住民族自主，漢人越界開墾被禁止。這段時間宜蘭平原（噶瑪蘭）也還沒有設官。斜線範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
+    },
+    {
+      "id": "qing-autonomous-mid-b",
+      "era_id": "qing",
+      "year_start": 1812,
+      "year_end": 1874,
+      "name": "番界外（原住民族地域）",
+      "name_en": "Beyond the frontier line",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.75,
+              21.7
+            ],
+            [
+              122.1,
+              21.7
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.75,
+              25.4
+            ],
+            [
+              119.75,
+              21.7
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              119.8,
+              22.85
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.8,
+              22.85
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.65,
+              22.6
+            ],
+            [
+              120.75,
+              22.0
+            ],
+            [
+              120.6,
+              21.8
+            ],
+            [
+              119.8,
+              21.8
+            ],
+            [
+              119.8,
+              22.85
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.03
+            ],
+            [
+              120.2,
+              23.03
+            ],
+            [
+              120.45,
+              23.0
+            ],
+            [
+              120.6,
+              23.5
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              119.8,
+              23.72
+            ],
+            [
+              119.8,
+              23.03
+            ]
+          ],
+          [
+            [
+              119.8,
+              23.72
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              120.75,
+              23.85
+            ],
+            [
+              120.85,
+              24.15
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              23.72
+            ]
+          ],
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.4,
+              24.95
+            ],
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ],
+          [
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.1
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.7,
+              24.98
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.1,
+        23.6
+      ],
+      "color": "#5a4632",
+      "description": "1812 年噶瑪蘭廳設立後，宜蘭平原納入管轄；中央山脈與東部（花東）仍在番界之外，直到 1875 年開山撫番才積極經營。斜線範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ]
+    },
+    {
+      "id": "qing-hengchun",
+      "era_id": "qing",
+      "year_start": 1875,
+      "year_end": 1886,
+      "name": "恆春縣",
+      "name_en": "Hengchun County",
+      "type": "county",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              21.7
+            ],
+            [
+              121.7,
+              21.7
+            ],
+            [
+              121.7,
+              22.3
+            ],
+            [
+              120.72,
+              22.3
+            ],
+            [
+              119.8,
+              22.3
+            ],
+            [
+              119.8,
+              21.7
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.75,
+        22.05
+      ],
+      "color": "#c95b4a",
+      "description": "1875 年牡丹社事件後，清廷依沈葆楨奏請，拆分鳳山縣率芒溪以南之地設恆春縣，縣治在今恆春鎮。對山區與離島的統治多屬名義上的宣稱。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "恆春縣（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/恆春縣",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "恆春（琅嶠）"
+    },
+    {
+      "id": "qing-fengshan-late",
+      "era_id": "qing",
+      "year_start": 1875,
+      "year_end": 1886,
+      "name": "鳳山縣",
+      "name_en": "Fengshan County",
+      "type": "county",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              22.3
+            ],
+            [
+              120.72,
+              22.3
+            ],
+            [
+              120.68,
+              22.6
+            ],
+            [
+              120.45,
+              22.88
+            ],
+            [
+              120.2,
+              22.85
+            ],
+            [
+              119.8,
+              22.85
+            ],
+            [
+              119.8,
+              22.3
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.35,
+        22.6
+      ],
+      "color": "#c0662b",
+      "description": "恆春縣分出後，鳳山縣縮小為率芒溪以北、二仁溪以南的高屏平原。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "恆春縣（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/恆春縣",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "興隆莊（今高雄左營）"
+    },
+    {
+      "id": "qing-puli",
+      "era_id": "qing",
+      "year_start": 1875,
+      "year_end": 1886,
+      "name": "埔里社廳",
+      "name_en": "Puli Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.65,
+              23.72
+            ],
+            [
+              121.15,
+              23.72
+            ],
+            [
+              121.15,
+              24.1
+            ],
+            [
+              120.85,
+              24.15
+            ],
+            [
+              120.75,
+              23.85
+            ],
+            [
+              120.65,
+              23.72
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.95,
+        23.95
+      ],
+      "color": "#9b5fa8",
+      "description": "1875 年設，廳治在埔里盆地，涵蓋整個埔里盆地一帶。文獻對設廳年份有 1875 年（光緒元年）與 1884 年兩種說法；1884 年起全臺共有二府八縣四廳。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "埔里社廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/埔里社廳",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "埔里社（今埔里）"
+    },
+    {
+      "id": "qing-peinan",
+      "era_id": "qing",
+      "year_start": 1875,
+      "year_end": 1886,
+      "name": "卑南廳",
+      "name_en": "Peinan Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              122.1,
+              24.5
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.4,
+              24.2
+            ],
+            [
+              121.2,
+              23.8
+            ],
+            [
+              121.0,
+              23.4
+            ],
+            [
+              120.93,
+              23.0
+            ],
+            [
+              120.87,
+              22.6
+            ],
+            [
+              120.82,
+              22.3
+            ],
+            [
+              122.1,
+              22.3
+            ],
+            [
+              122.1,
+              24.5
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.4,
+        23.3
+      ],
+      "color": "#7b8c3a",
+      "description": "1875 年設，北至東澳溪，西到中央山脈分水嶺，約當今台東縣、花蓮縣與宜蘭縣南部。實際能治理的只有少數平原與港口。1887 年升為台東直隸州。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "卑南廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/卑南廳",
+          "strength": "reference"
+        },
+        {
+          "title": "臺東直隸州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺東直隸州",
+          "strength": "reference"
+        }
+      ],
+      "capital": "卑南（今台東）"
+    },
+    {
+      "id": "qing-tamsui-xian",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "淡水縣",
+      "name_en": "Tamsui County",
+      "type": "county",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              24.93
+            ],
+            [
+              121.3,
+              24.93
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.6,
+              25.05
+            ],
+            [
+              121.55,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.93
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.3,
+        25.1
+      ],
+      "color": "#4f7cac",
+      "description": "1875 年沈葆楨奏請設台北府，次年（1876 年 1 月）清廷核准，淡水廳改為淡水縣，約當今台北、新北與桃園北部。縣治在台北府城一帶。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "淡水縣（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/淡水縣",
+          "strength": "reference"
+        },
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "台北"
+    },
+    {
+      "id": "qing-hsinchu-xian",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "新竹縣",
+      "name_en": "Hsinchu County",
+      "type": "county",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.3,
+              24.93
+            ],
+            [
+              119.8,
+              24.93
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.7,
+        24.65
+      ],
+      "color": "#6aa56e",
+      "description": "1876 年由淡水廳分出，北以頭重溪土牛溝與淡水縣為界，南以大甲溪與彰化縣為界，約當今桃園西部、新竹與苗栗。縣治是原淡水廳治竹塹。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "新竹縣 (清朝)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/新竹縣_(清朝)",
+          "strength": "reference"
+        },
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "竹塹（今新竹）"
+    },
+    {
+      "id": "qing-yilan-xian",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "宜蘭縣",
+      "name_en": "Yilan County",
+      "type": "county",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.6,
+              24.5
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              122.1,
+              25.1
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.6,
+              25.05
+            ],
+            [
+              121.6,
+              24.5
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.8,
+        24.75
+      ],
+      "color": "#3aa7a3",
+      "description": "1876 年由噶瑪蘭廳改制，南邊與卑南廳以東澳溪為界，約當今宜蘭縣北半部的蘭陽平原。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "宜蘭縣 (清朝)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/宜蘭縣_(清朝)",
+          "strength": "reference"
+        },
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "宜蘭"
+    },
+    {
+      "id": "qing-keelung-ting",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "基隆廳",
+      "name_en": "Keelung Subprefecture",
+      "type": "subprefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.6,
+              25.05
+            ],
+            [
+              121.7,
+              24.98
+            ],
+            [
+              121.93,
+              25.1
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              121.55,
+              25.4
+            ],
+            [
+              121.6,
+              25.05
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.75,
+        25.15
+      ],
+      "color": "#8e2f3e",
+      "description": "1876 年由淡水廳分出，屬台北府，範圍約為今基隆市、北海岸與新北汐止一帶。基隆在 1884 年中法戰爭中是主要戰場。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "基隆廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/基隆廳",
+          "strength": "reference"
+        },
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "基隆"
+    },
+    {
+      "id": "qing-taipei-fu",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "臺北府",
+      "name_en": "Taipei Prefecture",
+      "type": "prefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.3,
+              24.93
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.2,
+        24.95
+      ],
+      "color": "#2f5f9a",
+      "description": "1875 年沈葆楨奏請、1876 年 1 月清廷核准設立。府治起初暫設在竹塹，1878 年移到艋舺，1884 年起建成的台北城內。與台灣府以大甲溪為界，北屬台北府，下轄淡水、新竹、宜蘭三縣與基隆廳。這張圖只畫府的外框。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "台北",
+      "outline_only": true,
+      "subdivisions": [
+        {
+          "id": "qing-tamsui-xian",
+          "name": "淡水縣",
+          "center": [
+            121.3,
+            25.1
+          ]
+        },
+        {
+          "id": "qing-hsinchu-xian",
+          "name": "新竹縣",
+          "center": [
+            120.7,
+            24.65
+          ]
+        },
+        {
+          "id": "qing-yilan-xian",
+          "name": "宜蘭縣",
+          "center": [
+            121.8,
+            24.75
+          ]
+        },
+        {
+          "id": "qing-keelung-ting",
+          "name": "基隆廳",
+          "center": [
+            121.75,
+            25.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qing-taiwan-fu",
+      "era_id": "qing",
+      "year_start": 1876,
+      "year_end": 1886,
+      "name": "臺灣府（二府時期）",
+      "name_en": "Taiwan Prefecture",
+      "type": "prefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              21.7
+            ],
+            [
+              122.1,
+              21.7
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.3,
+              24.93
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              21.7
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.6,
+        23.4
+      ],
+      "color": "#b8743c",
+      "description": "1876 年台北府設立後，台灣府縮到大甲溪以南，府治仍在台南，下轄台灣、鳳山、嘉義、彰化、恆春五縣與澎湖、卑南、埔里社三廳。與台北府合計為二府八縣四廳。這張圖只畫府的外框。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "台灣府城（今台南）",
+      "outline_only": true
+    },
+    {
+      "id": "qing-autonomous-late",
+      "era_id": "qing",
+      "year_start": 1875,
+      "year_end": 1895,
+      "name": "番界外（山區未設治）",
+      "name_en": "Indigenous highlands",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.72,
+              22.3
+            ],
+            [
+              120.68,
+              22.6
+            ],
+            [
+              120.65,
+              23.05
+            ],
+            [
+              120.65,
+              23.72
+            ],
+            [
+              121.15,
+              23.72
+            ],
+            [
+              121.15,
+              24.1
+            ],
+            [
+              120.85,
+              24.15
+            ],
+            [
+              120.85,
+              24.38
+            ],
+            [
+              121.0,
+              24.6
+            ],
+            [
+              121.3,
+              24.93
+            ],
+            [
+              121.6,
+              24.8
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.4,
+              24.2
+            ],
+            [
+              121.2,
+              23.8
+            ],
+            [
+              121.0,
+              23.4
+            ],
+            [
+              120.93,
+              23.0
+            ],
+            [
+              120.87,
+              22.6
+            ],
+            [
+              120.82,
+              22.3
+            ],
+            [
+              120.72,
+              22.3
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.0,
+        23.5
+      ],
+      "color": "#5a4632",
+      "description": "1875 年開山撫番後，清朝開闢北、中、南三條通往東部的道路並設卑南廳等，但中央山脈的深山仍由各原住民族自主，官方控制只到山腳與少數平原。1887 年建省後，府州的名義範圍涵蓋全島，斜線處是實際上仍未設治的山區。斜線範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "臺東直隸州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺東直隸州",
+          "strength": "reference"
+        },
+        {
+          "title": "阿美族（原住民族委員會 族群介紹）",
+          "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html?cumid=D0636733C6861689",
+          "strength": "official"
+        }
+      ]
+    },
+    {
+      "id": "qing-taipei-fu-1887",
+      "era_id": "qing",
+      "year_start": 1887,
+      "year_end": 1895,
+      "name": "臺北府",
+      "name_en": "Taipei Prefecture",
+      "type": "prefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              24.38
+            ],
+            [
+              121.52,
+              24.38
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              122.1,
+              24.5
+            ],
+            [
+              122.1,
+              25.4
+            ],
+            [
+              119.8,
+              25.4
+            ],
+            [
+              119.8,
+              24.38
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.2,
+        24.95
+      ],
+      "color": "#2f5f9a",
+      "description": "1887 年建省後的台北府，下轄淡水、新竹、宜蘭等縣與基隆廳；1894 年增設南雅廳（一說未及實施）。1889 年新竹縣南部另分出苗栗縣，本圖不細分。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺北府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺北府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣清治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣清治時期行政區劃",
+          "strength": "reference"
+        }
+      ],
+      "capital": "台北"
+    },
+    {
+      "id": "qing-taiwan-fu-1887",
+      "era_id": "qing",
+      "year_start": 1887,
+      "year_end": 1895,
+      "name": "臺灣府（中部）",
+      "name_en": "Taiwan Prefecture (central)",
+      "type": "prefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.8,
+              23.6
+            ],
+            [
+              121.1,
+              23.6
+            ],
+            [
+              121.2,
+              23.8
+            ],
+            [
+              121.4,
+              24.2
+            ],
+            [
+              121.52,
+              24.38
+            ],
+            [
+              119.8,
+              24.38
+            ],
+            [
+              119.8,
+              23.6
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.5,
+        24.0
+      ],
+      "color": "#b8743c",
+      "description": "1887 年建省，省城預定設在彰化縣橋仔圖（今台中），在這裡新設台灣府與台灣縣，府範圍縮為今台灣中部，轄台灣縣、彰化縣、雲林縣、苗栗縣與埔里社廳。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣縣 (1887年—1895年)（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣縣_(1887年—1895年)",
+          "strength": "reference"
+        }
+      ],
+      "capital": "橋仔圖（今台中）"
+    },
+    {
+      "id": "qing-tainan-fu",
+      "era_id": "qing",
+      "year_start": 1887,
+      "year_end": 1895,
+      "name": "臺南府",
+      "name_en": "Tainan Prefecture",
+      "type": "prefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                119.8,
+                21.7
+              ],
+              [
+                121.7,
+                21.7
+              ],
+              [
+                121.7,
+                22.3
+              ],
+              [
+                120.82,
+                22.3
+              ],
+              [
+                120.87,
+                22.6
+              ],
+              [
+                120.93,
+                23.0
+              ],
+              [
+                121.0,
+                23.4
+              ],
+              [
+                121.1,
+                23.6
+              ],
+              [
+                119.8,
+                23.6
+              ],
+              [
+                119.8,
+                21.7
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                119.25,
+                23.1
+              ],
+              [
+                119.75,
+                23.1
+              ],
+              [
+                119.75,
+                23.85
+              ],
+              [
+                119.25,
+                23.85
+              ],
+              [
+                119.25,
+                23.1
+              ]
+            ]
+          ]
+        ]
+      },
+      "center": [
+        120.4,
+        23.0
+      ],
+      "color": "#c9643f",
+      "description": "1887 年建省後，原台灣府改稱台南府，府治仍在台南府城（原台灣縣改稱安平縣），轄安平、鳳山、嘉義、恆春四縣與澎湖廳，約當嘉義以南的平原與澎湖。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺南府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺南府",
+          "strength": "reference"
+        },
+        {
+          "title": "臺灣府（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣府",
+          "strength": "reference"
+        }
+      ],
+      "capital": "台南府城（今台南）"
+    },
+    {
+      "id": "qing-taitung-zhou",
+      "era_id": "qing",
+      "year_start": 1887,
+      "year_end": 1895,
+      "name": "臺東直隸州",
+      "name_en": "Taitung Directly Governed Department",
+      "type": "subprefecture",
+      "ruler": "清朝（福建臺灣省）",
+      "ruler_en": "Qing dynasty",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              122.1,
+              24.5
+            ],
+            [
+              121.6,
+              24.5
+            ],
+            [
+              121.4,
+              24.2
+            ],
+            [
+              121.2,
+              23.8
+            ],
+            [
+              121.0,
+              23.4
+            ],
+            [
+              120.93,
+              23.0
+            ],
+            [
+              120.87,
+              22.6
+            ],
+            [
+              120.82,
+              22.3
+            ],
+            [
+              122.1,
+              22.3
+            ],
+            [
+              122.1,
+              24.5
+            ]
+          ]
+        ]
+      },
+      "center": [
+        121.4,
+        23.3
+      ],
+      "color": "#7b8c3a",
+      "description": "1887 年由卑南廳升格，直接隸屬省，名義上北起東澳溪、南到阿朗壹、西到中央山脈。實際控制只有北起加禮宛、南到阿朗壹的縱谷與海岸平原；1894 年編的《臺東州采訪冊》記載當地平地人口中漢人只佔約 9%。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺東直隸州（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺東直隸州",
+          "strength": "reference"
+        },
+        {
+          "title": "卑南廳（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/卑南廳",
+          "strength": "reference"
+        }
+      ],
+      "capital": "卑南（今台東）"
+    },
+    {
+      "id": "japan-penghu",
+      "era_id": "japan",
+      "year_start": 1926,
+      "year_end": 1945,
+      "name": "澎湖廳",
+      "name_en": "Penghu Prefecture",
+      "type": "subprefecture",
+      "ruler": "台灣總督府",
+      "ruler_en": "Government-General of Taiwan",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              119.25,
+              23.1
+            ],
+            [
+              119.75,
+              23.1
+            ],
+            [
+              119.75,
+              23.85
+            ],
+            [
+              119.25,
+              23.85
+            ],
+            [
+              119.25,
+              23.1
+            ]
+          ]
+        ]
+      },
+      "center": [
+        119.57,
+        23.57
+      ],
+      "color": "#6b8fa8",
+      "description": "1920 年改為五州二廳時，澎湖成為高雄州澎湖郡；1926 年 7 月澎湖郡升格、恢復廳制，設澎湖廳，下設馬公、望安兩支廳，臺灣成為五州三廳。廳治在馬公（舊稱媽宮）。範圍為示意。",
+      "events": [],
+      "sources": [
+        {
+          "title": "臺灣日治時期行政區劃（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/臺灣日治時期行政區劃",
+          "strength": "reference"
+        },
+        {
+          "title": "澎湖郡（維基百科）",
+          "url": "https://zh.wikipedia.org/wiki/澎湖郡",
+          "strength": "reference"
+        }
+      ],
+      "capital": "馬公"
     }
   ]
 }

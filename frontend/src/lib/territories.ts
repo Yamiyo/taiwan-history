@@ -5,6 +5,8 @@ export interface Source {
   author?: string;
   year?: number;
   url?: string;
+  /** 來源強弱：official=政府／官方機構，academic=學術論文或研究機構，reference=百科等輔助來源 */
+  strength?: "official" | "academic" | "reference";
 }
 
 export type TerritoryType =
@@ -72,6 +74,8 @@ export interface Territory {
   places?: HistoricPlace[];
   /** 範圍是否為示意（非精確邊界） */
   approximate?: boolean;
+  /** 只畫外框、不填色（用於「府」這類包含其他區塊的上級單位，避免與下級疊色） */
+  outline_only?: boolean;
 
   // 相關資料
   events?: string[];
@@ -86,6 +90,21 @@ export interface TerritoriesData {
 // 輔助函數：根據時代 ID 篩選地區
 export function getTerritoriesByEra(territories: Territory[], eraId: string): Territory[] {
   return territories.filter(t => t.era_id === eraId);
+}
+
+/**
+ * 某時代內、某一年的地區劃分。
+ * 有區塊涵蓋該年就只顯示涵蓋的；沒有（例如日治 1895–1919 尚無 1920 年州廳制，或 1683 年清朝剛接手）
+ * 就顯示離該年最近的一組，並由說明文字註明年份範圍。
+ */
+export function getTerritoriesAt(territories: Territory[], eraId: string, year: number): Territory[] {
+  const inEra = territories.filter(t => t.era_id === eraId);
+  const dist = (t: Territory) => (year < t.year_start ? t.year_start - year : year > t.year_end ? year - t.year_end : 0);
+  const min = Math.min(...inEra.map(dist));
+  const group = inEra.filter(t => dist(t) === min);
+  // 距離相同但較晚才開始的區塊（例如 1926 年才有的澎湖廳）不併入較早的一組
+  const start = Math.min(...group.map(t => t.year_start));
+  return min === 0 ? group : group.filter(t => t.year_start === start);
 }
 
 // 輔助函數：根據年份篩選地區

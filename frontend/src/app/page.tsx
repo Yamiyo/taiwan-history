@@ -17,7 +17,7 @@ import { ALL, ERAS, eraById, eventsInEra, formatYear } from "@/lib/timeline";
 import territoriesData from "@/data/territories.json";
 import indigenousGroupsData from "@/data/indigenous-groups.json";
 import tribesData from "@/data/tribes.json";
-import { getTerritoriesByEra, type Territory } from "@/lib/territories";
+import { getTerritoriesAt, type Territory } from "@/lib/territories";
 import { getTribesByGroup, type Tribe, type IndigenousGroup } from "@/lib/indigenous";
 import { DIORAMAS, dioramaOfEvent, dioramasInEra, type DioramaKind } from "@/lib/dioramas";
 import { inGeometry } from "@/lib/overlay";
@@ -136,7 +136,9 @@ export default function Home() {
 
   const era = eraById(eraId);
   const shownEra = era ?? ERAS.find((e) => e.name === ev.era) ?? ERAS[0];
-  const eraTerritories = useMemo(() => getTerritoriesByEra(TERRITORIES, shownEra.id), [shownEra.id]);
+  // 同一時代內依年份切換地區劃分：選中的事件屬於此時代就用事件年份，否則用時代起點
+  const mapYear = ev.era === shownEra.name ? ev.year : shownEra.start;
+  const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownEra.id, mapYear), [shownEra.id, mapYear]);
   const eraDioramas = useMemo(() => dioramasInEra(shownEra.id), [shownEra.id]);
   const hiddenEventIds = useMemo(() => eraDioramas.flatMap((d) => (d.hides_marker && d.event_id ? [d.event_id] : [])), [eraDioramas]);
   const mapTerritories = layers.territories ? eraTerritories : NONE;
