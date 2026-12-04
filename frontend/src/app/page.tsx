@@ -117,7 +117,12 @@ export default function Home() {
     if (q.get("panel") === "names") setNamesOpen(true);
     if (q.get("panel") === "world") setWorldOpen(true);
     const era = q.get("era");
-    if (era === ALL || eraById(era ?? "")) onEra(era!, "click");
+    if (era === ALL || eraById(era ?? "")) {
+      // 網址同時指定事件與時代，且事件在該時代內：只設篩選，不要跳到時代第一件
+      const pick = EVENTS.find((x) => x.id === id);
+      if (pick && era !== ALL && eventsInEra(EVENTS, era!).includes(pick)) setEraId(era!);
+      else onEra(era!, "click");
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const onEra = (id: string, source: "click" | "scroll") => {
