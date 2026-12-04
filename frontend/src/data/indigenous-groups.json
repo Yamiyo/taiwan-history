@@ -1,0 +1,293 @@
+{
+  "_說明": "政府認定的 16 族與平埔族群。traditional_territory 為大致分布範圍（示意），地圖上以模糊色暈呈現，不代表精確的傳統領域界線。recognized_year：1954 年前後確立最早的九族，其餘為之後正名的年份。",
+  "groups": [
+    {
+      "id": "amis", "name": "阿美族", "name_native": "Pangcah / Amis", "name_en": "Amis", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "spoken",
+      "dialects": ["南勢阿美", "秀姑巒阿美", "海岸阿美", "馬蘭阿美", "恆春阿美"],
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.55, 24.05], [121.66, 23.90], [121.56, 23.40], [121.46, 23.10], [121.26, 22.75], [121.10, 22.70], [121.15, 22.95], [121.30, 23.30], [121.36, 23.70], [121.45, 24.05], [121.55, 24.05]]] },
+      "territory_color": "#3e7f6e",
+      "culture": { "social_structure": "母系社會傳統，男子年齡階級組織", "subsistence": ["水田與旱作農耕", "河海漁撈", "採集野菜"], "notable_customs": ["豐年祭（Ilisin）", "捕魚祭", "海祭"] },
+      "description": "人口最多的原住民族，主要分布在花蓮、台東的花東縱谷與東海岸平原，少部分在屏東恆春半島。傳統上以母系繼承家屋與土地，男子依年齡階級分工，負責部落公共事務與祭儀。",
+      "description_en": "The largest indigenous people in Taiwan, living mainly along the Huatung Valley and east coast.",
+      "events": [], "tribes": ["fataan-tribe", "tafalong-tribe"],
+      "sources": [{ "title": "阿美族（維基百科）", "url": "https://zh.wikipedia.org/wiki/阿美族" }]
+    },
+    {
+      "id": "atayal", "name": "泰雅族", "name_native": "Tayal", "name_en": "Atayal", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.00, 24.25], [121.40, 24.30], [121.75, 24.55], [121.55, 24.85], [121.25, 24.85], [121.05, 24.70], [120.95, 24.45], [121.00, 24.25]]] },
+      "territory_color": "#5b4e86",
+      "culture": { "social_structure": "以祖訓 Gaga 規範生活與共享祭團", "subsistence": ["山田燒墾", "狩獵", "織布"], "notable_customs": ["紋面（Ptasan）", "祖靈祭", "口簧琴"] },
+      "description": "分布在中央山脈北段兩側的山區，範圍跨今新北、桃園、新竹、苗栗、台中、宜蘭。紋面是成年與能力的象徵，日治時期遭禁止。過去被歸入泰雅族的太魯閣族與賽德克族，後來各自正名為獨立族群。",
+      "description_en": "A mountain people of northern Taiwan, known for facial tattooing and the Gaga customary law.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "泰雅族（維基百科）", "url": "https://zh.wikipedia.org/wiki/泰雅族" }]
+    },
+    {
+      "id": "paiwan", "name": "排灣族", "name_native": "Payuan", "name_en": "Paiwan", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "spoken",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.60, 22.75], [120.90, 22.75], [120.98, 22.40], [120.88, 22.00], [120.72, 22.15], [120.62, 22.45], [120.60, 22.75]]] },
+      "territory_color": "#a0442c",
+      "culture": { "social_structure": "頭目（貴族）與平民的階層社會，家系由長嗣繼承", "subsistence": ["小米與芋頭農耕", "狩獵"], "notable_customs": ["五年祭（Maleveq）", "百步蛇圖紋", "琉璃珠與木雕"] },
+      "description": "分布在屏東與台東南部的中央山脈南段到恆春半島，是人口第二多的原住民族。社會有明確的貴族與平民階層，百步蛇被視為祖先的象徵，琉璃珠、陶壺與木雕工藝聞名。1871 年牡丹社事件的牡丹社就是排灣族部落。",
+      "description_en": "A hierarchical society of southern Taiwan known for the Maleveq five-year ceremony and glass-bead art.",
+      "events": ["d-08"], "tribes": ["mudan-tribe"],
+      "sources": [{ "title": "排灣族（維基百科）", "url": "https://zh.wikipedia.org/wiki/排灣族" }]
+    },
+    {
+      "id": "bunun", "name": "布農族", "name_native": "Bunun", "name_en": "Bunun", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "spoken",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.95, 23.85], [121.20, 23.85], [121.30, 23.30], [121.05, 22.95], [120.85, 23.15], [120.90, 23.60], [120.95, 23.85]]] },
+      "territory_color": "#6b7f2a",
+      "culture": { "social_structure": "父系氏族，大家族共居", "subsistence": ["小米農耕", "高山狩獵"], "notable_customs": ["祈禱小米豐收歌（八部合音，Pasibutbut）", "射耳祭（Malahtangia）", "木刻畫曆"] },
+      "description": "居住在中央山脈海拔最高的地區之一，分布於南投、花蓮、台東、高雄的山區。18、19 世紀時從南投往南、往東大規模遷徙。以多聲部合唱的「祈禱小米豐收歌」聞名，也曾用刻在木板上的圖案記錄祭儀曆法。",
+      "description_en": "A high-mountain people famous for polyphonic singing and a pictographic ritual calendar.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "布農族（維基百科）", "url": "https://zh.wikipedia.org/wiki/布農族" }]
+    },
+    {
+      "id": "puyuma", "name": "卑南族", "name_native": "Pinuyumayan", "name_en": "Puyuma", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.00, 22.88], [121.16, 22.86], [121.20, 22.70], [121.05, 22.64], [121.00, 22.88]]] },
+      "territory_color": "#c08a2e",
+      "culture": { "social_structure": "母系傳統，嚴格的少年會所與成年會所制度", "subsistence": ["稻作與小米農耕", "狩獵"], "notable_customs": ["猴祭", "大獵祭", "花環"] },
+      "description": "分布在台東平原，傳統上有「卑南八社」。少年要進入會所接受訓練，晉升後才成為成年男子。清代卑南族頭目在東部有很大的影響力。",
+      "description_en": "A people of the Taitung plain known for their men's house training system.",
+      "events": [], "tribes": ["puyuma-nanwang"],
+      "sources": [{ "title": "卑南族（維基百科）", "url": "https://zh.wikipedia.org/wiki/卑南族" }]
+    },
+    {
+      "id": "rukai", "name": "魯凱族", "name_native": "Drekay", "name_en": "Rukai", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.68, 22.98], [120.86, 22.98], [120.90, 22.78], [120.70, 22.75], [120.68, 22.98]]] },
+      "territory_color": "#8a3f6b",
+      "culture": { "social_structure": "貴族與平民的階層社會", "subsistence": ["小米與芋頭農耕", "狩獵"], "notable_customs": ["小米收穫祭", "百合花象徵（配戴需資格）", "石板屋"] },
+      "description": "分布在屏東霧台、高雄茂林與台東東興一帶的山區。和排灣族一樣是階層社會，百合花代表女性的貞潔與男性的勇武，配戴要經過認可。舊好茶部落保存了傳統的石板屋聚落。",
+      "description_en": "A hierarchical mountain people known for slate houses and the lily as a symbol of honor.",
+      "events": [], "tribes": ["rukai-kochapogan"],
+      "sources": [{ "title": "魯凱族（維基百科）", "url": "https://zh.wikipedia.org/wiki/魯凱族" }]
+    },
+    {
+      "id": "tsou", "name": "鄒族", "name_native": "Cou", "name_en": "Tsou", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.65, 23.55], [120.85, 23.55], [120.88, 23.35], [120.70, 23.30], [120.62, 23.42], [120.65, 23.55]]] },
+      "territory_color": "#c2703a",
+      "culture": { "social_structure": "以大社為中心，男子會所 Kuba 是政治與祭儀中心", "subsistence": ["小米農耕", "狩獵", "漁撈"], "notable_customs": ["戰祭（Mayasvi）", "小米收穫祭（Homeyaya）"] },
+      "description": "居住在嘉義阿里山一帶，以達邦與特富野兩個大社為中心。男子會所 Kuba 是部落議事與舉行戰祭的地方。過去被稱為「北鄒」，原本被歸為「南鄒」的拉阿魯哇族與卡那卡那富族，2014 年各自正名。",
+      "description_en": "The people of Alishan, centered on the Tapangu and Tfuya communities and their men's house Kuba.",
+      "events": [], "tribes": ["tsou-tapangu"],
+      "sources": [{ "title": "鄒族（維基百科）", "url": "https://zh.wikipedia.org/wiki/鄒族" }]
+    },
+    {
+      "id": "saisiyat", "name": "賽夏族", "name_native": "SaySiyat", "name_en": "Saisiyat", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.92, 24.55], [121.05, 24.52], [121.12, 24.62], [121.02, 24.70], [120.92, 24.65], [120.92, 24.55]]] },
+      "territory_color": "#4c6a9c",
+      "culture": { "social_structure": "父系氏族，以動植物或自然現象為姓（如日、風、豆）", "subsistence": ["農耕", "狩獵"], "notable_customs": ["矮靈祭（Pas-ta'ai，兩年一次，十年大祭）"] },
+      "description": "分布在新竹五峰與苗栗南庄、獅潭一帶的山區，人口較少，長期與泰雅族、客家人比鄰而居。矮靈祭源自族人與傳說中「矮人」的恩怨，是台灣最具代表性的原住民祭典之一。",
+      "description_en": "A small people of Hsinchu and Miaoli known for the Pas-ta'ai ritual of the little people.",
+      "events": [], "tribes": ["saisiyat-xiangtianhu"],
+      "sources": [{ "title": "賽夏族（維基百科）", "url": "https://zh.wikipedia.org/wiki/賽夏族" }]
+    },
+    {
+      "id": "tao", "name": "達悟族（雅美族）", "name_native": "Tao / Yami", "name_en": "Tao (Yami)", "category": "recognized", "recognized_year": 1954,
+      "language_family": "南島語系（與菲律賓巴丹群島語言相近）", "language_status": "spoken",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.50, 22.09], [121.61, 22.09], [121.61, 22.00], [121.50, 22.00], [121.50, 22.09]]] },
+      "territory_color": "#2a7ab0",
+      "culture": { "social_structure": "以家族與漁團為單位，沒有頭目與階級", "subsistence": ["飛魚等漁撈", "水芋田"], "notable_customs": ["飛魚季", "拼板舟（tatala）下水禮", "地下屋"] },
+      "description": "唯一居住在海島上的原住民族，世居蘭嶼，生活與飛魚季的節令緊密相連。語言與文化和菲律賓巴丹群島相近。1982 年政府在蘭嶼設置核廢料貯存場，族人長期抗爭要求遷出。",
+      "description_en": "The island people of Orchid Island, whose life follows the flying-fish season.",
+      "events": [], "tribes": ["tao-iraraley"],
+      "sources": [{ "title": "達悟族（維基百科）", "url": "https://zh.wikipedia.org/wiki/達悟族" }]
+    },
+    {
+      "id": "thao", "name": "邵族", "name_native": "Thao", "name_en": "Thao", "category": "recognized", "recognized_year": 2001,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.88, 23.89], [120.96, 23.89], [120.96, 23.82], [120.88, 23.82], [120.88, 23.89]]] },
+      "territory_color": "#2f9a8a",
+      "culture": { "social_structure": "氏族制度，女祭司（先生媽）主持祭儀", "subsistence": ["日月潭漁撈", "農耕"], "notable_customs": ["祖靈籃", "杵音", "浮嶼（浮島）"] },
+      "description": "世居南投日月潭一帶，是人口最少的原住民族之一（數百人）。日治時期興建日月潭水力發電，潭水上升淹沒部落，族人被迫遷居。2001 年正名為第 10 族。",
+      "description_en": "A small people of Sun Moon Lake, recognized in 2001 as the 10th indigenous people.",
+      "events": ["r3-30"], "tribes": ["thao-ita"],
+      "sources": [{ "title": "邵族（維基百科）", "url": "https://zh.wikipedia.org/wiki/邵族" }]
+    },
+    {
+      "id": "kavalan", "name": "噶瑪蘭族", "name_native": "Kebalan", "name_en": "Kavalan", "category": "recognized", "recognized_year": 2002,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.70, 24.85], [121.86, 24.85], [121.86, 24.60], [121.72, 24.60], [121.70, 24.85]]] },
+      "territory_color": "#7a6a2a",
+      "culture": { "social_structure": "母系社會", "subsistence": ["稻作", "漁撈"], "notable_customs": ["香蕉絲織布", "海祭", "歲末祭祖（Palilin）"] },
+      "description": "原居宜蘭平原（噶瑪蘭即宜蘭的舊稱）。19 世紀漢人大量入墾後，部分族人南遷到花蓮奇萊平原（加禮宛）與東海岸。1878 年加禮宛事件後隱身於其他族群之中，2002 年正名為第 11 族。",
+      "description_en": "Originally from the Yilan plain, many moved to Hualien; recognized in 2002.",
+      "events": [], "tribes": ["kavalan-kaliawan"],
+      "sources": [{ "title": "噶瑪蘭族（維基百科）", "url": "https://zh.wikipedia.org/wiki/噶瑪蘭族" }]
+    },
+    {
+      "id": "truku", "name": "太魯閣族", "name_native": "Truku", "name_en": "Truku", "category": "recognized", "recognized_year": 2004,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.38, 24.28], [121.66, 24.22], [121.66, 23.88], [121.45, 23.92], [121.33, 24.10], [121.38, 24.28]]] },
+      "territory_color": "#a03a5a",
+      "culture": { "social_structure": "以祖訓 Gaya 規範生活", "subsistence": ["山田燒墾", "狩獵"], "notable_customs": ["紋面", "織布", "感恩祭（Mgay Bari）"] },
+      "description": "數百年前從南投遷越中央山脈，分布在花蓮秀林、萬榮一帶。1914 年太魯閣戰役中與日本軍警激戰，最後被迫歸順。過去被歸為泰雅族，2004 年正名為第 12 族。",
+      "description_en": "Mountain people of Hualien who fought the 1914 Truku War; recognized in 2004.",
+      "events": ["r3-25"], "tribes": [],
+      "sources": [{ "title": "太魯閣族（維基百科）", "url": "https://zh.wikipedia.org/wiki/太魯閣族" }]
+    },
+    {
+      "id": "sakizaya", "name": "撒奇萊雅族", "name_native": "Sakizaya", "name_en": "Sakizaya", "category": "recognized", "recognized_year": 2007,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.55, 24.06], [121.66, 24.04], [121.63, 23.90], [121.55, 23.92], [121.55, 24.06]]] },
+      "territory_color": "#d06a4a",
+      "culture": { "social_structure": "年齡階級組織", "subsistence": ["農耕", "漁撈"], "notable_customs": ["火神祭（Palamal）"] },
+      "description": "原居花蓮奇萊平原（今花蓮市一帶）。1878 年與噶瑪蘭族共同抵抗清軍（加禮宛事件）失敗後，族人散居並隱身於阿美族之中一百多年。2007 年正名為第 13 族，以「火神祭」紀念這段歷史。",
+      "description_en": "Hid among the Amis for over a century after 1878; recognized in 2007.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "撒奇萊雅族（維基百科）", "url": "https://zh.wikipedia.org/wiki/撒奇萊雅族" }]
+    },
+    {
+      "id": "seediq", "name": "賽德克族", "name_native": "Seediq", "name_en": "Seediq", "category": "recognized", "recognized_year": 2008,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.05, 24.15], [121.30, 24.20], [121.35, 23.95], [121.15, 23.90], [121.05, 24.00], [121.05, 24.15]]] },
+      "territory_color": "#6a3a2a",
+      "culture": { "social_structure": "以祖訓 Gaya 規範生活，分德固達雅、都達、德路固三語群", "subsistence": ["山田燒墾", "狩獵"], "notable_customs": ["紋面", "織布", "彩虹橋信仰"] },
+      "description": "分布在南投仁愛鄉（霧社一帶）與花蓮部分地區。1930 年霧社事件中，馬赫坡社頭目莫那魯道率六社族人起事。過去被歸為泰雅族，2008 年正名為第 14 族。",
+      "description_en": "The people of the 1930 Wushe Incident; recognized in 2008.",
+      "events": ["d-10"], "tribes": ["seediq-mehebu"],
+      "sources": [{ "title": "賽德克族（維基百科）", "url": "https://zh.wikipedia.org/wiki/賽德克族" }]
+    },
+    {
+      "id": "hlaalua", "name": "拉阿魯哇族", "name_native": "Hla'alua", "name_en": "Hla'alua", "category": "recognized", "recognized_year": 2014,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.70, 23.18], [120.80, 23.18], [120.80, 23.05], [120.70, 23.05], [120.70, 23.18]]] },
+      "territory_color": "#5f7a9a",
+      "culture": { "social_structure": "氏族制度", "subsistence": ["農耕", "狩獵"], "notable_customs": ["聖貝祭（Miatungusu）"] },
+      "description": "居住在高雄桃源與那瑪夏的山區，人口僅數百人。過去被歸為「南鄒」，因語言、祭儀與鄒族不同，2014 年正名為第 15 族。聖貝祭以祭拜貝殼中的祖靈為核心。",
+      "description_en": "A small people of Kaohsiung's mountains, recognized in 2014.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "拉阿魯哇族（維基百科）", "url": "https://zh.wikipedia.org/wiki/拉阿魯哇族" }]
+    },
+    {
+      "id": "kanakanavu", "name": "卡那卡那富族", "name_native": "Kanakanavu", "name_en": "Kanakanavu", "category": "recognized", "recognized_year": 2014,
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.65, 23.32], [120.75, 23.32], [120.75, 23.20], [120.65, 23.20], [120.65, 23.32]]] },
+      "territory_color": "#3f8a5a",
+      "culture": { "social_structure": "氏族制度", "subsistence": ["小米農耕", "漁撈", "狩獵"], "notable_customs": ["米貢祭（小米祭）", "河祭"] },
+      "description": "居住在高雄那瑪夏的楠梓仙溪流域，人口僅數百人。過去被歸為「南鄒」，2014 年與拉阿魯哇族同時正名，為第 16 族。2009 年莫拉克颱風重創了那瑪夏的部落。",
+      "description_en": "A small people of Namasia, Kaohsiung, recognized in 2014 as the 16th people.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "卡那卡那富族（維基百科）", "url": "https://zh.wikipedia.org/wiki/卡那卡那富族" }]
+    },
+
+    {
+      "id": "siraya", "name": "西拉雅族", "name_native": "Siraya", "name_en": "Siraya", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "reviving",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.10, 22.90], [120.48, 22.90], [120.52, 23.40], [120.12, 23.40], [120.10, 22.90]]] },
+      "territory_color": "#8a6a2e",
+      "culture": { "social_structure": "以「社」為單位的村社，女性祭司（尪姨）主持祭儀", "subsistence": ["稻作農耕", "狩獵", "漁撈"], "notable_customs": ["夜祭", "阿立祖信仰", "牽戲"], "language_note": "荷蘭傳教士以羅馬字書寫西拉雅語；後來族人用羅馬字書寫的土地契約稱為「新港文書」" },
+      "description": "17 世紀主要分布在今台南一帶，荷蘭人最先接觸的就是西拉雅族各社，新港、目加溜灣、蕭壟、麻豆常被並稱為四大社。清代以後受漢人移墾影響，部分族人往東遷到台南、高雄的淺山地區。2005 年台南縣（今台南市）認定西拉雅族為縣定原住民族，族人持續爭取中央正名。",
+      "description_en": "A Pingpu people of the Tainan plain, the first to have sustained contact with the Dutch.",
+      "events": ["r3-04"], "tribes": ["sinkan-tribe", "soulang-tribe"],
+      "sources": [{ "title": "西拉雅族（維基百科）", "url": "https://zh.wikipedia.org/wiki/西拉雅族" }]
+    },
+    {
+      "id": "ketagalan", "name": "凱達格蘭族", "name_native": "Ketagalan", "name_en": "Ketagalan", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[121.35, 25.20], [121.80, 25.20], [121.78, 25.00], [121.45, 24.98], [121.35, 25.20]]] },
+      "territory_color": "#4f6f8f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "漁撈", "貿易"], "notable_customs": ["女巫主持祭儀", "以硫磺、鹿皮與外人交易"] },
+      "description": "分布在台北盆地、北海岸到基隆一帶，西班牙與荷蘭時期就與外人交易。北投、八里坌、毛少翁等地名都與凱達格蘭族的社名有關。1996 年總統府前的道路改名為凱達格蘭大道。",
+      "description_en": "The Pingpu people of the Taipei basin and north coast.",
+      "events": [], "tribes": ["ketagalan-pattow"],
+      "sources": [{ "title": "凱達格蘭族（維基百科）", "url": "https://zh.wikipedia.org/wiki/凱達格蘭族" }]
+    },
+    {
+      "id": "taokas", "name": "道卡斯族", "name_native": "Taokas", "name_en": "Taokas", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.75, 24.92], [121.05, 24.92], [120.95, 24.55], [120.70, 24.50], [120.62, 24.62], [120.75, 24.92]]] },
+      "territory_color": "#6f8f4f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "狩獵"], "notable_customs": ["牽田祭（部分社）"] },
+      "description": "分布在今新竹、苗栗沿海平原。新竹舊名「竹塹」就來自道卡斯族的竹塹社。清代漢人入墾後，族人土地大量流失，多數已與漢人融合。",
+      "description_en": "The Pingpu people of the Hsinchu–Miaoli coast; Hsinchu's old name Teckcham comes from them.",
+      "events": [], "tribes": ["taokas-teckcham"],
+      "sources": [{ "title": "道卡斯族（維基百科）", "url": "https://zh.wikipedia.org/wiki/道卡斯族" }]
+    },
+    {
+      "id": "pazeh", "name": "巴宰族", "name_native": "Pazeh", "name_en": "Pazeh", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "reviving",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.65, 24.35], [120.82, 24.35], [120.82, 24.20], [120.65, 24.20], [120.65, 24.35]]] },
+      "territory_color": "#8f6f4f",
+      "culture": { "social_structure": "以社為單位，岸裡社為中心", "subsistence": ["農耕", "狩獵"], "notable_customs": ["過年祭（走鏢）"] },
+      "description": "原居今台中豐原、神岡、后里一帶，以岸裡社最有勢力，清代曾協助官府平定民變。19 世紀初許多族人遷到埔里盆地。最後一位能流利說族語的長者於 2010 年過世，族人正推動語言復振。",
+      "description_en": "Centered on the Aboan community near Taichung; many moved to Puli in the 19th century.",
+      "events": [], "tribes": ["pazeh-aboan"],
+      "sources": [{ "title": "巴宰族（維基百科）", "url": "https://zh.wikipedia.org/wiki/巴宰族" }]
+    },
+    {
+      "id": "kaxabu", "name": "噶哈巫族", "name_native": "Kaxabu", "name_en": "Kaxabu", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "endangered",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.93, 24.02], [121.00, 24.02], [121.00, 23.96], [120.93, 23.96], [120.93, 24.02]]] },
+      "territory_color": "#7f5f8f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕"], "notable_customs": ["過新年（牽田）"] },
+      "description": "19 世紀從台中盆地一帶遷入南投埔里，聚居在守城份、牛眠山等「四庄」。長期被歸為巴宰族的一支，近年族人以語言、祭儀的差異爭取獨立正名。",
+      "description_en": "A Pingpu people of Puli, long classified as Pazeh, now seeking separate recognition.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "噶哈巫族（維基百科）", "url": "https://zh.wikipedia.org/wiki/噶哈巫族" }]
+    },
+    {
+      "id": "papora", "name": "拍瀑拉族", "name_native": "Papora", "name_en": "Papora", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.50, 24.30], [120.62, 24.30], [120.62, 24.15], [120.50, 24.15], [120.50, 24.30]]] },
+      "territory_color": "#5f8f8f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "漁撈"], "notable_customs": [] },
+      "description": "分布在今台中清水、沙鹿、龍井、大肚一帶的海岸平原，沙轆社、大肚社都屬於這一族。17 世紀時曾是「大肚王國」聯盟的一部分，鄭氏時期沙轆社遭征討，人口銳減。",
+      "description_en": "The Pingpu people of the Taichung coast, part of the Middag confederation in the 17th century.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "拍瀑拉族（維基百科）", "url": "https://zh.wikipedia.org/wiki/拍瀑拉族" }]
+    },
+    {
+      "id": "babuza", "name": "巴布薩族", "name_native": "Babuza", "name_en": "Babuza", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.35, 24.15], [120.58, 24.15], [120.60, 23.85], [120.35, 23.85], [120.35, 24.15]]] },
+      "territory_color": "#9f7f3f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "狩獵"], "notable_customs": [] },
+      "description": "分布在今彰化平原。彰化的舊名「半線」就來自巴布薩族的半線社。清代八堡圳開鑿、漢人大量入墾後，族人多數遷離或融入漢人社會。",
+      "description_en": "The Pingpu people of the Changhua plain; Changhua's old name Poasoa comes from them.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "巴布薩族（維基百科）", "url": "https://zh.wikipedia.org/wiki/巴布薩族" }]
+    },
+    {
+      "id": "hoanya", "name": "洪雅族", "name_native": "Hoanya", "name_en": "Hoanya", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.40, 23.85], [120.70, 23.85], [120.66, 23.42], [120.36, 23.42], [120.40, 23.85]]] },
+      "territory_color": "#7f9f5f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "狩獵"], "notable_customs": [] },
+      "description": "分布在今嘉義、雲林到南投西部、台中霧峰一帶。嘉義的舊名「諸羅山」、斗六的地名都來自洪雅族的社名。",
+      "description_en": "The Pingpu people of Chiayi and Yunlin; Chiayi's old name Tirosen comes from them.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "洪雅族（維基百科）", "url": "https://zh.wikipedia.org/wiki/洪雅族" }]
+    },
+    {
+      "id": "taivoan", "name": "大武壠族", "name_native": "Taivoan", "name_en": "Taivoan", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "reviving",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.45, 23.22], [120.62, 23.22], [120.62, 22.95], [120.45, 22.95], [120.45, 23.22]]] },
+      "territory_color": "#9f5f5f",
+      "culture": { "social_structure": "以社為單位，公廨祭祀", "subsistence": ["農耕", "狩獵"], "notable_customs": ["夜祭", "太祖（阿立祖）信仰"] },
+      "description": "原居台南玉井（噍吧哖）、楠西一帶，清代陸續遷往高雄甲仙、六龜、杉林等地。過去常被視為西拉雅族的支系，近年語言學研究支持它是獨立族群，族人積極推動正名與語言復振。",
+      "description_en": "Once considered a branch of the Siraya; now recognized by researchers as a distinct people.",
+      "events": ["r3-26"], "tribes": [],
+      "sources": [{ "title": "大武壠族（維基百科）", "url": "https://zh.wikipedia.org/wiki/大武壠族" }]
+    },
+    {
+      "id": "makatao", "name": "馬卡道族", "name_native": "Makatao", "name_en": "Makatao", "category": "pingpu",
+      "language_family": "南島語系", "language_status": "extinct",
+      "traditional_territory": { "type": "Polygon", "coordinates": [[[120.30, 22.80], [120.55, 22.80], [120.60, 22.35], [120.40, 22.35], [120.30, 22.80]]] },
+      "territory_color": "#5f7f5f",
+      "culture": { "social_structure": "以社為單位", "subsistence": ["農耕", "漁撈"], "notable_customs": ["公廨與祀壺信仰"] },
+      "description": "分布在今高雄、屏東平原，清代文獻稱「鳳山八社」。客家與閩南移民進入屏東平原後，族人陸續遷往淺山與東部。是否為西拉雅族的一支，學界仍有不同看法。",
+      "description_en": "The Pingpu people of the Pingtung plain, recorded as the Eight Fengshan Communities.",
+      "events": [], "tribes": [],
+      "sources": [{ "title": "馬卡道族（維基百科）", "url": "https://zh.wikipedia.org/wiki/馬卡道族" }]
+    }
+  ]
+}

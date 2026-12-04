@@ -1,309 +1,387 @@
 "use client";
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Html, MapControls } from "@react-three/drei";
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { OrbitControls as OrbitControlsImpl, MapControls as MapControlsImpl } from "three-stdlib";
 import { EVENTS as events } from "@/lib/events";
 import type { PlaceEntry } from "@/lib/names";
-import { CENTER, PATCHES, SCALE, heightToScene, islandAt, latLngToScene, type Patch } from "@/lib/geo";
+import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandOf, bandToScene, islandAt, latLngToScene, rawElevationOf, type Patch } from "@/lib/geo";
+import type { Territory } from "@/lib/territories";
+import type { Tribe, IndigenousGroup } from "@/lib/indigenous";
+import type { Diorama, DioramaKind } from "@/lib/dioramas";
+import { labelPoint, paintOverlay } from "@/lib/overlay";
+import { Dioramas, clay, inkClay } from "./Clay";
+import TribeMarker from "./TribeMarker";
 
 type Mode = "normal" | "solemn";
 const COS = Math.cos((CENTER.lat * Math.PI) / 180);
 const toX = (lng: number) => (lng - CENTER.lng) * COS * SCALE;
 const toZ = (lat: number) => -(lat - CENTER.lat) * SCALE;
 const MAIN = PATCHES[0];
-const SUFFIX = { main: "", kinmen: "-kinmen", matsu: "-matsu" } as const;
 
-/** 水彩古地圖貼圖：高度配色、山影、紙纖維已於建置時烘成 public/terrain/map.png（scripts/bake-terrain.mjs）；此處只載入並疊畫海岸墨線 */
-async function makeTexture(P: Patch) {
-  const img = new Image();
-  img.src = `/terrain/map${SUFFIX[P.id]}.png`;
-  await img.decode();
-  const TW = img.naturalWidth, TH = img.naturalHeight, B = P.bbox;
-  const cv = document.createElement("canvas");
-  cv.width = TW; cv.height = TH;
-  const ctx = cv.getContext("2d")!;
-  ctx.drawImage(img, 0, 0);
-  const path = new Path2D();
-  for (const poly of P.polygons) {
-    poly.forEach(([ln, la], i) => {
-      const px = ((ln - B.lngMin) / (B.lngMax - B.lngMin)) * TW, py = ((B.latMax - la) / (B.latMax - B.latMin)) * TH;
-      i ? path.lineTo(px, py) : path.moveTo(px, py);
-    });
-    path.closePath();
-  }
-  // 手繪海岸墨線：外圈淡水彩暈 + 主線 + 略偏移的虛線副線
-  const f = TW / 512; // 小張貼圖的線寬等比縮放，離島不會被墨線吃掉
-  ctx.lineJoin = "round"; ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(120,150,150,0.28)"; ctx.lineWidth = 10 * f; ctx.stroke(path);
-  ctx.strokeStyle = "#4a3422"; ctx.lineWidth = 2.6 * f; ctx.stroke(path);
-  ctx.save(); ctx.translate(1.5 * f, -1.2 * f); ctx.setLineDash([46 * f, 7 * f, 14 * f, 9 * f]); ctx.strokeStyle = "rgba(74,52,34,0.55)"; ctx.lineWidth = 1.2 * f; ctx.stroke(path); ctx.restore();
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
-function labelTexture(text: string) {
-  const c = document.createElement("canvas");
-  c.width = 256; c.height = 64;
-  const x = c.getContext("2d")!;
-  x.fillStyle = "#ffffff"; x.font = "bold 30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 128, 34);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
+/** 黏土色紙雕層：沙色平原 → 嫩綠丘陵 → 深綠山脈 → 岩灰 → 雪白山頂（與 BANDS 一一對應） */
+const BAND_HEX = ["#f2dcaa", "#e6dc9c", "#cddb8f", "#acd087", "#8dc283", "#73b07e", "#5f9d79", "#86a091", "#bcc6c1", "#f6f5f0"];
+const BAND_COLORS = BAND_HEX.map((h) => new THREE.Color(h));
+if (BAND_COLORS.length !== BANDS.length) throw new Error("BAND_HEX 與 BANDS 數量不一致");
 
 const INK_SECS = 1; // 色彩褪成墨色約 1 秒
-const WARM = new THREE.Color("#f2a56b"), WARM_POLE = new THREE.Color("#8a5a35"), SEAL = new THREE.Color("#b23a48");
-const GREY = new THREE.Color("#8b857b"), LABEL_S = new THREE.Color("#d8cfc0");
-const SLAB_N = new THREE.Color("#c9ab7a"), SLAB_S = new THREE.Color("#3a342c");
-const SEA_N = new THREE.Color("#bfd8d2"), SEA_S = new THREE.Color("#2b2620");
+const GREY = new THREE.Color("#8b857b");
+const EDGE_N = new THREE.Color("#e0bf8c"), EDGE_S = new THREE.Color("#3a342c"); // 島的側邊（黏土板厚度）
+const CAP_N = new THREE.Color(BAND_HEX[0]), CAP_S = new THREE.Color("#5a554d");
 const smooth = (t: number) => t * t * (3 - 2 * t);
-/** 旗子與小船共用材質：每幀只由 Island 更新一次，隨 ink 由原色褪成墨灰（紅印章不在此列） */
-const INK_MATS = ([["pole", WARM_POLE, WARM_POLE], ["flag", WARM, WARM], ["hull", "#b5774a", "#b5774a"], ["deck", "#8a5a35", "#8a5a35"], ["mast", "#6b4a2e", "#6b4a2e"], ["sail", "#fff4e0", "#fff4e0"]] as const).map(([k, c]) => [k, new THREE.MeshStandardMaterial({ color: c }), new THREE.Color(c)] as const);
-const M = Object.fromEntries(INK_MATS.map(([k, m]) => [k, m])) as Record<"pole" | "flag" | "hull" | "deck" | "mast" | "sail", THREE.MeshStandardMaterial>;
-const SEAL_TEX = (() => {
+
+/** 鏡頭固定俯角（不旋轉），只平移與縮放 */
+const VIEW_DIR = new THREE.Vector3(0, 0.84, 0.54).normalize();
+// 卡片在右側，目標點往東偏一點，讓島落在畫面中間偏左；同時讓西邊的金門還在畫面邊緣
+const HOME = { target: new THREE.Vector3(1.0, 0, -0.4), dist: 13 };
+/** 傳給 MapControls 的初始目標：固定同一個陣列，避免每次重繪都把鏡頭拉回原點 */
+const HOME_TARGET = HOME.target.toArray() as [number, number, number];
+/** 可平移範圍：涵蓋本島、澎湖、金門、馬祖 */
+const BOUNDS = { x0: -6.5, x1: 3.5, z0: -6.5, z1: 5.5 };
+/** 各塊地圖的格點數與貼圖寬度 */
+const RES: Record<Patch["id"], { sx: number; tex: number }> = { main: { sx: 288, tex: 1536 }, kinmen: { sx: 120, tex: 512 }, matsu: { sx: 120, tex: 512 } };
+
+/** 重大事件：平貼在地面上的紅框標記（透明底，只有紅框與「重」字），不會擋住旁邊的黏土場景 */
+const IMPRINT_TEX = (() => {
   if (typeof document === "undefined") return null;
   const c = document.createElement("canvas");
-  c.width = c.height = 64;
+  c.width = c.height = 128;
   const x = c.getContext("2d")!;
-  x.fillStyle = "#b23a48"; x.fillRect(0, 0, 64, 64);
-  x.strokeStyle = "#f3e3cf"; x.lineWidth = 4; x.strokeRect(5, 5, 54, 54);
-  x.fillStyle = "#f3e3cf"; x.font = "bold 38px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("印", 32, 35); // 系統內建字型，若缺字則退為方框紋
+  x.strokeStyle = "#d8473b"; x.lineWidth = 11; x.lineJoin = "round";
+  x.beginPath(); x.roundRect(10, 10, 108, 108, 18); x.stroke();
+  x.fillStyle = "#d8473b"; x.font = 'bold 72px "Noto Serif TC", serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("重", 64, 70);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
 
-/** 島 + 海 + 標點 + 小船。ink（0 水彩 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進，島貼圖以 shader 褪色 */
-function Island({ mode, selectedId, eraName, showEvents, places, placeId, onPlace, onSelect, onReady }: { mode: Mode; selectedId: string; eraName: string | null; showEvents: boolean; places: PlaceEntry[]; placeId: string | null; onPlace: (id: string) => void; onSelect: (id: string) => void; onReady: () => void }) {
+function labelTexture(text: string, w = 256) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = 64;
+  const x = c.getContext("2d")!;
+  x.font = '900 34px "Huninn", "Noto Sans TC", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle";
+  x.lineWidth = 10; x.lineJoin = "round"; x.strokeStyle = "#ffffff"; x.strokeText(text, w / 2, 34);
+  x.fillStyle = "#24323c"; x.fillText(text, w / 2, 34);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+type Overlay = { territories: Territory[]; groups: IndigenousGroup[]; selectedTerritoryId: string | null; selectedGroupId: string | null; opacity: number };
+export type CameraCmd = { kind: "in" | "out" | "home"; n: number };
+
+interface IslandProps {
+  mode: Mode;
+  selectedId: string;
+  eraName: string | null;
+  showEvents: boolean;
+  hiddenEventIds: string[];
+  places: PlaceEntry[];
+  placeId: string | null;
+  onPlace: (id: string) => void;
+  onSelect: (id: string) => void;
+  onReady: () => void;
+  overlay: Overlay;
+  groupColors: Record<string, string>;
+  tribes: Tribe[];
+  selectedTribeId: string | null;
+  onSelectTribe: (id: string) => void;
+  onPickArea: (lat: number, lng: number) => void;
+  dioramas: Diorama[];
+  selectedDiorama: DioramaKind | null;
+  pulse: { id: DioramaKind | null; n: number };
+  onPickDiorama: (id: DioramaKind) => void;
+}
+
+/** 黏土地形（本島、金門、馬祖）+ 標點 + 黏土場景。ink（0 原色 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進 */
+function Island(props: IslandProps) {
+  const { mode, selectedId, eraName, showEvents, hiddenEventIds, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
-  const seaMat = useRef<THREE.MeshStandardMaterial>(null);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
-  const onBeforeCompile = (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => {
+  // 頂點顏色（等高層）× 疊印貼圖之後，再依 uInk 褪成墨灰
+  const onBeforeCompile = useCallback((sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => {
     sh.uniforms.uInk = uni.current.uInk;
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", "#include <common>\nuniform float uInk;")
-      .replace("#include <map_fragment>", `#include <map_fragment>
+      .replace("#include <color_fragment>", `#include <color_fragment>
         float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
-        float k = 0.1 + 0.55 * smoothstep(0.1, 0.78, l);
+        float k = 0.1 + 0.55 * smoothstep(0.05, 0.7, l);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(k) * vec3(1.0, 0.96, 0.9), uInk);`);
-  };
+  }, []);
   useFrame((_, dt) => {
     const goal = mode === "solemn" ? 1 : 0;
+    const before = ink.current;
     if (reduce.current) ink.current = goal;
     else ink.current += Math.sign(goal - ink.current) * Math.min(Math.abs(goal - ink.current), dt / INK_SECS);
-    const k = smooth(ink.current), k_ = k;
+    const k = smooth(ink.current);
     uni.current.uInk.value = k;
-    for (const [, m, base] of INK_MATS) m.color.copy(base).lerp(GREY, k_);
-    seaMat.current?.color.copy(SEA_N).lerp(SEA_S, k);
+    if (before !== ink.current || k === 0 || k === 1) inkClay(k);
   });
   const [pins, setPins] = useState(false); // 標點在第一幀畫完後的下一個任務才建立，把初始化拆成較短的任務
   useEffect(() => { let id = 0; const r = requestAnimationFrame(() => { id = window.setTimeout(() => setPins(true), 0); }); return () => { cancelAnimationFrame(r); clearTimeout(id); }; }, []);
   const [mainOk, setMainOk] = useState(false);
   useEffect(() => { if (mainOk && pins) onReady(); }, [mainOk, pins, onReady]);
-  const [late, setLate] = useState(false); // 小船延後到地形就緒後的閒置時間再建
-  useEffect(() => {
-    if (!mainOk) return;
-    const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => number };
-    const id = w.requestIdleCallback ? w.requestIdleCallback(() => setLate(true), { timeout: 1500 }) : window.setTimeout(() => setLate(true), 300);
-    return () => { if (w.requestIdleCallback) (window as unknown as { cancelIdleCallback: (n: number) => void }).cancelIdleCallback(id); else clearTimeout(id); };
-  }, [mainOk]);
+  const onMain = useCallback(() => setMainOk(true), []);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[MAIN.cx, -0.1, MAIN.cz]}>
-        <circleGeometry args={[9, 48]} />
-        <meshStandardMaterial ref={seaMat} color={SEA_N} transparent opacity={0.55} roughness={1} />
-      </mesh>
-      {PATCHES.map((P) => <PatchMesh key={P.id} P={P} uni={uni} onBeforeCompile={onBeforeCompile} ink={ink} onReady={P.id === "main" ? () => setMainOk(true) : undefined} />)}
-      {pins && showEvents && events.filter((e) => eraName === null || e.era === eraName).map((e) => { // 非所選時代的標點不建立，因此不可點
+      {PATCHES.map((P) => <Terrain key={P.id} P={P} onBeforeCompile={onBeforeCompile} ink={ink} overlay={overlay} onReady={P.id === "main" ? onMain : undefined} onPick={onPickArea} />)}
+
+      {/* 勢力、族群、舊地名的文字標籤 */}
+      {pins && <MapLabels overlay={overlay} />}
+
+      {/* 黏土場景 */}
+      {pins && <Dioramas items={dioramas} selectedId={selectedDiorama} pulse={pulse} reduce={reduce} onPick={onPickDiorama} />}
+
+      {/* 歷史事件：一般為黏土圖釘、重大事件為紅印章（非所選時代的不建立，因此不可點） */}
+      {pins && showEvents && events.filter((e) => (eraName === null || e.era === eraName) && !hiddenEventIds.includes(e.id)).map((e) => {
         const [x, y, z] = latLngToScene(e.lat, e.lng);
-        return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.4} onClick={() => onSelect(e.id)} />;
+        return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
       })}
+
+      {pins && tribes.map((tribe) => (
+        <TribeMarker key={tribe.id} tribe={tribe} groupColor={groupColors[tribe.group_id] ?? "#5c6b74"} selected={tribe.id === selectedTribeId} onClick={() => onSelectTribe(tribe.id)} />
+      ))}
+
       {places.map((p) => {
         const [x, y, z] = latLngToScene(p.lat, p.lng);
         return <PlaceMarker key={p.id} pos={[x, y, z]} on={p.id === placeId} name={p.old_name} onClick={() => onPlace(p.id)} />;
       })}
-      {late && <Boat x={-3.6} z={1.2} phase={0} reduce={reduce} />}
-      {late && <Boat x={3.4} z={-1.6} phase={2} reduce={reduce} />}
     </group>
   );
 }
 
-/** 一塊地圖（本島＋近離島，或金門／馬祖插圖）：地形、水彩貼圖、底座；插圖另有框線與名牌 */
-function PatchMesh({ P, uni, onBeforeCompile, ink, onReady }: { P: Patch; uni: React.RefObject<{ uInk: { value: number } }>; onBeforeCompile: (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => void; ink: React.RefObject<number>; onReady?: () => void }) {
-  void uni;
-  const [map, setMap] = useState<THREE.CanvasTexture | null>(null);
-  const [heights, setHeights] = useState<Int16Array | null>(null);
-  const slabMat = useRef<THREE.MeshStandardMaterial>(null);
-  const frameMat = useRef<THREE.MeshBasicMaterial>(null);
-  const labelMat = useRef<THREE.MeshBasicMaterial>(null);
-  useEffect(() => {
-    let live = true;
-    makeTexture(P).then((t) => live && setMap(t));
-    fetch(`/terrain/heights${SUFFIX[P.id]}.bin`).then((r) => r.arrayBuffer()).then((buf) => live && setHeights(new Int16Array(buf)));
-    return () => { live = false; };
-  }, [P]);
+/**
+ * 一塊黏土地形：高程量化成 BANDS 的層，頂點顏色依層上色；勢力範圍等資訊畫在 CanvasTexture 上相乘疊印。
+ * 金門、馬祖也用同一套，放在真實經緯度。
+ */
+function Terrain({ P, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Patch; onBeforeCompile: (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => void; ink: React.RefObject<number>; overlay: Overlay; onReady?: () => void; onPick: (lat: number, lng: number) => void }) {
+  const B = P.bbox, res = RES[P.id];
+  // ExtrudeGeometry 的群組 0 = 頂底面、1 = 側邊
+  const slabMats = useMemo(() => [new THREE.MeshStandardMaterial({ color: CAP_N, roughness: 0.9 }), new THREE.MeshStandardMaterial({ color: EDGE_N, roughness: 0.9 })], []);
+
   const terrain = useMemo(() => {
-    if (!heights) return null;
-    const geo = new THREE.PlaneGeometry(P.w, P.d, P.sx, P.sy);
-    const p = geo.attributes.position; // 高度由建置時烘好的格點讀入，不再逐頂點算雙線性內插
-    for (let i = 0; i < p.count; i++) p.setZ(i, heightToScene(heights[i]));
+    const sx = res.sx, sy = Math.max(2, Math.round((sx * P.d) / P.w));
+    const geo = new THREE.PlaneGeometry(P.w, P.d, sx, sy);
+    const pos = geo.attributes.position;
+    const col = new Float32Array(pos.count * 3);
+    // PlaneGeometry 頂點由左上（西北）逐列往下，與經緯度格點同序
+    for (let j = 0; j <= sy; j++) {
+      const lat = B.latMax - (j / sy) * (B.latMax - B.latMin);
+      for (let i = 0; i <= sx; i++) {
+        const k = j * (sx + 1) + i;
+        const b = bandOf(rawElevationOf(P, lat, B.lngMin + (i / sx) * (B.lngMax - B.lngMin)));
+        pos.setZ(k, bandToScene(b));
+        BAND_COLORS[b].toArray(col, k * 3);
+      }
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     geo.computeVertexNormals();
     return geo;
-  }, [heights, P]);
-  useEffect(() => { if (map && terrain) onReady?.(); }, [map, terrain, onReady]);
-  const slab = useMemo(() => {
-    const geos = P.polygons.map((poly) => {
+  }, [P, B, res]);
+
+  // 疊印貼圖；海岸外透明。離島貼圖像素密度高，線寬與字級依密度換算成與本島一致
+  const { canvas, tex, f } = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = res.tex; c.height = Math.max(8, Math.round((res.tex * P.d) / P.w));
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const f = (res.tex / P.w) / (RES.main.tex / MAIN.w);
+    return { canvas: c, tex: t, f };
+  }, [P, res]);
+  const [fontsTick, setFontsTick] = useState(0);
+  useEffect(() => { document.fonts?.ready.then(() => setFontsTick((n) => n + 1)); }, []);
+  useEffect(() => {
+    paintOverlay(canvas, B, { coast: P.polygons, ...overlay }, f);
+    tex.needsUpdate = true;
+  }, [canvas, tex, f, B, P, overlay, fontsTick]);
+  useEffect(() => { onReady?.(); }, [onReady]);
+
+  // 黏土板：海岸線擠出的厚度，頂面在最低層下方一點（澎湖這類平坦小島只看得到這片板子）
+  const slabs = useMemo(() => {
+    const top = LAND_Y - 0.002, depth = 0.06;
+    return P.polygons.map((poly) => {
       const shape = new THREE.Shape(poly.map(([ln, la]) => new THREE.Vector2(toX(ln) + P.dx, -(toZ(la) + P.dz))));
-      const g = new THREE.ExtrudeGeometry(shape, { depth: 0.18, bevelEnabled: false });
-      g.translate(0, 0, -0.19);
+      const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2 });
+      g.translate(0, 0, top - depth); // 轉正後 y 範圍約為 [top - depth, top]
       return g;
     });
-    return mergeGeometries(geos)!;
   }, [P]);
-  const label = useMemo(() => (P.label && typeof document !== "undefined" ? labelTexture(P.label) : null), [P]);
-  const frame = useMemo(() => new THREE.EdgesGeometry(new THREE.PlaneGeometry(P.w + 0.16, P.d + 0.16)), [P]);
+  const label = useMemo(() => (P.label ? labelTexture(P.label, 160) : null), [P]);
+
   useFrame(() => {
     const k = smooth(ink.current);
-    slabMat.current?.color.copy(SLAB_N).lerp(SLAB_S, k);
-    frameMat.current?.color.set("#6b4a2e").lerp(GREY, k);
-    labelMat.current?.color.set("#4a3422").lerp(LABEL_S, k);
+    slabMats[0].color.copy(CAP_N).lerp(CAP_S, k);
+    slabMats[1].color.copy(EDGE_N).lerp(EDGE_S, k);
   });
+
+  const pick = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 4 || !e.uv) return; // 拖曳平移後放開不算點擊
+    const lat = B.latMin + e.uv.y * (B.latMax - B.latMin), lng = B.lngMin + e.uv.x * (B.lngMax - B.lngMin);
+    if (!islandAt(lat, lng)) return; // 地形平面在海上的部分只是被透明裁掉，射線仍打得到，不算點在島上
+    e.stopPropagation();
+    onPick(lat, lng);
+  };
+
   return (
     <group>
-      {terrain && <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[P.cx, 0, P.cz]}>
-        <meshStandardMaterial map={map ?? undefined} visible={!!map} transparent alphaTest={0.5} roughness={1} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "ink"} />
-      </mesh>}
-      <mesh geometry={slab} rotation={[-Math.PI / 2, 0, 0]}>
-        <meshStandardMaterial ref={slabMat} color={SLAB_N} roughness={1} />
+      <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[P.cx, 0, P.cz]} onClick={pick} receiveShadow>
+        <meshStandardMaterial vertexColors map={tex} alphaTest={0.5} roughness={0.88} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "clay-ink"} />
       </mesh>
-      {P.id !== "main" && (
-        <group position={[P.cx, -0.06, P.cz]} rotation={[-Math.PI / 2, 0, 0]}>
-          <mesh><planeGeometry args={[P.w + 0.16, P.d + 0.16]} /><meshBasicMaterial color="#f3e7c8" transparent opacity={0.35} depthWrite={false} /></mesh>
-          <lineSegments geometry={frame}><lineBasicMaterial ref={frameMat as unknown as React.RefObject<THREE.LineBasicMaterial>} color="#6b4a2e" /></lineSegments>
-          {label && <mesh position={[0, -(P.d / 2 + 0.2), 0.01]}><planeGeometry args={[0.9, 0.225]} /><meshBasicMaterial ref={labelMat} map={label} color="#4a3422" transparent depthWrite={false} /></mesh>}
-        </group>
-      )}
+      {slabs.map((g, i) => <mesh key={i} geometry={g} material={slabMats} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />)}
+      {label && <sprite position={[P.cx, 0.32, P.cz - P.d / 2 - 0.05]} scale={[0.5, 0.2, 1]}><spriteMaterial map={label} transparent depthWrite={false} /></sprite>}
     </group>
   );
 }
 
-/** 地名標點：藍綠色小路牌（與事件的旗子、印章區隔）；選中時放大並顯示舊名 */
+/** 地名標點：小綠豆 + 選中時顯示舊名 */
 function PlaceMarker({ pos, on, name, onClick }: { pos: [number, number, number]; on: boolean; name: string; onClick: () => void }) {
   const g = useRef<THREE.Group>(null);
   const tex = useMemo(() => (on && typeof document !== "undefined" ? labelTexture(name) : null), [on, name]);
-  useFrame(() => { g.current?.scale.setScalar(THREE.MathUtils.lerp(g.current.scale.x, on ? 1.6 : 1, 0.2)); });
+  useFrame(() => { g.current?.scale.setScalar(THREE.MathUtils.lerp(g.current.scale.x, on ? 1.5 : 1, 0.2)); });
   return (
     <group position={pos} onClick={(ev) => { ev.stopPropagation(); onClick(); }} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
       <group ref={g}>
-        <mesh position={[0, 0.14, 0]}><cylinderGeometry args={[0.012, 0.012, 0.28, 6]} /><meshStandardMaterial color="#6b4a2e" /></mesh>
-        <mesh position={[0, 0.3, 0]}><boxGeometry args={[0.22, 0.12, 0.03]} /><meshStandardMaterial color={on ? "#2f8f83" : "#3ba99c"} emissive={on ? "#3ba99c" : "#000"} emissiveIntensity={on ? 0.4 : 0} /></mesh>
-        {tex && <sprite position={[0, 0.62, 0]} scale={[0.9, 0.225, 1]}><spriteMaterial map={tex} color="#4a3422" transparent depthTest={false} /></sprite>}
+        <mesh position={[0, 0.1, 0]} material={clay("#5d7a6c")} castShadow><cylinderGeometry args={[0.008, 0.008, 0.2, 8]} /></mesh>
+        <mesh position={[0, 0.21, 0]} material={clay(on ? "#2f8f6f" : "#5fbf98")} castShadow><sphereGeometry args={[0.04, 18, 14]} /></mesh>
+        {tex && <sprite position={[0, 0.45, 0]} scale={[0.9, 0.225, 1]}><spriteMaterial map={tex} transparent depthTest={false} /></sprite>}
       </group>
     </group>
   );
 }
 
-/** Q版小旗子（平常，暖色）或紅印章（major）。進入嚴肅模式、色彩褪過半時，印章從上方「蓋」下 */
+/**
+ * 事件標記，一律是細長的黏土圖釘，不擋住旁邊的黏土場景：
+ * 一般事件是橘色圓頭；重大事件是紅色方頭，地面再平貼一枚朱印。進入嚴肅模式時朱印「蓋」下（由大縮小、由淡轉濃）。
+ */
 function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos: [number, number, number]; base?: number; major: boolean; on: boolean; ink: React.RefObject<number>; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
   const g = useRef<THREE.Group>(null);
-  const stamp = useRef<THREE.Group>(null);
-  const flagMat = useRef<THREE.MeshStandardMaterial>(null);
+  const imprint = useRef<THREE.Mesh>(null);
+  const imprintMat = useRef<THREE.MeshBasicMaterial>(null);
   const prev = useRef(ink.current);
-  const t = useRef(1); // 蓋章進度 0~1，1 = 已蓋好
+  const t = useRef(1); // 蓋印進度 0~1
+  const hop = useRef(1); // 選中時彈一下
+  const [hover, setHover] = useState(false);
+  useEffect(() => { if (on && !reduce.current) hop.current = 0; }, [on, reduce]);
   const goal = useMemo(() => new THREE.Vector3(), []);
-  useFrame(({ clock }, dt) => {
+  useFrame((_, dt) => {
     if (!g.current) return;
-    const s = base * (on ? 1.7 + Math.sin(clock.elapsedTime * 4) * 0.08 * (reduce.current ? 0 : 1) : 1);
+    const s = base * (on ? 1.5 : hover ? 1.2 : 1);
     goal.set(s, s, s);
     g.current.scale.lerp(goal, 0.2);
-    flagMat.current?.color.copy(WARM).lerp(GREY, smooth(ink.current));
-    if (major && stamp.current) {
+    hop.current = Math.min(1, hop.current + dt / 0.6);
+    g.current.position.y = Math.sin(Math.PI * hop.current) * 0.12;
+    if (major && imprint.current && imprintMat.current) {
       if (prev.current < 0.45 && ink.current >= 0.45 && !reduce.current) t.current = 0;
       prev.current = ink.current;
-      t.current = reduce.current ? 1 : Math.min(1, t.current + dt / 0.35);
-      const e = t.current * t.current;
-      stamp.current.position.y = (1 - e) * 1.1;
-      const sq = 1 - Math.sin(t.current * Math.PI) * 0.12 * (t.current > 0.8 ? 1 : 0); // 落地瞬間微壓扁
-      stamp.current.scale.set(1 / sq, sq, 1 / sq);
+      t.current = reduce.current ? 1 : Math.min(1, t.current + dt / 0.4);
+      const e = 1 - Math.pow(1 - t.current, 3);
+      imprint.current.scale.setScalar(base * (on ? 1.25 : 1) * (1 + (1 - e) * 0.9));
+      imprintMat.current.opacity = 0.25 + 0.65 * e;
     }
   });
   return (
-    <group position={pos} onClick={(ev) => { ev.stopPropagation(); onClick(); }} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
+    <group position={pos} onClick={(ev) => { if (ev.delta > 4) return; ev.stopPropagation(); onClick(); }} onPointerOver={(ev) => { ev.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ""; }}>
+      {major && (
+        <mesh ref={imprint} position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, -0.14]} renderOrder={1}>
+          <planeGeometry args={[0.2, 0.2]} />
+          <meshBasicMaterial ref={imprintMat} map={IMPRINT_TEX} transparent opacity={0.9} depthWrite={false} polygonOffset polygonOffsetFactor={-4} toneMapped={false} />
+        </mesh>
+      )}
       <group ref={g} name={label}>
+        <mesh position={[0, 0.1, 0]} material={clay("#6b5a4a")} castShadow><cylinderGeometry args={[0.009, 0.009, 0.2, 8]} /></mesh>
         {major ? (
-          <group ref={stamp}>
-            <mesh position={[0, 0.1, 0]}><boxGeometry args={[0.26, 0.2, 0.26]} /><meshStandardMaterial color={SEAL} /></mesh>
-            <mesh position={[0, 0.27, 0]}><cylinderGeometry args={[0.05, 0.07, 0.16, 10]} /><meshStandardMaterial color={SEAL} /></mesh>
-            <mesh position={[0, 0.38, 0]}><sphereGeometry args={[0.09, 12, 10]} /><meshStandardMaterial color={SEAL} /></mesh>
-            <mesh position={[0, 0.1, 0.135]}><boxGeometry args={[0.2, 0.2, 0.01]} /><meshStandardMaterial map={SEAL_TEX} color="#ffffff" /></mesh>
-          </group>
+          <mesh position={[0, 0.225, 0]} rotation={[0, 0.4, 0]} material={clay("#d8473b")} castShadow><boxGeometry args={[0.085, 0.085, 0.085]} /></mesh>
         ) : (
-          <>
-            <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[0.015, 0.015, 0.4, 6]} /><primitive object={M.pole} attach="material" /></mesh>
-            <mesh position={[0, 0.42, 0]}><sphereGeometry args={[0.04, 10, 8]} /><primitive object={M.pole} attach="material" /></mesh>
-            <mesh position={[0.1, 0.32, 0]} rotation={[0, 0, -Math.PI / 2]} scale={[1, 1, 0.3]}><coneGeometry args={[0.1, 0.2, 3]} /><meshStandardMaterial ref={flagMat} color={WARM} emissive={on ? WARM : "#000"} emissiveIntensity={on ? 0.35 : 0} /></mesh>
-            <mesh position={[0.02, 0.32, 0]} scale={[1, 1, 0.3]}><sphereGeometry args={[0.06, 12, 10]} /><primitive object={M.flag} attach="material" /></mesh>
-          </>
+          <mesh position={[0, 0.215, 0]} material={clay(on ? "#e8553f" : "#f2a65a")} castShadow><sphereGeometry args={[0.05, 20, 16]} /></mesh>
         )}
+        <mesh position={[0.016, major ? 0.245 : 0.23, major ? 0.045 : 0.038]} material={clay("#ffffff")}><sphereGeometry args={[0.011, 10, 8]} /></mesh>
       </group>
     </group>
   );
 }
 
-/** 裝飾用的Q版小船，微弱上下漂浮；prefers-reduced-motion 時靜止 */
-function Boat({ x, z, phase, reduce }: { x: number; z: number; phase: number; reduce: React.RefObject<boolean> }) {
-  const g = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
-    if (!g.current) return;
-    const t = reduce.current ? 0 : clock.elapsedTime + phase;
-    g.current.position.y = -0.02 + Math.sin(t * 1.2) * 0.03;
-    g.current.rotation.z = Math.sin(t * 0.9) * 0.05;
-  });
+type LabelItem = { key: string; pos: [number, number, number]; kind: "territory" | "group" | "place"; title: string; sub?: string; color: string; on: boolean };
+/**
+ * 地圖上的文字標籤：勢力名稱、族群名稱、當時的舊地名。
+ * 用 DOM 標籤浮在地形上方（永遠正對畫面、字級固定），不再畫進貼圖，避免跟著等高台階扭曲。
+ */
+function MapLabels({ overlay }: { overlay: Overlay }) {
+  const items = useMemo<LabelItem[]>(() => {
+    const out: LabelItem[] = [];
+    const at = (lat: number, lng: number, lift: number): [number, number, number] => { const [x, y, z] = latLngToScene(lat, lng); return [x, y + lift, z]; };
+    for (const g of overlay.groups) {
+      const [lng, lat] = labelPoint(g.traditional_territory);
+      out.push({ key: `g:${g.id}`, pos: at(lat, lng, 0.08), kind: "group", title: g.name, sub: g.name_native, color: g.territory_color, on: g.id === overlay.selectedGroupId });
+    }
+    for (const t of overlay.territories) {
+      out.push({ key: `t:${t.id}`, pos: at(t.center[1], t.center[0], 0.1), kind: "territory", title: t.name, sub: `${t.year_start}–${t.year_end}`, color: t.color, on: t.id === overlay.selectedTerritoryId });
+      for (const p of t.places ?? []) out.push({ key: `p:${t.id}:${p.name}`, pos: at(p.lat, p.lng, 0.02), kind: "place", title: p.name, sub: p.name_local, color: t.color, on: false });
+    }
+    return out;
+  }, [overlay]);
   return (
-    <group position={[x, 0, z]} rotation={[0, x < 0 ? 0.5 : -0.6, 0]}>
-      <group ref={g}>
-        <mesh scale={[1.5, 0.55, 0.8]}><sphereGeometry args={[0.2, 14, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><primitive object={M.hull} attach="material" /></mesh>
-        <mesh position={[0, -0.005, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.5, 0.8, 1]}><circleGeometry args={[0.2, 14]} /><primitive object={M.deck} attach="material" /></mesh>
-        <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.012, 0.012, 0.6, 6]} /><primitive object={M.mast} attach="material" /></mesh>
-        <mesh position={[0.1, 0.34, 0]} rotation={[0, 0, -Math.PI / 2]} scale={[1, 1, 0.2]}><coneGeometry args={[0.2, 0.34, 3]} /><primitive object={M.sail} attach="material" /></mesh>
-      </group>
-    </group>
+    <>
+      {items.map((it) => (
+        <Html key={it.key} position={it.pos} center zIndexRange={[2, 0]} pointerEvents="none">
+          <div className={`map-label ${it.kind}${it.on ? " on" : ""}`} style={{ "--c": it.color } as React.CSSProperties}>
+            {it.kind === "place" && <i aria-hidden="true" />}
+            <b>{it.title}</b>
+            {it.sub && <small>{it.sub}</small>}
+          </div>
+        </Html>
+      ))}
+    </>
   );
 }
 
-export type Focus = { key: string; lat: number; lng: number };
-/** 選中事件或地名時，把 OrbitControls 的 target 與相機位置平滑移到標點；到位後交還使用者操作 */
-function CameraRig({ focus, controls }: { focus: Focus | null; controls: React.RefObject<OrbitControlsImpl | null> }) {
+export type Focus = { key: string; lat: number; lng: number; zoom?: number };
+/**
+ * 鏡頭：固定俯角，選中事件／場景時平滑移過去；縮放按鈕與回到全島；平移不超出範圍。
+ */
+function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraCmd; controls: React.RefObject<OrbitControlsImpl | null> }) {
   const goal = useRef<{ t: THREE.Vector3; p: THREE.Vector3 } | null>(null);
   const reduce = useRef(false);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
-  useEffect(() => {
+  const go = useCallback((t: THREE.Vector3, dist: number) => {
     const c = controls.current;
-    if (!focus || !c) return;
-    const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng, 0.2));
-    const isle = islandAt(focus.lat, focus.lng) !== "taiwan"; // 離島範圍小，鏡頭靠近一些
-    const p = t.clone().add(isle ? new THREE.Vector3(0, 2.6, 2.2) : new THREE.Vector3(0, 4.2, 3.6));
+    if (!c) return;
+    const p = t.clone().addScaledVector(VIEW_DIR, dist);
     if (reduce.current) { c.target.copy(t); c.object.position.copy(p); c.update(); return; }
     goal.current = { t, p };
-  }, [focus, controls]);
+  }, [controls]);
+  const dist = () => { const c = controls.current; return c ? c.object.position.distanceTo(c.target) : HOME.dist; };
+  useEffect(() => {
+    if (!focus) return;
+    const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng));
+    t.y = 0;
+    go(t, Math.min(dist(), focus.zoom ?? 6.5));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus, go]);
+  useEffect(() => {
+    const c = controls.current;
+    if (!c || cmd.n === 0) return;
+    if (cmd.kind === "home") go(HOME.target.clone(), HOME.dist);
+    else go(c.target.clone(), THREE.MathUtils.clamp(dist() * (cmd.kind === "in" ? 0.65 : 1.5), 2.2, 16));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cmd, go]);
   useFrame(() => {
-    const c = controls.current, g = goal.current;
-    if (!c || !g) return;
-    c.target.lerp(g.t, 0.08);
-    c.object.position.lerp(g.p, 0.08);
-    c.update();
-    if (c.target.distanceTo(g.t) < 0.01 && c.object.position.distanceTo(g.p) < 0.02) goal.current = null;
+    const c = controls.current;
+    if (!c) return;
+    const g = goal.current;
+    if (g) {
+      c.target.lerp(g.t, 0.09);
+      c.object.position.lerp(g.p, 0.09);
+      if (c.target.distanceTo(g.t) < 0.01 && c.object.position.distanceTo(g.p) < 0.02) goal.current = null;
+    }
+    // 平移範圍：目標點夾在範圍內，相機跟著同樣位移（維持俯角）
+    const t = c.target;
+    const nx = THREE.MathUtils.clamp(t.x, BOUNDS.x0, BOUNDS.x1), nz = THREE.MathUtils.clamp(t.z, BOUNDS.z0, BOUNDS.z1);
+    if (nx !== t.x || nz !== t.z) { c.object.position.x += nx - t.x; c.object.position.z += nz - t.z; t.x = nx; t.z = nz; }
+    if (g) c.update();
   });
   return null;
 }
 
-/**
- * 地形、貼圖、標點都就緒後，以 compileAsync（KHR_parallel_shader_compile）在背景編譯所有著色器，
- * 編好才開始逐幀繪製，避免第一幀在主執行緒同步等待編譯。
- */
+/** 地形與標點就緒後，以 compileAsync 在背景編譯所有著色器，編好才開始逐幀繪製 */
 function Warmup({ go, onDone }: { go: boolean; onDone: () => void }) {
   const { gl, scene, camera } = useThree();
   useEffect(() => {
@@ -316,10 +394,7 @@ function Warmup({ go, onDone }: { go: boolean; onDone: () => void }) {
   return null;
 }
 
-/**
- * 先在 Web Worker 裡建一個 OffscreenCanvas WebGL2 context，讓瀏覽器在背景啟動 GPU 通道（首次建立 context 約 0.8~1 秒，
- * 若在主執行緒做會變成長任務）。之後主執行緒建立 context 只需數毫秒。不支援時直接放行；最多等 3 秒。
- */
+/** 先在 Web Worker 建 OffscreenCanvas WebGL2 context，讓瀏覽器在背景啟動 GPU 通道；最多等 3 秒 */
 let gpuWarm: Promise<void> | null = null;
 function warmGpu() {
   gpuWarm ??= new Promise<void>((done) => {
@@ -335,14 +410,12 @@ function warmGpu() {
   return gpuWarm;
 }
 
-// 之後可換成 Blender 匯出的 glTF（public/models/）；目前由真實海岸線與高程資料生成
-/** 第一幀（含地形、貼圖、標點）送出後通知外層：島真的畫出來了 */
 function FirstFrame({ live, onFrame }: { live: boolean; onFrame: () => void }) {
   const done = useRef(false);
   useFrame(() => {
     if (!live || done.current) return;
     done.current = true;
-    requestAnimationFrame(() => onFrame()); // 此幀繪製完成、下一個 rAF 時才算已出現
+    requestAnimationFrame(() => onFrame());
   });
   return null;
 }
@@ -354,14 +427,43 @@ class CanvasBoundary extends Component<{ onError: () => void; children: ReactNod
   render() { return this.state.bad ? null : this.props.children; }
 }
 
-export default function Taiwan({ selectedId, eraName, focus, showEvents, places, placeId, onPlace, onSelect, onIsland }: { selectedId: string; eraName: string | null; focus: Focus | null; showEvents: boolean; places: PlaceEntry[]; placeId: string | null; onPlace: (id: string) => void; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
-  const controls = useRef<OrbitControlsImpl>(null);
+export interface TaiwanProps {
+  selectedId: string;
+  eraName: string | null;
+  focus: Focus | null;
+  cmd: CameraCmd;
+  showEvents: boolean;
+  hiddenEventIds: string[];
+  places: PlaceEntry[];
+  placeId: string | null;
+  onPlace: (id: string) => void;
+  onSelect: (id: string) => void;
+  onIsland: (s: "ready" | "failed") => void;
+  territories: Territory[];
+  groups: IndigenousGroup[];           // 要疊印分布色暈的族群
+  groupColors: Record<string, string>; // 族群 id -> 顏色（部落標記用）
+  tribes: Tribe[];
+  selectedTerritoryId: string | null;
+  selectedGroupId: string | null;
+  selectedTribeId: string | null;
+  onSelectTribe: (id: string) => void;
+  onPickArea: (lat: number, lng: number) => void;
+  layerOpacity: number;
+  dioramas: Diorama[];
+  selectedDiorama: DioramaKind | null;
+  pulse: { id: DioramaKind | null; n: number };
+  onPickDiorama: (id: DioramaKind) => void;
+}
+
+export default function Taiwan(props: TaiwanProps) {
+  const { focus, cmd, onIsland, territories, groups, selectedTerritoryId, selectedGroupId, layerOpacity } = props;
+  const controls = useRef<MapControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   const [ready, setReady] = useState(false);
   const onFrame = useCallback(() => onIsland("ready"), [onIsland]);
   const onBad = useCallback(() => onIsland("failed"), [onIsland]);
   useEffect(() => { let live = true; warmGpu().then(() => live && setReady(true)); return () => { live = false; }; }, []);
-  const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth <= 820); // 手機：不用 MSAA、dpr 1，省下大量填色成本
+  const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth <= 820); // 手機：不用 MSAA、陰影，dpr 1
   useEffect(() => {
     const read = () => setMode(document.documentElement.dataset.mode === "solemn" ? "solemn" : "normal");
     read();
@@ -373,18 +475,34 @@ export default function Taiwan({ selectedId, eraName, focus, showEvents, places,
   const [live, setLive] = useState(false);
   const onReady = useCallback(() => setLoaded(true), []);
   const onWarm = useCallback(() => setLive(true), []);
+  const overlay = useMemo<Overlay>(() => ({ territories, groups, selectedTerritoryId, selectedGroupId, opacity: layerOpacity }), [territories, groups, selectedTerritoryId, selectedGroupId, layerOpacity]);
+  const cam = useMemo(() => HOME.target.clone().addScaledVector(VIEW_DIR, HOME.dist).toArray() as [number, number, number], []);
   if (!ready) return null;
   return (
     <CanvasBoundary onError={onBad}>
-    <Canvas frameloop={live ? "always" : "never"} dpr={[1, narrow ? 1 : 1.5]} gl={{ antialias: !narrow, powerPreference: "high-performance" }} camera={{ position: [0, 10, 6.5], fov: 45 }} onCreated={({ gl }) => { gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; /* 正式版不查著色器錯誤訊息，避免逐一同步等待編譯 */ }}>
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[-3, 6, 3]} intensity={0.8} />
-      <Island mode={mode} selectedId={selectedId} eraName={eraName} showEvents={showEvents} places={places} placeId={placeId} onPlace={onPlace} onSelect={onSelect} onReady={onReady} />
-      <FirstFrame live={live} onFrame={onFrame} />
-      <Warmup go={loaded} onDone={onWarm} />
-      <CameraRig focus={focus} controls={controls} />
-      <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={2.6} maxDistance={16} />
-    </Canvas>
+      <Canvas
+        className="map-canvas"
+        shadows={!narrow}
+        frameloop={live ? "always" : "never"}
+        dpr={[1, narrow ? 1 : 1.75]}
+        gl={{ antialias: !narrow, alpha: true, powerPreference: "high-performance" }}
+        camera={{ position: cam, fov: 38 }}
+        onCreated={({ gl }) => {
+          gl.setClearColor(0x000000, 0);
+          gl.toneMapping = THREE.NeutralToneMapping; // 保留黏土的飽和色
+          gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
+        }}
+      >
+        <hemisphereLight args={["#fff4e6", "#7fa6ad", 1.25]} />
+        <directionalLight position={[-5, 9, 4]} intensity={1.9} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}>
+          <orthographicCamera attach="shadow-camera" args={[-8, 8, 8, -8, 0.5, 30]} />
+        </directionalLight>
+        <Island {...props} mode={mode} onReady={onReady} overlay={overlay} />
+        <FirstFrame live={live} onFrame={onFrame} />
+        <Warmup go={loaded} onDone={onWarm} />
+        <CameraRig focus={focus} cmd={cmd} controls={controls} />
+        <MapControls ref={controls} makeDefault target={HOME_TARGET} enableRotate={false} enableDamping dampingFactor={0.12} screenSpacePanning={false} zoomToCursor minDistance={2.2} maxDistance={16} zoomSpeed={0.9} />
+      </Canvas>
     </CanvasBoundary>
   );
 }

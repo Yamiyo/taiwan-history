@@ -1,0 +1,400 @@
+[
+  {
+    "id": "r3-01", "era": "原住民／史前", "year": -1500, "year_label": "約 3,500–2,300 年前（估計）", "category": "文化",
+    "title": "卑南遺址與石板棺", "title_en": "Peinan Site and Slate Coffins",
+    "summary": "卑南遺址位於台東市，屬新石器時代的卑南文化，年代約為距今 3,500 到 2,300 年前（估計）。1980 年興建南迴鐵路台東新站時大量出土，發現上千具石板棺、玉器與巨大的月形石柱，是台灣規模最大、也最完整的史前聚落遺址之一。部分遺址在搶救發掘前已因工程受損。",
+    "summary_en": "A large Neolithic settlement in Taitung with over a thousand slate coffins and jade ornaments, uncovered in 1980 during railway construction.",
+    "aka": ["卑南文化", "Peinan Culture"], "location": "台東市卑南文化公園", "lat": 22.7915, "lng": 121.1123, "severity": "normal",
+    "sources": [{ "title": "卑南遺址（維基百科）", "url": "https://zh.wikipedia.org/wiki/卑南遺址" }], "photos": []
+  },
+  {
+    "id": "r3-02", "era": "原住民／史前", "year": 1603, "year_label": "1603", "category": "文化",
+    "title": "陳第《東番記》：最早描寫西拉雅人的漢文紀錄", "title_en": "Chen Di's Account of the Eastern Barbarians",
+    "summary": "1602 年冬，明朝將領沈有容追擊海盜來到大員一帶，隨行的陳第在 1603 年寫下《東番記》，描述當地原住民（一般認為是西拉雅人）的聚落、狩獵、婚姻與習俗。這是現存最早較完整描寫台灣原住民生活的漢文文獻之一。",
+    "summary_en": "Written in 1603, it is one of the earliest detailed Chinese accounts of indigenous life in southwestern Taiwan.",
+    "aka": ["東番記", "Dongfan Ji"], "location": "台南一帶（大員）", "lat": 23.0, "lng": 120.22, "severity": "normal",
+    "sources": [{ "title": "東番記（維基百科）", "url": "https://zh.wikipedia.org/wiki/東番記" }], "photos": []
+  },
+  {
+    "id": "r3-03", "era": "荷西時期", "year": 1635, "year_label": "1629–1635", "category": "戰爭與衝突",
+    "title": "麻豆社事件與荷蘭征討", "title_en": "The Mattau Incident and the Dutch Campaign",
+    "summary": "1629 年，麻豆社族人在渡溪時襲殺約 60 名荷蘭士兵（常見說法）。1635 年底，荷蘭聯合新港社等部落出兵征討麻豆社，焚毀部落；麻豆社求和，與荷蘭簽約，承認荷蘭的統治權。此後西南平原各社陸續歸附，荷蘭的控制範圍迅速擴大。",
+    "summary_en": "After Mattau warriors killed Dutch soldiers in 1629, the VOC and its Sinkan allies attacked Mattau in 1635, forcing its submission.",
+    "aka": ["麻豆溪事件", "Mattau Incident"], "location": "台南麻豆", "lat": 23.18, "lng": 120.25, "severity": "normal",
+    "sources": [{ "title": "麻豆社（維基百科）", "url": "https://zh.wikipedia.org/wiki/麻豆社" }], "photos": []
+  },
+  {
+    "id": "r3-04", "era": "荷西時期", "year": 1636, "year_label": "1636", "category": "文化",
+    "title": "新港社學校與羅馬字", "title_en": "The Sinkan School and Romanized Siraya",
+    "summary": "1636 年荷蘭牧師尤羅伯在新港社開辦學校，教族人以羅馬字書寫西拉雅語，並翻譯教義。荷蘭人離開後，族人仍持續用這套文字書寫土地契約，留存到 19 世紀初，後世稱為「新港文書」，是台灣最早的拼音文字紀錄之一。",
+    "summary_en": "Dutch missionaries taught the Siraya to write their language in Roman letters; the script survived in land contracts known as the Sinckan Manuscripts.",
+    "aka": ["新港文書", "Sinckan Manuscripts"], "location": "台南新市（新港社舊址）", "lat": 23.055, "lng": 120.308, "severity": "normal",
+    "sources": [{ "title": "新港文書（維基百科）", "url": "https://zh.wikipedia.org/wiki/新港文書" }], "photos": []
+  },
+  {
+    "id": "r3-05", "era": "荷西時期", "year": 1652, "year_label": "1652", "category": "戰爭與衝突",
+    "title": "郭懷一事件", "title_en": "The Guo Huaiyi Rebellion",
+    "summary": "荷蘭統治下的漢人移民不滿人頭稅與官員勒索，1652 年 9 月由郭懷一率眾起事，攻擊赤崁一帶的荷蘭人。荷蘭出動軍隊，並動員原住民部落協助鎮壓，起事在約兩週內被平定，數千名漢人遇害（估計，說法不一）。這是荷蘭時期規模最大的漢人反抗。",
+    "summary_en": "Han settlers rose against heavy Dutch taxes in 1652; the uprising was crushed within weeks, with thousands of Han killed.",
+    "aka": ["Guo Huaiyi uprising"], "location": "台南赤崁一帶", "lat": 23.03, "lng": 120.26, "severity": "major",
+    "reflection": "荷蘭動員原住民去鎮壓漢人。外來統治者讓不同族群彼此對立，這樣的情形在台灣歷史上還出現過幾次？",
+    "sources": [{ "title": "郭懷一事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/郭懷一事件" }], "photos": []
+  },
+  {
+    "id": "r3-06", "era": "鄭氏時期", "year": 1664, "year_label": "1661–1664", "category": "政治",
+    "title": "一府二縣與屯田開墾", "title_en": "Prefecture, Counties and Military Farming",
+    "summary": "鄭成功攻台後設承天府與天興、萬年二縣，1664 年鄭經改東都為東寧。為了養活大批軍隊，鄭氏實施屯田：軍隊分駐各地，平時開墾、戰時作戰，今天台南、高雄的「新營」「柳營」「林鳳營」「左營」等地名都和屯田有關。開墾也侵占了原住民的土地與獵場。",
+    "summary_en": "The Zheng regime set up a prefecture and two counties and sent soldiers to farm the land, leaving place names like Zuoying and Xinying.",
+    "aka": ["東寧", "屯田制"], "location": "台南六甲林鳳營一帶", "lat": 23.24, "lng": 120.32, "severity": "normal",
+    "sources": [{ "title": "東寧王國（維基百科）", "url": "https://zh.wikipedia.org/wiki/東寧王國" }], "photos": []
+  },
+  {
+    "id": "r3-07", "era": "清治時期", "year": 1683, "year_label": "1683", "category": "戰爭與衝突", "island": "penghu",
+    "title": "澎湖海戰與鄭氏降清", "title_en": "Battle of Penghu and the Zheng Surrender",
+    "summary": "1683 年夏，清朝水師提督施琅率艦隊進攻澎湖，擊敗鄭氏將領劉國軒的主力。鄭氏失去澎湖後無力再戰，鄭克塽率眾投降，結束鄭氏在台灣二十多年的統治。隔年清朝正式把台灣納入版圖。",
+    "summary_en": "Qing admiral Shi Lang defeated the Zheng fleet at Penghu in 1683, leading to the Zheng surrender.",
+    "aka": ["施琅攻台", "Battle of Penghu"], "location": "澎湖", "lat": 23.575, "lng": 119.615, "severity": "normal",
+    "sources": [{ "title": "施琅（維基百科）", "url": "https://zh.wikipedia.org/wiki/施琅" }], "photos": []
+  },
+  {
+    "id": "r3-08", "era": "清治時期", "year": 1684, "year_label": "1684", "category": "政治",
+    "title": "設台灣府：一府三縣", "title_en": "Taiwan Prefecture Established",
+    "summary": "朝中原本有人主張放棄台灣，施琅上疏力主保留。1684 年清朝設台灣府，下轄台灣、鳳山、諸羅三縣，隸屬福建省。清朝同時頒布渡台禁令，限制人民移居台灣與攜眷，並陸續劃定番界，避免漢人進入原住民地區。",
+    "summary_en": "Qing set up Taiwan Prefecture with three counties under Fujian, while restricting migration to the island.",
+    "aka": ["台灣府", "渡台禁令"], "location": "台南（台灣府城）", "lat": 22.997, "lng": 120.198, "severity": "normal",
+    "sources": [{ "title": "臺灣府（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣府" }], "photos": []
+  },
+  {
+    "id": "r3-09", "era": "清治時期", "year": 1719, "year_label": "1709–1719", "category": "建設",
+    "title": "八堡圳：彰化平原的大水圳", "title_en": "The Babao Canal",
+    "summary": "施世榜等人從二水引濁水溪的水，1709 年起開鑿水圳，約 1719 年完成，灌溉彰化平原的八個堡，因此稱為八堡圳。水圳讓旱地變成水田，彰化成為重要的米倉，至今仍在使用，是台灣最古老的大型水利工程之一。",
+    "summary_en": "Completed around 1719, the canal brought Zhuoshui River water to the Changhua plain and is still in use.",
+    "aka": ["施厝圳", "Babao Canal"], "location": "彰化二水", "lat": 23.82, "lng": 120.62, "severity": "normal",
+    "sources": [{ "title": "八堡圳（維基百科）", "url": "https://zh.wikipedia.org/wiki/八堡圳" }], "photos": []
+  },
+  {
+    "id": "r3-10", "era": "清治時期", "year": 1721, "year_label": "1721", "category": "戰爭與衝突",
+    "title": "朱一貴事件", "title_en": "The Zhu Yigui Uprising",
+    "summary": "1721 年，羅漢門（今高雄內門）的朱一貴不滿官府苛政起事，與杜君英等人聯合，一度攻下台灣府城，自稱「中興王」。不久閩、粵兩派內鬨，清朝派兵渡海，約兩個月就平定。事後清朝加強治理，也埋下閩粵分類對立的種子。",
+    "summary_en": "A 1721 uprising briefly captured the prefectural capital before being suppressed within about two months.",
+    "aka": ["Zhu Yigui rebellion"], "location": "高雄內門（羅漢門）", "lat": 22.95, "lng": 120.46, "severity": "normal",
+    "sources": [{ "title": "朱一貴事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/朱一貴事件" }], "photos": []
+  },
+  {
+    "id": "r3-11", "era": "清治時期", "year": 1738, "year_label": "1738", "category": "文化",
+    "title": "艋舺龍山寺創建", "title_en": "Mengjia Longshan Temple Founded",
+    "summary": "1738 年，來自福建泉州的移民在艋舺（今台北萬華）建立龍山寺，奉祀觀世音菩薩。龍山寺不只是信仰中心，也是當時移民議事、調解糾紛的地方。寺廟歷經地震、颱風與二戰空襲多次重建，今為國定古蹟。",
+    "summary_en": "Founded by Quanzhou settlers in 1738, the temple served as both religious and civic center of Monga.",
+    "aka": ["萬華龍山寺", "Longshan Temple"], "location": "台北市萬華區", "lat": 25.0372, "lng": 121.4999, "severity": "normal",
+    "sources": [{ "title": "艋舺龍山寺（維基百科）", "url": "https://zh.wikipedia.org/wiki/艋舺龍山寺" }], "photos": []
+  },
+  {
+    "id": "r3-12", "era": "清治時期", "year": 1740, "year_label": "1740 年起", "category": "建設",
+    "title": "瑠公圳：台北盆地的灌溉", "title_en": "The Liugong Canal",
+    "summary": "1740 年起，郭錫瑠從新店溪上游引水，開鑿水圳灌溉台北盆地。工程艱難，還要穿越山壁、與原住民協調，郭錫瑠投入家產，由兒子接續完成。水圳讓台北盆地成為良田，日治以後部分圳道被填平成為道路。",
+    "summary_en": "Begun in 1740 by Guo Xiliu, the canal irrigated the Taipei basin; much of it later became roads.",
+    "aka": ["金合川圳", "Liugong Canal"], "location": "新北新店一帶", "lat": 24.97, "lng": 121.54, "severity": "normal",
+    "sources": [{ "title": "瑠公圳（維基百科）", "url": "https://zh.wikipedia.org/wiki/瑠公圳" }], "photos": []
+  },
+  {
+    "id": "r3-13", "era": "清治時期", "year": 1784, "year_label": "1784", "category": "經濟",
+    "title": "鹿港開港：一府二鹿三艋舺", "title_en": "Lukang Opens to Trade",
+    "summary": "1784 年清朝開放鹿港與福建泉州的蚶江對渡，鹿港成為中部最大的貿易港，郊商林立。俗語「一府、二鹿、三艋舺」指的就是當時台灣最繁華的三個地方：台南府城、鹿港與艋舺。19 世紀後期港口淤積，鹿港逐漸沒落。",
+    "summary_en": "Opened to direct trade with Fujian in 1784, Lukang became the second busiest town in Taiwan.",
+    "aka": ["一府二鹿三艋舺", "Lukang"], "location": "彰化鹿港", "lat": 24.056, "lng": 120.437, "severity": "normal",
+    "sources": [{ "title": "鹿港鎮（維基百科）", "url": "https://zh.wikipedia.org/wiki/鹿港鎮" }], "photos": []
+  },
+  {
+    "id": "r3-14", "era": "清治時期", "year": 1787, "year_label": "1786–1788", "category": "戰爭與衝突",
+    "title": "林爽文事件", "title_en": "The Lin Shuangwen Rebellion",
+    "summary": "1786 年底，天地會首領林爽文在大里杙（今台中大里）起事，南部的莊大田響應，一度控制台灣大部分地區，是清代台灣規模最大的民變。清朝調集大軍，由福康安來台平定，1788 年林爽文被捕。諸羅縣城因堅守有功，乾隆皇帝賜名「嘉義」。戰事中，部分客家與泉州移民組成「義民」協助清軍。",
+    "summary_en": "The largest uprising of Qing Taiwan; Zhuluo was renamed Chiayi for its loyal defense.",
+    "aka": ["Lin Shuangwen rebellion", "嘉義得名"], "location": "台中大里", "lat": 24.10, "lng": 120.68, "severity": "major",
+    "reflection": "同樣是移民，有人起事、有人當「義民」。他們各自的選擇，可能和什麼有關？",
+    "sources": [{ "title": "林爽文事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/林爽文事件" }], "photos": []
+  },
+  {
+    "id": "r3-15", "era": "清治時期", "year": 1853, "year_label": "1853", "category": "社會",
+    "title": "頂下郊拚：艋舺的分類械鬥", "title_en": "The Dingxia Jiao Feud in Monga",
+    "summary": "清代移民常依祖籍結成群體，爭奪港口、土地與水源。1853 年，艋舺的泉州三邑人（頂郊）與同安人（下郊）爆發大規模械鬥，同安人戰敗後遷往大稻埕，反而讓大稻埕在開港後發展起來。類似的閩粵、漳泉械鬥在清代各地屢見不鮮。",
+    "summary_en": "A deadly clan feud in 1853 drove the Tong'an group from Monga to Dadaocheng.",
+    "aka": ["分類械鬥", "Dingxia Jiao Feud"], "location": "台北萬華（艋舺）", "lat": 25.0400, "lng": 121.4980, "severity": "normal",
+    "sources": [{ "title": "頂下郊拚（維基百科）", "url": "https://zh.wikipedia.org/wiki/頂下郊拚" }], "photos": []
+  },
+  {
+    "id": "r3-16", "era": "清治時期", "year": 1862, "year_label": "1862–1865", "category": "戰爭與衝突",
+    "title": "戴潮春事件", "title_en": "The Dai Chaochun Uprising",
+    "summary": "彰化四張犁（今台中北屯）的戴潮春以八卦會為基礎，1862 年因官府取締而起事，一度攻下彰化縣城。戰事延續約三年，1865 年才完全平息，與朱一貴、林爽文事件並稱清代台灣三大民變。",
+    "summary_en": "One of the three great uprisings of Qing Taiwan, lasting from 1862 to 1865.",
+    "aka": ["Dai Chaochun rebellion", "清代三大民變"], "location": "台中北屯（四張犁）", "lat": 24.17, "lng": 120.69, "severity": "normal",
+    "sources": [{ "title": "戴潮春事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/戴潮春事件" }], "photos": []
+  },
+  {
+    "id": "r3-17", "era": "清治時期", "year": 1875, "year_label": "1874–1875", "category": "政治",
+    "title": "開山撫番與解除渡台禁令", "title_en": "Opening the Mountains",
+    "summary": "牡丹社事件後，清朝意識到東部與山區是治理的空白。沈葆楨奏請「開山撫番」，開闢北、中、南三條越過中央山脈的道路（中路即八通關古道），並在 1875 年解除渡台禁令，鼓勵移民開墾東部。軍隊進入山區後，與原住民族發生多次衝突。",
+    "summary_en": "After the Mudan Incident, Qing built roads across the mountains and lifted migration bans, leading to clashes with indigenous peoples.",
+    "aka": ["八通關古道", "Kaishan Fufan"], "location": "南投竹山（中路起點林圮埔）", "lat": 23.757, "lng": 120.67, "severity": "normal",
+    "sources": [{ "title": "開山撫番（維基百科）", "url": "https://zh.wikipedia.org/wiki/開山撫番" }], "photos": []
+  },
+  {
+    "id": "r3-18", "era": "清治時期", "year": 1876, "year_label": "1874–1876", "category": "建設",
+    "title": "億載金城：台灣第一座西式砲台", "title_en": "Eternal Golden Castle",
+    "summary": "牡丹社事件後，沈葆楨來台加強海防，在安平興建西式稜堡砲台，四周挖護城河，安置英國製阿姆斯壯砲，1876 年完工，被視為台灣第一座西式砲台。部分建材取自已荒廢的熱蘭遮城。今為國定古蹟。",
+    "summary_en": "Completed in 1876, it was Taiwan's first Western-style fort, armed with Armstrong guns.",
+    "aka": ["二鯤鯓砲台", "Eternal Golden Castle"], "location": "台南安平", "lat": 22.988, "lng": 120.162, "severity": "normal",
+    "sources": [{ "title": "億載金城（維基百科）", "url": "https://zh.wikipedia.org/wiki/億載金城" }], "photos": []
+  },
+  {
+    "id": "r3-19", "era": "清治時期", "year": 1884, "year_label": "1884–1885", "category": "戰爭與衝突",
+    "title": "清法戰爭：基隆與滬尾之役", "title_en": "Sino-French War in Taiwan",
+    "summary": "清朝與法國為越南問題開戰，1884 年法國艦隊進攻台灣北部。法軍佔領基隆，但在 10 月的滬尾（淡水）之役被清軍與地方團練擊退；1885 年法軍轉而佔領澎湖，戰爭結束後撤離。這場戰爭讓清朝更重視台灣，隨後決定建省。",
+    "summary_en": "French forces took Keelung but were repulsed at Tamsui in 1884; the war pushed Qing to make Taiwan a province.",
+    "aka": ["中法戰爭", "滬尾之役", "Battle of Tamsui"], "location": "新北淡水（滬尾）", "lat": 25.165, "lng": 121.45, "severity": "normal",
+    "sources": [{ "title": "中法戰爭（維基百科）", "url": "https://zh.wikipedia.org/wiki/中法戰爭" }], "photos": []
+  },
+  {
+    "id": "r3-20", "era": "清治時期", "year": 1885, "year_label": "1885–1887", "category": "政治",
+    "title": "台灣建省與台北城", "title_en": "Taiwan Becomes a Province",
+    "summary": "清法戰爭後，1885 年清朝決定台灣脫離福建、單獨建省，1887 年正式設立，劉銘傳為首任巡撫，省會後來設在台北。1884 年完工的台北府城成為全台政治中心，今天的北門仍保留當年的樣貌。",
+    "summary_en": "Taiwan became a separate province under Liu Mingchuan; Taipei rose as the political center.",
+    "aka": ["福建臺灣省", "台北北門"], "location": "台北北門", "lat": 25.0478, "lng": 121.5115, "severity": "normal",
+    "sources": [{ "title": "福建臺灣省（維基百科）", "url": "https://zh.wikipedia.org/wiki/福建臺灣省" }], "photos": []
+  },
+  {
+    "id": "r3-21", "era": "清治時期", "year": 1891, "year_label": "1887–1893", "category": "建設",
+    "title": "劉銘傳的新政：鐵路、電報與郵政", "title_en": "Liu Mingchuan's Reforms",
+    "summary": "劉銘傳在任內推動洋務建設：興建基隆到新竹的鐵路（1891 年基隆至台北通車，1893 年到新竹）、架設電報線與海底電纜、開辦新式郵政，並清丈土地、整頓稅收。不少建設因經費不足而品質有限，但台灣因此成為清朝較早現代化的省份之一。",
+    "summary_en": "Liu built Taiwan's first railway, telegraph and postal services in the late 1880s and 1890s.",
+    "aka": ["劉銘傳新政", "清代鐵路"], "location": "台北車站一帶", "lat": 25.049, "lng": 121.519, "severity": "normal",
+    "sources": [{ "title": "劉銘傳（維基百科）", "url": "https://zh.wikipedia.org/wiki/劉銘傳" }], "photos": []
+  },
+  {
+    "id": "r3-22", "era": "日治時期", "year": 1895, "year_label": "1895 年 4 月", "category": "政治",
+    "title": "甲午戰爭與《馬關條約》割台", "title_en": "The Treaty of Shimonoseki",
+    "summary": "1894 年清朝與日本為朝鮮問題爆發甲午戰爭，清軍陸海皆敗，北洋艦隊覆沒。1895 年 4 月 17 日，李鴻章在日本下關簽訂《馬關條約》，割讓台灣、澎湖與遼東半島（遼東後因俄、德、法干涉歸還）。條約給台灣居民兩年時間選擇是否離開，6 月雙方在基隆外海的船上完成交接。",
+    "summary_en": "After losing the First Sino-Japanese War, Qing ceded Taiwan and Penghu to Japan in April 1895.",
+    "aka": ["甲午戰爭", "下關條約", "Treaty of Shimonoseki"], "location": "象徵位置：基隆外海（1895 年 6 月在此交接）", "lat": 25.128, "lng": 121.742, "severity": "major",
+    "reflection": "台灣不是甲午戰爭的戰場，卻因為這場戰爭換了統治者。島上的人能決定自己的命運嗎？",
+    "sources": [{ "title": "馬關條約（維基百科）", "url": "https://zh.wikipedia.org/wiki/馬關條約" }, { "title": "甲午戰爭（維基百科）", "url": "https://zh.wikipedia.org/wiki/甲午戰爭" }], "photos": []
+  },
+  {
+    "id": "r3-23", "era": "日治時期", "year": 1895, "year_label": "1895 年 5–10 月", "category": "政治",
+    "title": "台灣民主國", "title_en": "The Republic of Formosa",
+    "summary": "為了拒絕割讓，台灣官紳在 1895 年 5 月 25 日成立「台灣民主國」，推巡撫唐景崧為總統，以藍地黃虎旗為旗，希望爭取列強干預。但沒有國家出面支援，清廷也不承認。日軍登陸後，唐景崧在 6 月初離台，台北失守；劉永福在台南繼續抵抗，10 月離台，民主國瓦解。",
+    "summary_en": "Proclaimed in May 1895 to resist the cession, the short-lived republic collapsed by October without foreign support.",
+    "aka": ["藍地黃虎旗", "Republic of Formosa"], "location": "台北（巡撫衙門，今中山堂一帶）", "lat": 25.046, "lng": 121.513, "severity": "normal",
+    "sources": [{ "title": "臺灣民主國（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣民主國" }], "photos": []
+  },
+  {
+    "id": "r3-24", "era": "日治時期", "year": 1898, "year_label": "1898–1905", "category": "政治",
+    "title": "後藤新平與殖民地調查", "title_en": "Gotō Shinpei's Colonial Surveys",
+    "summary": "1898 年兒玉源太郎任總督、後藤新平任民政長官，推動土地調查、戶口調查與舊慣調查，建立保甲制度，實施鴉片、樟腦、鹽等專賣，1899 年設立台灣銀行。這些措施讓總督府掌握土地與人口，財政很快自給，但也強化了警察監控與殖民剝削。",
+    "summary_en": "Surveys of land and population, monopolies and the Bank of Taiwan made the colony financially self-sufficient under tight control.",
+    "aka": ["土地調查", "保甲制度", "台灣銀行"], "location": "台北（台灣銀行一帶）", "lat": 25.0408, "lng": 121.5137, "severity": "normal",
+    "sources": [{ "title": "後藤新平（維基百科）", "url": "https://zh.wikipedia.org/wiki/後藤新平" }], "photos": []
+  },
+  {
+    "id": "r3-25", "era": "日治時期", "year": 1914, "year_label": "1914", "category": "戰爭與衝突",
+    "title": "太魯閣戰役", "title_en": "The Truku War",
+    "summary": "總督佐久間左馬太推行「五年理蕃計畫」，1914 年動員軍警數千人進攻花蓮山區的太魯閣族，是日本理蕃戰爭中規模最大的一場。太魯閣族人抵抗約兩個多月後被迫歸順，交出槍枝，之後部落陸續被遷移、受警察管控。",
+    "summary_en": "The largest of Japan's campaigns against mountain peoples, ending in the forced submission of the Truku in 1914.",
+    "aka": ["五年理蕃計畫", "Truku War"], "location": "花蓮秀林山區", "lat": 24.15, "lng": 121.55, "severity": "major",
+    "reflection": "對太魯閣族人來說，這是守護家園的戰爭。課本裡常說的「理蕃」，換成族人的角度會怎麼描述？",
+    "sources": [{ "title": "太魯閣戰役（維基百科）", "url": "https://zh.wikipedia.org/wiki/太魯閣戰役" }], "photos": []
+  },
+  {
+    "id": "r3-26", "era": "日治時期", "year": 1915, "year_label": "1915", "category": "戰爭與衝突",
+    "title": "噍吧哖事件（西來庵事件）", "title_en": "The Tapani Incident",
+    "summary": "1915 年，余清芳、江定、羅俊等人以台南西來庵為據點，結合宗教號召抗日，在噍吧哖（今台南玉井）一帶攻擊日本警察。日軍強力鎮壓，許多村民遇害；事後法院判處大批人死刑，是日治時期漢人最後一場大規模武裝抗日。",
+    "summary_en": "The last major armed Han uprising against Japanese rule, brutally suppressed in 1915.",
+    "aka": ["西來庵事件", "玉井事件", "Tapani Incident"], "location": "台南玉井（噍吧哖）", "lat": 23.12, "lng": 120.46, "severity": "major",
+    "reflection": "這場起事用了宗教來號召群眾。為什麼在當時，宗教會成為反抗的力量？",
+    "sources": [{ "title": "噍吧哖事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/噍吧哖事件" }], "photos": []
+  },
+  {
+    "id": "r3-27", "era": "日治時期", "year": 1919, "year_label": "1912–1919", "category": "建設",
+    "title": "台灣總督府廳舍落成", "title_en": "The Governor-General's Office Building",
+    "summary": "總督府廳舍 1912 年動工、1919 年完工，紅磚與白色飾帶的建築加上高聳的中央塔，是當時台北最高的建築，象徵殖民統治的權力。二戰末期遭美軍轟炸受損，戰後修復，成為今天的總統府。",
+    "summary_en": "Completed in 1919 as the seat of Japanese colonial rule, it is today's Presidential Office Building.",
+    "aka": ["總統府", "Presidential Office Building"], "location": "台北市中正區", "lat": 25.0401, "lng": 121.5119, "severity": "normal",
+    "sources": [{ "title": "Presidential Office Building, Taipei（Wikipedia）", "url": "https://en.wikipedia.org/wiki/Presidential_Office_Building,_Taipei" }], "photos": []
+  },
+  {
+    "id": "r3-28", "era": "日治時期", "year": 1921, "year_label": "1921", "category": "社會",
+    "title": "台灣文化協會成立", "title_en": "The Taiwanese Cultural Association",
+    "summary": "1921 年 10 月，林獻堂、蔣渭水等人在台北大稻埕成立台灣文化協會，透過演講、讀報社、夏季學校與文化劇提升民眾知識，被視為台灣非武裝民族運動的起點。同年起，林獻堂等人也發起「台灣議會設置請願運動」，到 1934 年共請願 15 次。",
+    "summary_en": "Founded in 1921, it led the non-violent movement for Taiwanese education and political rights.",
+    "aka": ["文協", "台灣議會設置請願運動"], "location": "台北大稻埕", "lat": 25.058, "lng": 121.511, "severity": "normal",
+    "sources": [{ "title": "臺灣文化協會（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣文化協會" }], "photos": []
+  },
+  {
+    "id": "r3-29", "era": "日治時期", "year": 1930, "year_label": "1920–1930", "category": "建設",
+    "title": "嘉南大圳與烏山頭水庫", "title_en": "The Chianan Irrigation System",
+    "summary": "工程師八田與一主持的嘉南大圳 1920 年動工、1930 年完工，以烏山頭水庫為核心，總長上萬公里的水路灌溉嘉南平原約 15 萬甲土地，並推行「三年輪作」分配水源。嘉南平原從看天田變成台灣最大的穀倉。",
+    "summary_en": "Completed in 1930, the system irrigated the Chianan Plain and made it Taiwan's largest granary.",
+    "aka": ["八田與一", "烏山頭水庫"], "location": "台南官田（烏山頭水庫）", "lat": 23.20, "lng": 120.40, "severity": "normal",
+    "sources": [{ "title": "嘉南大圳（維基百科）", "url": "https://zh.wikipedia.org/wiki/嘉南大圳" }], "photos": []
+  },
+  {
+    "id": "r3-30", "era": "日治時期", "year": 1934, "year_label": "1934", "category": "建設",
+    "title": "日月潭水力發電完工", "title_en": "Sun Moon Lake Hydroelectric Project",
+    "summary": "總督府引濁水溪的水注入日月潭，抬高水位作為水庫，再落差發電，1934 年第一發電所（今大觀發電廠）完工，是當時台灣規模最大的發電工程，大幅增加電力，支撐了後來的工業化。工程使潭邊邵族的部落被淹沒、被迫遷居。",
+    "summary_en": "Completed in 1934, it powered Taiwan's industrialization but flooded the Thao people's villages.",
+    "aka": ["大觀發電廠", "日月潭"], "location": "南投水里（大觀發電廠）", "lat": 23.83, "lng": 120.85, "severity": "normal",
+    "sources": [{ "title": "日月潭（維基百科）", "url": "https://zh.wikipedia.org/wiki/日月潭" }], "photos": []
+  },
+  {
+    "id": "r3-31", "era": "日治時期", "year": 1937, "year_label": "1937–1945", "category": "社會",
+    "title": "皇民化運動", "title_en": "The Kōminka Movement",
+    "summary": "1937 年中日戰爭爆發後，總督府推動皇民化運動，要把台灣人改造成效忠天皇的「皇民」：廢除報紙的漢文欄、推行國語（日語）家庭、整理寺廟、鼓勵改日本姓名，並從 1942 年起招募台灣人當志願兵。",
+    "summary_en": "From 1937 Japan pushed assimilation: Japanese names, language and Shinto, and later military recruitment.",
+    "aka": ["皇民化", "Kōminka"], "location": "台北", "lat": 25.033, "lng": 121.518, "severity": "normal",
+    "sources": [{ "title": "皇民化運動（維基百科）", "url": "https://zh.wikipedia.org/wiki/皇民化運動" }], "photos": []
+  },
+  {
+    "id": "r3-32", "era": "日治時期", "year": 1944, "year_label": "1942–1945", "category": "戰爭與衝突",
+    "title": "台籍日本兵與美軍空襲", "title_en": "Taiwanese Soldiers and Allied Bombing",
+    "summary": "太平洋戰爭期間，台灣人先以軍夫、軍屬身分，1942 年起以志願兵、1945 年起以徵兵身分投入戰場，常見統計約二十萬人，其中三萬多人死亡。1944 年起美軍轟炸台灣各地港口、機場與城市，1945 年 5 月 31 日的台北大空襲造成大量死傷，總督府也被炸毀。",
+    "summary_en": "Around 200,000 Taiwanese served in Japan's military and over 30,000 died; Allied bombing devastated cities.",
+    "aka": ["台籍日本兵", "台北大空襲"], "location": "高雄（港口與工業區屢遭轟炸）", "lat": 22.63, "lng": 120.31, "severity": "major",
+    "reflection": "戰後，這些台籍日本兵既不被日本當作日本人，也常被新政府視為敵方。他們的經歷為什麼長期被忽略？",
+    "sources": [{ "title": "臺籍日本兵（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺籍日本兵" }], "photos": []
+  },
+  {
+    "id": "r3-33", "era": "二二八與戒嚴", "year": 1945, "year_label": "1945 年 10 月 25 日", "category": "政治",
+    "title": "日本投降與國民政府接收台灣", "title_en": "The ROC Takes Over Taiwan",
+    "summary": "1945 年 8 月日本宣布投降。10 月 25 日，台灣受降典禮在台北公會堂（今中山堂）舉行，國民政府派陳儀擔任台灣省行政長官，接收台灣。許多人一開始熱烈歡迎「回歸祖國」，但接收後的貪污、經濟管制與物價上漲，很快讓民怨累積。",
+    "summary_en": "On 25 October 1945 the ROC formally received Taiwan; early enthusiasm soon turned to discontent.",
+    "aka": ["台灣光復（傳統稱法）", "Retrocession Day"], "location": "台北中山堂", "lat": 25.0432, "lng": 121.5104, "severity": "normal",
+    "sources": [{ "title": "臺灣光復節（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣光復節" }], "photos": []
+  },
+  {
+    "id": "r3-34", "era": "二二八與戒嚴", "year": 1953, "year_label": "1949–1953", "category": "經濟",
+    "title": "土地改革：耕者有其田", "title_en": "Land to the Tiller",
+    "summary": "政府分三階段推動土地改革：1949 年三七五減租、1951 年公地放領、1953 年耕者有其田。政府向地主徵收超額耕地轉賣給佃農，以實物土地債券與公營事業股票補償地主。許多佃農成為自耕農，生活改善；部分地主家族則認為財產被低價徵收。",
+    "summary_en": "Rent reduction and land redistribution turned tenants into owner-farmers between 1949 and 1953.",
+    "aka": ["三七五減租", "Land to the Tiller"], "location": "彰化平原（農村代表位置）", "lat": 23.95, "lng": 120.50, "severity": "normal",
+    "sources": [{ "title": "耕者有其田（維基百科）", "url": "https://zh.wikipedia.org/wiki/耕者有其田" }], "photos": []
+  },
+  {
+    "id": "r3-35", "era": "二二八與戒嚴", "year": 1964, "year_label": "1956–1964", "category": "建設",
+    "title": "石門水庫完工", "title_en": "Shihmen Reservoir",
+    "summary": "石門水庫在美援協助下 1956 年動工、1964 年完工，是當時遠東最大的水庫之一，提供桃園、新北一帶的灌溉、給水、發電與防洪。",
+    "summary_en": "Built with US aid and completed in 1964, it supplies water and power to northern Taiwan.",
+    "aka": ["Shihmen Reservoir", "美援"], "location": "桃園大溪", "lat": 24.81, "lng": 121.245, "severity": "normal",
+    "sources": [{ "title": "石門水庫（維基百科）", "url": "https://zh.wikipedia.org/wiki/石門水庫" }], "photos": []
+  },
+  {
+    "id": "r3-36", "era": "二二八與戒嚴", "year": 1966, "year_label": "1966", "category": "經濟",
+    "title": "高雄加工出口區", "title_en": "Kaohsiung Export Processing Zone",
+    "summary": "1966 年政府在高雄前鎮設立加工出口區，以免稅與簡化手續吸引外資設廠，進口原料加工後出口。大量年輕人、特別是女性工人進入工廠，台灣經濟從農業轉向出口工業，是「經濟奇蹟」的重要起點。",
+    "summary_en": "Taiwan's first export processing zone attracted foreign factories and drove export-led growth.",
+    "aka": ["前鎮加工區", "Export Processing Zone"], "location": "高雄前鎮", "lat": 22.612, "lng": 120.318, "severity": "normal",
+    "sources": [{ "title": "加工出口區（維基百科）", "url": "https://zh.wikipedia.org/wiki/加工出口區" }], "photos": []
+  },
+  {
+    "id": "r3-37", "era": "二二八與戒嚴", "year": 1968, "year_label": "1968", "category": "文化",
+    "title": "九年國民義務教育", "title_en": "Nine-Year Compulsory Education",
+    "summary": "1968 年起，國民義務教育從六年延長為九年，小學畢業生不必再參加升學考試就能讀國民中學。教育普及提升了勞動力素質，也是當時推行國語、統一課程內容的重要管道。",
+    "summary_en": "In 1968 compulsory education was extended from six to nine years.",
+    "aka": ["九年國教", "Nine-year compulsory education"], "location": "台北（教育部）", "lat": 25.037, "lng": 121.517, "severity": "normal",
+    "sources": [{ "title": "九年國民義務教育（維基百科）", "url": "https://zh.wikipedia.org/wiki/九年國民義務教育" }], "photos": []
+  },
+  {
+    "id": "r3-38", "era": "二二八與戒嚴", "year": 1971, "year_label": "1971 年 10 月", "category": "政治",
+    "title": "退出聯合國", "title_en": "The ROC Leaves the United Nations",
+    "summary": "1971 年 10 月 25 日，聯合國大會通過第 2758 號決議，由中華人民共和國取得中國代表權，中華民國代表團在表決前宣布退出。此後許多國家陸續與台北斷交，1979 年美國也與中華民國斷交，台灣的國際處境更加孤立。",
+    "summary_en": "UN Resolution 2758 transferred China's seat to the PRC in 1971; the ROC withdrew.",
+    "aka": ["聯大 2758 號決議", "UN Resolution 2758"], "location": "台北（外交部）", "lat": 25.0386, "lng": 121.5149, "severity": "normal",
+    "sources": [{ "title": "聯合國大會第2758號決議（維基百科）", "url": "https://zh.wikipedia.org/wiki/聯合國大會第2758號決議" }], "photos": []
+  },
+  {
+    "id": "r3-39", "era": "二二八與戒嚴", "year": 1974, "year_label": "1974–1979", "category": "建設",
+    "title": "十大建設", "title_en": "The Ten Major Construction Projects",
+    "summary": "1973 年行政院長蔣經國宣布推動十大建設，包括中山高速公路、桃園國際機場（當時稱中正機場）、鐵路電氣化、北迴鐵路、台中港、蘇澳港、大造船廠、大煉鋼廠、石化工業與核能發電廠，大多在 1970 年代後期完成，奠定台灣重工業與交通的基礎。",
+    "summary_en": "Infrastructure projects of the 1970s including the first freeway, an international airport and nuclear power.",
+    "aka": ["Ten Major Construction Projects", "中山高速公路"], "location": "桃園國際機場", "lat": 25.08, "lng": 121.23, "severity": "normal",
+    "sources": [{ "title": "十大建設（維基百科）", "url": "https://zh.wikipedia.org/wiki/十大建設" }], "photos": []
+  },
+  {
+    "id": "r3-40", "era": "二二八與戒嚴", "year": 1980, "year_label": "1980", "category": "經濟",
+    "title": "新竹科學園區設立", "title_en": "Hsinchu Science Park",
+    "summary": "1980 年政府在新竹設立科學工業園區，結合工業技術研究院與清大、交大的人才，吸引海外留學生回國創業。之後台積電等半導體公司在此成立，新竹科學園區成為台灣高科技產業的核心。",
+    "summary_en": "Opened in 1980, the park became the heart of Taiwan's semiconductor industry.",
+    "aka": ["竹科", "Hsinchu Science Park"], "location": "新竹市東區", "lat": 24.78, "lng": 121.005, "severity": "normal",
+    "sources": [{ "title": "新竹科學園區（維基百科）", "url": "https://zh.wikipedia.org/wiki/新竹科學園區" }], "photos": []
+  },
+  {
+    "id": "r3-41", "era": "二二八與戒嚴", "year": 1984, "year_label": "1984", "category": "原住民族",
+    "title": "原住民族權利運動興起", "title_en": "The Indigenous Rights Movement",
+    "summary": "1984 年，原住民青年與知識分子成立「台灣原住民權利促進會」，主張以「原住民」取代帶有歧視意味的「山胞」等稱呼，並爭取土地、語言與自治權。之後的「還我土地」等運動，推動了 1994 年的正名入憲。",
+    "summary_en": "Founded in 1984, the Alliance of Taiwan Aborigines launched campaigns for name rectification and land rights.",
+    "aka": ["原權會", "還我土地運動"], "location": "台北", "lat": 25.055, "lng": 121.525, "severity": "normal",
+    "sources": [{ "title": "臺灣原住民族運動（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣原住民族運動" }], "photos": []
+  },
+  {
+    "id": "r3-42", "era": "二二八與戒嚴", "year": 1986, "year_label": "1986 年 9 月 28 日", "category": "政治",
+    "title": "民主進步黨成立", "title_en": "The DPP Is Founded",
+    "summary": "戒嚴時期禁止組織新政黨。1986 年 9 月 28 日，黨外人士在台北圓山飯店宣布成立民主進步黨。當局最後沒有取締，隔年解除戒嚴，台灣走向多黨政治。",
+    "summary_en": "Opposition activists defied the ban on new parties and founded the DPP in 1986.",
+    "aka": ["民進黨", "Democratic Progressive Party"], "location": "台北圓山飯店", "lat": 25.0787, "lng": 121.5263, "severity": "normal",
+    "sources": [{ "title": "民主進步黨（維基百科）", "url": "https://zh.wikipedia.org/wiki/民主進步黨" }], "photos": []
+  },
+  {
+    "id": "r3-43", "era": "民主化", "year": 1991, "year_label": "1991–1992", "category": "政治",
+    "title": "終止動員戡亂與國會全面改選", "title_en": "End of the 'Period of Mobilization' and Full Legislative Elections",
+    "summary": "1991 年 5 月 1 日終止動員戡亂時期，廢止臨時條款。1948 年在中國大陸選出、四十多年未改選的資深中央民代（俗稱「萬年國會」）全部退職，1991 年國民大會、1992 年立法院首次在台灣全面改選。",
+    "summary_en": "The emergency provisions ended in 1991 and the 'ten-thousand-year legislature' was fully re-elected by 1992.",
+    "aka": ["萬年國會", "國會全面改選"], "location": "台北（立法院）", "lat": 25.0425, "lng": 121.521, "severity": "normal",
+    "sources": [{ "title": "萬年國會（維基百科）", "url": "https://zh.wikipedia.org/wiki/萬年國會" }], "photos": []
+  },
+  {
+    "id": "r3-44", "era": "民主化", "year": 1994, "year_label": "1994", "category": "原住民族",
+    "title": "「原住民」正名入憲", "title_en": "'Indigenous Peoples' Written into the Constitution",
+    "summary": "經過十年的正名運動，1994 年國民大會修憲，把憲法增修條文中的「山胞」改為「原住民」，1997 年再改為「原住民族」，承認原住民族是集體的權利主體。",
+    "summary_en": "In 1994 the constitution replaced 'mountain compatriots' with 'indigenous peoples'.",
+    "aka": ["原住民正名運動", "Name rectification"], "location": "台北陽明山中山樓（國民大會）", "lat": 25.141, "lng": 121.555, "severity": "normal",
+    "sources": [{ "title": "原住民族正名運動（維基百科）", "url": "https://zh.wikipedia.org/wiki/原住民族正名運動" }], "photos": []
+  },
+  {
+    "id": "r3-45", "era": "民主化", "year": 1995, "year_label": "1995 年 3 月 1 日", "category": "社會",
+    "title": "全民健康保險開辦", "title_en": "National Health Insurance",
+    "summary": "1995 年 3 月 1 日全民健康保險開辦，整合原本分散的公保、勞保、農保醫療給付，讓全體國民都能納保。健保大幅降低就醫負擔，也面臨財務與醫療人力的長期挑戰。",
+    "summary_en": "Launched in 1995, NHI gave universal health coverage to all residents.",
+    "aka": ["健保", "National Health Insurance"], "location": "台北", "lat": 25.033, "lng": 121.526, "severity": "normal",
+    "sources": [{ "title": "全民健康保險（維基百科）", "url": "https://zh.wikipedia.org/wiki/全民健康保險" }], "photos": []
+  },
+  {
+    "id": "r3-46", "era": "現代", "year": 2003, "year_label": "2003", "category": "社會",
+    "title": "SARS 與和平醫院封院", "title_en": "SARS and the Heping Hospital Lockdown",
+    "summary": "2003 年 SARS（嚴重急性呼吸道症候群）疫情傳入台灣。4 月台北市立和平醫院發生院內感染，政府緊急封院，上千名醫護與病患被關在院內，引發恐慌與爭議。這次經驗促成防疫體制改革，例如修訂《傳染病防治法》、建立中央流行疫情指揮中心，以及增設負壓隔離病房。",
+    "summary_en": "A hospital outbreak in 2003 led to the controversial lockdown of Heping Hospital and later epidemic-control reforms.",
+    "aka": ["SARS", "和平封院"], "location": "台北市立和平醫院", "lat": 25.0353, "lng": 121.5065, "severity": "normal",
+    "sources": [{ "title": "2002–2004 SARS outbreak（Wikipedia）", "url": "https://en.wikipedia.org/wiki/2002%E2%80%932004_SARS_outbreak" }], "photos": []
+  },
+  {
+    "id": "r3-47", "era": "現代", "year": 2004, "year_label": "2004 年 12 月 31 日", "category": "建設",
+    "title": "台北 101 落成", "title_en": "Taipei 101 Opens",
+    "summary": "台北 101 在 2004 年底開幕，高 508 公尺，曾是世界最高的建築。造型取自竹節與寶塔，內部有巨大的風阻尼球對抗颱風與地震，跨年煙火成為台灣的城市象徵。",
+    "summary_en": "At 508 m, Taipei 101 was the world's tallest building when it opened in 2004.",
+    "aka": ["台北101", "Taipei 101"], "location": "台北市信義區", "lat": 25.034, "lng": 121.5645, "severity": "normal",
+    "sources": [{ "title": "台北101（維基百科）", "url": "https://zh.wikipedia.org/wiki/台北101" }], "photos": []
+  },
+  {
+    "id": "r3-48", "era": "現代", "year": 2005, "year_label": "2005", "category": "原住民族",
+    "title": "《原住民族基本法》公布", "title_en": "The Indigenous Peoples Basic Law",
+    "summary": "2005 年公布的《原住民族基本法》明訂政府應保障原住民族的自治、土地、語言、文化與教育權利，並承認原住民族對傳統領域土地的權利。2017 年又公布《原住民族語言發展法》，把族語列為國家語言。實際落實，例如傳統領域劃設，至今仍有爭議。",
+    "summary_en": "The 2005 law recognized indigenous rights to self-government, land and language.",
+    "aka": ["原基法", "Indigenous Peoples Basic Law"], "location": "台北（立法院）", "lat": 25.0436, "lng": 121.5205, "severity": "normal",
+    "sources": [{ "title": "原住民族基本法（維基百科）", "url": "https://zh.wikipedia.org/wiki/原住民族基本法" }], "photos": []
+  },
+  {
+    "id": "r3-49", "era": "現代", "year": 2016, "year_label": "2016", "category": "政治",
+    "title": "第三次政黨輪替與首位女性總統", "title_en": "Taiwan's First Female President",
+    "summary": "2016 年 1 月總統大選，民主進步黨的蔡英文當選，成為中華民國首位女性總統，民進黨也首次在立法院取得過半席次。這是 2000、2008 年之後的第三次政黨輪替，顯示政權和平轉移已成常態。",
+    "summary_en": "Tsai Ing-wen became Taiwan's first female president in 2016, in the third transfer of power.",
+    "aka": ["2016 年總統大選", "Tsai Ing-wen"], "location": "台北（總統府）", "lat": 25.0398, "lng": 121.511, "severity": "normal",
+    "sources": [{ "title": "2016年中華民國總統選舉（維基百科）", "url": "https://zh.wikipedia.org/wiki/2016年中華民國總統選舉" }], "photos": []
+  }
+]

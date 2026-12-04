@@ -1,0 +1,139 @@
+{
+  "_說明": "戰爭、衝突、迫害與災害事件的傷亡統計。checked: true 表示數字與該事件摘要一致（摘要已附來源，見 events.json）；false 表示尚未對照原始史料，畫面上會標「待核對」，引用前請查證。數字一律保留「約」與範圍，不同來源差異很大時寫在 note。",
+  "events": {
+    "r3-03": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "荷蘭士兵（1629 年麻豆溪）", "stats": [{ "label": "死亡", "value": "約 60 人", "checked": false }] },
+        { "who": "麻豆社（1635 年荷蘭征討）", "stats": [{ "label": "死傷", "value": "說法不一", "checked": false }] }
+      ]
+    },
+    "r3-05": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "漢人移民", "stats": [{ "label": "死亡", "value": "數千人（說法不一）", "checked": false }] }
+      ],
+      "note": "荷蘭動員原住民部落參與鎮壓，荷方死傷人數遠少於漢人。"
+    },
+    "r3-14": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "起事民眾、清軍、義民與平民", "stats": [{ "label": "死傷", "value": "規模龐大，確切人數史料不一", "checked": false }] }
+      ]
+    },
+    "r3-25": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "日本軍警", "stats": [{ "label": "動員兵力", "value": "數千人", "checked": false }] },
+        { "who": "太魯閣族人", "stats": [{ "label": "死傷", "value": "說法不一", "checked": false }] }
+      ]
+    },
+    "r3-26": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "起事者與村民", "stats": [{ "label": "被判死刑", "value": "約 866 人", "checked": false }, { "label": "實際執行", "value": "約 95 人（其餘減刑）", "checked": false }] },
+        { "who": "鎮壓期間遇害村民", "stats": [{ "label": "死亡", "value": "說法不一，常見說法數千人", "checked": false }] }
+      ]
+    },
+    "r3-32": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "台籍日本兵（軍人、軍屬）", "stats": [{ "label": "投入戰場", "value": "約 20 萬人", "checked": false }, { "label": "死亡", "value": "約 3 萬人", "checked": false }] }
+      ],
+      "note": "常見數字來自日本厚生省統計；美軍空襲造成的平民死傷另有不同統計。"
+    },
+    "d-05": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "鄭成功軍", "stats": [{ "label": "兵力", "value": "約 2.5 萬人", "checked": false }] }
+      ],
+      "note": "1661–1662 年圍城期間，鄭軍、荷蘭守軍與當地居民都有死傷，但確切人數史料記載不一，目前沒有可靠的統計。"
+    },
+    "d-08": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "琉球宮古島船民（1871 年）", "stats": [{ "label": "死亡", "value": "約 54 人", "checked": true }, { "label": "倖存", "value": "約 12 人", "checked": false }] },
+        { "who": "日軍（1874 年出兵）", "stats": [{ "label": "病死", "value": "約 500 餘人", "checked": false }, { "label": "戰死", "value": "人數遠少於病死", "checked": false }] },
+        { "who": "排灣族各社", "stats": [{ "label": "死傷", "value": "說法不一", "checked": true }] }
+      ],
+      "note": "1874 年日軍與排灣族在石門一帶交戰，雙方都有傷亡；日軍死於瘧疾等疾病的人數遠多於戰死。"
+    },
+    "d-10": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "日本人（起事當天）", "stats": [{ "label": "死亡", "value": "約 134 人", "checked": true }] },
+        { "who": "起事六社賽德克族人", "stats": [{ "label": "死亡", "value": "約 644 人（含自縊者）", "checked": false }] },
+        { "who": "第二次霧社事件（1931 年）", "stats": [{ "label": "死亡", "value": "約 216 人", "checked": false }, { "label": "倖存者被遷往川中島", "value": "約 298 人", "checked": false }] }
+      ],
+      "note": "日方鎮壓動用軍警、飛機與毒氣彈，起事各社人口大幅減少。"
+    },
+    "n-03": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "日軍", "stats": [{ "label": "戰死", "value": "約 164 人", "checked": false }, { "label": "病死", "value": "約 4,600 餘人", "checked": false }] },
+        { "who": "台灣義軍、清軍與平民", "stats": [{ "label": "死亡", "value": "推估數千至上萬人以上", "checked": true }] }
+      ],
+      "note": "日軍病死人數多於戰死；台灣一方的死傷與平民受害沒有定論，常見估計約 1.4 萬人（待核對）。"
+    },
+    "d-12": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "台灣民眾、知識分子與地方領袖", "stats": [{ "label": "死亡與失蹤", "value": "約 18,000–28,000 人", "checked": true }] }
+      ],
+      "note": "這是常見的研究估計，仍有爭議；依官方受理補償案件等其他方式統計，數字差異很大。"
+    },
+    "d-13": {
+      "kind": "persecution",
+      "rows": [
+        { "who": "政治案件受難者（補償基金會，2009）", "stats": [{ "label": "被逮捕", "value": "約 8,296 人", "checked": true }, { "label": "被處死", "value": "1,061 人", "checked": true }] },
+        { "who": "學者推計", "stats": [{ "label": "牽涉政治案件", "value": "約 14 萬人", "checked": true }] }
+      ],
+      "note": "戒嚴時期（1949–1987）受難者確切人數，官方與研究有不同統計。"
+    },
+    "n-06": {
+      "kind": "persecution",
+      "rows": [
+        { "who": "政治案件受難者（補償基金會，2009）", "stats": [{ "label": "被逮捕", "value": "約 8,296 人", "checked": true }, { "label": "被處死", "value": "1,061 人", "checked": true }] },
+        { "who": "學者推計", "stats": [{ "label": "牽涉政治案件", "value": "約 14 萬人", "checked": true }] }
+      ],
+      "note": "以上為整個白色恐怖時期的統計，不只是關押在綠島的人數。"
+    },
+    "d-14": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "集會群眾與軍警", "stats": [{ "label": "死亡", "value": "無", "checked": false }, { "label": "受傷", "value": "官方與黨外說法差異很大", "checked": false }] },
+        { "who": "黨外人士", "stats": [{ "label": "交付軍法審判", "value": "8 人", "checked": false }] }
+      ],
+      "note": "事後另有多人被捕並交由一般法院審判。"
+    },
+    "n-05": {
+      "kind": "conflict",
+      "rows": [
+        { "who": "中華民國國軍", "stats": [{ "label": "陣亡", "value": "456 人", "checked": true }] },
+        { "who": "金門居民", "stats": [{ "label": "死亡", "value": "162 人", "checked": true }] },
+        { "who": "砲擊", "stats": [{ "label": "總落彈量", "value": "約 40–48 萬發以上", "checked": true }] }
+      ],
+      "note": "傷亡為中華民國官方說法；落彈數各方估計不同。"
+    },
+    "d-11": {
+      "kind": "disaster",
+      "rows": [
+        { "who": "苗栗、台中一帶", "stats": [{ "label": "死亡", "value": "約 3,276–3,279 人", "checked": true }, { "label": "受傷", "value": "上萬人", "checked": true }] }
+      ]
+    },
+    "d-17": {
+      "kind": "disaster",
+      "rows": [
+        { "who": "全台", "stats": [{ "label": "死亡", "value": "約 2,415 人", "checked": true }, { "label": "失蹤", "value": "數十人", "checked": true }, { "label": "受傷", "value": "上萬人", "checked": true }, { "label": "房屋全倒或半倒", "value": "數萬棟", "checked": true }] }
+      ]
+    },
+    "d-20": {
+      "kind": "disaster",
+      "rows": [
+        { "who": "全台（國發會）", "stats": [{ "label": "死亡", "value": "677 人", "checked": true }, { "label": "失蹤", "value": "22 人", "checked": true }] },
+        { "who": "高雄甲仙小林村", "stats": [{ "label": "罹難或失蹤", "value": "約 400–490 人", "checked": true }] }
+      ],
+      "note": "小林村的人數各來源不同。"
+    }
+  }
+}

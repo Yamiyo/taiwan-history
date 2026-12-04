@@ -1,22 +1,36 @@
 "use client";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, stepEvent, yearToX } from "@/lib/timeline";
 import type { HistoryEvent } from "@/lib/events";
 
 type Props = {
   events: HistoryEvent[]; selectedId: string; eraId: string;
+  /** 有黏土場景的事件 id（標記旁多一顆小黏土球） */
+  clayIds?: string[];
   onSelect: (id: string) => void;
   /** 點時代色帶、按「全部」，或拖動時間軸跨入另一個時代時呼叫 */
   onEra: (eraId: string, source: "click" | "scroll") => void;
 };
 const PAD = 60; // 兩端留白，讓第一／最後事件可置中
+const LABEL_W = 120; // 標籤寬度；同一列兩個標籤至少相隔這麼遠才顯示
 
-export default function Timeline({ events, selectedId, eraId, onSelect, onEra }: Props) {
+/** 標籤排版：依序放上列、下列，兩列都放不下的先隱藏（滑過或聚焦時才出現），避免文字疊在一起 */
+export function labelRows(xs: number[]): (0 | 1 | -1)[] {
+  const last = [-Infinity, -Infinity];
+  return xs.map((x) => {
+    if (x - last[0] >= LABEL_W) { last[0] = x; return 0; }
+    if (x - last[1] >= LABEL_W) { last[1] = x; return 1; }
+    return -1;
+  });
+}
+
+export default function Timeline({ events, selectedId, eraId, clayIds = [], onSelect, onEra }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const auto = useRef(0); // 程式捲動進行中的截止時間（ms），期間不依捲動位置換時代
   const idx = Math.max(0, events.findIndex((e) => e.id === selectedId));
   const scoped = eraId === ALL ? events : eventsInEra(events, eraId);
+  const rows = useMemo(() => labelRows(events.map((e) => yearToX(e.year))), [events]);
 
   const go = useCallback((d: 1 | -1) => {
     const n = stepEvent(events, selectedId, eraId, d);
@@ -112,14 +126,14 @@ export default function Timeline({ events, selectedId, eraId, onSelect, onEra }:
             return (
               <button
                 key={e.id}
-                className={`tl-dot${e.severity === "major" ? " major" : ""}${on ? " on" : ""}${i % 2 ? " low" : ""}${dim ? " dim" : ""}`}
+                className={`tl-dot${e.severity === "major" ? " major" : ""}${on ? " on" : ""}${rows[i] === 1 ? " low" : ""}${rows[i] === -1 ? " nolabel" : ""}${dim ? " dim" : ""}${clayIds.includes(e.id) ? " clay" : ""}`}
                 style={{ left: PAD + yearToX(e.year) }}
-                aria-label={`${formatYear(e.year)}：${e.title}${e.severity === "major" ? "（重大事件）" : ""}`}
+                aria-label={`${formatYear(e.year)}：${e.title}${e.severity === "major" ? "（重大事件）" : ""}${clayIds.includes(e.id) ? "（有黏土場景）" : ""}`}
                 aria-current={on ? "true" : undefined}
                 onClick={() => { if (!drag.current?.moved) onSelect(e.id); }}
               >
-                <i className="tl-mark">{e.severity === "major" ? "印" : ""}</i>
-                <span className="tl-label">{formatYear(e.year)}<br />{e.title}</span>
+                <i className="tl-mark">{e.severity === "major" ? "重" : ""}</i>
+                <span className="tl-label"><b>{formatYear(e.year)}</b>{e.title}</span>
               </button>
             );
           })}

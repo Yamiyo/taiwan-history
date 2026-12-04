@@ -7,7 +7,11 @@
 | `taiwan-islands.json` | [Natural Earth](https://www.naturalearthdata.com/) 10m Land（nvkelso/natural-earth-vector 的 `ne_10m_land.geojson`），依範圍取出澎湖（18 塊）、綠島、蘭嶼、金門（2 塊：金門本島、烈嶼）、馬祖（3 塊：南竿、北竿、東引；NE 10m 未收錄其他馬祖島嶼）多邊形，Douglas-Peucker 簡化（容差 0.0005°） | 公有領域（Public Domain），可商用，無須署名 |
 | `islands-heightmap.json` | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)（Terrarium，z=12）；金門 114×60、馬祖 166×154 格（約 0.004°/格），每格取最大值，只保留海岸多邊形內的高程。澎湖、綠島、蘭嶼的高程在 `taiwan-heightmap.json` 內 | 同上，需標示 SRTM/NASA 等來源 |
 
-離島在畫面上的處理：本島、澎湖、綠島、蘭嶼照真實位置；金門、馬祖離福建較近，以「插圖」搬到本島西北方海面（同比例尺，有框線與名牌）。離島高度再乘 8 倍（`ISLAND_BOOST`），並至少 10 m，否則在本島比例下幾乎是平的。事件座標仍用真實經緯度，由 `latLngToScene` 換算到插圖內。
+離島在畫面上的處理（2026-12 改版）：本島、澎湖、綠島、蘭嶼、金門、馬祖全部放在真實經緯度，共用同一套等高層（`BANDS`，不再額外放大，澎湖因此幾乎是平的一層）。地圖只能平移與縮放、不能旋轉，可平移到金門、馬祖。`ISLAND_BOOST` 與 `heights*.bin` 只剩烘焙腳本與靜態備援圖使用。
+
+黏土場景（`src/lib/dioramas.ts`、`src/components/Clay.tsx`）為程式生成的示意模型，比例與細節非真實；屠殺、災難類事件刻意不做成黏土人。
+
+`territories.json`、`indigenous-groups.json`、`tribes.json` 的範圍多邊形皆為示意，非精確邊界；據點座標取自今日地點。其中的維基百科來源連結尚未經連結檢查腳本驗證。
 
 重新產生：`cd frontend && node scripts/build-data.mjs`（本島）、`node scripts/build-islands.mjs`（離島）、`node --experimental-strip-types scripts/bake-terrain.mjs`（預烘貼圖與高度）
 驗證：`node --experimental-strip-types scripts/verify-geo.mjs`

@@ -1,0 +1,261 @@
+{
+  "territories": [
+    {
+      "id": "dutch-formosa-south",
+      "era_id": "dutch-spanish",
+      "year_start": 1624,
+      "year_end": 1662,
+      "name": "荷蘭東印度公司",
+      "name_local": "Vereenigde Oostindische Compagnie (VOC)",
+      "name_en": "Dutch Formosa",
+      "type": "colonial",
+      "ruler": "荷蘭東印度公司",
+      "ruler_en": "Dutch East India Company",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [119.95, 23.20], [120.05, 23.55], [120.35, 23.62], [120.55, 23.30],
+          [120.60, 22.90], [120.50, 22.50], [120.35, 22.35], [120.20, 22.55],
+          [120.05, 22.90], [119.95, 23.20]
+        ]]
+      },
+      "center": [120.42, 23.42],
+      "color": "#c0662b",
+      "description": "1624 年荷蘭東印度公司在大員（今台南安平）建熱蘭遮城，之後在赤崁建普羅民遮城，以台南一帶為中心向嘉南平原擴展，與西拉雅族各社締結關係。1642 年逐出北部的西班牙人後，也掌握雞籠、淡水。1662 年向鄭成功投降。圖上範圍只畫出以台南為中心的主要控制區，為示意。",
+      "capital": "大員（熱蘭遮城）",
+      "places": [
+        { "name": "大員", "name_local": "Tayouan", "modern": "台南安平", "lat": 23.0016, "lng": 120.1606, "note": "熱蘭遮城所在" },
+        { "name": "赤崁", "name_local": "Saccam", "modern": "台南中西區", "lat": 22.9975, "lng": 120.2025, "note": "普羅民遮城（今赤崁樓）所在" }
+      ],
+      "events": [],
+      "sources": [
+        { "title": "熱蘭遮城（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/熱蘭遮城" },
+        { "title": "荷蘭統治時期的台灣（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/荷蘭統治時期的臺灣" }
+      ]
+    },
+    {
+      "id": "spanish-formosa-north",
+      "era_id": "dutch-spanish",
+      "year_start": 1626,
+      "year_end": 1642,
+      "name": "西班牙",
+      "name_local": "Isla Hermosa",
+      "name_en": "Spanish Formosa",
+      "type": "colonial",
+      "ruler": "西班牙帝國（菲律賓馬尼拉當局）",
+      "ruler_en": "Spanish Empire (via Manila)",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [121.38, 25.12], [121.45, 25.30], [121.60, 25.30], [121.80, 25.20],
+          [121.92, 25.08], [121.75, 24.98], [121.55, 25.00], [121.40, 25.05],
+          [121.38, 25.12]
+        ]]
+      },
+      "center": [121.62, 25.12],
+      "color": "#8e2f3e",
+      "description": "1626 年西班牙人從馬尼拉北上，在雞籠的社寮島（今和平島）建聖薩爾瓦多城，1629 年前後在淡水建聖多明哥城，與北部的凱達格蘭族、噶瑪蘭族等接觸並傳教。1642 年被荷蘭人逐出。圖上範圍為示意。",
+      "capital": "聖薩爾瓦多城（雞籠）",
+      "places": [
+        { "name": "雞籠", "name_local": "Quelang", "modern": "基隆和平島", "lat": 25.159, "lng": 121.766, "note": "聖薩爾瓦多城所在" },
+        { "name": "淡水", "name_local": "Tamchui", "modern": "新北淡水", "lat": 25.1753, "lng": 121.4329, "note": "聖多明哥城（今紅毛城址）" }
+      ],
+      "events": [],
+      "sources": [
+        { "title": "西班牙統治時期的台灣（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/西班牙統治時期的臺灣" }
+      ]
+    },
+    {
+      "id": "indigenous-autonomous",
+      "era_id": "dutch-spanish",
+      "year_start": 1624,
+      "year_end": 1662,
+      "name": "原住民族自主地域",
+      "name_en": "Indigenous autonomous lands",
+      "type": "uncontrolled",
+      "ruler": "各原住民族與部落",
+      "ruler_en": "Indigenous peoples",
+      "approximate": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
+          [[119.95, 23.20], [120.05, 23.55], [120.35, 23.62], [120.55, 23.30], [120.60, 22.90], [120.50, 22.50], [120.35, 22.35], [120.20, 22.55], [120.05, 22.90], [119.95, 23.20]],
+          [[121.38, 25.12], [121.45, 25.30], [121.60, 25.30], [121.80, 25.20], [121.92, 25.08], [121.75, 24.98], [121.55, 25.00], [121.40, 25.05], [121.38, 25.12]]
+        ]
+      },
+      "center": [121.05, 23.75],
+      "color": "#5a4632",
+      "description": "荷西兩國的控制集中在西南平原與北部港口。島上大部分地區，包括中央山脈、東部縱谷與海岸，仍由各原住民族自主生活；荷蘭人雖曾派兵到東部探金、與部分部落結盟或交戰，但未建立穩定統治。斜線範圍為示意。",
+      "events": [],
+      "sources": []
+    },
+
+    {
+      "id": "zheng-tianxing", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
+      "name": "天興縣（後改天興州）", "name_en": "Tianxing County", "type": "county",
+      "ruler": "鄭氏政權（承天府）", "ruler_en": "Zheng regime", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 23.50], [120.45, 23.75], [119.80, 23.75], [119.80, 23.03]]] },
+      "center": [120.38, 23.38], "color": "#2f5f7f",
+      "description": "鄭成功在 1661 年設承天府，以新港溪（今鹽水溪）為界，北為天興縣、南為萬年縣。1664 年鄭經改東都為東寧，兩縣升格為州。天興縣名義上管轄府城以北，實際開墾集中在今台南北部到嘉義一帶的平原。範圍為示意。",
+      "capital": "佳里興（今台南佳里）",
+      "places": [{ "name": "佳里興", "modern": "台南佳里", "lat": 23.17, "lng": 120.19, "note": "天興縣治" }],
+      "sources": [{ "title": "東寧王國（維基百科）", "url": "https://zh.wikipedia.org/wiki/東寧王國" }]
+    },
+    {
+      "id": "zheng-wannian", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
+      "name": "萬年縣（後改萬年州）", "name_en": "Wannian County", "type": "county",
+      "ruler": "鄭氏政權（承天府）", "ruler_en": "Zheng regime", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 22.60], [120.40, 22.35], [119.80, 22.35], [119.80, 23.03]]] },
+      "center": [120.42, 22.75], "color": "#4a7f9f",
+      "description": "承天府城所在的南半部，包括今台南市區到高雄一帶。屯田的軍隊多分布在這裡，左營、前鎮等地名都與鄭氏的營盤有關。範圍為示意。",
+      "capital": "承天府（赤崁，今台南）",
+      "places": [
+        { "name": "承天府", "name_local": "東都→東寧", "modern": "台南中西區", "lat": 22.9975, "lng": 120.2026, "note": "府治，原荷蘭普羅民遮城" },
+        { "name": "安平鎮", "modern": "台南安平", "lat": 23.0016, "lng": 120.1606, "note": "原熱蘭遮城，鄭氏居所" }
+      ],
+      "sources": [{ "title": "東寧王國（維基百科）", "url": "https://zh.wikipedia.org/wiki/東寧王國" }]
+    },
+    {
+      "id": "zheng-autonomous", "era_id": "zheng", "year_start": 1661, "year_end": 1683,
+      "name": "原住民族自主地域", "name_en": "Indigenous autonomous lands", "type": "uncontrolled",
+      "ruler": "各原住民族與部落", "ruler_en": "Indigenous peoples", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [
+        [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
+        [[119.90, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 23.50], [120.45, 23.75], [119.90, 23.75], [119.90, 23.03]],
+        [[119.90, 23.03], [120.20, 23.03], [120.55, 23.05], [120.60, 22.60], [120.40, 22.35], [119.90, 22.35], [119.90, 23.03]]
+      ] },
+      "center": [121.05, 23.75], "color": "#5a4632",
+      "description": "鄭氏的統治集中在西南平原；北部雖派兵駐守雞籠、淡水，山區與東部仍由各原住民族自主生活。屯田向外擴張時，與大肚、沙轆等部落發生衝突。斜線範圍為示意。",
+      "sources": []
+    },
+
+    {
+      "id": "qing-taiwan-county", "era_id": "qing", "year_start": 1684, "year_end": 1722,
+      "name": "台灣縣", "name_en": "Taiwan County", "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.45, 23.00], [120.45, 22.88], [120.20, 22.85], [119.80, 22.85], [119.80, 23.03]]] },
+      "center": [120.33, 22.93], "color": "#b8743c",
+      "description": "1684 年設台灣府，下轄台灣、鳳山、諸羅三縣（一府三縣）。台灣縣是府城所在，範圍大約是今台南市區一帶。地圖呈現的是 1684 年初設時的劃分；之後陸續增設彰化縣、淡水廳（1723）、噶瑪蘭廳（1812）、台北府（1875），1885 年建省。範圍為示意。",
+      "capital": "台灣府城（今台南）",
+      "places": [{ "name": "台灣府城", "modern": "台南市中西區", "lat": 22.995, "lng": 120.205, "note": "府治與縣治" }],
+      "sources": [{ "title": "臺灣府（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣府" }]
+    },
+    {
+      "id": "qing-fengshan", "era_id": "qing", "year_start": 1684, "year_end": 1722,
+      "name": "鳳山縣", "name_en": "Fengshan County", "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 22.85], [120.20, 22.85], [120.45, 22.88], [120.65, 22.60], [120.75, 22.00], [120.60, 21.80], [119.80, 21.80], [119.80, 22.85]]] },
+      "center": [120.45, 22.5], "color": "#c95b4a",
+      "description": "府城以南到恆春半島的平原地區。設縣初期縣署暫設在府城，之後在興隆莊（今高雄左營）建縣城。屏東平原上的鳳山八社（馬卡道族）與後來移入的客家人，都在這個縣的範圍內。範圍為示意。",
+      "capital": "興隆莊（今高雄左營；初期暫設府城）",
+      "places": [{ "name": "鳳山縣舊城", "modern": "高雄左營", "lat": 22.68, "lng": 120.29, "note": "興隆莊縣城" }],
+      "sources": [{ "title": "鳳山縣 (臺灣)（維基百科）", "url": "https://zh.wikipedia.org/wiki/鳳山縣_(臺灣)" }]
+    },
+    {
+      "id": "qing-zhuluo", "era_id": "qing", "year_start": 1684, "year_end": 1722,
+      "name": "諸羅縣", "name_en": "Zhuluo County", "type": "county",
+      "ruler": "清朝（台灣府，隸屬福建省）", "ruler_en": "Qing dynasty", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.03], [120.20, 23.03], [120.45, 23.00], [120.60, 23.50], [120.75, 24.00], [121.00, 24.60], [121.40, 24.95], [121.90, 25.05], [122.10, 25.40], [119.80, 25.40], [119.80, 23.03]]] },
+      "center": [120.55, 23.75], "color": "#a68a3a",
+      "description": "府城以北的廣大範圍，名義上一路管到雞籠、淡水，但初期官府實際控制只到今嘉義一帶，中北部多由平埔族群居住。縣治 1704 年才遷到諸羅山（今嘉義），1787 年林爽文事件後改名嘉義。範圍為示意。",
+      "capital": "諸羅山（今嘉義，1704 年遷入）",
+      "places": [{ "name": "諸羅山", "name_local": "Tirosen", "modern": "嘉義市", "lat": 23.48, "lng": 120.45, "note": "地名源自洪雅族諸羅山社" }],
+      "sources": [{ "title": "諸羅縣（維基百科）", "url": "https://zh.wikipedia.org/wiki/諸羅縣" }]
+    },
+    {
+      "id": "qing-autonomous", "era_id": "qing", "year_start": 1684, "year_end": 1722,
+      "name": "番界外（原住民族地域）", "name_en": "Beyond the frontier line", "type": "uncontrolled",
+      "ruler": "各原住民族與部落", "ruler_en": "Indigenous peoples", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [
+        [[119.90, 21.80], [122.10, 21.80], [122.10, 25.40], [119.90, 25.40], [119.90, 21.80]],
+        [[119.90, 23.03], [120.20, 23.03], [120.45, 23.00], [120.45, 22.88], [120.20, 22.85], [119.90, 22.85], [119.90, 23.03]],
+        [[119.90, 22.85], [120.20, 22.85], [120.45, 22.88], [120.65, 22.60], [120.75, 22.00], [120.60, 21.80], [119.90, 21.80], [119.90, 22.85]],
+        [[119.90, 23.03], [120.20, 23.03], [120.45, 23.00], [120.60, 23.50], [120.75, 24.00], [121.00, 24.60], [121.40, 24.95], [121.90, 25.05], [122.10, 25.40], [119.90, 25.40], [119.90, 23.03]]
+      ] },
+      "center": [121.1, 23.6], "color": "#5a4632",
+      "description": "清朝以土牛溝、界碑劃定番界，禁止漢人越界開墾，界外的山區與東部由原住民族自主。番界隨著開墾不斷往山區推移，1875 年開山撫番後清朝才正式向東部與山區擴張統治。斜線範圍為示意。",
+      "sources": [{ "title": "開山撫番（維基百科）", "url": "https://zh.wikipedia.org/wiki/開山撫番" }]
+    },
+
+    {
+      "id": "japan-taihoku", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "台北州", "name_local": "Taihoku-shū", "name_en": "Taihoku Prefecture", "type": "prefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[121.30, 25.25], [121.36, 25.00], [121.50, 24.75], [121.45, 24.45], [121.75, 24.40], [122.30, 24.40], [122.30, 25.50], [121.30, 25.50], [121.30, 25.25]]] },
+      "center": [121.62, 24.85], "color": "#4f7cac",
+      "description": "1920 年地方制度改正，台灣分為五州二廳，1926 年澎湖獨立成廳，成為五州三廳。台北州包含今台北、新北、基隆與宜蘭，州廳在台北。範圍為示意。",
+      "capital": "台北",
+      "places": [{ "name": "台北", "name_local": "Taihoku", "modern": "台北市", "lat": 25.047, "lng": 121.514, "note": "台北州廳（今監察院）" }],
+      "sources": [{ "title": "臺北州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺北州" }]
+    },
+    {
+      "id": "japan-shinchiku", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "新竹州", "name_local": "Shinchiku-shū", "name_en": "Shinchiku Prefecture", "type": "prefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[120.30, 24.38], [120.75, 24.33], [121.00, 24.30], [121.30, 24.40], [121.45, 24.45], [121.50, 24.75], [121.36, 25.00], [121.30, 25.25], [121.00, 25.40], [120.30, 25.00], [120.30, 24.38]]] },
+      "center": [121.1, 24.65], "color": "#6aa56e",
+      "description": "包含今桃園、新竹與苗栗，州廳在新竹。客家人口比例高，也是賽夏族與部分泰雅族的家園。範圍為示意。",
+      "capital": "新竹",
+      "places": [{ "name": "新竹", "name_local": "Shinchiku", "modern": "新竹市", "lat": 24.80, "lng": 120.97, "note": "新竹州廳" }],
+      "sources": [{ "title": "新竹州（維基百科）", "url": "https://zh.wikipedia.org/wiki/新竹州" }]
+    },
+    {
+      "id": "japan-taichu", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "台中州", "name_local": "Taichū-shū", "name_en": "Taichū Prefecture", "type": "prefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.85], [120.45, 23.80], [120.75, 23.75], [120.90, 23.55], [121.00, 23.45], [121.20, 23.75], [121.30, 24.10], [121.45, 24.45], [121.30, 24.40], [121.00, 24.30], [120.75, 24.33], [120.30, 24.38], [119.80, 24.38], [119.80, 23.85]]] },
+      "center": [120.85, 24.05], "color": "#d9a441",
+      "description": "包含今台中、彰化與南投，州廳在台中。霧社事件發生在台中州能高郡。範圍為示意。",
+      "capital": "台中",
+      "places": [{ "name": "台中", "name_local": "Taichū", "modern": "台中市", "lat": 24.14, "lng": 120.68, "note": "台中州廳" }],
+      "sources": [{ "title": "臺中州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺中州" }]
+    },
+    {
+      "id": "japan-tainan", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "台南州", "name_local": "Tainan-shū", "name_en": "Tainan Prefecture", "type": "prefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 23.85], [120.45, 23.80], [120.75, 23.75], [120.90, 23.55], [121.00, 23.45], [120.95, 23.38], [120.85, 23.30], [120.60, 23.15], [120.40, 22.95], [120.15, 22.90], [119.80, 22.90], [119.80, 23.85]]] },
+      "center": [120.45, 23.35], "color": "#c9643f",
+      "description": "包含今雲林、嘉義與台南，州廳在台南。嘉南大圳讓這裡成為最大的米倉。範圍為示意。",
+      "capital": "台南",
+      "places": [{ "name": "台南", "name_local": "Tainan", "modern": "台南市", "lat": 22.99, "lng": 120.21, "note": "台南州廳（今國立台灣文學館）" }],
+      "sources": [{ "title": "臺南州（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺南州" }]
+    },
+    {
+      "id": "japan-takao", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "高雄州", "name_local": "Takao-shū", "name_en": "Takao Prefecture", "type": "prefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[119.80, 22.90], [120.15, 22.90], [120.40, 22.95], [120.60, 23.15], [120.85, 23.30], [120.95, 23.38], [120.95, 22.90], [120.88, 22.55], [120.95, 22.30], [121.30, 22.30], [121.30, 21.70], [119.80, 21.70], [119.80, 22.90]]] },
+      "center": [120.62, 22.62], "color": "#9b5fa8",
+      "description": "包含今高雄與屏東，州廳在高雄。1920 年「打狗」改名「高雄」（日語發音 Takao 與打狗相近）。範圍為示意。",
+      "capital": "高雄",
+      "places": [{ "name": "高雄", "name_local": "Takao（原名打狗）", "modern": "高雄市", "lat": 22.63, "lng": 120.30, "note": "高雄州廳" }],
+      "sources": [{ "title": "高雄州（維基百科）", "url": "https://zh.wikipedia.org/wiki/高雄州" }]
+    },
+    {
+      "id": "japan-karenko", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "花蓮港廳", "name_local": "Karenkō-chō", "name_en": "Karenkō Prefecture", "type": "subprefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[121.45, 24.45], [121.75, 24.40], [122.30, 24.40], [122.30, 23.15], [121.50, 23.15], [121.20, 23.25], [121.00, 23.45], [121.20, 23.75], [121.30, 24.10], [121.45, 24.45]]] },
+      "center": [121.42, 23.75], "color": "#3aa7a3",
+      "description": "今花蓮縣，廳舍在花蓮港。日治時期在這裡設立日本移民村（吉野、豐田、林田），也是太魯閣戰役的發生地。範圍為示意。",
+      "capital": "花蓮港",
+      "places": [{ "name": "花蓮港", "name_local": "Karenkō", "modern": "花蓮市", "lat": 23.98, "lng": 121.60, "note": "花蓮港廳" }],
+      "sources": [{ "title": "花蓮港廳（維基百科）", "url": "https://zh.wikipedia.org/wiki/花蓮港廳" }]
+    },
+    {
+      "id": "japan-taito", "era_id": "japan", "year_start": 1920, "year_end": 1945,
+      "name": "台東廳", "name_local": "Taitō-chō", "name_en": "Taitō Prefecture", "type": "subprefecture",
+      "ruler": "台灣總督府", "ruler_en": "Government-General of Taiwan", "approximate": true,
+      "geometry": { "type": "Polygon", "coordinates": [[[120.95, 23.38], [121.00, 23.45], [121.20, 23.25], [121.50, 23.15], [122.30, 23.15], [122.30, 21.80], [121.30, 21.80], [121.30, 22.30], [120.95, 22.30], [120.88, 22.55], [120.95, 22.90], [120.95, 23.38]]] },
+      "center": [121.05, 22.95], "color": "#7b8c3a",
+      "description": "今台東縣，包含綠島（火燒島）與蘭嶼（紅頭嶼）。廳舍在台東。澎湖廳（1926 年起）不在這張貼圖範圍內，未畫出。範圍為示意。",
+      "capital": "台東",
+      "places": [{ "name": "台東", "name_local": "Taitō（舊稱寶桑）", "modern": "台東市", "lat": 22.76, "lng": 121.14, "note": "台東廳" }],
+      "sources": [{ "title": "臺東廳（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺東廳" }]
+    }
+  ]
+}

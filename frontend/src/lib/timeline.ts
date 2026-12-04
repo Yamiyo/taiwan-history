@@ -5,15 +5,16 @@ export type Era = { id: string; name: string; start: number; end: number; width:
  * 史前 -30000..1624 共用一段固定寬度，內部以錨點壓縮刻度（舊石器、南島語族、公元後各佔一段），避免畫面被拉得過長。
  */
 export const ERAS: Era[] = [
-  { id: "prehistory", name: "原住民／史前", start: -30000, end: 1624, width: 520, color: "#8fb98a", anchors: [[-30000, 0], [-3000, 0.22], [200, 0.55], [1544, 0.78], [1624, 1]] },
-  { id: "dutch-spanish", name: "荷西時期", start: 1624, end: 1662, width: 260, color: "#6aa7c9" },
-  { id: "zheng", name: "鄭氏時期", start: 1662, end: 1683, width: 180, color: "#c98f6a" },
-  { id: "qing", name: "清治時期", start: 1683, end: 1895, width: 340, color: "#c9b36a" },
-  { id: "japan", name: "日治時期", start: 1895, end: 1945, width: 380, color: "#d17f8f" },
-  { id: "martial-law", name: "二二八與戒嚴", start: 1945, end: 1987, width: 760, color: "#9a8cc4", anchors: [[1945, 0], [1952, 0.5], [1960, 0.78], [1987, 1]] },
-  { id: "democracy", name: "民主化", start: 1987, end: 1999, width: 220, color: "#5fb3a6" },
-  { id: "quake", name: "九二一地震", start: 1999, end: 2000, width: 180, color: "#b87a7a" },
-  { id: "modern", name: "現代", start: 2000, end: 2030, width: 460, color: "#7fa3d9" },
+  // 時代色取自各時代的代表材質：陶土、熱蘭遮城磚、明鄭青花、清代土金、日治鳥居朱、戒嚴墨紫、民主化青灰、地震土灰、現代海藍
+  { id: "prehistory", name: "原住民／史前", start: -30000, end: 1624, width: 520, color: "#8b6f47", anchors: [[-30000, 0], [-3000, 0.22], [200, 0.55], [1544, 0.78], [1624, 1]] },
+  { id: "dutch-spanish", name: "荷西時期", start: 1624, end: 1662, width: 260, color: "#a8553f" },
+  { id: "zheng", name: "鄭氏時期", start: 1662, end: 1683, width: 180, color: "#2f5f7f" },
+  { id: "qing", name: "清治時期", start: 1683, end: 1895, width: 340, color: "#9c7a3c" },
+  { id: "japan", name: "日治時期", start: 1895, end: 1945, width: 380, color: "#8e4a49" },
+  { id: "martial-law", name: "二二八與戒嚴", start: 1945, end: 1987, width: 760, color: "#55506a", anchors: [[1945, 0], [1952, 0.5], [1960, 0.78], [1987, 1]] },
+  { id: "democracy", name: "民主化", start: 1987, end: 1999, width: 220, color: "#476b6b" },
+  { id: "quake", name: "九二一地震", start: 1999, end: 2000, width: 180, color: "#7a6a5a" },
+  { id: "modern", name: "現代", start: 2000, end: 2030, width: 460, color: "#3f5a6e" },
 ];
 
 export const TOTAL_WIDTH = ERAS.reduce((s, e) => s + e.width, 0);

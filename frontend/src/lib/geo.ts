@@ -50,8 +50,9 @@ const isl = (id: string) => ISLANDS.find((i) => i.id === id)!;
 const ih = insetHeights as unknown as Record<string, Grid>;
 export const PATCHES: Patch[] = [
   makePatch("main", HM.bbox, HM as unknown as Grid, [POLYGON, ...ISLANDS.filter((i) => ["penghu", "green", "lanyu"].includes(i.id)).flatMap((i) => i.polygons)], null, 192, 512),
-  makePatch("kinmen", isl("kinmen").bbox, ih.kinmen, isl("kinmen").polygons, [-3.75, -2.0], 64, 256, "金門 Kinmen"),
-  makePatch("matsu", isl("matsu").bbox, ih.matsu, isl("matsu").polygons, [-3.2, -4.2], 80, 256, "馬祖 Matsu"),
+  // 金門、馬祖放在真實經緯度（target = null，不再搬到插圖位置）
+  makePatch("kinmen", isl("kinmen").bbox, ih.kinmen, isl("kinmen").polygons, null, 96, 512, "金門"),
+  makePatch("matsu", isl("matsu").bbox, ih.matsu, isl("matsu").polygons, null, 96, 512, "馬祖"),
 ];
 const inBox = (b: Bbox, lat: number, lng: number) => lng >= b.lngMin && lng <= b.lngMax && lat >= b.latMin && lat <= b.latMax;
 /** (lat,lng) 屬於哪一塊地圖：金門、馬祖的範圍優先，其餘為主圖 */
@@ -101,11 +102,34 @@ export function displayElevationAt(lat: number, lng: number): number {
   return id && id !== "taiwan" ? Math.max(raw, 10) * ISLAND_BOOST : raw;
 }
 
-/** 高程（公尺）-> 場景 y */
+/** 高程（公尺）-> 場景 y（連續高度；烘焙腳本沿用） */
 export const heightToScene = (m: number) => m * M_TO_UNIT * HEIGHT_EXAG;
 
-/** 經緯度 -> 場景座標 [x, y, z]：x 向東、z 向南（北在畫面上方）、y 為地表高度；金門、馬祖落在插圖內 */
+/**
+ * 紙雕等高層：每層的起始高程（公尺）。地形量化成固定厚度的紙片，
+ * 離島與本島用同一套分層，不再額外放大（澎湖幾乎是平的，這是真實的）。
+ */
+export const BANDS = [0, 100, 300, 600, 1000, 1500, 2000, 2500, 3000, 3500];
+/** 陸地最底層的高度，與每層紙片厚度（場景單位） */
+export const LAND_Y = 0.02;
+export const BAND_STEP = 0.024;
+export function bandOf(m: number): number {
+  let b = 0;
+  for (let i = 1; i < BANDS.length; i++) if (m >= BANDS[i]) b = i;
+  return b;
+}
+export const bandToScene = (b: number) => LAND_Y + b * BAND_STEP;
+/** 真實高程（公尺）-> 紙雕層的場景 y */
+export const terrainY = (m: number) => bandToScene(bandOf(m));
+
+/** 離島資料 */
+export const OUTLYING = ISLANDS;
+
+/** 場景座標（未含高度）：x 向東、z 向南 */
+export const sceneXZ = (lat: number, lng: number): [number, number] => [toX(lng), toZ(lat)];
+
+/** 經緯度 -> 場景座標 [x, y, z]：x 向東、z 向南（北在畫面上方）、y 為紙雕層頂面高度 */
 export function latLngToScene(lat: number, lng: number, lift = 0): [number, number, number] {
   const p = patchOf(lat, lng);
-  return [toX(lng) + p.dx, heightToScene(displayElevationAt(lat, lng)) + lift, toZ(lat) + p.dz];
+  return [toX(lng) + p.dx, terrainY(rawElevationOf(p, lat, lng)) + lift, toZ(lat) + p.dz];
 }

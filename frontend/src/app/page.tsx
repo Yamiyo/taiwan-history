@@ -1,32 +1,55 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Timeline from "@/components/Timeline";
 import NamesPanel from "@/components/NamesPanel";
-import WorldTable from "@/components/WorldTable";
+import LayerControl, { type LayerState } from "@/components/LayerControl";
+import EventCard from "@/components/EventCard";
+import TerritoryCard from "@/components/TerritoryCard";
+import TribeCard from "@/components/TribeCard";
+import GroupCard from "@/components/GroupCard";
+import DioramaCard from "@/components/DioramaCard";
+import EraPanel from "@/components/EraPanel";
+import type { CameraCmd } from "@/components/Taiwan";
 import { PLACES } from "@/lib/names";
 import { EVENTS } from "@/lib/events";
-import { ALL, ERAS, eraById, eventsInEra } from "@/lib/timeline";
+import { ALL, ERAS, eraById, eventsInEra, formatYear } from "@/lib/timeline";
+import territoriesData from "@/data/territories.json";
+import indigenousGroupsData from "@/data/indigenous-groups.json";
+import tribesData from "@/data/tribes.json";
+import { getTerritoriesByEra, type Territory } from "@/lib/territories";
+import { getTribesByGroup, type Tribe, type IndigenousGroup } from "@/lib/indigenous";
+import { DIORAMAS, dioramaOfEvent, dioramasInEra, type DioramaKind } from "@/lib/dioramas";
+import { inGeometry } from "@/lib/overlay";
 
 const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
-type Island = "loading" | "ready" | "failed";
+const TERRITORIES = territoriesData.territories as unknown as Territory[];
+const GROUPS = indigenousGroupsData.groups as unknown as IndigenousGroup[];
+const TRIBES = tribesData.tribes as unknown as Tribe[];
+const NONE: never[] = [];
+const GROUP_COLORS = Object.fromEntries(GROUPS.map((g) => [g.id, g.territory_color]));
+/** 有黏土場景的事件（時間軸上會多一個小點提示） */
+const CLAY_EVENT_IDS = DIORAMAS.flatMap((d) => (d.event_id ? [d.event_id] : []));
 
-/** 島出現前的載入提示；失敗時改顯示靜態地圖與說明。role=status 供讀屏朗讀 */
+type Island = "loading" | "ready" | "failed";
+/** 卡片目前顯示什麼 */
+type View = { kind: "event" } | { kind: "territory" | "tribe" | "group" | "diorama"; id: string };
+
+/** 島出現前的載入提示；失敗時改顯示靜態地圖與說明 */
 function IslandLoading() {
   const [state, setState] = useState<Island>("loading");
-  // 狀態只存在這個小元件內：Home 不因島出現而重繪（重繪整個時間軸會拉高 TBT）
   useEffect(() => {
     const on = (e: Event) => setState((s) => (s === "ready" ? s : (e as CustomEvent<"ready" | "failed">).detail));
     window.addEventListener("island-state", on);
-    const t = setTimeout(() => setState((s) => (s === "loading" ? "failed" : s)), 60000); // 保底：60 秒仍未出現就顯示備援圖，不永遠轉圈
+    const t = setTimeout(() => setState((s) => (s === "loading" ? "failed" : s)), 60000);
     return () => { window.removeEventListener("island-state", on); clearTimeout(t); };
   }, []);
   const [gone, setGone] = useState(false);
   useEffect(() => {
     if (state !== "ready") return;
-    const t = setTimeout(() => setGone(true), 700); // 等淡出結束再移除
+    const t = setTimeout(() => setGone(true), 700);
     return () => clearTimeout(t);
   }, [state]);
   if (gone) return null;
@@ -35,18 +58,11 @@ function IslandLoading() {
       {state === "failed" ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="fallback-map" src="/terrain/map.png" alt="台灣地形靜態地圖 Static terrain map of Taiwan" width={256} height={457} />
-          <p>無法顯示 3D 地圖，請改用支援 WebGL 的瀏覽器。<br /><small>3D map unavailable; showing a static map.</small></p>
+          <img className="fallback-map" src="/terrain/map.png" alt="台灣地形靜態地圖" width={256} height={457} />
+          <p>這個瀏覽器無法顯示 3D 地圖，請改用支援 WebGL 的瀏覽器。</p>
         </>
       ) : (
-        <>
-          <svg className="spin" viewBox="-50 -50 100 100" width="72" height="72" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.2">
-              <circle r="36" /><path d="M0-46 6-6 46 0 6 6 0 46-6 6-46 0-6-6Z" fill="currentColor" fillOpacity=".35" />
-            </g>
-          </svg>
-          <p>島嶼繪製中...<br /><small>Loading map...</small></p>
-        </>
+        <p><span className="loading-blob" aria-hidden="true" />正在捏島嶼</p>
       )}
     </div>
   );
@@ -62,115 +78,234 @@ export default function Home() {
   }, []);
   const [selectedId, setSelectedId] = useState(EVENTS[0].id);
   const [mode, setMode] = useState<"normal" | "solemn">("normal");
-  // 時代篩選：預設跟著目前事件所在的時代；"all" 顯示全部
   const [eraId, setEraId] = useState<string>(() => ERAS.find((e) => e.name === EVENTS[0].era)?.id ?? ALL);
   const [namesOpen, setNamesOpen] = useState(false);
   const [worldOpen, setWorldOpen] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(true);
   const [placeId, setPlaceId] = useState<string | null>(null);
-  const [focus, setFocus] = useState<{ key: string; lat: number; lng: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng }));
+  const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng, zoom: 9 }));
+  const [cmd, setCmd] = useState<CameraCmd>({ kind: "home", n: 0 });
+  const [view, setView] = useState<View>({ kind: "event" });
+  const [layers, setLayers] = useState<LayerState>({ events: true, territories: true, groups: false, pingpu: false, tribes: false });
+  const [opacity, setOpacity] = useState(0.8);
+  const [pulse, setPulse] = useState<{ id: DioramaKind | null; n: number }>({ id: null, n: 0 });
+
   const ev = EVENTS.find((e) => e.id === selectedId)!;
-  useEffect(() => {
-    document.documentElement.dataset.mode = mode;
-  }, [mode]);
-  // 選事件時自動切模式；之後仍可用按鈕手動切換
+  useEffect(() => { document.documentElement.dataset.mode = mode; }, [mode]);
+  // 手機預設先收起卡片，讓地圖露出來
+  useEffect(() => { if (window.matchMedia("(max-width: 820px)").matches) setSheetOpen(false); }, []);
+
+  const bump = (id: DioramaKind) => setPulse((p) => ({ id, n: p.n + 1 }));
+
+  // 選事件：切模式、移鏡頭；有黏土場景的話讓它跳一下（鄭成功艦隊會重新出航）
   const select = (id: string) => {
     setSelectedId(id);
+    setView({ kind: "event" });
     const t = EVENTS.find((x) => x.id === id);
     if (t) setFocus({ key: id, lat: t.lat, lng: t.lng });
-    const era = ERAS.find((e) => e.name === EVENTS.find((x) => x.id === id)?.era);
+    const era = ERAS.find((e) => e.name === t?.era);
     if (era) setEraId((cur) => (cur === ALL ? cur : era.id));
-    setMode(EVENTS.find((e) => e.id === id)?.severity === "major" ? "solemn" : "normal");
+    setMode(t?.severity === "major" ? "solemn" : "normal");
+    const d = dioramaOfEvent(id);
+    if (d) bump(d.id);
   };
-  // 支援 ?e=事件id 直接開啟指定事件（分享連結與截圖驗證用）
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("e");
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get("e");
     if (id && EVENTS.some((x) => x.id === id)) select(id);
-    if (new URLSearchParams(window.location.search).get("panel") === "names") setNamesOpen(true); // 截圖／分享用
-    if (new URLSearchParams(window.location.search).get("panel") === "world") setWorldOpen(true);
-    const era = new URLSearchParams(window.location.search).get("era"); // ?era=dutch-spanish 或 ?era=all
+    if (q.get("panel") === "names") setNamesOpen(true);
+    if (q.get("panel") === "world") setWorldOpen(true);
+    const era = q.get("era");
     if (era === ALL || eraById(era ?? "")) onEra(era!, "click");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  /** 換時代：點色帶／「全部」／拖動時間軸。選到的事件不在該時代時，改選該時代第一件（拖動則等停下來再換） */
   const onEra = (id: string, source: "click" | "scroll") => {
     setEraId(id);
     if (id === ALL) return;
     const inEra = eventsInEra(EVENTS, id);
     if (inEra.length && !inEra.some((x) => x.id === selectedId) && source === "click") select(inEra[0].id);
   };
-  // 拖動停下來後，若目前事件不屬於所在時代，就改選該時代第一件
   useEffect(() => {
     if (eraId === ALL || eventsInEra(EVENTS, eraId).some((x) => x.id === selectedId)) return;
     const t = setTimeout(() => select(eventsInEra(EVENTS, eraId)[0].id), 350);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eraId, selectedId]);
+
   const era = eraById(eraId);
-  // 世界對照面板要高亮的時代：篩選為「全部」時，跟著目前事件所屬時代
-  const worldEra = era ?? ERAS.find((e) => e.name === ev.era);
+  const shownEra = era ?? ERAS.find((e) => e.name === ev.era) ?? ERAS[0];
+  const eraTerritories = useMemo(() => getTerritoriesByEra(TERRITORIES, shownEra.id), [shownEra.id]);
+  const eraDioramas = useMemo(() => dioramasInEra(shownEra.id), [shownEra.id]);
+  const hiddenEventIds = useMemo(() => eraDioramas.flatMap((d) => (d.hides_marker && d.event_id ? [d.event_id] : [])), [eraDioramas]);
+  const mapTerritories = layers.territories ? eraTerritories : NONE;
+  // 依圖層開關挑出要疊印的族群（記憶化：陣列不變就不重畫貼圖）
+  const mapGroups = useMemo(() => GROUPS.filter((g) => (g.category === "pingpu" ? layers.pingpu : layers.groups)), [layers.groups, layers.pingpu]);
+  const mapTribes = layers.tribes ? TRIBES : NONE;
+
+  useEffect(() => {
+    if (view.kind === "territory" && !eraTerritories.some((t) => t.id === view.id)) setView({ kind: "event" });
+    if (view.kind === "diorama" && !eraDioramas.some((d) => d.id === view.id)) setView({ kind: "event" });
+  }, [eraTerritories, eraDioramas, view]);
+
+  const show = (v: View) => { setView(v); setSheetOpen(true); setNamesOpen(false); };
   const pickPlace = (id: string | null) => {
     setPlaceId(id);
     const p = PLACES.find((x) => x.id === id);
     if (p) setFocus({ key: `place:${id}`, lat: p.lat, lng: p.lng });
   };
+  const openTerritory = (id: string, move: boolean) => {
+    show({ kind: "territory", id });
+    const t = TERRITORIES.find((x) => x.id === id);
+    if (t && move && t.type !== "uncontrolled") setFocus({ key: `territory:${id}`, lat: t.center[1], lng: t.center[0], zoom: 7.5 });
+  };
+  const openGroup = (id: string) => {
+    show({ kind: "group", id });
+    const g = GROUPS.find((x) => x.id === id);
+    setLayers((l) => (g?.category === "pingpu" ? { ...l, pingpu: true } : { ...l, groups: true }));
+  };
+  const openTribe = (id: string) => {
+    show({ kind: "tribe", id });
+    setLayers((l) => ({ ...l, tribes: true }));
+    const t = TRIBES.find((x) => x.id === id);
+    if (t) setFocus({ key: `tribe:${id}`, lat: t.location.lat, lng: t.location.lng });
+  };
+  /** 點黏土場景：有對應事件就打開事件，部落打開族群，其他打開場景說明；鏡頭靠近並讓場景跳一下 */
+  const openDiorama = (id: DioramaKind) => {
+    const d = DIORAMAS.find((x) => x.id === id);
+    if (!d) return;
+    // 只有事件屬於目前時代才跳到事件（例：鄭氏時期點熱蘭遮城，不應把時代切回荷西時期）
+    const evt = d.event_id ? EVENTS.find((e) => e.id === d.event_id) : undefined;
+    if (evt && evt.era === shownEra.name) { select(evt.id); setSheetOpen(true); }
+    else if (d.group_id) { openGroup(d.group_id); bump(id); }
+    else { show({ kind: "diorama", id }); bump(id); }
+    setFocus({ key: `diorama:${id}:${Date.now()}`, lat: d.lat, lng: d.lng, zoom: 4.2 });
+  };
+  const pickArea = (lat: number, lng: number) => {
+    const t = mapTerritories.find((x) => inGeometry(x.geometry, lng, lat));
+    if (t) return openTerritory(t.id, false);
+    const g = mapGroups.find((x) => inGeometry(x.traditional_territory, lng, lat));
+    if (g) openGroup(g.id);
+  };
+
+  const viewTerritory = view.kind === "territory" ? TERRITORIES.find((t) => t.id === view.id) : undefined;
+  const viewTribe = view.kind === "tribe" ? TRIBES.find((t) => t.id === view.id) : undefined;
+  const viewGroup = view.kind === "group" ? GROUPS.find((g) => g.id === view.id) : view.kind === "tribe" && viewTribe ? GROUPS.find((g) => g.id === viewTribe.group_id) : undefined;
+  const viewDiorama = view.kind === "diorama" ? DIORAMAS.find((d) => d.id === view.id) : undefined;
+  const evDiorama = dioramaOfEvent(ev.id);
+  const selectedDiorama: DioramaKind | null = viewDiorama?.id ?? (view.kind === "event" && evDiorama && eraDioramas.includes(evDiorama) ? evDiorama.id : null);
+  const eraColor = ERAS.find((e) => e.name === ev.era)?.color ?? shownEra.color;
+  const eraYears = `${formatYear(shownEra.start)} – ${shownEra.end >= 2030 ? "今" : formatYear(shownEra.end)}`;
+
+  let card;
+  let cardTitle = ev.title;
+  if (viewTerritory) { card = <TerritoryCard territory={viewTerritory} />; cardTitle = viewTerritory.name; }
+  else if (viewTribe && viewGroup) { card = <TribeCard tribe={viewTribe} group={viewGroup} onViewGroup={() => openGroup(viewGroup.id)} />; cardTitle = viewTribe.name; }
+  else if (view.kind === "group" && viewGroup) { card = <GroupCard group={viewGroup} tribes={getTribesByGroup(TRIBES, viewGroup.id)} onSelectTribe={openTribe} />; cardTitle = viewGroup.name; }
+  else if (viewDiorama) { card = <DioramaCard d={viewDiorama} onEvent={viewDiorama.event_id ? () => select(viewDiorama.event_id!) : undefined} />; cardTitle = viewDiorama.name; }
+  else card = <EventCard ev={ev} eraColor={eraColor} diorama={evDiorama && eraDioramas.includes(evDiorama) ? evDiorama : undefined} onDiorama={openDiorama} onOpenWorld={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />;
+
   return (
-    <main className="page">
-      <header className="header">
-        <h1 style={{ margin: 0 }}>Q版台灣歷史</h1>
-        <button className={`btn ghost${namesOpen ? " on" : ""}`} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setWorldOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
-        <button className={`btn ghost${worldOpen ? " on" : ""}`} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setNamesOpen(false); setPlaceId(null); }}>世界對照</button>
-        <button className="btn" onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>
-          切換模式：{mode === "normal" ? "平常" : "嚴肅"}
-        </button>
-      </header>
-      <section className="stage">
-        {/* 古地圖經緯線（SVG pattern，比 CSS repeating-gradient 省繪製） */}
-        <svg className="graticule" aria-hidden="true">
-          <defs><pattern id="grat" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="currentColor" strokeWidth="1" /></pattern></defs>
-          <rect width="100%" height="100%" fill="url(#grat)" />
-        </svg>
-        {/* 古地圖羅盤玫瑰（內嵌 SVG，自繪無版權問題） */}
-        <svg className="compass" viewBox="-50 -50 100 100" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth=".8">
-            <circle r="36" /><circle r="28" strokeDasharray="1 2" />
-            <path d="M0-48 6-6 48 0 6 6 0 48-6 6-48 0-6-6Z" fill="currentColor" fillOpacity=".35" />
-            <path d="M-26-26 0-4 26-26 4 0 26 26 0 4-26 26-4 0Z" strokeWidth=".5" />
-          </g>
-          <text x="-3" y="-40" fontSize="8" fill="currentColor">N</text>
-        </svg>
-        <Taiwan selectedId={selectedId} eraName={era?.name ?? null} focus={focus} showEvents={!namesOpen} places={namesOpen ? PLACES : []} placeId={placeId} onPlace={pickPlace} onSelect={select} onIsland={onIsland} />
+    <main className="app" style={{ "--era": shownEra.color } as React.CSSProperties}>
+      <section className="stage" aria-label="台灣立體地圖，可拖曳平移、滾輪縮放">
+        <Taiwan
+          selectedId={selectedId}
+          eraName={era?.name ?? null}
+          focus={focus}
+          cmd={cmd}
+          showEvents={layers.events && !namesOpen}
+          hiddenEventIds={hiddenEventIds}
+          places={namesOpen ? PLACES : NONE}
+          placeId={placeId}
+          onPlace={pickPlace}
+          onSelect={(id) => { select(id); setSheetOpen(true); }}
+          onIsland={onIsland}
+          territories={mapTerritories}
+          groups={mapGroups}
+          groupColors={GROUP_COLORS}
+          tribes={mapTribes}
+          selectedTerritoryId={viewTerritory?.id ?? null}
+          selectedGroupId={view.kind === "group" ? view.id : null}
+          selectedTribeId={viewTribe?.id ?? null}
+          onSelectTribe={openTribe}
+          onPickArea={pickArea}
+          layerOpacity={opacity}
+          dioramas={eraDioramas}
+          selectedDiorama={selectedDiorama}
+          pulse={pulse}
+          onPickDiorama={openDiorama}
+        />
         <IslandLoading />
-        {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
-        {worldOpen && <WorldPanel eraId={worldEra?.id ?? ERAS[0].id} year={ev.year} onClose={() => setWorldOpen(false)} />}
-        <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
-          <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
-          <div className="sub" lang="en">{ev.title_en}</div>
-          <div className="meta">{ev.year_label}・{ev.era}・{ev.location}</div>
-          <p>{ev.summary}</p>
-          <p className="en" lang="en">{ev.summary_en}</p>
-          {ev.aka.length > 0 && <p className="aka">其他稱呼：{ev.aka.join("、")}</p>}
-          <WorldTable year={ev.year} onOpen={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />
-          {ev.reflection && <p className="think"><strong>想一想：</strong>{ev.reflection}</p>}
-          {ev.photos.map((ph) => (
-            <figure key={ph.url}>
-              {/* 外連 Wikimedia Commons，不下載進 repo；懶載入 */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ph.url} alt={`${ev.title}：${ph.attribution}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-              <figcaption>
-                {ph.imagined && <b>後人想像畫，非當時紀錄。</b>} {ph.attribution}。授權：
-                <a href={ph.license_url} target="_blank" rel="noopener noreferrer">{ph.license}</a>
-                {"・"}<a href={ph.file_page} target="_blank" rel="noopener noreferrer">Commons 檔案頁</a>
-              </figcaption>
-            </figure>
-          ))}
-          <ul>
-            {ev.sources.map((s) => (
-              <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>
-            ))}
-          </ul>
-        </article>
       </section>
-      <Timeline events={EVENTS} selectedId={selectedId} eraId={eraId} onSelect={select} onEra={onEra} />
+
+      <header className="topbar">
+        <p className="brand">台灣歷史地圖</p>
+        <nav className="pills" aria-label="資料面板">
+          <button className={guideOpen ? "on" : ""} aria-pressed={guideOpen} onClick={() => { setGuideOpen(!guideOpen); setWorldOpen(false); setNamesOpen(false); }}>時代重點</button>
+          <button className={namesOpen ? "on" : ""} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setWorldOpen(false); setGuideOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
+          <button className={worldOpen ? "on" : ""} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setNamesOpen(false); setGuideOpen(false); setPlaceId(null); }}>世界對照</button>
+          <button className={`mode${mode === "solemn" ? " on" : ""}`} aria-pressed={mode === "solemn"} onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>嚴肅模式</button>
+        </nav>
+      </header>
+
+      <div className="hero" aria-live="polite">
+        <p className="hero-years">{eraYears}</p>
+        <h1 className="hero-title">{shownEra.name}</h1>
+        <button className="hero-guide" onClick={() => { setGuideOpen(true); setWorldOpen(false); setNamesOpen(false); }}>這個時代的重點整理</button>
+        {eraDioramas.length > 0 && (
+          <div className="cast">
+            <span className="cast-label">地圖上的黏土場景</span>
+            <ul>
+              {eraDioramas.map((d) => (
+                <li key={d.id}><button className={selectedDiorama === d.id ? "on" : ""} aria-pressed={selectedDiorama === d.id} onClick={() => openDiorama(d.id)}>{d.name}</button></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {!namesOpen && (
+        <aside className={`sheet${sheetOpen ? "" : " closed"}`} aria-label="詳細資料">
+          <div className="sheet-bar">
+            {view.kind !== "event" ? (
+              <button className="sheet-back" onClick={() => setView({ kind: "event" })}>回到事件</button>
+            ) : <span className="sheet-kicker">事件</span>}
+            {!sheetOpen && <span className="sheet-peek">{cardTitle}</span>}
+            <button className="sheet-toggle" aria-expanded={sheetOpen} onClick={() => setSheetOpen(!sheetOpen)}>{sheetOpen ? "收起" : "展開"}</button>
+          </div>
+          {sheetOpen && <div className="sheet-body">{card}</div>}
+        </aside>
+      )}
+
+      <div className="map-tools" role="group" aria-label="地圖工具">
+        <button aria-label="放大" onClick={() => setCmd((c) => ({ kind: "in", n: c.n + 1 }))}>＋</button>
+        <button aria-label="縮小" onClick={() => setCmd((c) => ({ kind: "out", n: c.n + 1 }))}>－</button>
+        <button aria-label="回到全島" onClick={() => setCmd((c) => ({ kind: "home", n: c.n + 1 }))}>全島</button>
+        <button className={layersOpen ? "on" : ""} aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}>圖層</button>
+      </div>
+      {layersOpen && (
+        <LayerControl
+          layers={layers}
+          onLayer={(k, on) => setLayers((l) => ({ ...l, [k]: on }))}
+          opacity={opacity}
+          onOpacity={setOpacity}
+          eraLabel={shownEra.name}
+          territories={eraTerritories}
+          groups={GROUPS}
+          selectedTerritoryId={viewTerritory?.id ?? null}
+          selectedGroupId={view.kind === "group" ? view.id : null}
+          onTerritory={(id) => openTerritory(id, true)}
+          onGroup={openGroup}
+          onClose={() => setLayersOpen(false)}
+        />
+      )}
+
+      {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
+      {worldOpen && <WorldPanel eraId={shownEra.id} year={ev.year} onClose={() => setWorldOpen(false)} />}
+      {guideOpen && <EraPanel eraId={shownEra.id} onClose={() => setGuideOpen(false)} onEra={(id) => onEra(id, "click")} />}
+
+      <Timeline events={EVENTS} selectedId={selectedId} eraId={eraId} clayIds={CLAY_EVENT_IDS} onSelect={(id) => { select(id); setSheetOpen(true); }} onEra={onEra} />
     </main>
   );
 }

@@ -1,0 +1,162 @@
+{
+  "tribes": [
+    {
+      "id": "sinkan-tribe",
+      "group_id": "siraya",
+      "name": "新港社",
+      "name_native": "Sinkan",
+      "name_historic": ["Sinckan"],
+      "name_en": "Sinkan",
+      "location": { "lat": 23.055, "lng": 120.308 },
+      "region": "台南新市一帶",
+      "still_exists": false,
+      "description": "西拉雅四大社之一，17 世紀位於今台南新市一帶，是荷蘭人最早往來、也最密切的部落。荷蘭牧師在此傳教並設立學校，以羅馬字教寫西拉雅語。族人後來沿用這套文字書寫土地契約，留下「新港文書」。",
+      "migration_history": "清代以後部分族人東遷，今台南左鎮等地仍有西拉雅後裔與文化活動。",
+      "notable_events": [
+        { "year": 1636, "event": "新港社設立學校", "description": "荷蘭牧師尤羅伯（Robertus Junius）在新港社開辦學校，教授羅馬字" }
+      ],
+      "events": [],
+      "related_tribes": ["soulang-tribe"],
+      "sources": [
+        { "title": "新港社（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/新港社" },
+        { "title": "新港文書（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/新港文書" }
+      ]
+    },
+    {
+      "id": "soulang-tribe",
+      "group_id": "siraya",
+      "name": "蕭壟社",
+      "name_native": "Soulang",
+      "name_en": "Soulang",
+      "location": { "lat": 23.165, "lng": 120.18 },
+      "region": "台南佳里一帶",
+      "still_exists": false,
+      "description": "西拉雅四大社之一，位於今台南佳里一帶，荷蘭時期為人口較多的大社。佳里北頭洋一帶至今保有公廨與夜祭等西拉雅信仰傳統。",
+      "cultural_sites": ["北頭洋立長宮（公廨）"],
+      "events": [],
+      "related_tribes": ["sinkan-tribe"],
+      "sources": [
+        { "title": "蕭壠社（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/蕭壠社" }
+      ]
+    },
+    {
+      "id": "fataan-tribe",
+      "group_id": "amis",
+      "name": "馬太鞍部落",
+      "name_native": "Fata'an",
+      "name_en": "Fata'an",
+      "location": { "lat": 23.66, "lng": 121.425 },
+      "region": "花蓮光復",
+      "still_exists": true,
+      "description": "花蓮縣光復鄉的阿美族大部落，部落名稱來自當地一種樹豆植物。部落周邊濕地發展出「巴拉告」（Palakaw）生態捕魚法：在水中堆疊竹管與樹枝，形成讓魚蝦棲息的多層空間。",
+      "notable_practices": ["巴拉告（Palakaw）生態捕魚", "豐年祭"],
+      "cultural_sites": ["馬太鞍濕地"],
+      "events": [],
+      "related_tribes": ["tafalong-tribe"],
+      "sources": [
+        { "title": "馬太鞍部落（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/馬太鞍" }
+      ]
+    },
+    {
+      "id": "tafalong-tribe",
+      "group_id": "amis",
+      "name": "太巴塱部落",
+      "name_native": "Tafalong",
+      "name_en": "Tafalong",
+      "location": { "lat": 23.64, "lng": 121.44 },
+      "region": "花蓮光復",
+      "still_exists": true,
+      "description": "花蓮縣光復鄉的阿美族大部落，與馬太鞍部落相鄰。部落保存祖祠（Kakita'an），並以紅糯米的種植聞名。",
+      "cultural_sites": ["太巴塱祖祠（Kakita'an）"],
+      "events": [],
+      "related_tribes": ["fataan-tribe"],
+      "sources": [
+        { "title": "太巴塱部落（維基百科）", "url": "https://zh.wikipedia.org/zh-tw/太巴塱" }
+      ]
+    },
+    {
+      "id": "mudan-tribe", "group_id": "paiwan", "name": "牡丹社", "name_native": "Sinvaudjan", "name_en": "Mudan",
+      "location": { "lat": 22.13, "lng": 120.77 }, "region": "屏東牡丹", "still_exists": true,
+      "description": "屏東牡丹鄉的排灣族部落。1871 年琉球船民漂流上岸後與當地族人發生衝突，1874 年日本以此為由出兵，在石門一帶與牡丹社等部落交戰，史稱牡丹社事件。",
+      "events": ["d-08"], "related_tribes": [],
+      "sources": [{ "title": "牡丹社事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/牡丹社事件" }]
+    },
+    {
+      "id": "puyuma-nanwang", "group_id": "puyuma", "name": "南王部落", "name_native": "Puyuma", "name_en": "Nanwang",
+      "location": { "lat": 22.776, "lng": 121.118 }, "region": "台東市", "still_exists": true,
+      "description": "台東市區旁的卑南族部落，族名「卑南」就來自這個部落的名稱 Puyuma。部落保存少年會所與成年會所，每年舉行猴祭與大獵祭，也培育出許多知名歌手。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "卑南族（維基百科）", "url": "https://zh.wikipedia.org/wiki/卑南族" }]
+    },
+    {
+      "id": "rukai-kochapogan", "group_id": "rukai", "name": "舊好茶部落", "name_native": "Kucapungane", "name_en": "Old Haocha",
+      "location": { "lat": 22.75, "lng": 120.73 }, "region": "屏東霧台", "still_exists": false,
+      "description": "魯凱族的舊部落，保存大量傳統石板屋，被列為國定古蹟。1970 年代後族人陸續遷到新好茶，2009 年莫拉克颱風後又遷到禮納里永久屋；舊好茶是族人尋根的重要地方。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "好茶村（維基百科）", "url": "https://zh.wikipedia.org/wiki/好茶村" }]
+    },
+    {
+      "id": "tsou-tapangu", "group_id": "tsou", "name": "達邦社", "name_native": "Tapangu", "name_en": "Tapangu",
+      "location": { "lat": 23.45, "lng": 120.75 }, "region": "嘉義阿里山", "still_exists": true,
+      "description": "鄒族兩大社之一（另一為特富野），部落中央有男子會所 Kuba，每年在此舉行戰祭（Mayasvi），祭儀中會整修會所屋頂、迎接天神。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "鄒族（維基百科）", "url": "https://zh.wikipedia.org/wiki/鄒族" }]
+    },
+    {
+      "id": "saisiyat-xiangtianhu", "group_id": "saisiyat", "name": "向天湖部落", "name_native": "Rareme:an", "name_en": "Xiangtianhu",
+      "location": { "lat": 24.57, "lng": 121.0 }, "region": "苗栗南庄", "still_exists": true,
+      "description": "苗栗南庄的賽夏族部落，位在山中湖泊旁，是南群矮靈祭的舉辦地之一。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "賽夏族（維基百科）", "url": "https://zh.wikipedia.org/wiki/賽夏族" }]
+    },
+    {
+      "id": "tao-iraraley", "group_id": "tao", "name": "朗島部落", "name_native": "Iraraley", "name_en": "Iraraley",
+      "location": { "lat": 22.078, "lng": 121.53 }, "region": "台東蘭嶼", "still_exists": true,
+      "description": "蘭嶼北岸的達悟族部落，保存傳統地下屋與飛魚季的祭儀。每年春天的招魚祭，族人在海邊殺雞、以血祈求飛魚到來。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "達悟族（維基百科）", "url": "https://zh.wikipedia.org/wiki/達悟族" }]
+    },
+    {
+      "id": "thao-ita", "group_id": "thao", "name": "伊達邵", "name_native": "Ita Thau", "name_en": "Ita Thao",
+      "location": { "lat": 23.85, "lng": 120.93 }, "region": "南投日月潭", "still_exists": true,
+      "description": "日月潭邊的邵族主要聚落，舊稱德化社。日治時期日月潭水位上升後，族人從被淹沒的舊部落遷到這裡；「伊達邵」意為「我們邵族人」。",
+      "events": ["r3-30"], "related_tribes": [],
+      "sources": [{ "title": "邵族（維基百科）", "url": "https://zh.wikipedia.org/wiki/邵族" }]
+    },
+    {
+      "id": "kavalan-kaliawan", "group_id": "kavalan", "name": "加禮宛", "name_native": "Kaliawan", "name_en": "Kaliawan",
+      "location": { "lat": 24.03, "lng": 121.60 }, "region": "花蓮新城一帶", "still_exists": false,
+      "description": "19 世紀從宜蘭南遷的噶瑪蘭人在花蓮奇萊平原北部建立的聚落。1878 年加禮宛人與撒奇萊雅族聯合抵抗清軍，戰敗後被迫遷散到東海岸，這就是加禮宛事件。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "加禮宛事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/加禮宛事件" }]
+    },
+    {
+      "id": "seediq-mehebu", "group_id": "seediq", "name": "馬赫坡社", "name_native": "Mehebu", "name_en": "Mehebu",
+      "location": { "lat": 24.03, "lng": 121.16 }, "region": "南投仁愛（霧社附近）", "still_exists": false,
+      "description": "德固達雅群的部落，頭目莫那魯道在 1930 年率六社族人發動霧社事件。事件後倖存的族人被強制遷往川中島（今清流部落），馬赫坡舊址今為廬山一帶。",
+      "events": ["d-10"], "related_tribes": [],
+      "sources": [{ "title": "霧社事件（維基百科）", "url": "https://zh.wikipedia.org/wiki/霧社事件" }]
+    },
+    {
+      "id": "ketagalan-pattow", "group_id": "ketagalan", "name": "北投社", "name_native": "Pattauw", "name_en": "Pattauw",
+      "location": { "lat": 25.13, "lng": 121.50 }, "region": "台北北投", "still_exists": false,
+      "description": "凱達格蘭族的社，地名「北投」就源自社名 Pattauw，常見說法意為「女巫」，與當地硫磺溫泉蒸氣有關。17 世紀已以硫磺與外人交易。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "北投區（維基百科）", "url": "https://zh.wikipedia.org/wiki/北投區" }]
+    },
+    {
+      "id": "taokas-teckcham", "group_id": "taokas", "name": "竹塹社", "name_native": "Teckcham", "name_en": "Teckcham",
+      "location": { "lat": 24.82, "lng": 120.99 }, "region": "新竹", "still_exists": false,
+      "description": "道卡斯族的大社，新竹舊名「竹塹」即由此而來。清代漢人入墾後，族人陸續遷往新埔、關西一帶。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "竹塹社（維基百科）", "url": "https://zh.wikipedia.org/wiki/竹塹社" }]
+    },
+    {
+      "id": "pazeh-aboan", "group_id": "pazeh", "name": "岸裡社", "name_native": "Aboan", "name_en": "Aboan",
+      "location": { "lat": 24.27, "lng": 120.70 }, "region": "台中神岡、豐原一帶", "still_exists": false,
+      "description": "巴宰族最有勢力的社群，18 世紀與漢人合作開鑿水圳、開墾台中盆地，也曾協助清朝平定民變。19 世紀許多族人遷往埔里盆地。",
+      "events": [], "related_tribes": [],
+      "sources": [{ "title": "岸裡社（維基百科）", "url": "https://zh.wikipedia.org/wiki/岸裡社" }]
+    }
+  ]
+}
