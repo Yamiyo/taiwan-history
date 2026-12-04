@@ -2,6 +2,7 @@
 // 檢查第三輪擴充資料：事件、行政區、族群、部落、傷亡、黏土場景之間的對應與座標。
 import { islandAt } from "../src/lib/geo.ts";
 import { ERAS, eraIndexOf } from "../src/lib/timeline.ts";
+import { getTerritoriesAt } from "../src/lib/territories.ts";
 import base from "../src/data/events.json" with { type: "json" };
 import r3 from "../src/data/events.round3.json" with { type: "json" };
 import territories from "../src/data/territories.json" with { type: "json" };
@@ -37,15 +38,19 @@ for (const t of T) {
   check(`勢力 ${t.id}：標籤點在陸地上`, islandAt(t.center[1], t.center[0]) !== null, `${t.center}`);
   for (const p of t.places ?? []) check(`勢力 ${t.id}：據點 ${p.name} 在範圍內`, inGeom(t.geometry, p.lng, p.lat));
 }
-// 同一時代的範圍不應重疊（每 0.02 度取樣）
-for (const era of new Set(T.map((t) => t.era_id))) {
-  const list = T.filter((t) => t.era_id === era);
-  let overlap = 0;
-  for (let y = 21.9; y < 25.35; y += 0.02) for (let x = 119.95; x < 122.05; x += 0.02) {
-    if (!islandAt(y, x)) continue;
-    if (list.filter((t) => inGeom(t.geometry, x, y)).length > 1) overlap++;
+// 同一時代、同一年份同時顯示的範圍不應重疊（每 0.02 度取樣）。
+// Phase 1 起同一時代內會依年份切換（getTerritoriesAt），「府」這類 outline_only 外框本來就包住下轄的縣廳，不算重疊。
+for (const era of ERAS.filter((e) => T.some((t) => t.era_id === e.id))) {
+  const years = [...new Set(T.filter((t) => t.era_id === era.id).flatMap((t) => [t.year_start, t.year_end]))];
+  let overlap = 0, at = null;
+  for (const year of years) {
+    const list = getTerritoriesAt(T, era.id, year).filter((t) => !t.outline_only);
+    for (let y = 21.9; y < 25.35; y += 0.02) for (let x = 119.95; x < 122.05; x += 0.02) {
+      if (!islandAt(y, x)) continue;
+      if (list.filter((t) => inGeom(t.geometry, x, y)).length > 1) { overlap++; at ??= year; }
+    }
   }
-  check(`${era}：勢力範圍不重疊`, overlap === 0, `(${overlap} 個取樣點重疊)`);
+  check(`${era.id}：同一年份的勢力範圍不重疊`, overlap === 0, `(${overlap} 個取樣點重疊，最早在 ${at} 年)`);
 }
 
 const G = groups.groups;

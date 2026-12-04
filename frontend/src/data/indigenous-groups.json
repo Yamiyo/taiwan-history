@@ -909,7 +909,6 @@
       ],
       "tribes": [
         "truku-truwan",
-        "truku-jingguan",
         "truku-qingfeng"
       ],
       "sources": [
@@ -1053,6 +1052,7 @@
       ],
       "tribes": [
         "seediq-mehebu",
+        "seediq-jingguan",
         "seediq-qingliu",
         "seediq-chunyang",
         "seediq-wushe"

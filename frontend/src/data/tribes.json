@@ -627,6 +627,7 @@
         "d-10"
       ],
       "related_tribes": [
+        "seediq-jingguan",
         "seediq-qingliu",
         "seediq-chunyang",
         "seediq-wushe"
@@ -1798,7 +1799,6 @@
       "description": "太魯閣族與賽德克族共同的歷史根源地，由三個溪谷構成的台地，傳統說法稱 Tru Ruku（三個居住的地方）。族人在這裡發展出共同的歷史記憶後，部分人往東越過中央山脈到花蓮。",
       "events": [],
       "related_tribes": [
-        "truku-jingguan",
         "truku-qingfeng"
       ],
       "sources": [
@@ -1862,9 +1862,9 @@
       ]
     },
     {
-      "id": "truku-jingguan",
-      "group_id": "truku",
-      "name": "靜觀部落",
+      "id": "seediq-jingguan",
+      "group_id": "seediq",
+      "name": "靜觀部落（德魯固群）",
       "name_native": "",
       "name_en": "Jingguan",
       "location": {
@@ -1873,11 +1873,13 @@
       },
       "region": "南投仁愛鄉",
       "still_exists": true,
-      "description": "德魯固（Truku）群早期居住在南投仁愛鄉靜觀一帶，遷居花蓮後主要在立霧溪流域；現今南投仍有仁愛鄉的松林、廬山、靜觀部落。",
+      "description": "賽德克族德魯固（Truku）群早期居住在南投仁愛鄉靜觀一帶，遷居花蓮的一支後來發展為太魯閣族；留在南投的松林、廬山、靜觀部落，族人屬賽德克族的德魯固群（Sejiq Truku）。",
       "events": [],
       "related_tribes": [
-        "truku-truwan",
-        "truku-qingfeng"
+        "seediq-mehebu",
+        "seediq-qingliu",
+        "seediq-chunyang",
+        "seediq-wushe"
       ],
       "sources": [
         {
@@ -1903,8 +1905,7 @@
       "description": "太魯閣族的部落以花蓮縣秀林、萬榮、卓溪三鄉鎮為主要居住地，另有吉安鄉的慶豐、南華、福興三村。",
       "events": [],
       "related_tribes": [
-        "truku-truwan",
-        "truku-jingguan"
+        "truku-truwan"
       ],
       "sources": [
         {
@@ -2012,6 +2013,7 @@
       "events": [],
       "related_tribes": [
         "seediq-mehebu",
+        "seediq-jingguan",
         "seediq-chunyang",
         "seediq-wushe"
       ],
@@ -2045,6 +2047,7 @@
       "events": [],
       "related_tribes": [
         "seediq-mehebu",
+        "seediq-jingguan",
         "seediq-qingliu",
         "seediq-wushe"
       ],
@@ -2073,6 +2076,7 @@
       "events": [],
       "related_tribes": [
         "seediq-mehebu",
+        "seediq-jingguan",
         "seediq-qingliu",
         "seediq-chunyang"
       ],
