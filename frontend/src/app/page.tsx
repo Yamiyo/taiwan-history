@@ -147,12 +147,12 @@ export default function Home() {
   const shownTop = topEraOf(shownEra.id) ?? ERAS[0];
   // 同一時代內依年份切換地區劃分：選中的事件屬於此時代就用事件年份，否則用時代起點
   const mapYear = ev.era === shownTop.name ? ev.year : shownEra.start;
-  const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownTop.id, mapYear), [shownTop.id, mapYear]);
+  const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownTop.id, mapYear), [TERRITORIES, shownTop.id, mapYear]);
   const eraDioramas = useMemo(() => dioramasInEra(shownTop.id), [shownTop.id]);
   const hiddenEventIds = useMemo(() => eraDioramas.flatMap((d) => (d.hides_marker && d.event_id ? [d.event_id] : [])), [eraDioramas]);
   const mapTerritories = layers.territories ? eraTerritories : NONE;
   // 依圖層開關挑出要疊印的族群（記憶化：陣列不變就不重畫貼圖）
-  const mapGroups = useMemo(() => GROUPS.filter((g) => (g.category === "pingpu" ? layers.pingpu : layers.groups)), [layers.groups, layers.pingpu]);
+  const mapGroups = useMemo(() => GROUPS.filter((g) => (g.category === "pingpu" ? layers.pingpu : layers.groups)), [GROUPS, layers.groups, layers.pingpu]);
   const mapTribes = layers.tribes ? TRIBES : NONE;
 
   useEffect(() => {
