@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl, MapControls as MapControlsImpl } from "three-stdlib";
 import { EVENTS as events } from "@/lib/events";
 import { inEraScope } from "@/lib/timeline";
+import { placeName } from "@/lib/territories";
 import type { PlaceEntry } from "@/lib/names";
 import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandOf, bandToScene, islandAt, latLngToScene, rawElevationOf, type Patch } from "@/lib/geo";
 import type { Territory } from "@/lib/territories";
@@ -355,7 +356,7 @@ function MapLabels({ overlay }: { overlay: Overlay }) {
       out.push({ key: `g:${g.id}`, pos: at(lat, lng, 0.08), kind: "group", title: g.name, sub: g.name_native, color: g.territory_color, on: g.id === overlay.selectedGroupId });
     }
     for (const t of overlay.territories) {
-      out.push({ key: `t:${t.id}`, pos: at(t.center[1], t.center[0], 0.1), kind: "territory", title: t.name, sub: `${t.year_start}–${t.year_end}`, color: t.color, on: t.id === overlay.selectedTerritoryId });
+      out.push({ key: `t:${t.id}`, pos: at(t.center[1], t.center[0], 0.1), kind: "territory", title: placeName(t.name), sub: undefined, color: t.color, on: t.id === overlay.selectedTerritoryId });
       for (const p of t.places ?? []) out.push({ key: `p:${t.id}:${p.name}`, pos: at(p.lat, p.lng, 0.02), kind: "place", title: p.name, sub: p.name_local, color: t.color, on: false });
     }
     return out;

@@ -119,3 +119,6 @@ export function getTerritoriesByYear(territories: Territory[], year: number): Te
 export function getTerritoryById(territories: Territory[], id: string): Territory | undefined {
   return territories.find(t => t.id === id);
 }
+
+/** 地圖標籤只顯示地名與區塊：拿掉名稱尾端的括號說明（年份、改名、狀態）。完整名稱與年份留在卡片裡 */
+export const placeName = (name: string): string => name.replace(/\s*[（(][^）)]*[）)]\s*$/, "");

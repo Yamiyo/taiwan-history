@@ -28,3 +28,11 @@ test("同一時代內依年份切換地區劃分", () => {
   assert.ok(!ids("japan", 1900).includes("japan-penghu"));
   assert.ok(ids("qing", 1683).length > 0);
 });
+
+import { placeName } from "../src/lib/territories.ts";
+import terr from "../src/data/territories.json" with { type: "json" };
+test("地圖標籤只留地名：沒有年份與括號，卡片名稱不變", () => {
+  assert.equal(placeName("諸羅縣（1787 年改嘉義縣）"), "諸羅縣");
+  assert.equal(placeName("臺北州"), "臺北州");
+  for (const t of terr.territories) assert.ok(!/[0-9（(]/.test(placeName(t.name)), t.name);
+});
