@@ -42,12 +42,14 @@ const BOUNDS = { x0: -6.5, x1: 3.5, z0: -6.5, z1: 5.5 };
 /** 各塊地圖的格點數與貼圖寬度 */
 const RES: Record<Patch["id"], { sx: number; tex: number }> = { main: { sx: 288, tex: 1536 }, kinmen: { sx: 120, tex: 512 }, matsu: { sx: 120, tex: 512 } };
 
-/** 重大事件：平貼在地面上的紅框標記（透明底，只有紅框與「重」字），不會擋住旁邊的黏土場景 */
+/** 重大事件的紅框「重」印章貼圖（白底紅框紅字，不透明底以確保字清楚）；螢幕上的固定大小（相對視窗高度） */
+const SEAL_SIZE = 0.055;
 const IMPRINT_TEX = (() => {
   if (typeof document === "undefined") return null;
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const x = c.getContext("2d")!;
+  x.fillStyle = "rgba(255,250,240,0.92)"; x.beginPath(); x.roundRect(8, 8, 112, 112, 20); x.fill();
   x.strokeStyle = "#d8473b"; x.lineWidth = 11; x.lineJoin = "round";
   x.beginPath(); x.roundRect(10, 10, 108, 108, 18); x.stroke();
   x.fillStyle = "#d8473b"; x.font = 'bold 72px "Noto Serif TC", serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("重", 64, 70);
@@ -250,12 +252,12 @@ function PlaceMarker({ pos, on, name, onClick }: { pos: [number, number, number]
 
 /**
  * 事件標記，一律是細長的黏土圖釘，不擋住旁邊的黏土場景：
- * 一般事件是橘色圓頭；重大事件是紅色方頭，地面再平貼一枚朱印。進入嚴肅模式時朱印「蓋」下（由大縮小、由淡轉濃）。
+ * 一般事件是橘色圓頭；重大事件是紅色方頭，上方再浮一枚永遠面向鏡頭的朱印。進入嚴肅模式時朱印「蓋」下（由大縮小、由淡轉濃）。
  */
 function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos: [number, number, number]; base?: number; major: boolean; on: boolean; ink: React.RefObject<number>; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
   const g = useRef<THREE.Group>(null);
-  const imprint = useRef<THREE.Mesh>(null);
-  const imprintMat = useRef<THREE.MeshBasicMaterial>(null);
+  const imprint = useRef<THREE.Sprite>(null);
+  const imprintMat = useRef<THREE.SpriteMaterial>(null);
   const prev = useRef(ink.current);
   const t = useRef(1); // 蓋印進度 0~1
   const hop = useRef(1); // 選中時彈一下
@@ -274,17 +276,17 @@ function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos
       prev.current = ink.current;
       t.current = reduce.current ? 1 : Math.min(1, t.current + dt / 0.4);
       const e = 1 - Math.pow(1 - t.current, 3);
-      imprint.current.scale.setScalar(base * (on ? 1.25 : 1) * (1 + (1 - e) * 0.9));
+      imprint.current.scale.setScalar(SEAL_SIZE * (on ? 1.25 : 1) * (1 + (1 - e) * 0.9));
       imprintMat.current.opacity = 0.25 + 0.65 * e;
     }
   });
   return (
     <group position={pos} onClick={(ev) => { if (ev.delta > 4) return; ev.stopPropagation(); onClick(); }} onPointerOver={(ev) => { ev.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ""; }}>
       {major && (
-        <mesh ref={imprint} position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, -0.14]} renderOrder={1}>
-          <planeGeometry args={[0.2, 0.2]} />
-          <meshBasicMaterial ref={imprintMat} map={IMPRINT_TEX} transparent opacity={0.9} depthWrite={false} polygonOffset polygonOffsetFactor={-4} toneMapped={false} />
-        </mesh>
+        // 「重」印章：永遠面向鏡頭的 billboard，浮在方塊上方；不受深度測試影響（不被地形、杆子或方塊擋住），螢幕大小固定（sizeAttenuation=false）
+        <sprite ref={imprint} position={[0, 0.42, 0]} renderOrder={20}>
+          <spriteMaterial ref={imprintMat} map={IMPRINT_TEX} transparent opacity={0.9} depthTest={false} depthWrite={false} sizeAttenuation={false} toneMapped={false} />
+        </sprite>
       )}
       <group ref={g} name={label}>
         <mesh position={[0, 0.1, 0]} material={clay("#6b5a4a")} castShadow><cylinderGeometry args={[0.009, 0.009, 0.2, 8]} /></mesh>
