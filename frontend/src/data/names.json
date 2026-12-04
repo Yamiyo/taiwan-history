@@ -611,6 +611,193 @@
      "verified": true
     }
    ]
+  },
+  {
+   "id": "place-yangmingshan",
+   "old_name": "草山",
+   "new_name": "陽明山",
+   "old_en": "Caoshan",
+   "year": 1950,
+   "year_label": "1950年",
+   "reason": "草山原是臺北市北方的山區，1949年臺北縣北投、士林劃出成立「草山管理局」。1950年4月管理局改名「陽明山管理局」，山名也改稱陽明山，紀念明代思想家王陽明。1968年北投、士林併入臺北市，管理局1974年撤銷。",
+   "location": "臺北市北投區（陽明山）",
+   "lat": 25.1585,
+   "lng": 121.5433,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：陽明山",
+     "url": "https://zh.wikipedia.org/wiki/%E9%99%BD%E6%98%8E%E5%B1%B1",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-taipei-county-newtaipei",
+   "old_name": "臺北縣",
+   "new_name": "新北市",
+   "old_en": "Taipei County",
+   "year": 2010,
+   "year_label": "2010年12月25日",
+   "reason": "臺北縣1945年由日治臺北州改制設縣。2010年12月25日升格為直轄市，改名「新北市」（新的臺北市之意），與臺北市同屬五都。縣治所在的板橋成為新北市政府所在地。",
+   "location": "新北市板橋區",
+   "lat": 25.0125,
+   "lng": 121.4627,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：新北市",
+     "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-taichung-merge",
+   "old_name": "臺中縣、臺中市",
+   "new_name": "臺中市",
+   "old_en": "Taichung County / Taichung City",
+   "year": 2010,
+   "year_label": "2010年12月25日",
+   "reason": "戰後臺中縣與臺中市長期分治，一個是縣、一個是省轄市。2010年12月25日兩者合併升格為直轄市，名稱沿用「臺中市」，原本的臺中縣名稱消失，豐原、大里等地變成臺中市的區。",
+   "location": "臺中市西區",
+   "lat": 24.1477,
+   "lng": 120.6736,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺中市",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-tainan-merge",
+   "old_name": "臺南縣、臺南市",
+   "new_name": "臺南市",
+   "old_en": "Tainan County / Tainan City",
+   "year": 2010,
+   "year_label": "2010年12月25日",
+   "reason": "臺南縣與省轄的臺南市在2010年12月25日合併升格為直轄市，名稱沿用「臺南市」。新營、麻豆、佳里等原臺南縣的鄉鎮市，改稱臺南市的區。",
+   "location": "臺南市中西區",
+   "lat": 22.9921,
+   "lng": 120.2025,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺南市",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-fengshan-district",
+   "old_name": "高雄縣鳳山市",
+   "new_name": "高雄市鳳山區",
+   "old_en": "Fengshan (Kaohsiung County)",
+   "year": 2010,
+   "year_label": "2010年12月25日",
+   "reason": "鳳山原是高雄縣的縣治，屬縣轄市。2010年12月25日高雄縣併入直轄的高雄市，「鳳山市」改稱「高雄市鳳山區」，縣名與市名不再使用。",
+   "location": "高雄市鳳山區",
+   "lat": 22.6271,
+   "lng": 120.357,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：鳳山區",
+     "url": "https://zh.wikipedia.org/wiki/%E9%B3%B3%E5%B1%B1%E5%8D%80",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-kaohsiung-county",
+   "old_name": "高雄縣",
+   "new_name": "高雄市（併入）",
+   "old_en": "Kaohsiung County",
+   "year": 2010,
+   "year_label": "2010年12月25日",
+   "reason": "高雄縣1945年由日治高雄州改制，1979年小港鄉劃歸高雄市。2010年12月25日高雄縣併入高雄市，縣名消失，岡山、旗山、美濃等地成為高雄市的區。",
+   "location": "高雄市岡山區",
+   "lat": 22.7915,
+   "lng": 120.2996,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：高雄市",
+     "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E9%9B%84%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-taoyuan-city",
+   "old_name": "桃園縣",
+   "new_name": "桃園市",
+   "old_en": "Taoyuan County",
+   "year": 2014,
+   "year_label": "2014年12月25日",
+   "reason": "桃園1950年行政區重劃時由新竹縣獨立設縣。2011年起準用部分直轄市規定，2014年12月25日升格為直轄市，改名「桃園市」，行政區劃變為六直轄市、13縣、3市。",
+   "location": "桃園市桃園區",
+   "lat": 24.9937,
+   "lng": 121.3009,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    },
+    {
+     "title": "維基百科：桃園市",
+     "url": "https://zh.wikipedia.org/wiki/%E6%A1%83%E5%9C%92%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-hualien-port",
+   "old_name": "花蓮港廳",
+   "new_name": "花蓮縣",
+   "old_en": "Karenko Prefecture",
+   "year": 1945,
+   "year_label": "1945年",
+   "reason": "日治時期的「花蓮港廳」，1945年戰後改制為「花蓮縣」，花蓮市為縣轄市。「花蓮港」的舊稱仍保留在港口名稱。",
+   "location": "花蓮縣花蓮市",
+   "lat": 23.9769,
+   "lng": 121.6044,
+   "sources": [
+    {
+     "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
+     "verified": true
+    }
+   ]
   }
  ]
 }

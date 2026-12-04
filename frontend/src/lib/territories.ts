@@ -14,6 +14,9 @@ export type TerritoryType =
   | "prefecture"    // 府
   | "county"        // 縣
   | "subprefecture" // 廳
+  | "city"          // 省轄市（中華民國）
+  | "municipality"  // 直轄市（中華民國）
+  | "bureau"        // 管理局、軍管區（中華民國）
   | "district"      // 堡/支廳
   | "indigenous"    // 原住民領域
   | "disputed"      // 爭議地區

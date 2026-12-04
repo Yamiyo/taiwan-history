@@ -43,15 +43,18 @@ for (const t of T) {
 // Phase 1 起同一時代內會依年份切換（getTerritoriesAt），「府」這類 outline_only 外框本來就包住下轄的縣廳，不算重疊。
 for (const era of ERAS.filter((e) => T.some((t) => t.era_id === e.id))) {
   const years = [...new Set(T.filter((t) => t.era_id === era.id).flatMap((t) => [t.year_start, t.year_end]))];
-  let overlap = 0, at = null;
+  let overlap = 0, at = null, gap = 0, gapAt = null;
   for (const year of years) {
     const list = getTerritoriesAt(T, era.id, year).filter((t) => !t.outline_only);
     for (let y = 21.9; y < 25.35; y += 0.02) for (let x = 119.95; x < 122.05; x += 0.02) {
       if (!islandAt(y, x)) continue;
-      if (list.filter((t) => inGeom(t.geometry, x, y)).length > 1) { overlap++; at ??= year; }
+      const n = list.filter((t) => inGeom(t.geometry, x, y)).length;
+      if (n > 1) { overlap++; at ??= year; }
+      if (era.id === "roc" && n === 0) { gap++; gapAt ??= year; } // 中華民國時期整座本島每一年都應該有縣市
     }
   }
   check(`${era.id}：同一年份的勢力範圍不重疊`, overlap === 0, `(${overlap} 個取樣點重疊，最早在 ${at} 年)`);
+  if (era.id === "roc") check("roc：每一年本島每個陸地取樣點都有縣市（無縫隙）", gap === 0, `(${gap} 個取樣點沒有縣市，最早在 ${gapAt} 年)`);
 }
 
 const G = groups.groups;

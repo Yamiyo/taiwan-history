@@ -19,6 +19,12 @@ test("地名演進至少 10 筆，座標在陸地內，每筆有原因與來源"
     assert.ok(p.sources.length >= 1 && p.sources.every((s) => s.url.startsWith("http") && s.verified === true), p.id);
   }
 });
+test("戰後地名演進：至少 6 筆 1945 年以後的改名，且含新北市、桃園市、鳳山區", () => {
+  const after = names.places.filter((p) => p.year >= 1945);
+  assert.ok(after.length >= 6, String(after.length));
+  const all = after.map((p) => p.new_name).join("|");
+  for (const k of ["新北市", "桃園市", "鳳山區", "陽明山"]) assert.ok(all.includes(k), k);
+});
 test("必要的名稱都有：大員、福爾摩沙、東番、臺灣府、臺灣省", () => {
   const all = names.names.map((n) => n.name).join("|");
   for (const k of ["大員", "福爾摩沙", "東番", "臺灣府", "臺灣省"]) assert.ok(all.includes(k), k);
