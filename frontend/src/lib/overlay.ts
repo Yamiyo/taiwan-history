@@ -63,7 +63,8 @@ function hatch(ctx: CanvasRenderingContext2D, color: string, f: number) {
 /** f：線寬、字級倍率。本島貼圖為 1；離島貼圖像素密度較高，傳入「本島每單位像素 / 離島每單位像素」的反比，讓線寬在畫面上看起來一致 */
 export function paintOverlay(canvas: HTMLCanvasElement, B: Bbox, input: OverlayInput, f = canvas.width / 1536) {
   const W = canvas.width, H = canvas.height;
-  const ctx = canvas.getContext("2d")!;
+  // willReadFrequently：用 CPU 繪製。這張貼圖只是靜態色塊，走 GPU 光柵會讓主執行緒在上傳貼圖時同步等 GPU（軟體渲染的環境下特別久）
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   const px = (lng: number) => ((lng - B.lngMin) / (B.lngMax - B.lngMin)) * W;
   const py = (lat: number) => ((B.latMax - lat) / (B.latMax - B.latMin)) * H;
   const path = (rings: Ring[]) => {

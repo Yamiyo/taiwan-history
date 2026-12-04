@@ -14,10 +14,8 @@ import type { CameraCmd } from "@/components/Taiwan";
 import { PLACES } from "@/lib/names";
 import { EVENTS } from "@/lib/events";
 import { ALL, ERAS, eraById, eraIdForEvent, eventsInEra, formatYear, topEraOf, ROC_SUBS } from "@/lib/timeline";
-import territoriesData from "@/data/territories.json";
-import indigenousGroupsData from "@/data/indigenous-groups.json";
-import tribesData from "@/data/tribes.json";
 import { getTerritoriesAt, type Territory } from "@/lib/territories";
+import type { MapData } from "@/lib/mapData";
 import { getTribesByGroup, type Tribe, type IndigenousGroup } from "@/lib/indigenous";
 import { DIORAMAS, dioramaOfEvent, dioramasInEra, type DioramaKind } from "@/lib/dioramas";
 import { inGeometry } from "@/lib/overlay";
@@ -25,11 +23,8 @@ import { inGeometry } from "@/lib/overlay";
 const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
-const TERRITORIES = territoriesData.territories as unknown as Territory[];
-const GROUPS = indigenousGroupsData.groups as unknown as IndigenousGroup[];
-const TRIBES = tribesData.tribes as unknown as Tribe[];
+const NO_DATA: MapData = { TERRITORIES: [] as Territory[], GROUPS: [] as IndigenousGroup[], TRIBES: [] as Tribe[], GROUP_COLORS: {} };
 const NONE: never[] = [];
-const GROUP_COLORS = Object.fromEntries(GROUPS.map((g) => [g.id, g.territory_color]));
 /** 有黏土場景的事件（時間軸上會多一個小點提示） */
 const CLAY_EVENT_IDS = DIORAMAS.flatMap((d) => (d.event_id ? [d.event_id] : []));
 
@@ -75,6 +70,14 @@ export default function Home() {
       document.documentElement.dataset.islandReady = "true";
     }
     window.dispatchEvent(new CustomEvent("island-state", { detail: s }));
+  }, []);
+  // 行政區劃、族群、部落資料：首頁畫出來、瀏覽器閒下來後才載入（地圖疊印與圖層在載入前先是空的）
+  const [{ TERRITORIES, GROUPS, TRIBES, GROUP_COLORS }, setMapData] = useState<MapData>(NO_DATA);
+  useEffect(() => {
+    let live = true;
+    const load = () => import("@/lib/mapData").then((m) => live && setMapData(m.default));
+    const id = window.setTimeout(load, 1500); // shortcut: 固定延後 1.5 秒；若要依 requestIdleCallback 或事件載入再改
+    return () => { live = false; clearTimeout(id); };
   }, []);
   const [selectedId, setSelectedId] = useState(EVENTS[0].id);
   const [mode, setMode] = useState<"normal" | "solemn">("normal");

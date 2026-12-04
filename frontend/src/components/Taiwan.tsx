@@ -232,12 +232,10 @@ function Terrain({ P, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Pat
     const f = (res.tex / P.w) / (RES.main.tex / MAIN.w);
     return { canvas: c, tex: t, f };
   }, [P, res]);
-  const [fontsTick, setFontsTick] = useState(0);
-  useEffect(() => { document.fonts?.ready.then(() => setFontsTick((n) => n + 1)); }, []);
   useEffect(() => {
     paintOverlay(canvas, B, { coast: P.polygons, ...overlay }, f);
     tex.needsUpdate = true;
-  }, [canvas, tex, f, B, P, overlay, fontsTick]);
+  }, [canvas, tex, f, B, P, overlay]); // 貼圖上沒有文字，不必等字型載入後重畫
   useEffect(() => { onReady?.(); }, [onReady]);
 
   // 黏土板：海岸線擠出的厚度，頂面在最低層下方一點（澎湖這類平坦小島只看得到這片板子）
