@@ -79,10 +79,19 @@ const ISLAND_NAMES = [
 ];
 /** 離島名稱 billboard：永遠面向鏡頭、不做深度測試（不被地形或標點擋住）、renderOrder 高；隨墨色（ink）換成水墨配色 */
 function IslandNames({ ink }: { ink: React.RefObject<number> }) {
-  const items = useMemo(() => (typeof document === "undefined" ? [] : ISLAND_NAMES.map((n) => {
+  // 網頁字型是延後載入的（DeferredFonts）：粉圓到了以後重畫名稱貼圖
+  const [fontsTick, setFontsTick] = useState(0);
+  useEffect(() => {
+    const f = document.fonts;
+    if (!f) return;
+    const on = () => setFontsTick((n) => n + 1);
+    f.addEventListener("loadingdone", on);
+    return () => f.removeEventListener("loadingdone", on);
+  }, []);
+  const items = useMemo(() => (typeof document === "undefined" || fontsTick < 0 ? [] : ISLAND_NAMES.map((n) => {
     const [x, , z] = latLngToScene(n.lat, n.lng);
     return { ...n, pos: [x, 0.3, z] as [number, number, number], day: islandTexture(n.zh, n.en, false), night: islandTexture(n.zh, n.en, true) };
-  })), []);
+  })), [fontsTick]);
   const mats = useRef<(THREE.SpriteMaterial | null)[]>([]);
   useFrame(() => {
     const solemn = ink.current >= 0.5;
