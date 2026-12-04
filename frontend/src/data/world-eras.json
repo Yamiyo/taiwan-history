@@ -68,7 +68,7 @@
   {
    "id": "martial-law",
    "eraId": "roc",
-   "label": "戰後與戒嚴",
+   "label": "中華民國時期・戰後與戒嚴",
    "years": "1945–1987",
    "start": 1945,
    "end": 1987
@@ -76,7 +76,7 @@
   {
    "id": "democracy",
    "eraId": "roc",
-   "label": "民主化",
+   "label": "中華民國時期・民主化",
    "years": "1987–2000",
    "start": 1987,
    "end": 2000
@@ -84,7 +84,7 @@
   {
    "id": "modern",
    "eraId": "roc",
-   "label": "現代",
+   "label": "中華民國時期・現代",
    "years": "2000–今",
    "start": 2000,
    "end": 2030
