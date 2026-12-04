@@ -6,7 +6,7 @@ export type EventPhoto = {
   url: string; file_page: string; attribution: string; license: string; license_url: string; imagined?: boolean;
 };
 export type HistoryEvent = {
-  id: string; era: string; year: number; year_label: string; title: string; title_en: string;
+  id: string; era: string; /** 子時期（中華民國時期才有） */ sub_era?: string; year: number; year_label: string; title: string; title_en: string;
   summary: string; summary_en: string; aka: string[]; location: string; reflection?: string;
   lat: number; lng: number; island?: string; severity: "normal" | "major";
   /** 分類：政治、戰爭與衝突、文化、建設、經濟、社會、原住民族（第三輪起才有） */

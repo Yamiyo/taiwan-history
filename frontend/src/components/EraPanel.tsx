@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ERAS, formatYear } from "@/lib/timeline";
+import { ERAS, ROC_SUBS, eraById, formatYear, topEraOf } from "@/lib/timeline";
 import { guideOf } from "@/lib/eraGuides";
 
 type Props = { eraId: string; onClose: () => void; onEra?: (id: string) => void };
@@ -18,7 +18,8 @@ export default function EraPanel({ eraId, onClose, onEra }: Props) {
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
   }, []);
-  const era = ERAS.find((e) => e.id === cur) ?? ERAS[0];
+  const era = eraById(cur) ?? ERAS[0];
+  const top = topEraOf(era.id) ?? ERAS[0];
   const g = guideOf(era.id);
   const years = `${formatYear(era.start)} – ${era.end >= 2030 ? "今" : formatYear(era.end)}`;
 
@@ -34,7 +35,10 @@ export default function EraPanel({ eraId, onClose, onEra }: Props) {
       <header className="eg-head">
         <div className="eg-tabs" role="tablist" aria-label="選擇時代">
           {ERAS.map((e) => (
-            <button key={e.id} role="tab" aria-selected={e.id === cur} className={e.id === cur ? "on" : ""} style={{ "--c": e.color } as React.CSSProperties} onClick={() => setCur(e.id)}>{e.name}</button>
+            <button key={e.id} role="tab" aria-selected={e.id === top.id} className={e.id === top.id ? "on" : ""} style={{ "--c": e.color } as React.CSSProperties} onClick={() => setCur(e.id)}>{e.name}</button>
+          ))}
+          {top.subs && ROC_SUBS.map((s) => (
+            <button key={s.id} role="tab" aria-selected={s.id === cur} className={s.id === cur ? "on" : ""} style={{ "--c": s.color } as React.CSSProperties} onClick={() => setCur(s.id)}>└ {s.name}</button>
           ))}
         </div>
         <button ref={closeBtn} className="icon-btn" onClick={onClose} aria-label="關閉時代重點">×</button>

@@ -18,7 +18,7 @@ export default function EventCard({ ev, eraColor, diorama, onDiorama, onOpenWorl
       </header>
       <ul className="dos-tags">
         {ev.category && <li className="cat">{ev.category}</li>}
-        <li>{ev.era}</li>
+        <li>{ev.sub_era ? `${ev.era}・${ev.sub_era}` : ev.era}</li>
         <li>{ev.location}</li>
       </ul>
       <div className="dos-body">

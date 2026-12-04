@@ -5,6 +5,7 @@ import { Html, MapControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl, MapControls as MapControlsImpl } from "three-stdlib";
 import { EVENTS as events } from "@/lib/events";
+import { inEraScope } from "@/lib/timeline";
 import type { PlaceEntry } from "@/lib/names";
 import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandOf, bandToScene, islandAt, latLngToScene, rawElevationOf, type Patch } from "@/lib/geo";
 import type { Territory } from "@/lib/territories";
@@ -113,7 +114,7 @@ export type CameraCmd = { kind: "in" | "out" | "home"; n: number };
 interface IslandProps {
   mode: Mode;
   selectedId: string;
-  eraName: string | null;
+  eraId: string | null;
   showEvents: boolean;
   hiddenEventIds: string[];
   places: PlaceEntry[];
@@ -135,7 +136,7 @@ interface IslandProps {
 
 /** 黏土地形（本島、金門、馬祖）+ 標點 + 黏土場景。ink（0 原色 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進 */
 function Island(props: IslandProps) {
-  const { mode, selectedId, eraName, showEvents, hiddenEventIds, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
+  const { mode, selectedId, eraId, showEvents, hiddenEventIds, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
@@ -177,7 +178,7 @@ function Island(props: IslandProps) {
       {pins && <Dioramas items={dioramas} selectedId={selectedDiorama} pulse={pulse} reduce={reduce} onPick={onPickDiorama} />}
 
       {/* 歷史事件：一般為黏土圖釘、重大事件為紅印章（非所選時代的不建立，因此不可點） */}
-      {pins && showEvents && events.filter((e) => (eraName === null || e.era === eraName) && !hiddenEventIds.includes(e.id)).map((e) => {
+      {pins && showEvents && events.filter((e) => (eraId === null || inEraScope(e, eraId)) && !hiddenEventIds.includes(e.id)).map((e) => {
         const [x, y, z] = latLngToScene(e.lat, e.lng);
         return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
       })}
@@ -470,7 +471,7 @@ class CanvasBoundary extends Component<{ onError: () => void; children: ReactNod
 
 export interface TaiwanProps {
   selectedId: string;
-  eraName: string | null;
+  eraId: string | null;
   focus: Focus | null;
   cmd: CameraCmd;
   showEvents: boolean;

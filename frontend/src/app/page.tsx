@@ -13,7 +13,7 @@ import EraPanel from "@/components/EraPanel";
 import type { CameraCmd } from "@/components/Taiwan";
 import { PLACES } from "@/lib/names";
 import { EVENTS } from "@/lib/events";
-import { ALL, ERAS, eraById, eventsInEra, formatYear } from "@/lib/timeline";
+import { ALL, ERAS, eraById, eraIdForEvent, eventsInEra, formatYear, topEraOf, ROC_SUBS } from "@/lib/timeline";
 import territoriesData from "@/data/territories.json";
 import indigenousGroupsData from "@/data/indigenous-groups.json";
 import tribesData from "@/data/tribes.json";
@@ -105,8 +105,7 @@ export default function Home() {
     setView({ kind: "event" });
     const t = EVENTS.find((x) => x.id === id);
     if (t) setFocus({ key: id, lat: t.lat, lng: t.lng });
-    const era = ERAS.find((e) => e.name === t?.era);
-    if (era) setEraId((cur) => (cur === ALL ? cur : era.id));
+    if (t) setEraId((cur) => eraIdForEvent(t, cur));
     setMode(t?.severity === "major" ? "solemn" : "normal");
     const d = dioramaOfEvent(id);
     if (d) bump(d.id);
@@ -136,10 +135,12 @@ export default function Home() {
 
   const era = eraById(eraId);
   const shownEra = era ?? ERAS.find((e) => e.name === ev.era) ?? ERAS[0];
+  // 子時期（中華民國時期內）共用所屬時代的資料：勢力範圍、黏土場景、世界對照都用時代 id
+  const shownTop = topEraOf(shownEra.id) ?? ERAS[0];
   // 同一時代內依年份切換地區劃分：選中的事件屬於此時代就用事件年份，否則用時代起點
-  const mapYear = ev.era === shownEra.name ? ev.year : shownEra.start;
-  const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownEra.id, mapYear), [shownEra.id, mapYear]);
-  const eraDioramas = useMemo(() => dioramasInEra(shownEra.id), [shownEra.id]);
+  const mapYear = ev.era === shownTop.name ? ev.year : shownEra.start;
+  const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownTop.id, mapYear), [shownTop.id, mapYear]);
+  const eraDioramas = useMemo(() => dioramasInEra(shownTop.id), [shownTop.id]);
   const hiddenEventIds = useMemo(() => eraDioramas.flatMap((d) => (d.hides_marker && d.event_id ? [d.event_id] : [])), [eraDioramas]);
   const mapTerritories = layers.territories ? eraTerritories : NONE;
   // 依圖層開關挑出要疊印的族群（記憶化：陣列不變就不重畫貼圖）
@@ -179,7 +180,7 @@ export default function Home() {
     if (!d) return;
     // 只有事件屬於目前時代才跳到事件（例：鄭氏時期點熱蘭遮城，不應把時代切回荷西時期）
     const evt = d.event_id ? EVENTS.find((e) => e.id === d.event_id) : undefined;
-    if (evt && evt.era === shownEra.name) { select(evt.id); setSheetOpen(true); }
+    if (evt && evt.era === shownTop.name) { select(evt.id); setSheetOpen(true); }
     else if (d.group_id) { openGroup(d.group_id); bump(id); }
     else { show({ kind: "diorama", id }); bump(id); }
     setFocus({ key: `diorama:${id}:${Date.now()}`, lat: d.lat, lng: d.lng, zoom: 4.2 });
@@ -197,7 +198,7 @@ export default function Home() {
   const viewDiorama = view.kind === "diorama" ? DIORAMAS.find((d) => d.id === view.id) : undefined;
   const evDiorama = dioramaOfEvent(ev.id);
   const selectedDiorama: DioramaKind | null = viewDiorama?.id ?? (view.kind === "event" && evDiorama && eraDioramas.includes(evDiorama) ? evDiorama.id : null);
-  const eraColor = ERAS.find((e) => e.name === ev.era)?.color ?? shownEra.color;
+  const eraColor = (ev.sub_era ? ROC_SUBS.find((s) => s.name === ev.sub_era)?.color : undefined) ?? ERAS.find((e) => e.name === ev.era)?.color ?? shownEra.color;
   const eraYears = `${formatYear(shownEra.start)} – ${shownEra.end >= 2030 ? "今" : formatYear(shownEra.end)}`;
 
   let card;
@@ -213,7 +214,7 @@ export default function Home() {
       <section className="stage" aria-label="台灣立體地圖，可拖曳平移、滾輪縮放">
         <Taiwan
           selectedId={selectedId}
-          eraName={era?.name ?? null}
+          eraId={era?.id ?? null}
           focus={focus}
           cmd={cmd}
           showEvents={layers.events && !namesOpen}
@@ -304,7 +305,7 @@ export default function Home() {
       )}
 
       {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
-      {worldOpen && <WorldPanel eraId={shownEra.id} year={ev.year} onClose={() => setWorldOpen(false)} />}
+      {worldOpen && <WorldPanel eraId={shownTop.id} year={ev.year} onClose={() => setWorldOpen(false)} />}
       {guideOpen && <EraPanel eraId={shownEra.id} onClose={() => setGuideOpen(false)} onEra={(id) => onEra(id, "click")} />}
 
       <Timeline events={EVENTS} selectedId={selectedId} eraId={eraId} clayIds={CLAY_EVENT_IDS} onSelect={(id) => { select(id); setSheetOpen(true); }} onEra={onEra} />

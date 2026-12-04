@@ -262,7 +262,7 @@
     "sources": [{ "title": "臺籍日本兵（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺籍日本兵" }], "photos": []
   },
   {
-    "id": "r3-33", "era": "二二八與戒嚴", "year": 1945, "year_label": "1945 年 10 月 25 日", "category": "政治",
+    "id": "r3-33", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1945, "year_label": "1945 年 10 月 25 日", "category": "政治",
     "title": "日本投降與國民政府接收台灣", "title_en": "The ROC Takes Over Taiwan",
     "summary": "1945 年 8 月日本宣布投降。10 月 25 日，台灣受降典禮在台北公會堂（今中山堂）舉行，國民政府派陳儀擔任台灣省行政長官，接收台灣。許多人一開始熱烈歡迎「回歸祖國」，但接收後的貪污、經濟管制與物價上漲，很快讓民怨累積。",
     "summary_en": "On 25 October 1945 the ROC formally received Taiwan; early enthusiasm soon turned to discontent.",
@@ -270,7 +270,7 @@
     "sources": [{ "title": "臺灣光復節（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣光復節" }], "photos": []
   },
   {
-    "id": "r3-34", "era": "二二八與戒嚴", "year": 1953, "year_label": "1949–1953", "category": "經濟",
+    "id": "r3-34", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1953, "year_label": "1949–1953", "category": "經濟",
     "title": "土地改革：耕者有其田", "title_en": "Land to the Tiller",
     "summary": "政府分三階段推動土地改革：1949 年三七五減租、1951 年公地放領、1953 年耕者有其田。政府向地主徵收超額耕地轉賣給佃農，以實物土地債券與公營事業股票補償地主。許多佃農成為自耕農，生活改善；部分地主家族則認為財產被低價徵收。",
     "summary_en": "Rent reduction and land redistribution turned tenants into owner-farmers between 1949 and 1953.",
@@ -278,7 +278,7 @@
     "sources": [{ "title": "耕者有其田（維基百科）", "url": "https://zh.wikipedia.org/wiki/耕者有其田" }], "photos": []
   },
   {
-    "id": "r3-35", "era": "二二八與戒嚴", "year": 1964, "year_label": "1956–1964", "category": "建設",
+    "id": "r3-35", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1964, "year_label": "1956–1964", "category": "建設",
     "title": "石門水庫完工", "title_en": "Shihmen Reservoir",
     "summary": "石門水庫在美援協助下 1956 年動工、1964 年完工，是當時遠東最大的水庫之一，提供桃園、新北一帶的灌溉、給水、發電與防洪。",
     "summary_en": "Built with US aid and completed in 1964, it supplies water and power to northern Taiwan.",
@@ -286,7 +286,7 @@
     "sources": [{ "title": "石門水庫（維基百科）", "url": "https://zh.wikipedia.org/wiki/石門水庫" }], "photos": []
   },
   {
-    "id": "r3-36", "era": "二二八與戒嚴", "year": 1966, "year_label": "1966", "category": "經濟",
+    "id": "r3-36", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1966, "year_label": "1966", "category": "經濟",
     "title": "高雄加工出口區", "title_en": "Kaohsiung Export Processing Zone",
     "summary": "1966 年政府在高雄前鎮設立加工出口區，以免稅與簡化手續吸引外資設廠，進口原料加工後出口。大量年輕人、特別是女性工人進入工廠，台灣經濟從農業轉向出口工業，是「經濟奇蹟」的重要起點。",
     "summary_en": "Taiwan's first export processing zone attracted foreign factories and drove export-led growth.",
@@ -294,7 +294,7 @@
     "sources": [{ "title": "加工出口區（維基百科）", "url": "https://zh.wikipedia.org/wiki/加工出口區" }], "photos": []
   },
   {
-    "id": "r3-37", "era": "二二八與戒嚴", "year": 1968, "year_label": "1968", "category": "文化",
+    "id": "r3-37", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1968, "year_label": "1968", "category": "文化",
     "title": "九年國民義務教育", "title_en": "Nine-Year Compulsory Education",
     "summary": "1968 年起，國民義務教育從六年延長為九年，小學畢業生不必再參加升學考試就能讀國民中學。教育普及提升了勞動力素質，也是當時推行國語、統一課程內容的重要管道。",
     "summary_en": "In 1968 compulsory education was extended from six to nine years.",
@@ -302,7 +302,7 @@
     "sources": [{ "title": "九年國民義務教育（維基百科）", "url": "https://zh.wikipedia.org/wiki/九年國民義務教育" }], "photos": []
   },
   {
-    "id": "r3-38", "era": "二二八與戒嚴", "year": 1971, "year_label": "1971 年 10 月", "category": "政治",
+    "id": "r3-38", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1971, "year_label": "1971 年 10 月", "category": "政治",
     "title": "退出聯合國", "title_en": "The ROC Leaves the United Nations",
     "summary": "1971 年 10 月 25 日，聯合國大會通過第 2758 號決議，由中華人民共和國取得中國代表權，中華民國代表團在表決前宣布退出。此後許多國家陸續與台北斷交，1979 年美國也與中華民國斷交，台灣的國際處境更加孤立。",
     "summary_en": "UN Resolution 2758 transferred China's seat to the PRC in 1971; the ROC withdrew.",
@@ -310,7 +310,7 @@
     "sources": [{ "title": "聯合國大會第2758號決議（維基百科）", "url": "https://zh.wikipedia.org/wiki/聯合國大會第2758號決議" }], "photos": []
   },
   {
-    "id": "r3-39", "era": "二二八與戒嚴", "year": 1974, "year_label": "1974–1979", "category": "建設",
+    "id": "r3-39", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1974, "year_label": "1974–1979", "category": "建設",
     "title": "十大建設", "title_en": "The Ten Major Construction Projects",
     "summary": "1973 年行政院長蔣經國宣布推動十大建設，包括中山高速公路、桃園國際機場（當時稱中正機場）、鐵路電氣化、北迴鐵路、台中港、蘇澳港、大造船廠、大煉鋼廠、石化工業與核能發電廠，大多在 1970 年代後期完成，奠定台灣重工業與交通的基礎。",
     "summary_en": "Infrastructure projects of the 1970s including the first freeway, an international airport and nuclear power.",
@@ -318,7 +318,7 @@
     "sources": [{ "title": "十大建設（維基百科）", "url": "https://zh.wikipedia.org/wiki/十大建設" }], "photos": []
   },
   {
-    "id": "r3-40", "era": "二二八與戒嚴", "year": 1980, "year_label": "1980", "category": "經濟",
+    "id": "r3-40", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1980, "year_label": "1980", "category": "經濟",
     "title": "新竹科學園區設立", "title_en": "Hsinchu Science Park",
     "summary": "1980 年政府在新竹設立科學工業園區，結合工業技術研究院與清大、交大的人才，吸引海外留學生回國創業。之後台積電等半導體公司在此成立，新竹科學園區成為台灣高科技產業的核心。",
     "summary_en": "Opened in 1980, the park became the heart of Taiwan's semiconductor industry.",
@@ -326,7 +326,7 @@
     "sources": [{ "title": "新竹科學園區（維基百科）", "url": "https://zh.wikipedia.org/wiki/新竹科學園區" }], "photos": []
   },
   {
-    "id": "r3-41", "era": "二二八與戒嚴", "year": 1984, "year_label": "1984", "category": "原住民族",
+    "id": "r3-41", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1984, "year_label": "1984", "category": "原住民族",
     "title": "原住民族權利運動興起", "title_en": "The Indigenous Rights Movement",
     "summary": "1984 年，原住民青年與知識分子成立「台灣原住民權利促進會」，主張以「原住民」取代帶有歧視意味的「山胞」等稱呼，並爭取土地、語言與自治權。之後的「還我土地」等運動，推動了 1994 年的正名入憲。",
     "summary_en": "Founded in 1984, the Alliance of Taiwan Aborigines launched campaigns for name rectification and land rights.",
@@ -334,7 +334,7 @@
     "sources": [{ "title": "臺灣原住民族運動（維基百科）", "url": "https://zh.wikipedia.org/wiki/臺灣原住民族運動" }], "photos": []
   },
   {
-    "id": "r3-42", "era": "二二八與戒嚴", "year": 1986, "year_label": "1986 年 9 月 28 日", "category": "政治",
+    "id": "r3-42", "era": "中華民國時期", "sub_era": "戰後與戒嚴", "year": 1986, "year_label": "1986 年 9 月 28 日", "category": "政治",
     "title": "民主進步黨成立", "title_en": "The DPP Is Founded",
     "summary": "戒嚴時期禁止組織新政黨。1986 年 9 月 28 日，黨外人士在台北圓山飯店宣布成立民主進步黨。當局最後沒有取締，隔年解除戒嚴，台灣走向多黨政治。",
     "summary_en": "Opposition activists defied the ban on new parties and founded the DPP in 1986.",
@@ -342,7 +342,7 @@
     "sources": [{ "title": "民主進步黨（維基百科）", "url": "https://zh.wikipedia.org/wiki/民主進步黨" }], "photos": []
   },
   {
-    "id": "r3-43", "era": "民主化", "year": 1991, "year_label": "1991–1992", "category": "政治",
+    "id": "r3-43", "era": "中華民國時期", "sub_era": "民主化", "year": 1991, "year_label": "1991–1992", "category": "政治",
     "title": "終止動員戡亂與國會全面改選", "title_en": "End of the 'Period of Mobilization' and Full Legislative Elections",
     "summary": "1991 年 5 月 1 日終止動員戡亂時期，廢止臨時條款。1948 年在中國大陸選出、四十多年未改選的資深中央民代（俗稱「萬年國會」）全部退職，1991 年國民大會、1992 年立法院首次在台灣全面改選。",
     "summary_en": "The emergency provisions ended in 1991 and the 'ten-thousand-year legislature' was fully re-elected by 1992.",
@@ -350,7 +350,7 @@
     "sources": [{ "title": "萬年國會（維基百科）", "url": "https://zh.wikipedia.org/wiki/萬年國會" }], "photos": []
   },
   {
-    "id": "r3-44", "era": "民主化", "year": 1994, "year_label": "1994", "category": "原住民族",
+    "id": "r3-44", "era": "中華民國時期", "sub_era": "民主化", "year": 1994, "year_label": "1994", "category": "原住民族",
     "title": "「原住民」正名入憲", "title_en": "'Indigenous Peoples' Written into the Constitution",
     "summary": "經過十年的正名運動，1994 年國民大會修憲，把憲法增修條文中的「山胞」改為「原住民」，1997 年再改為「原住民族」，承認原住民族是集體的權利主體。",
     "summary_en": "In 1994 the constitution replaced 'mountain compatriots' with 'indigenous peoples'.",
@@ -358,7 +358,7 @@
     "sources": [{ "title": "原住民族正名運動（維基百科）", "url": "https://zh.wikipedia.org/wiki/原住民族正名運動" }], "photos": []
   },
   {
-    "id": "r3-45", "era": "民主化", "year": 1995, "year_label": "1995 年 3 月 1 日", "category": "社會",
+    "id": "r3-45", "era": "中華民國時期", "sub_era": "民主化", "year": 1995, "year_label": "1995 年 3 月 1 日", "category": "社會",
     "title": "全民健康保險開辦", "title_en": "National Health Insurance",
     "summary": "1995 年 3 月 1 日全民健康保險開辦，整合原本分散的公保、勞保、農保醫療給付，讓全體國民都能納保。健保大幅降低就醫負擔，也面臨財務與醫療人力的長期挑戰。",
     "summary_en": "Launched in 1995, NHI gave universal health coverage to all residents.",
@@ -366,7 +366,7 @@
     "sources": [{ "title": "全民健康保險（維基百科）", "url": "https://zh.wikipedia.org/wiki/全民健康保險" }], "photos": []
   },
   {
-    "id": "r3-46", "era": "現代", "year": 2003, "year_label": "2003", "category": "社會",
+    "id": "r3-46", "era": "中華民國時期", "sub_era": "現代", "year": 2003, "year_label": "2003", "category": "社會",
     "title": "SARS 與和平醫院封院", "title_en": "SARS and the Heping Hospital Lockdown",
     "summary": "2003 年 SARS（嚴重急性呼吸道症候群）疫情傳入台灣。4 月台北市立和平醫院發生院內感染，政府緊急封院，上千名醫護與病患被關在院內，引發恐慌與爭議。這次經驗促成防疫體制改革，例如修訂《傳染病防治法》、建立中央流行疫情指揮中心，以及增設負壓隔離病房。",
     "summary_en": "A hospital outbreak in 2003 led to the controversial lockdown of Heping Hospital and later epidemic-control reforms.",
@@ -374,7 +374,7 @@
     "sources": [{ "title": "2002–2004 SARS outbreak（Wikipedia）", "url": "https://en.wikipedia.org/wiki/2002%E2%80%932004_SARS_outbreak" }], "photos": []
   },
   {
-    "id": "r3-47", "era": "現代", "year": 2004, "year_label": "2004 年 12 月 31 日", "category": "建設",
+    "id": "r3-47", "era": "中華民國時期", "sub_era": "現代", "year": 2004, "year_label": "2004 年 12 月 31 日", "category": "建設",
     "title": "台北 101 落成", "title_en": "Taipei 101 Opens",
     "summary": "台北 101 在 2004 年底開幕，高 508 公尺，曾是世界最高的建築。造型取自竹節與寶塔，內部有巨大的風阻尼球對抗颱風與地震，跨年煙火成為台灣的城市象徵。",
     "summary_en": "At 508 m, Taipei 101 was the world's tallest building when it opened in 2004.",
@@ -382,7 +382,7 @@
     "sources": [{ "title": "台北101（維基百科）", "url": "https://zh.wikipedia.org/wiki/台北101" }], "photos": []
   },
   {
-    "id": "r3-48", "era": "現代", "year": 2005, "year_label": "2005", "category": "原住民族",
+    "id": "r3-48", "era": "中華民國時期", "sub_era": "現代", "year": 2005, "year_label": "2005", "category": "原住民族",
     "title": "《原住民族基本法》公布", "title_en": "The Indigenous Peoples Basic Law",
     "summary": "2005 年公布的《原住民族基本法》明訂政府應保障原住民族的自治、土地、語言、文化與教育權利，並承認原住民族對傳統領域土地的權利。2017 年又公布《原住民族語言發展法》，把族語列為國家語言。實際落實，例如傳統領域劃設，至今仍有爭議。",
     "summary_en": "The 2005 law recognized indigenous rights to self-government, land and language.",
@@ -390,7 +390,7 @@
     "sources": [{ "title": "原住民族基本法（維基百科）", "url": "https://zh.wikipedia.org/wiki/原住民族基本法" }], "photos": []
   },
   {
-    "id": "r3-49", "era": "現代", "year": 2016, "year_label": "2016", "category": "政治",
+    "id": "r3-49", "era": "中華民國時期", "sub_era": "現代", "year": 2016, "year_label": "2016", "category": "政治",
     "title": "第三次政黨輪替與首位女性總統", "title_en": "Taiwan's First Female President",
     "summary": "2016 年 1 月總統大選，民主進步黨的蔡英文當選，成為中華民國首位女性總統，民進黨也首次在立法院取得過半席次。這是 2000、2008 年之後的第三次政黨輪替，顯示政權和平轉移已成常態。",
     "summary_en": "Tsai Ing-wen became Taiwan's first female president in 2016, in the third transfer of power.",

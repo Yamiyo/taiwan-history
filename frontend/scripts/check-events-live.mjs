@@ -1,7 +1,7 @@
 // node --experimental-strip-types scripts/check-events-live.mjs
 // 檢查上線用 src/data/events.json。
 import { islandAt } from "../src/lib/geo.ts";
-import { ERAS, eraIndexOf } from "../src/lib/timeline.ts";
+import { ERAS, eraIndexOf, subEraAt } from "../src/lib/timeline.ts";
 import events from "../src/data/events.json" with { type: "json" };
 
 const BANNED = ["The_scene_of_the_Wushe_Incident", "228_Incident_h", "228%20Incident%20h", "The%20scene%20of%20the%20Wushe", "Remains%20of%20Xiaolin", "Remains_of_Xiaolin",
@@ -14,11 +14,13 @@ check("id 不重複", new Set(events.map((e) => e.id)).size === events.length);
 check("無 placeholder", events.every((e) => !("placeholder" in e)));
 for (const era of ERAS) {
   const n = events.filter((e) => e.era === era.name).length;
+  for (const s of era.subs ?? []) check(`子時期「${s.name}」>= 2 件`, events.filter((e) => e.sub_era === s.name).length >= 2);
   check(`時代「${era.name}」>= 2 件`, n >= 2, `(${n})`);
 }
 for (const e of events) {
   const tag = `${e.id} ${e.title}`;
   check(`${tag}：year 落在所屬時代`, ERAS[eraIndexOf(e.year)].name === e.era);
+  check(`${tag}：sub_era 與年份一致`, (subEraAt(e.year)?.name ?? undefined) === e.sub_era);
   check(`${tag}：>= 1 個來源且為 https`, e.sources.length >= 1 && e.sources.every((s) => s.url.startsWith("http")));
   const isl = e.island ?? "taiwan";
   check(`${tag}：座標落在「${isl}」的海岸多邊形內（含離島）`, islandAt(e.lat, e.lng) === isl, `(${e.lat}, ${e.lng} -> ${islandAt(e.lat, e.lng)})`);

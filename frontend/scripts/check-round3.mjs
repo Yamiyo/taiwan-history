@@ -1,7 +1,7 @@
 // node --experimental-strip-types scripts/check-round3.mjs
 // 檢查第三輪擴充資料：事件、行政區、族群、部落、傷亡、黏土場景之間的對應與座標。
 import { islandAt } from "../src/lib/geo.ts";
-import { ERAS, eraIndexOf } from "../src/lib/timeline.ts";
+import { ERAS, eraIndexOf, subEraAt, eraById } from "../src/lib/timeline.ts";
 import { getTerritoriesAt } from "../src/lib/territories.ts";
 import base from "../src/data/events.json" with { type: "json" };
 import r3 from "../src/data/events.round3.json" with { type: "json" };
@@ -20,6 +20,7 @@ check("事件 id 不重複", ids.size === all.length);
 for (const e of r3) {
   const tag = `${e.id} ${e.title}`;
   check(`${tag}：年份落在所屬時代`, ERAS[eraIndexOf(e.year)].name === e.era, `(${e.year} -> ${ERAS[eraIndexOf(e.year)].name})`);
+  check(`${tag}：sub_era 與年份一致`, subEraAt(e.year)?.name === e.sub_era);
   check(`${tag}：座標落在海岸線內`, islandAt(e.lat, e.lng) === (e.island ?? "taiwan"), `(${e.lat}, ${e.lng} -> ${islandAt(e.lat, e.lng)})`);
   check(`${tag}：有來源`, e.sources.length >= 1 && e.sources.every((s) => s.url.startsWith("https://")));
   check(`${tag}：中英標題摘要與其他稱呼`, !!(e.title && e.title_en && e.summary && e.summary_en) && e.aka.length >= 1);
@@ -66,6 +67,8 @@ for (const t of tribes.tribes) {
 for (const id of Object.keys(casualties.events)) check(`傷亡 ${id}：事件存在`, ids.has(id));
 for (const era of ERAS) check(`時代重點：${era.name} 有資料`, guides.guides.some((g) => g.era_id === era.id));
 for (const era of ERAS) check(`時代「${era.name}」>= 2 件事件`, all.filter((e) => e.era === era.name).length >= 2);
+for (const s of ERAS.flatMap((e) => e.subs ?? [])) { check(`子時期「${s.name}」>= 2 件事件`, all.filter((e) => e.sub_era === s.name).length >= 2); check(`時代重點：子時期 ${s.name} 有資料`, guides.guides.some((g) => g.era_id === s.id)); }
+check("所有事件的 era 都是現存時代名稱，且無孤兒 id", all.every((e) => ERAS.some((x) => x.name === e.era)) && T.every((t) => ERAS.some((x) => x.id === t.era_id)) && guides.guides.every((g) => eraById(g.era_id)));
 
 console.log(`事件 ${all.length} 件（第三輪 ${r3.length} 件）、勢力範圍 ${T.length} 塊、族群 ${G.length} 個、部落 ${tribes.tribes.length} 個`);
 console.log(fail ? `${fail} 項未通過` : "全部通過");

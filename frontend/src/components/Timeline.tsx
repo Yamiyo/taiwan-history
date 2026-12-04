@@ -11,6 +11,8 @@ type Props = {
   /** 點時代色帶、按「全部」，或拖動時間軸跨入另一個時代時呼叫 */
   onEra: (eraId: string, source: "click" | "scroll") => void;
 };
+/** 篩選是該時代，或是它的子時期 */
+const within = (e: { id: string; subs?: { id: string }[] }, eraId: string) => eraId === e.id || !!e.subs?.some((s) => s.id === eraId);
 const PAD = 60; // 兩端留白，讓第一／最後事件可置中
 const LABEL_W = 120; // 標籤寬度；同一列兩個標籤至少相隔這麼遠才顯示
 
@@ -55,7 +57,7 @@ export default function Timeline({ events, selectedId, eraId, clayIds = [], onSe
       raf.current = 0;
       const el = scroller.current;
       if (!el) return;
-      const id = eraIdAtX(el.scrollLeft + el.clientWidth / 2 - PAD);
+      const id = eraIdAtX(el.scrollLeft + el.clientWidth / 2 - PAD, eraId);
       if (id !== eraId) onEra(id, "scroll");
     });
   };
@@ -110,7 +112,7 @@ export default function Timeline({ events, selectedId, eraId, clayIds = [], onSe
           {ERAS.map((e, i) => (
             <button
               key={e.id}
-              className={`tl-era${eraId === e.id ? " on" : ""}${eraId !== ALL && eraId !== e.id ? " dim" : ""}`}
+              className={`tl-era${within(e, eraId) ? " on" : ""}${eraId !== ALL && !within(e, eraId) ? " dim" : ""}`}
               style={{ left: PAD + ERA_LEFTS[i], width: e.width, background: e.color }}
               aria-pressed={eraId === e.id}
               aria-label={`切換到${e.name}`}
@@ -119,6 +121,21 @@ export default function Timeline({ events, selectedId, eraId, clayIds = [], onSe
               <span>{e.name}</span>
             </button>
           ))}
+          {ERAS.flatMap((e, i) => (e.subs ?? []).map((s, k) => {
+            const left = ERA_LEFTS[i] + e.subs!.slice(0, k).reduce((n, x) => n + x.width, 0);
+            return (
+              <button
+                key={s.id}
+                className={`tl-sub${eraId === s.id ? " on" : ""}${eraId !== ALL && eraId !== s.id && eraId !== e.id ? " dim" : ""}`}
+                style={{ left: PAD + left, width: s.width, background: s.color }}
+                aria-pressed={eraId === s.id}
+                aria-label={`切換到${e.name}的${s.name}子時期`}
+                onClick={() => { if (!drag.current?.moved) onEra(s.id, "click"); }}
+              >
+                <span>{s.name}</span>
+              </button>
+            );
+          }))}
           <div className="tl-axis" />
           {events.map((e, i) => {
             const on = e.id === selectedId;
