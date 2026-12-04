@@ -1,0 +1,616 @@
+{
+ "names": [
+  {
+   "id": "name-yizhou",
+   "year": 250,
+   "year_label": "3世紀（估計）",
+   "name": "夷洲",
+   "name_en": "Yizhou",
+   "era_hint": "原住民／史前",
+   "summary": "三國時期《臨海水土志》記有「夷洲」，傳統通說視為臺灣史最早的現存文獻記載。但學界對它是否確指臺灣仍有爭議，也有人認為所指可能是其他海島，目前無法完全確定。",
+   "sources": [
+    {
+     "title": "コトバンク：流求（世界大百科事典）— 提到《臨海水土志》「夷州」被視為台灣史最古現存記錄的通說",
+     "url": "https://kotobank.jp/word/%E6%B5%81%E6%B1%82-877827",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称（夷洲、流求、小琉球）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-liuqiu",
+   "year": 636,
+   "year_label": "7世紀（《隋書》成書於636年）",
+   "name": "流求",
+   "name_en": "Liuqiu",
+   "era_hint": "原住民／史前",
+   "summary": "《隋書》東夷傳記載「流求」國，並記隋煬帝曾多次派兵前往。「流求」究竟指今日臺灣、沖繩（琉球），或兩者皆有可能，學界長期爭論，至今沒有定論。後世有「大琉球」與「小琉球（臺灣）」之分。",
+   "sources": [
+    {
+     "title": "コトバンク：流求（百科事典マイペディア／世界大百科事典）",
+     "url": "https://kotobank.jp/word/%E6%B5%81%E6%B1%82-877827",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-takasago",
+   "year": 1600,
+   "year_label": "16至17世紀（估計）",
+   "name": "高砂",
+   "name_en": "Takasago",
+   "era_hint": "荷西時期",
+   "summary": "日本文獻曾稱臺灣為「高砂」或「高砂國」，一說來自「打狗山」的音轉，日本江戶時代沿用，後來也衍生出「高砂族」稱呼原住民。此詞源有不同說法，並非單一定論。",
+   "sources": [
+    {
+     "title": "維基百科：台湾的名称（高砂）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    },
+    {
+     "title": "維基百科：打狗（地名由來與日本稱呼高砂）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%89%93%E7%8B%97",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-formosa",
+   "year": 1544,
+   "year_label": "1544年（傳統說法，有爭議）",
+   "name": "福爾摩沙",
+   "name_en": "Formosa (Ilha Formosa)",
+   "era_hint": "荷西時期",
+   "summary": "「福爾摩沙」源自葡萄牙語 Ilha Formosa（美麗島），一般傳說是1544年葡萄牙水手望見而得名。但這個說法缺乏直接證據，也有學者（如中研院翁佳音）主張最初所指未必是臺灣，甚至可能是沖繩。之後西方長期以此稱臺灣。",
+   "sources": [
+    {
+     "title": "維基百科：台湾的名称（福爾摩沙）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    },
+    {
+     "title": "中華民國駐墨西哥代表處：臺灣專家認為被葡萄牙人命名為Formosa的島嶼可能是沖繩（引述中研院翁佳音研究）",
+     "url": "https://www.taiwanembassy.org/mx_es/post/16725.html",
+     "verified": true
+    },
+    {
+     "title": "中華民國政府入口網 Taiwan.gov.tw：歷史時間軸（1500年代歐洲水手紀錄 Ilha Formosa）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-dongfan",
+   "year": 1603,
+   "year_label": "1603年",
+   "name": "東番",
+   "name_en": "Dongfan (Eastern Barbarians)",
+   "era_hint": "荷西時期",
+   "summary": "明代文獻以「東番」稱呼臺灣西南沿海一帶及其居民。1603年陳第隨沈有容追擊倭寇到臺灣，寫下〈東番記〉，記述魍港、大員、打狗嶼、小淡水等地，是漢文中重要的早期臺灣記錄。「番」為當時帶有歧視色彩的用詞，現今僅作史料名詞。",
+   "sources": [
+    {
+     "title": "維基百科：大員（引用陳第〈東番記〉）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    },
+    {
+     "title": "維基百科：打狗（引用〈東番記〉）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%89%93%E7%8B%97",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-tayouan",
+   "year": 1603,
+   "year_label": "1603年（文獻首見）",
+   "name": "大員／台員",
+   "name_en": "Tayouan (Taiwan)",
+   "era_hint": "荷西時期",
+   "summary": "「大員」最早見於1603年〈東番記〉，原指今臺南安平一帶的海灣與沙洲，荷蘭人音寫為 Tayouan，是今日「臺灣」一詞的來源。詞源有數說：漢人稱「大灣」的音變、西拉雅語「交會之地」或「濱海之地」、大武壠族的自稱，以及連橫的「埋冤」說（翁佳音認為是附會）。",
+   "sources": [
+    {
+     "title": "維基百科：大員",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称（臺灣名稱的由來）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    },
+    {
+     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
+     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-keelung-tamsui",
+   "year": 1626,
+   "year_label": "1626年（西班牙人進入北臺灣）",
+   "name": "雞籠／淡水",
+   "name_en": "Keelung / Tamsui (Kelang, Tamsui)",
+   "era_hint": "荷西時期",
+   "summary": "北臺灣的「雞籠」（今基隆）與「淡水」是常見的古地名。1626年西班牙人以基隆和平島為據點，並在淡水一帶建立貿易中繼基地。「淡水」得名自淡水河。〈東番記〉中已出現「小淡水」之名。這些地名後來分別演變為今日的基隆與淡水。",
+   "sources": [
+    {
+     "title": "維基百科：基隆市（古名雞籠；西班牙人以和平島為基地）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "維基百科：淡水區（舊稱滬尾，得名自淡水河）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E5%8D%80",
+     "verified": true
+    },
+    {
+     "title": "コトバンク：キールン（基隆）— 17世紀スペイン人により港が開かれた",
+     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-dongdu",
+   "year": 1661,
+   "year_label": "1661年",
+   "name": "東都明京／東寧",
+   "name_en": "Dongdu Mingjing / Tungning",
+   "era_hint": "鄭氏時期",
+   "summary": "1661年鄭成功攻臺，將赤崁一帶改稱「東都明京」，設一府二縣，並把原稱「臺灣」的一鯤鯓改名「安平鎮」。之後鄭經改稱「東寧」，因此鄭氏政權後來也常稱「東寧王國」。",
+   "sources": [
+    {
+     "title": "維基百科：大員（鄭成功改稱東都明京、安平鎮）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称（東都、東寧）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-taiwan-fu",
+   "year": 1684,
+   "year_label": "1684年",
+   "name": "臺灣府",
+   "name_en": "Taiwan Prefecture (Taiwan-fu)",
+   "era_hint": "清治時期",
+   "summary": "清朝於1683年取得臺灣，1684年設置臺灣府，隸屬福建省，府治在今臺南。此後「臺灣」由一處地名逐漸成為全島的固定稱呼。臺灣府存續到1895年，其轄區在清末多次調整。",
+   "sources": [
+    {
+     "title": "維基百科：臺灣府",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
+     "verified": true
+    },
+    {
+     "title": "Taiwan.gov.tw：歷史時間軸（1683年清朝控制臺灣）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "維基百科：大員（清治後「臺灣」成為全島名稱）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-taiwan-province-1885",
+   "year": 1885,
+   "year_label": "1885年（1887年正式分府縣）",
+   "name": "福建臺灣省",
+   "name_en": "Fujian-Taiwan Province",
+   "era_hint": "清治時期",
+   "summary": "1885年清廷宣布臺灣建省，劉銘傳為首任巡撫，稱「福建臺灣省」。1887年起重新劃分府縣：原臺灣府城改稱臺南府，並規劃以今臺中一帶為省城。日後省會暫設臺北，建省不到十年即因1895年割讓而結束。",
+   "sources": [
+    {
+     "title": "Taiwan.gov.tw：歷史時間軸（1885年臺灣建省）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺灣府（1887年設省後的調整）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺中市（劉銘傳選定省城）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-sotokufu",
+   "year": 1895,
+   "year_label": "1895年",
+   "name": "臺灣總督府",
+   "name_en": "Government-General of Taiwan",
+   "era_hint": "日治時期",
+   "summary": "1895年《馬關條約》後，清廷將臺灣割讓給日本。同年5月日本設置臺灣總督，首任為樺山資紀，總督府統治至1945年。日治時期官方文書稱「臺灣」，行政上設州廳，並於1920年進行大規模地方制度與地名改正。",
+   "sources": [
+    {
+     "title": "Taiwan.gov.tw：歷史時間軸（1895年割讓日本）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "Wikipedia: Governor-General of Taiwan（1895年5月10日設置，1945年廢止）",
+     "url": "https://en.wikipedia.org/wiki/Governor-General_of_Taiwan",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-taiwan-province-1945",
+   "year": 1945,
+   "year_label": "1945年",
+   "name": "臺灣省（戰後）",
+   "name_en": "Taiwan Province (Republic of China)",
+   "era_hint": "二二八與戒嚴",
+   "summary": "1945年日本投降後，中華民國政府接收臺灣，設「臺灣省行政長官公署」，由陳儀擔任行政長官，臺灣總督府於同年10月25日結束。此後「臺灣省」成為戰後行政區名稱，各縣市地名也在這個時期陸續改用中文發音與新的行政區劃。",
+   "sources": [
+    {
+     "title": "Taiwan.gov.tw：歷史時間軸（1945年接收、陳儀）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "Wikipedia: Governor-General of Taiwan（1945年10月25日由臺灣省接替）",
+     "url": "https://en.wikipedia.org/wiki/Governor-General_of_Taiwan",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "name-modern",
+   "year": 2010,
+   "year_label": "現況（用字以2010年教育部公文規定為例）",
+   "name": "中華民國（臺灣）",
+   "name_en": "Republic of China (Taiwan)",
+   "era_hint": "現代",
+   "summary": "現今實際治理這座島的政府正式國號為「中華民國」，國際間與日常多稱「Taiwan／臺灣」。「臺」與「台」為異體字，官方文書多用「臺」，民間常用「台」；教育部自2010年起公文一律用「臺灣」。有關臺灣主權與地位，各方存在不同主張，本站只陳述名稱的使用情況。",
+   "sources": [
+    {
+     "title": "維基百科：台湾的名称（臺與台的用字與教育部2010年規定）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    },
+    {
+     "title": "Taiwan.gov.tw：歷史（中華民國政府1949年遷臺、實際管轄範圍）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "place-takau-kaohsiung",
+   "old_name": "打狗",
+   "new_name": "高雄",
+   "old_en": "Takau / Takao",
+   "year": 1920,
+   "year_label": "1920年（大正9年）",
+   "reason": "「打狗」源自平埔族語 Takau 的音譯，字面帶有「打狗」之意。1920年日本總督府地方制度改正時，改為日語發音相近、且與京都地名相同的「高雄」（Takao）。戰後沿用字形，改以華語讀為 Kaohsiung。",
+   "location": "高雄市（鼓山區、鹽埕區、旗津區一帶）",
+   "lat": 22.6192,
+   "lng": 120.2692,
+   "sources": [
+    {
+     "title": "高雄市政府《Love Kaohsiung》：高雄市政100周年（1920年「打狗」改名「高雄」）",
+     "url": "https://takao.kcg.gov.tw/article/3470",
+     "verified": true
+    },
+    {
+     "title": "維基百科：打狗（地名由來與1920年改名）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%89%93%E7%8B%97",
+     "verified": true
+    },
+    {
+     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
+     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-bangka-wanhua",
+   "old_name": "艋舺",
+   "new_name": "萬華",
+   "old_en": "Bangka / Monga",
+   "year": 1920,
+   "year_label": "1920年（大正9年）",
+   "reason": "「艋舺」一般認為是凱達格蘭語「獨木舟」的音譯，因新店溪港口多獨木舟而得名。1920年日治時期改稱「萬華」，說法是取「萬年繁華」之意，且日語讀音與台語「艋舺」相近。今日台灣人仍常稱艋舺。",
+   "location": "臺北市萬華區",
+   "lat": 25.0319,
+   "lng": 121.4993,
+   "sources": [
+    {
+     "title": "維基百科：萬華區（艋舺舊名、1920年改稱萬華）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%90%AC%E8%8F%AF%E5%8D%80",
+     "verified": true
+    },
+    {
+     "title": "日本統治時代の地名、今も…（轉述教育部整理的1920年改名地名）",
+     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-dadun-taichung",
+   "old_name": "大墩",
+   "new_name": "臺中",
+   "old_en": "Tatun",
+   "year": 1896,
+   "year_label": "1896年（「臺中」名稱始見；1887年曾規劃為省城）",
+   "reason": "清代此地稱「大墩」，墩指土堆。1887年臺灣建省，劉銘傳選定此處建省城，但繼任巡撫邵友濂將省城移往臺北，工程停擺，當時尚無「臺中」之名。「臺中」（臺灣中部之意）始於日治1896年設臺中縣，後來成為城市名稱。",
+   "location": "臺中市（中區、西區一帶）",
+   "lat": 24.1439,
+   "lng": 120.6794,
+   "sources": [
+    {
+     "title": "維基百科：臺中市（舊稱大墩、1887年省城規劃、1896年臺中縣）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺灣府（1887年劉銘傳提議在橋孜圖建省城）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-tirosen-chiayi",
+   "old_name": "諸羅（山）",
+   "new_name": "嘉義",
+   "old_en": "Tirosen / Zhuluo",
+   "year": 1787,
+   "year_label": "1787年（乾隆52年）",
+   "reason": "「諸羅山」源自洪雅族社名的音譯，清代設諸羅縣。1786年林爽文事件爆發，諸羅城被圍約十個月，清廷認為城內民眾死守有功，1787年下詔改「諸羅」為「嘉義」，取「嘉其忠義」之意。這是官方敘事，亦有學者從不同立場討論。",
+   "location": "嘉義市、嘉義縣",
+   "lat": 23.48,
+   "lng": 120.4497,
+   "sources": [
+    {
+     "title": "維基百科：嘉義市（諸羅山由來、1787年賜名嘉義）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "交通部觀光署：嘉義市（舊名諸羅、1786年林爽文事件中諸羅守城）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003117",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-keelung",
+   "old_name": "雞籠",
+   "new_name": "基隆",
+   "old_en": "Kelang / Keelung",
+   "year": 1875,
+   "year_label": "1875年（光緒元年）",
+   "reason": "「雞籠」是基隆的古名。1875年清廷在此設治，同時改名「基隆」，同音字取「基地昌隆」之意，一說原名字面不雅。更名背景是基隆航運位置重要，並有煤礦資源。這一年也設立臺北府。",
+   "location": "基隆市",
+   "lat": 25.1283,
+   "lng": 121.7419,
+   "sources": [
+    {
+     "title": "維基百科：基隆市（1875年設治並更名）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "コトバンク：キールン（1875年清朝政府が「基地昌隆」の意で改名）",
+     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-tek-chham-hsinchu",
+   "old_name": "竹塹",
+   "new_name": "新竹",
+   "old_en": "Tek-chhàm / Chuchien",
+   "year": 1875,
+   "year_label": "1875年（光緒元年）",
+   "reason": "「竹塹」原為平埔族道卡斯族竹塹社的社名。1875年臺灣分設二府，大甲以北設臺北府，淡水廳改設新竹縣，並取「竹塹」的「竹」加上「新」字，改稱新竹，意為新的竹塹城。此後竹塹城漸被稱為新竹城。",
+   "location": "新竹市",
+   "lat": 24.8047,
+   "lng": 120.9714,
+   "sources": [
+    {
+     "title": "維基百科：新竹市（1875年竹塹改稱新竹）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%AB%B9%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "交通部觀光署：新竹市（1875年竹塹改為新竹城）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003109",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-akauw-pingtung",
+   "old_name": "阿猴（阿緱）",
+   "new_name": "屏東",
+   "old_en": "Akauw / Akō",
+   "year": 1920,
+   "year_label": "1920年（大正9年）",
+   "reason": "「阿猴」源自平埔族阿猴社社名，並非因猴子多。1920年地方制度改正時改稱「屏東」。一說依清代的屏東書院命名，民間廣泛的說法則是位於半屏山之東。原因有不同說法，兩者並存。",
+   "location": "屏東縣屏東市",
+   "lat": 22.6761,
+   "lng": 120.4942,
+   "sources": [
+    {
+     "title": "維基百科：屏東市（1920年阿緱改名屏東；屏東書院與半屏山之東兩說）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%B1%8F%E6%9D%B1%E5%B8%82",
+     "verified": true
+    },
+    {
+     "title": "Taipei Times：Akauw — Pingtung（阿猴社、日治改稱屏東）",
+     "url": "https://www.taipeitimes.com/News/lang/archives/2016/02/14/2003639326",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-halotun-fengyuan",
+   "old_name": "葫蘆墩",
+   "new_name": "豐原",
+   "old_en": "Hô͘-lô͘-tun / Hulutun",
+   "year": 1920,
+   "year_label": "1920年（大正9年）",
+   "reason": "「葫蘆墩」源自巴宰族語 Haluton 的音譯，漢語字面為「葫蘆形的土堆」。1920年總督府將此地命名為日語的「豐原」（Toyohara），意為豐饒的平原。清末劉銘傳曾稱此地為「小蘇州」。",
+   "location": "臺中市豐原區",
+   "lat": 24.25,
+   "lng": 120.717,
+   "sources": [
+    {
+     "title": "Wikipedia: Fengyuan District（1920年總督府命名Toyohara）",
+     "url": "https://en.wikipedia.org/wiki/Fengyuan_District",
+     "verified": true
+    },
+    {
+     "title": "維基百科：豐原區（舊稱葫蘆墩、小蘇州）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%B1%90%E5%8E%9F%E5%8D%80",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-tabiau-minxiong",
+   "old_name": "打貓",
+   "new_name": "民雄",
+   "old_en": "Ta-biau / Tamio",
+   "year": 1920,
+   "year_label": "1920年（大正9年）",
+   "reason": "「打貓」原為洪雅族打貓社的社名。1920年改為「民雄」。台灣教育部整理的說法指出，新名是因日語讀音與舊名近似而選用，與當時其他地名「雅化」的做法一致。確切的取名過程，這裡只引用轉述說法。",
+   "location": "嘉義縣民雄鄉",
+   "lat": 23.5518,
+   "lng": 120.429,
+   "sources": [
+    {
+     "title": "維基百科：民雄鄉（舊稱打貓、洪雅族打貓社）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%B0%91%E9%9B%84%E9%84%89",
+     "verified": true
+    },
+    {
+     "title": "日本統治時代の地名、今も…（轉述教育部：1920年打貓改為民雄）",
+     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-trobiawan-sincheng",
+   "old_name": "哆囉滿（大魯宛）",
+   "new_name": "新城",
+   "old_en": "Trobiawan / Tarowan",
+   "year": 1875,
+   "year_label": "約1875年（估計）",
+   "reason": "「大魯宛」是太魯閣族對此地的稱呼，漢人譯為哆囉滿。清嘉慶年間吳全曾築壘稱「新城」，1875年羅大春開鑿蘇花道路，以此為進入花蓮的第一城而稱新城。1920年日治一度改稱「研海」，1946年又恢復新城。「新城」稱呼的確切起始年份，史料說法不一。",
+   "location": "花蓮縣新城鄉",
+   "lat": 24.0514,
+   "lng": 121.6083,
+   "sources": [
+    {
+     "title": "維基百科：新城鄉（臺灣）（哆囉滿、新城、研海、1946年復名）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%9F%8E%E9%84%89_(%E8%87%BA%E7%81%A3)",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-tayouan-anping",
+   "old_name": "臺灣（大員）",
+   "new_name": "安平",
+   "old_en": "Tayouan / Taiwan",
+   "year": 1661,
+   "year_label": "1661年",
+   "reason": "原稱「臺灣」（大員）的一鯤鯓，是荷蘭熱蘭遮城所在地。1661年鄭成功擊敗荷蘭人後，以其第二故鄉「安平」之名，將此地改稱「安平鎮」。此後「臺灣」一名逐漸轉指全島。這個地方至今仍稱安平。",
+   "location": "臺南市安平區",
+   "lat": 23.0011,
+   "lng": 120.1645,
+   "sources": [
+    {
+     "title": "維基百科：大員（鄭成功改臺灣為安平鎮）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称（東都、安平鎮）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-chikan-dongdu",
+   "old_name": "赤崁（普羅民遮）",
+   "new_name": "東都明京",
+   "old_en": "Chikan / Provintia",
+   "year": 1661,
+   "year_label": "1661年",
+   "reason": "赤崁原是荷蘭人設普羅民遮市街之處。1661年鄭成功攻下赤崁，改稱「東都明京」，設承天府與天興、萬年二縣，作為政權中心。後來鄭經改稱東寧。這個名稱隨1683年鄭氏政權結束而不再使用。",
+   "location": "臺南市中西區",
+   "lat": 22.9975,
+   "lng": 120.2028,
+   "sources": [
+    {
+     "title": "維基百科：大員（赤崁改稱東都明京、設一府二縣）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
+     "verified": true
+    },
+    {
+     "title": "維基百科：赤崁樓（普羅民遮市街、1625年闢建）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%B5%A4%E5%B4%81%E6%A8%93",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "place-taiwanfu-tainan",
+   "old_name": "臺灣府（府城）",
+   "new_name": "臺南府",
+   "old_en": "Taiwan-fu",
+   "year": 1887,
+   "year_label": "1887年（光緒13年）",
+   "reason": "清領時期南部府城原稱「臺灣府城」。1887年建省時，劉銘傳計畫在中部建新省城並沿用「臺灣府」之名，原府治因此改稱「臺南府」，這就是今日「臺南」名稱的由來。當時臺灣府名實際指中部，造成地名混淆。",
+   "location": "臺南市中西區",
+   "lat": 22.9906,
+   "lng": 120.2046,
+   "sources": [
+    {
+     "title": "維基百科：臺灣府（1887年原府治改為臺南府、安平縣）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
+     "verified": true
+    },
+    {
+     "title": "Wikipedia: Tainan Prefecture (Qing dynasty)（引用 Davidson 1903，臺南之名來源）",
+     "url": "https://en.wikipedia.org/wiki/Tainan_Prefecture_(Qing_dynasty)",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}
