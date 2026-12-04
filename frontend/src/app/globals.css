@@ -406,3 +406,41 @@ a { color: var(--link); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- 發明與科技／先進與落後（世界對照面板的兩個分頁）、事件卡的新發明一行 ---------- */
+.world-inv { margin: 10px 0 0; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.6; }
+.world-inv b { color: var(--ink); }
+.wp-head { flex-wrap: wrap; }
+.wp-views { flex-wrap: wrap; }
+.iv { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.iv-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.iv-rows > li { padding: 8px 12px; border-radius: 14px; border-left: 6px solid var(--line); background: var(--card-2); }
+.iv-rows > li.cur { outline: 2px solid var(--ink); }
+.iv-era { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.iv-era span, .iv-none { font-size: var(--t-xs); color: var(--ink-2); }
+.iv-none { margin: 4px 0 0; }
+.iv-chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.iv-chips button { padding: 5px 10px; border: 0; border-radius: 12px; background: var(--card); box-shadow: var(--clay-sm); cursor: pointer; text-align: left; font: inherit; }
+.iv-chips button.on, .iv-gap button.on { outline: 2px solid var(--ink); }
+.iv-chips small { color: var(--ink-2); font-size: var(--t-xs); }
+.iv-src { margin: 4px 0 0; padding-left: 18px; font-size: var(--t-xs); }
+.iv-axis { position: relative; height: 16px; margin: 6px 0 0; font-size: var(--t-xs); color: var(--ink-2); }
+.iv-axis span { position: absolute; transform: translateX(-50%); }
+.iv-axis span:first-child { transform: none; }
+.iv-axis span:last-child { transform: translateX(-100%); }
+.iv-gap { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.iv-gap button { display: block; width: 100%; padding: 4px 8px; border: 0; border-radius: 12px; background: var(--card-2); cursor: pointer; text-align: left; font: inherit; }
+.iv-lab small { color: var(--ink-2); font-size: var(--t-xs); }
+.iv-track { display: block; width: 100%; height: 14px; margin-top: 2px; overflow: visible; }
+.iv-track .grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.iv-track .bar { stroke: #d8473b; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.iv-track .from { fill: #3a7d5c; stroke: var(--card); stroke-width: 2; }
+.iv-track .to { fill: #d8473b; }
+.iv-null { margin: 8px 0; font-size: var(--t-xs); color: var(--ink-2); }
+.iv .wp-detail { max-height: none; }
+@media (max-width: 820px) {
+  .wp-views button { padding: 5px 10px; font-size: var(--t-xs); }
+  .iv-lab { display: block; }
+  .iv-lab small { display: block; }
+}
+.wp-regions[hidden] { display: none; }

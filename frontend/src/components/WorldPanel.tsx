@@ -1,7 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { WORLD_ERAS, cellSources, currentRow, type EraCell, type EraRow } from "@/lib/worldEras";
 import { ERAS } from "@/lib/timeline";
+
+const InventionsView = dynamic(() => import("./InventionsView"), { ssr: false, loading: () => <p className="wp-hint">載入發明資料…</p> }); // 懶載入：切到發明分頁才下載
 
 const eraColor = (id: string) => ERAS.find((e) => e.id === id)?.color ?? ERAS[0].color;
 
@@ -14,7 +17,7 @@ export default function WorldPanel({ eraId, year, onClose }: Props) {
   const cur = currentRow(eraId, year);
   const [shown, setShown] = useState<string[]>(() => regions.map((r) => r.id));
   const [pick, setPick] = useState<Pick | null>(null);
-  const [view, setView] = useState<"table" | "cards">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 820px)").matches ? "cards" : "table"));
+  const [view, setView] = useState<"table" | "cards" | "tech" | "gap">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 820px)").matches ? "cards" : "table"));
   const [cardRow, setCardRow] = useState<string>(cur?.id ?? rows[0].id);
   const scroller = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -63,17 +66,20 @@ export default function WorldPanel({ eraId, year, onClose }: Props) {
         <div className="wp-views" role="tablist" aria-label="檢視方式">
           <button role="tab" aria-selected={view === "table"} className={view === "table" ? "on" : ""} onClick={() => setView("table")}>大表</button>
           <button role="tab" aria-selected={view === "cards"} className={view === "cards" ? "on" : ""} onClick={() => setView("cards")}>卡片</button>
+          <button role="tab" aria-selected={view === "tech"} className={view === "tech" ? "on" : ""} onClick={() => setView("tech")}>發明與科技</button>
+          <button role="tab" aria-selected={view === "gap"} className={view === "gap" ? "on" : ""} onClick={() => setView("gap")}>先進與落後</button>
         </div>
         <button ref={closeBtn} className="np-close" onClick={onClose} aria-label="關閉世界對照">×</button>
       </div>
-      <fieldset className="wp-regions">
+      {(view === "tech" || view === "gap") && <InventionsView mode={view} eraId={eraId} year={year} />}
+      <fieldset className="wp-regions" hidden={view === "tech" || view === "gap"}>
         <legend>顯示地區</legend>
         {regions.map((r) => (
           <label key={r.id}><input type="checkbox" checked={shown.includes(r.id)} onChange={() => toggle(r.id)} />{r.name}</label>
         ))}
       </fieldset>
 
-      {view === "table" ? (
+      {view === "tech" || view === "gap" ? null : view === "table" ? (
         <>
           <div className="wp-scroll" ref={scroller} tabIndex={0} aria-label="世界對照表，可上下左右捲動">
             <table className="wp-table">
@@ -131,7 +137,7 @@ export default function WorldPanel({ eraId, year, onClose }: Props) {
           </ul>
         </div>
       )}
-      <p className="wp-note">年代多為概略分期，「約」表示說法不一；來源皆為維基百科條目，僅供對照入門。</p>
+      <p className="wp-note">年代多為概略分期，「約」表示說法不一；來源皆為維基百科條目，僅供對照入門。「發明與科技」「先進與落後」的來源見各項詳情。</p>
     </aside>
   );
 }

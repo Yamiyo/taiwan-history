@@ -1,0 +1,780 @@
+{
+ "note": "year 為發明或第一次實用的年份（負數為公元前；approx=true 表示「約」）。taiwan.year 為第一次到台灣的年份，查不到可靠資料時為 null 並於 note 說明。region 對應 world-eras.json 的 regions；other 表示其他地區（見 place）。差距年數由程式計算（taiwan.year − year）。",
+ "regions_extra": [
+  {
+   "id": "other",
+   "name": "其他（德國、蘇聯）"
+  }
+ ],
+ "inventions": [
+  {
+   "id": "woodblock-printing",
+   "name": "雕版印刷",
+   "name_en": "Woodblock printing",
+   "emoji": "📜",
+   "year": 868,
+   "approx": false,
+   "region": "china",
+   "summary": "現存有明確年代的最早雕版印刷書是唐代《金剛經》（咸通九年，868 年），中國先發展出印刷術。",
+   "taiwan": {
+    "year": 1884,
+    "approx": false,
+    "note": "1880 年馬雅各捐贈小型印刷機給台南教會，1884 年起在台南印刷，1885 年出版《台灣府城教會報》。這是西式印刷機到台灣的紀錄；更早的雕版刻本隨移民傳入的時間不詳。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Diamond Sutra",
+     "url": "https://en.wikipedia.org/wiki/Diamond_Sutra",
+     "scope": "world"
+    },
+    {
+     "title": "Wikipedia: Taiwan Church News",
+     "url": "https://en.wikipedia.org/wiki/Taiwan_Church_News",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "movable-type",
+   "name": "活字印刷",
+   "name_en": "Movable type",
+   "emoji": "🔠",
+   "year": 1040,
+   "approx": true,
+   "region": "china",
+   "summary": "北宋畢昇約在 1040 年代發明膠泥活字，是已知最早的活字印刷。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Movable type",
+     "url": "https://en.wikipedia.org/wiki/Movable_type",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "name": "造紙術",
+   "name_en": "Papermaking",
+   "emoji": "📄",
+   "year": 105,
+   "approx": true,
+   "region": "china",
+   "summary": "東漢蔡倫約在 105 年向朝廷呈報改良造紙法；考古顯示更早已有紙。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Cai Lun",
+     "url": "https://en.wikipedia.org/wiki/Cai_Lun",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "gunpowder",
+   "name": "火藥",
+   "name_en": "Gunpowder",
+   "emoji": "🧨",
+   "year": 850,
+   "approx": true,
+   "region": "china",
+   "summary": "唐代煉丹家在 9 世紀前後發現火藥配方，由中國最先發明。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "火器何時第一次到台灣沒有定論（17 世紀荷蘭人與漢人移民皆帶來火器），故不列年份。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Gunpowder",
+     "url": "https://en.wikipedia.org/wiki/Gunpowder",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "compass",
+   "name": "指南針（羅盤）",
+   "name_en": "Magnetic compass",
+   "emoji": "🧭",
+   "year": 1044,
+   "approx": true,
+   "region": "china",
+   "summary": "北宋《武經總要》（1044）記載指南魚；沈括《夢溪筆談》記載磁針指南，中國最先用於航行。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Compass",
+     "url": "https://en.wikipedia.org/wiki/Compass",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "caravel",
+   "name": "遠洋帆船（卡拉維爾）",
+   "name_en": "Caravel",
+   "emoji": "⛵",
+   "year": 1450,
+   "approx": true,
+   "region": "iberia",
+   "summary": "15 世紀葡萄牙發展出能遠洋航行的卡拉維爾帆船，帶動歐洲的大航海時代。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "台灣原住民族與漢人早有自己的海上航行，歐式遠洋帆船第一次抵台的年份不易界定，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Caravel",
+     "url": "https://en.wikipedia.org/wiki/Caravel",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "telescope",
+   "name": "望遠鏡",
+   "name_en": "Telescope",
+   "emoji": "🔭",
+   "year": 1608,
+   "approx": false,
+   "region": "netherlands",
+   "summary": "1608 年荷蘭人利普希（Hans Lipperhey）申請望遠鏡專利，隔年伽利略改良並用於天文。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Hans Lipperhey",
+     "url": "https://en.wikipedia.org/wiki/Hans_Lipperhey",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "smallpox-vaccine",
+   "name": "牛痘疫苗",
+   "name_en": "Smallpox vaccine",
+   "emoji": "💉",
+   "year": 1796,
+   "approx": false,
+   "region": "uk",
+   "summary": "1796 年英國醫生詹納（Edward Jenner）用牛痘預防天花。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Edward Jenner",
+     "url": "https://en.wikipedia.org/wiki/Edward_Jenner",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "steam-engine",
+   "name": "蒸汽機",
+   "name_en": "Steam engine",
+   "emoji": "🏭",
+   "year": 1712,
+   "approx": false,
+   "region": "uk",
+   "summary": "1712 年英國紐科門（Newcomen）蒸汽機用於礦坑抽水，是第一種實用的蒸汽機；瓦特後來大幅改良（1769）。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "清末 1870 年代起台灣引進機器採煤等，但第一台蒸汽機的年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Newcomen atmospheric engine",
+     "url": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "railway",
+   "name": "蒸汽火車（鐵路）",
+   "name_en": "Steam railway",
+   "emoji": "🚂",
+   "year": 1825,
+   "approx": false,
+   "region": "uk",
+   "summary": "1825 年英國斯托克頓—達靈頓鐵路啟用，是第一條公共蒸汽鐵路。",
+   "taiwan": {
+    "year": 1891,
+    "approx": false,
+    "note": "台灣第一條鐵路由劉銘傳推動，基隆—台北段 1891 年完工通車。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Stockton and Darlington Railway",
+     "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺灣鐵道史",
+     "url": "https://zh.wikipedia.org/wiki/臺灣鐵道史",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "steamship",
+   "name": "蒸汽輪船",
+   "name_en": "Steamboat",
+   "emoji": "🚢",
+   "year": 1807,
+   "approx": false,
+   "region": "americas",
+   "summary": "1807 年美國富爾頓的「克萊蒙特號」在哈德遜河營運，是第一艘商業上成功的蒸汽船。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "清末台灣已有輪船航行（見 History of Taiwan），但第一艘到台灣的年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: North River Steamboat",
+     "url": "https://en.wikipedia.org/wiki/North_River_Steamboat",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "telegraph",
+   "name": "電報",
+   "name_en": "Electrical telegraph",
+   "emoji": "📡",
+   "year": 1844,
+   "approx": false,
+   "region": "americas",
+   "summary": "1844 年摩斯在華盛頓與巴爾的摩之間發出第一封長途電報。",
+   "taiwan": {
+    "year": 1877,
+    "approx": true,
+    "note": "福建巡撫丁日昌任內在台灣架設中國第一條電報線，約 1877 年；1886–88 年另建台南到淡水的電報線。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Electrical telegraph",
+     "url": "https://en.wikipedia.org/wiki/Electrical_telegraph",
+     "scope": "world"
+    },
+    {
+     "title": "Wikipedia: Ding Richang",
+     "url": "https://en.wikipedia.org/wiki/Ding_Richang",
+     "scope": "taiwan"
+    },
+    {
+     "title": "Wikipedia: History of Taiwan",
+     "url": "https://en.wikipedia.org/wiki/History_of_Taiwan",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "photography",
+   "name": "照相術",
+   "name_en": "Photography (daguerreotype)",
+   "emoji": "📷",
+   "year": 1839,
+   "approx": false,
+   "region": "france",
+   "summary": "1839 年法國公布達蓋爾銀版攝影法，是第一種實用的攝影術。",
+   "taiwan": {
+    "year": 1871,
+    "approx": true,
+    "note": "蘇格蘭攝影師湯姆生 1871 年來台拍攝，留下打狗等地的知名影像；他不一定是最早在台拍照的人，故標「約」。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Daguerreotype",
+     "url": "https://en.wikipedia.org/wiki/Daguerreotype",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：約翰·湯姆生",
+     "url": "https://zh.wikipedia.org/wiki/約翰·湯姆生",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "telephone",
+   "name": "電話",
+   "name_en": "Telephone",
+   "emoji": "☎️",
+   "year": 1876,
+   "approx": false,
+   "region": "americas",
+   "summary": "1876 年貝爾取得電話專利。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Telephone",
+     "url": "https://en.wikipedia.org/wiki/Telephone",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "light-bulb",
+   "name": "電燈",
+   "name_en": "Incandescent light bulb",
+   "emoji": "💡",
+   "year": 1879,
+   "approx": false,
+   "region": "americas",
+   "summary": "1879 年愛迪生發展出可長時間使用的白熾燈（英國的斯萬同期獨立研發）。",
+   "taiwan": {
+    "year": 1888,
+    "approx": true,
+    "note": "巡撫劉銘傳在台北設「興市公司」，用小型蒸汽發電機供照明，約 1888 年，僅維持月餘。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Incandescent light bulb",
+     "url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：台灣電力公司",
+     "url": "https://zh.wikipedia.org/wiki/台灣電力公司",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "power-station",
+   "name": "公用發電廠",
+   "name_en": "Central power station",
+   "emoji": "⚡",
+   "year": 1882,
+   "approx": false,
+   "region": "americas",
+   "summary": "1882 年愛迪生的紐約珍珠街發電站開始供電給市區用戶。",
+   "taiwan": {
+    "year": 1905,
+    "approx": false,
+    "note": "龜山水力發電所 1905 年完工，8 月起供電給台北三市街。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Pearl Street Station",
+     "url": "https://en.wikipedia.org/wiki/Pearl_Street_Station",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：龜山發電廠",
+     "url": "https://zh.wikipedia.org/wiki/龜山發電廠",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "automobile",
+   "name": "汽車",
+   "name_en": "Automobile",
+   "emoji": "🚗",
+   "year": 1886,
+   "approx": false,
+   "region": "other",
+   "place": "德國",
+   "summary": "1886 年德國賓士取得汽油三輪車專利，一般視為第一輛實用汽車。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Benz Patent-Motorwagen",
+     "url": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "subway",
+   "name": "地下鐵",
+   "name_en": "Underground railway",
+   "emoji": "🚇",
+   "year": 1863,
+   "approx": false,
+   "region": "uk",
+   "summary": "1863 年倫敦大都會鐵路啟用，是世界第一條地下鐵。",
+   "taiwan": {
+    "year": 1996,
+    "approx": false,
+    "note": "台北捷運木柵線 1996 年 3 月 28 日開始營運。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Metropolitan Railway",
+     "url": "https://en.wikipedia.org/wiki/Metropolitan_Railway",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺北捷運",
+     "url": "https://zh.wikipedia.org/wiki/臺北捷運",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "airplane",
+   "name": "飛機",
+   "name_en": "Powered airplane",
+   "emoji": "✈️",
+   "year": 1903,
+   "approx": false,
+   "region": "americas",
+   "summary": "1903 年美國萊特兄弟完成第一次有動力、可操控的飛行。",
+   "taiwan": {
+    "year": 1914,
+    "approx": false,
+    "note": "1914 年 3 月 21 日日本飛行家野島銀藏在台北練兵場首次飛行。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Wright Flyer",
+     "url": "https://en.wikipedia.org/wiki/Wright_Flyer",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺灣航空史",
+     "url": "https://zh.wikipedia.org/wiki/臺灣航空史",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "name": "無線電廣播",
+   "name_en": "Radio broadcasting",
+   "emoji": "📻",
+   "year": 1920,
+   "approx": false,
+   "region": "americas",
+   "summary": "1920 年美國匹茲堡 KDKA 電台開始定期廣播。",
+   "taiwan": {
+    "year": 1928,
+    "approx": false,
+    "note": "1928 年台北放送局（JFAK）開始試驗性廣播。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: KDKA (AM)",
+     "url": "https://en.wikipedia.org/wiki/KDKA_(AM)",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺灣放送協會",
+     "url": "https://zh.wikipedia.org/wiki/臺灣放送協會",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "name": "電影",
+   "name_en": "Cinema",
+   "emoji": "🎬",
+   "year": 1895,
+   "approx": false,
+   "region": "france",
+   "summary": "1895 年法國盧米埃兄弟在巴黎公開售票放映電影。",
+   "taiwan": {
+    "year": 1898,
+    "approx": false,
+    "note": "1898 年日本佛教團體在台北舉辦「少年教育映畫幻燈會」，維基百科記為台灣首次放映電影。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Lumière brothers",
+     "url": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：台灣電影",
+     "url": "https://zh.wikipedia.org/wiki/台灣電影",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "television",
+   "name": "電視",
+   "name_en": "Television",
+   "emoji": "📺",
+   "year": 1926,
+   "approx": false,
+   "region": "uk",
+   "summary": "1926 年英國貝爾德公開示範機械式電視。",
+   "taiwan": {
+    "year": 1962,
+    "approx": false,
+    "note": "台視 1962 年開播，是台灣第一家電視台。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: John Logie Baird",
+     "url": "https://en.wikipedia.org/wiki/John_Logie_Baird",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺灣電視公司",
+     "url": "https://zh.wikipedia.org/wiki/臺灣電視公司",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "penicillin",
+   "name": "盤尼西林（抗生素）",
+   "name_en": "Penicillin",
+   "emoji": "🧪",
+   "year": 1928,
+   "approx": false,
+   "region": "uk",
+   "summary": "1928 年英國弗萊明發現盤尼西林；1940 年代才量產用於治療。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Penicillin",
+     "url": "https://en.wikipedia.org/wiki/Penicillin",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "atomic-bomb",
+   "name": "原子彈",
+   "name_en": "Atomic bomb",
+   "emoji": "💥",
+   "year": 1945,
+   "approx": false,
+   "region": "americas",
+   "summary": "1945 年 7 月美國三位一體試爆；同年 8 月廣島、長崎遭原子彈攻擊，造成大量平民死亡。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "台灣從未研製或使用核武，不適用「到台灣」。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Trinity (nuclear test)",
+     "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "transistor",
+   "name": "電晶體",
+   "name_en": "Transistor",
+   "emoji": "🔌",
+   "year": 1947,
+   "approx": false,
+   "region": "americas",
+   "summary": "1947 年美國貝爾實驗室做出第一個點接觸電晶體。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Transistor",
+     "url": "https://en.wikipedia.org/wiki/Transistor",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "integrated-circuit",
+   "name": "積體電路",
+   "name_en": "Integrated circuit",
+   "emoji": "🧠",
+   "year": 1958,
+   "approx": false,
+   "region": "americas",
+   "summary": "1958 年美國基爾比（德州儀器）做出第一個積體電路。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Integrated circuit",
+     "url": "https://en.wikipedia.org/wiki/Integrated_circuit",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "satellite",
+   "name": "人造衛星",
+   "name_en": "Artificial satellite",
+   "emoji": "🛰️",
+   "year": 1957,
+   "approx": false,
+   "region": "other",
+   "place": "蘇聯",
+   "summary": "1957 年蘇聯發射史普尼克一號，是第一顆人造衛星。",
+   "taiwan": {
+    "year": 1999,
+    "approx": false,
+    "note": "1999 年 1 月 27 日福爾摩沙衛星一號發射成功，是台灣第一顆自製的科學實驗衛星。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Sputnik 1",
+     "url": "https://en.wikipedia.org/wiki/Sputnik_1",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：福爾摩沙衛星一號",
+     "url": "https://zh.wikipedia.org/wiki/福爾摩沙衛星一號",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "name": "電子電腦",
+   "name_en": "ENIAC computer",
+   "emoji": "🖥️",
+   "year": 1946,
+   "approx": false,
+   "region": "americas",
+   "summary": "1946 年美國公開 ENIAC，是第一部通用電子數位電腦。",
+   "taiwan": {
+    "year": null,
+    "approx": false,
+    "note": "到台灣的第一個年份未查到可靠資料，故不列。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: ENIAC",
+     "url": "https://en.wikipedia.org/wiki/ENIAC",
+     "scope": "world"
+    }
+   ]
+  },
+  {
+   "id": "internet",
+   "name": "網際網路",
+   "name_en": "Internet (ARPANET)",
+   "emoji": "🌐",
+   "year": 1969,
+   "approx": false,
+   "region": "americas",
+   "summary": "1969 年美國 ARPANET 連線，是網際網路的前身。",
+   "taiwan": {
+    "year": 1991,
+    "approx": false,
+    "note": "1991 年 12 月 3 日台灣學術網路 TANet 以專線連接美國，成為台灣第一條跨國網路連線。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: ARPANET",
+     "url": "https://en.wikipedia.org/wiki/ARPANET",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：TANet",
+     "url": "https://zh.wikipedia.org/wiki/TANet",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "mobile-phone",
+   "name": "手機",
+   "name_en": "Mobile phone",
+   "emoji": "📱",
+   "year": 1973,
+   "approx": false,
+   "region": "americas",
+   "summary": "1973 年美國摩托羅拉的庫柏打出第一通手持行動電話。",
+   "taiwan": {
+    "year": 1989,
+    "approx": false,
+    "note": "1989 年交通部電信總局引進第一代類比式行動電話網路。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Mobile phone",
+     "url": "https://en.wikipedia.org/wiki/Mobile_phone",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：行動電話",
+     "url": "https://zh.wikipedia.org/wiki/移动电话",
+     "scope": "taiwan"
+    }
+   ]
+  },
+  {
+   "id": "high-speed-rail",
+   "name": "高速鐵路",
+   "name_en": "High-speed rail",
+   "emoji": "🚄",
+   "year": 1964,
+   "approx": false,
+   "region": "japan",
+   "summary": "1964 年日本東海道新幹線通車，是世界第一條高速鐵路。",
+   "taiwan": {
+    "year": 2007,
+    "approx": false,
+    "note": "台灣高鐵 2007 年通車。"
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Tokaido Shinkansen",
+     "url": "https://en.wikipedia.org/wiki/Tokaido_Shinkansen",
+     "scope": "world"
+    },
+    {
+     "title": "維基百科：臺灣高速鐵路",
+     "url": "https://zh.wikipedia.org/wiki/臺灣高速鐵路",
+     "scope": "taiwan"
+    },
+    {
+     "title": "Wikipedia: Taiwan High Speed Rail",
+     "url": "https://en.wikipedia.org/wiki/Taiwan_High_Speed_Rail",
+     "scope": "taiwan"
+    }
+   ]
+  }
+ ]
+}
