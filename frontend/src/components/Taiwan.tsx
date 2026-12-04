@@ -139,9 +139,7 @@ function Island(props: IslandProps) {
         return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
       })}
 
-      {pins && tribes.map((tribe) => (
-        <TribeMarker key={tribe.id} tribe={tribe} groupColor={groupColors[tribe.group_id] ?? "#5c6b74"} selected={tribe.id === selectedTribeId} onClick={() => onSelectTribe(tribe.id)} />
-      ))}
+      {pins && tribes.length > 0 && <TribeMarker tribes={tribes} groupColors={groupColors} selectedId={selectedTribeId} onSelect={onSelectTribe} />}
 
       {places.map((p) => {
         const [x, y, z] = latLngToScene(p.lat, p.lng);
