@@ -8,6 +8,7 @@ import { PLACES } from "@/lib/names";
 import { EVENTS } from "@/lib/events";
 import { ALL, ERAS, eraById, eventsInEra } from "@/lib/timeline";
 
+const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
 type Island = "loading" | "ready" | "failed";
@@ -64,6 +65,7 @@ export default function Home() {
   // 時代篩選：預設跟著目前事件所在的時代；"all" 顯示全部
   const [eraId, setEraId] = useState<string>(() => ERAS.find((e) => e.name === EVENTS[0].era)?.id ?? ALL);
   const [namesOpen, setNamesOpen] = useState(false);
+  const [worldOpen, setWorldOpen] = useState(false);
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ key: string; lat: number; lng: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng }));
   const ev = EVENTS.find((e) => e.id === selectedId)!;
@@ -84,6 +86,7 @@ export default function Home() {
     const id = new URLSearchParams(window.location.search).get("e");
     if (id && EVENTS.some((x) => x.id === id)) select(id);
     if (new URLSearchParams(window.location.search).get("panel") === "names") setNamesOpen(true); // 截圖／分享用
+    if (new URLSearchParams(window.location.search).get("panel") === "world") setWorldOpen(true);
     const era = new URLSearchParams(window.location.search).get("era"); // ?era=dutch-spanish 或 ?era=all
     if (era === ALL || eraById(era ?? "")) onEra(era!, "click");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -103,6 +106,8 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eraId, selectedId]);
   const era = eraById(eraId);
+  // 世界對照面板要高亮的時代：篩選為「全部」時，跟著目前事件所屬時代
+  const worldEra = era ?? ERAS.find((e) => e.name === ev.era);
   const pickPlace = (id: string | null) => {
     setPlaceId(id);
     const p = PLACES.find((x) => x.id === id);
@@ -112,7 +117,8 @@ export default function Home() {
     <main className="page">
       <header className="header">
         <h1 style={{ margin: 0 }}>Q版台灣歷史</h1>
-        <button className={`btn ghost${namesOpen ? " on" : ""}`} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
+        <button className={`btn ghost${namesOpen ? " on" : ""}`} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setWorldOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
+        <button className={`btn ghost${worldOpen ? " on" : ""}`} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setNamesOpen(false); setPlaceId(null); }}>世界對照</button>
         <button className="btn" onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>
           切換模式：{mode === "normal" ? "平常" : "嚴肅"}
         </button>
@@ -135,6 +141,7 @@ export default function Home() {
         <Taiwan selectedId={selectedId} eraName={era?.name ?? null} focus={focus} showEvents={!namesOpen} places={namesOpen ? PLACES : []} placeId={placeId} onPlace={pickPlace} onSelect={select} onIsland={onIsland} />
         <IslandLoading />
         {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
+        {worldOpen && <WorldPanel eraId={worldEra?.id ?? ERAS[0].id} year={ev.year} onClose={() => setWorldOpen(false)} />}
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
           <div className="sub" lang="en">{ev.title_en}</div>
@@ -142,7 +149,7 @@ export default function Home() {
           <p>{ev.summary}</p>
           <p className="en" lang="en">{ev.summary_en}</p>
           {ev.aka.length > 0 && <p className="aka">其他稱呼：{ev.aka.join("、")}</p>}
-          <WorldTable year={ev.year} />
+          <WorldTable year={ev.year} onOpen={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />
           {ev.reflection && <p className="think"><strong>想一想：</strong>{ev.reflection}</p>}
           {ev.photos.map((ph) => (
             <figure key={ph.url}>

@@ -1,0 +1,2119 @@
+{
+ "note": "各格 start/end 為該格所述時期（領導人在位或階段）的起訖年，負數為公元前；年代不確定處在 years 標示「約」。src 為 sources 的鍵。",
+ "rows": [
+  {
+   "id": "p1",
+   "eraId": "prehistory",
+   "label": "舊石器時代（長濱文化）",
+   "years": "約前30000–約前3000",
+   "start": -30000,
+   "end": -3000
+  },
+  {
+   "id": "p2",
+   "eraId": "prehistory",
+   "label": "新石器時代（大坌坑、圓山、卑南）",
+   "years": "約前3000–公元初",
+   "start": -3000,
+   "end": 0
+  },
+  {
+   "id": "p3",
+   "eraId": "prehistory",
+   "label": "金屬器時代（十三行、靜浦）",
+   "years": "公元初–1544",
+   "start": 0,
+   "end": 1544
+  },
+  {
+   "id": "p4",
+   "eraId": "prehistory",
+   "label": "歐洲人初見福爾摩沙",
+   "years": "1544–1624",
+   "start": 1544,
+   "end": 1624
+  },
+  {
+   "id": "dutch-spanish",
+   "eraId": "dutch-spanish",
+   "label": "荷西時期",
+   "years": "1624–1662",
+   "start": 1624,
+   "end": 1662
+  },
+  {
+   "id": "zheng",
+   "eraId": "zheng",
+   "label": "鄭氏時期",
+   "years": "1662–1683",
+   "start": 1662,
+   "end": 1683
+  },
+  {
+   "id": "qing",
+   "eraId": "qing",
+   "label": "清治時期",
+   "years": "1683–1895",
+   "start": 1683,
+   "end": 1895
+  },
+  {
+   "id": "japan",
+   "eraId": "japan",
+   "label": "日治時期",
+   "years": "1895–1945",
+   "start": 1895,
+   "end": 1945
+  },
+  {
+   "id": "martial-law",
+   "eraId": "martial-law",
+   "label": "二二八與戒嚴",
+   "years": "1945–1987",
+   "start": 1945,
+   "end": 1987
+  },
+  {
+   "id": "democracy",
+   "eraId": "democracy",
+   "label": "民主化",
+   "years": "1987–1999",
+   "start": 1987,
+   "end": 1999
+  },
+  {
+   "id": "quake",
+   "eraId": "quake",
+   "label": "九二一地震",
+   "years": "1999–2000",
+   "start": 1999,
+   "end": 2000
+  },
+  {
+   "id": "modern",
+   "eraId": "modern",
+   "label": "現代",
+   "years": "2000–今",
+   "start": 2000,
+   "end": 2030
+  }
+ ],
+ "regions": [
+  {
+   "id": "china",
+   "name": "中國"
+  },
+  {
+   "id": "japan",
+   "name": "日本"
+  },
+  {
+   "id": "korea",
+   "name": "韓國／朝鮮"
+  },
+  {
+   "id": "sea",
+   "name": "東南亞（菲律賓／印尼）"
+  },
+  {
+   "id": "uk",
+   "name": "英國"
+  },
+  {
+   "id": "france",
+   "name": "法國"
+  },
+  {
+   "id": "netherlands",
+   "name": "荷蘭"
+  },
+  {
+   "id": "iberia",
+   "name": "西班牙／葡萄牙"
+  },
+  {
+   "id": "americas",
+   "name": "美洲（北美／拉美）"
+  }
+ ],
+ "sources": {
+  "1755_Lisbon_earthquake": {
+   "title": "Wikipedia: 1755 Lisbon earthquake",
+   "url": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake"
+  },
+  "1964_Summer_Olympics": {
+   "title": "Wikipedia: 1964 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/1964_Summer_Olympics"
+  },
+  "1988_Summer_Olympics": {
+   "title": "Wikipedia: 1988 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/1988_Summer_Olympics"
+  },
+  "1989_Tiananmen_Square_protests_and_massacre": {
+   "title": "Wikipedia: 1989 Tiananmen Square protests and massacre",
+   "url": "https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre"
+  },
+  "1992_Summer_Olympics": {
+   "title": "Wikipedia: 1992 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/1992_Summer_Olympics"
+  },
+  "1997_Asian_financial_crisis": {
+   "title": "Wikipedia: 1997 Asian financial crisis",
+   "url": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis"
+  },
+  "1998_FIFA_World_Cup": {
+   "title": "Wikipedia: 1998 FIFA World Cup",
+   "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup"
+  },
+  "1999_East_Timorese_independence_referendum": {
+   "title": "Wikipedia: 1999 East Timorese independence referendum",
+   "url": "https://en.wikipedia.org/wiki/1999_East_Timorese_independence_referendum"
+  },
+  "2002_FIFA_World_Cup": {
+   "title": "Wikipedia: 2002 FIFA World Cup",
+   "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup"
+  },
+  "2004_Indian_Ocean_earthquake_and_tsunami": {
+   "title": "Wikipedia: 2004 Indian Ocean earthquake and tsunami",
+   "url": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
+  },
+  "2004_Madrid_train_bombings": {
+   "title": "Wikipedia: 2004 Madrid train bombings",
+   "url": "https://en.wikipedia.org/wiki/2004_Madrid_train_bombings"
+  },
+  "2008_Summer_Olympics": {
+   "title": "Wikipedia: 2008 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/2008_Summer_Olympics"
+  },
+  "2010_Haiti_earthquake": {
+   "title": "Wikipedia: 2010 Haiti earthquake",
+   "url": "https://en.wikipedia.org/wiki/2010_Haiti_earthquake"
+  },
+  "2011_Tōhoku_earthquake_and_tsunami": {
+   "title": "Wikipedia: 2011 Tōhoku earthquake and tsunami",
+   "url": "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami"
+  },
+  "Apollo_11": {
+   "title": "Wikipedia: Apollo 11",
+   "url": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  "Attack_on_Pearl_Harbor": {
+   "title": "Wikipedia: Attack on Pearl Harbor",
+   "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+  },
+  "Austronesian_peoples": {
+   "title": "Wikipedia: Austronesian peoples",
+   "url": "https://en.wikipedia.org/wiki/Austronesian_peoples"
+  },
+  "Azuchi–Momoyama_period": {
+   "title": "Wikipedia: Azuchi–Momoyama period",
+   "url": "https://en.wikipedia.org/wiki/Azuchi%E2%80%93Momoyama_period"
+  },
+  "Battle_of_Alesia": {
+   "title": "Wikipedia: Battle of Alesia",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Alesia"
+  },
+  "Battle_of_Britain": {
+   "title": "Wikipedia: Battle of Britain",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Britain"
+  },
+  "Battle_of_Lepanto": {
+   "title": "Wikipedia: Battle of Lepanto",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Lepanto"
+  },
+  "Brexit": {
+   "title": "Wikipedia: Brexit",
+   "url": "https://en.wikipedia.org/wiki/Brexit"
+  },
+  "British_occupation_of_Manila": {
+   "title": "Wikipedia: British occupation of Manila",
+   "url": "https://en.wikipedia.org/wiki/British_occupation_of_Manila"
+  },
+  "Caesar's_invasions_of_Britain": {
+   "title": "Wikipedia: Caesar's invasions of Britain",
+   "url": "https://en.wikipedia.org/wiki/Caesar's_invasions_of_Britain"
+  },
+  "Carnation_Revolution": {
+   "title": "Wikipedia: Carnation Revolution",
+   "url": "https://en.wikipedia.org/wiki/Carnation_Revolution"
+  },
+  "Cave_of_Altamira": {
+   "title": "Wikipedia: Cave of Altamira",
+   "url": "https://en.wikipedia.org/wiki/Cave_of_Altamira"
+  },
+  "Charlemagne": {
+   "title": "Wikipedia: Charlemagne",
+   "url": "https://en.wikipedia.org/wiki/Charlemagne"
+  },
+  "Charles_II_of_Spain": {
+   "title": "Wikipedia: Charles II of Spain",
+   "url": "https://en.wikipedia.org/wiki/Charles_II_of_Spain"
+  },
+  "Chauvet_Cave": {
+   "title": "Wikipedia: Chauvet Cave",
+   "url": "https://en.wikipedia.org/wiki/Chauvet_Cave"
+  },
+  "Chavín_culture": {
+   "title": "Wikipedia: Chavín culture",
+   "url": "https://en.wikipedia.org/wiki/Chav%C3%ADn_culture"
+  },
+  "Chinese_Civil_War": {
+   "title": "Wikipedia: Chinese Civil War",
+   "url": "https://en.wikipedia.org/wiki/Chinese_Civil_War"
+  },
+  "Clovis_culture": {
+   "title": "Wikipedia: Clovis culture",
+   "url": "https://en.wikipedia.org/wiki/Clovis_culture"
+  },
+  "Cuban_Missile_Crisis": {
+   "title": "Wikipedia: Cuban Missile Crisis",
+   "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+  },
+  "Cultivation_System": {
+   "title": "Wikipedia: Cultivation System",
+   "url": "https://en.wikipedia.org/wiki/Cultivation_System"
+  },
+  "Cultural_Revolution": {
+   "title": "Wikipedia: Cultural Revolution",
+   "url": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+  },
+  "Delta_Works": {
+   "title": "Wikipedia: Delta Works",
+   "url": "https://en.wikipedia.org/wiki/Delta_Works"
+  },
+  "Doggerland": {
+   "title": "Wikipedia: Doggerland",
+   "url": "https://en.wikipedia.org/wiki/Doggerland"
+  },
+  "Donghak_Peasant_Revolution": {
+   "title": "Wikipedia: Donghak Peasant Revolution",
+   "url": "https://en.wikipedia.org/wiki/Donghak_Peasant_Revolution"
+  },
+  "Drenthe": {
+   "title": "Wikipedia: Drenthe",
+   "url": "https://en.wikipedia.org/wiki/Drenthe"
+  },
+  "Dreyfus_affair": {
+   "title": "Wikipedia: Dreyfus affair",
+   "url": "https://en.wikipedia.org/wiki/Dreyfus_affair"
+  },
+  "Dutch_East_India_Company": {
+   "title": "Wikipedia: Dutch East India Company",
+   "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company"
+  },
+  "Dutch_Golden_Age": {
+   "title": "Wikipedia: Dutch Golden Age",
+   "url": "https://en.wikipedia.org/wiki/Dutch_Golden_Age"
+  },
+  "Dutch_famine_of_1944–1945": {
+   "title": "Wikipedia: Dutch famine of 1944–1945",
+   "url": "https://en.wikipedia.org/wiki/Dutch_famine_of_1944%E2%80%931945"
+  },
+  "East_India_Company": {
+   "title": "Wikipedia: East India Company",
+   "url": "https://en.wikipedia.org/wiki/East_India_Company"
+  },
+  "Edict_of_Nantes": {
+   "title": "Wikipedia: Edict of Nantes",
+   "url": "https://en.wikipedia.org/wiki/Edict_of_Nantes"
+  },
+  "Edo_period": {
+   "title": "Wikipedia: Edo period",
+   "url": "https://en.wikipedia.org/wiki/Edo_period"
+  },
+  "Eighty_Years'_War": {
+   "title": "Wikipedia: Eighty Years' War",
+   "url": "https://en.wikipedia.org/wiki/Eighty_Years'_War"
+  },
+  "Empire_of_Japan": {
+   "title": "Wikipedia: Empire of Japan",
+   "url": "https://en.wikipedia.org/wiki/Empire_of_Japan"
+  },
+  "English_Civil_War": {
+   "title": "Wikipedia: English Civil War",
+   "url": "https://en.wikipedia.org/wiki/English_Civil_War"
+  },
+  "Enschede_fireworks_disaster": {
+   "title": "Wikipedia: Enschede fireworks disaster",
+   "url": "https://en.wikipedia.org/wiki/Enschede_fireworks_disaster"
+  },
+  "Euro": {
+   "title": "Wikipedia: Euro",
+   "url": "https://en.wikipedia.org/wiki/Euro"
+  },
+  "European_debt_crisis": {
+   "title": "Wikipedia: European debt crisis",
+   "url": "https://en.wikipedia.org/wiki/European_debt_crisis"
+  },
+  "Falklands_War": {
+   "title": "Wikipedia: Falklands War",
+   "url": "https://en.wikipedia.org/wiki/Falklands_War"
+  },
+  "Fall_of_Suharto": {
+   "title": "Wikipedia: Fall of Suharto",
+   "url": "https://en.wikipedia.org/wiki/Fall_of_Suharto"
+  },
+  "Ferdinand_Magellan": {
+   "title": "Wikipedia: Ferdinand Magellan",
+   "url": "https://en.wikipedia.org/wiki/Ferdinand_Magellan"
+  },
+  "First_Opium_War": {
+   "title": "Wikipedia: First Opium War",
+   "url": "https://en.wikipedia.org/wiki/First_Opium_War"
+  },
+  "First_Sino-Japanese_War": {
+   "title": "Wikipedia: First Sino-Japanese War",
+   "url": "https://en.wikipedia.org/wiki/First_Sino-Japanese_War"
+  },
+  "French_Fifth_Republic": {
+   "title": "Wikipedia: French Fifth Republic",
+   "url": "https://en.wikipedia.org/wiki/French_Fifth_Republic"
+  },
+  "French_Revolution": {
+   "title": "Wikipedia: French Revolution",
+   "url": "https://en.wikipedia.org/wiki/French_Revolution"
+  },
+  "Fronde": {
+   "title": "Wikipedia: Fronde",
+   "url": "https://en.wikipedia.org/wiki/Fronde"
+  },
+  "Gallic_Wars": {
+   "title": "Wikipedia: Gallic Wars",
+   "url": "https://en.wikipedia.org/wiki/Gallic_Wars"
+  },
+  "German_occupation_of_the_Netherlands": {
+   "title": "Wikipedia: German occupation of the Netherlands",
+   "url": "https://en.wikipedia.org/wiki/German_occupation_of_the_Netherlands"
+  },
+  "Glorious_Revolution": {
+   "title": "Wikipedia: Glorious Revolution",
+   "url": "https://en.wikipedia.org/wiki/Glorious_Revolution"
+  },
+  "Gojoseon": {
+   "title": "Wikipedia: Gojoseon",
+   "url": "https://en.wikipedia.org/wiki/Gojoseon"
+  },
+  "Good_Friday_Agreement": {
+   "title": "Wikipedia: Good Friday Agreement",
+   "url": "https://en.wikipedia.org/wiki/Good_Friday_Agreement"
+  },
+  "Goryeo": {
+   "title": "Wikipedia: Goryeo",
+   "url": "https://en.wikipedia.org/wiki/Goryeo"
+  },
+  "Great_Fire_of_London": {
+   "title": "Wikipedia: Great Fire of London",
+   "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+  },
+  "Haijin": {
+   "title": "Wikipedia: Haijin",
+   "url": "https://en.wikipedia.org/wiki/Haijin"
+  },
+  "Han_dynasty": {
+   "title": "Wikipedia: Han dynasty",
+   "url": "https://en.wikipedia.org/wiki/Han_dynasty"
+  },
+  "Handover_of_Hong_Kong": {
+   "title": "Wikipedia: Handover of Hong Kong",
+   "url": "https://en.wikipedia.org/wiki/Handover_of_Hong_Kong"
+  },
+  "Handover_of_Macau": {
+   "title": "Wikipedia: Handover of Macau",
+   "url": "https://en.wikipedia.org/wiki/Handover_of_Macau"
+  },
+  "Hangul": {
+   "title": "Wikipedia: Hangul",
+   "url": "https://en.wikipedia.org/wiki/Hangul"
+  },
+  "Heian_period": {
+   "title": "Wikipedia: Heian period",
+   "url": "https://en.wikipedia.org/wiki/Heian_period"
+  },
+  "Heisei_period": {
+   "title": "Wikipedia: Heisei period",
+   "url": "https://en.wikipedia.org/wiki/Heisei_period"
+  },
+  "Hoabinhian": {
+   "title": "Wikipedia: Hoabinhian",
+   "url": "https://en.wikipedia.org/wiki/Hoabinhian"
+  },
+  "Hundred_Years'_War": {
+   "title": "Wikipedia: Hundred Years' War",
+   "url": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
+  },
+  "Iberian_Union": {
+   "title": "Wikipedia: Iberian Union",
+   "url": "https://en.wikipedia.org/wiki/Iberian_Union"
+  },
+  "Imjin_War": {
+   "title": "Wikipedia: Imjin War",
+   "url": "https://en.wikipedia.org/wiki/Imjin_War"
+  },
+  "Impeachment_of_Park_Geun-hye": {
+   "title": "Wikipedia: Impeachment of Park Geun-hye",
+   "url": "https://en.wikipedia.org/wiki/Impeachment_of_Park_Geun-hye"
+  },
+  "Indonesian_National_Revolution": {
+   "title": "Wikipedia: Indonesian National Revolution",
+   "url": "https://en.wikipedia.org/wiki/Indonesian_National_Revolution"
+  },
+  "Industrial_Revolution": {
+   "title": "Wikipedia: Industrial Revolution",
+   "url": "https://en.wikipedia.org/wiki/Industrial_Revolution"
+  },
+  "Injo_of_Joseon": {
+   "title": "Wikipedia: Injo of Joseon",
+   "url": "https://en.wikipedia.org/wiki/Injo_of_Joseon"
+  },
+  "Jamestown,_Virginia": {
+   "title": "Wikipedia: Jamestown, Virginia",
+   "url": "https://en.wikipedia.org/wiki/Jamestown,_Virginia"
+  },
+  "Japanese_asset_price_bubble": {
+   "title": "Wikipedia: Japanese asset price bubble",
+   "url": "https://en.wikipedia.org/wiki/Japanese_asset_price_bubble"
+  },
+  "Japanese_occupation_of_the_Dutch_East_Indies": {
+   "title": "Wikipedia: Japanese occupation of the Dutch East Indies",
+   "url": "https://en.wikipedia.org/wiki/Japanese_occupation_of_the_Dutch_East_Indies"
+  },
+  "June_Democratic_Struggle": {
+   "title": "Wikipedia: June Democratic Struggle",
+   "url": "https://en.wikipedia.org/wiki/June_Democratic_Struggle"
+  },
+  "Jōmon_period": {
+   "title": "Wikipedia: Jōmon period",
+   "url": "https://en.wikipedia.org/wiki/J%C5%8Dmon_period"
+  },
+  "Kangxi_Emperor": {
+   "title": "Wikipedia: Kangxi Emperor",
+   "url": "https://en.wikipedia.org/wiki/Kangxi_Emperor"
+  },
+  "Korean_Empire": {
+   "title": "Wikipedia: Korean Empire",
+   "url": "https://en.wikipedia.org/wiki/Korean_Empire"
+  },
+  "Korean_War": {
+   "title": "Wikipedia: Korean War",
+   "url": "https://en.wikipedia.org/wiki/Korean_War"
+  },
+  "Lascaux": {
+   "title": "Wikipedia: Lascaux",
+   "url": "https://en.wikipedia.org/wiki/Lascaux"
+  },
+  "Liberation_of_Paris": {
+   "title": "Wikipedia: Liberation of Paris",
+   "url": "https://en.wikipedia.org/wiki/Liberation_of_Paris"
+  },
+  "List_of_Neolithic_cultures_of_China": {
+   "title": "Wikipedia: List of Neolithic cultures of China",
+   "url": "https://en.wikipedia.org/wiki/List_of_Neolithic_cultures_of_China"
+  },
+  "Louis_XIII": {
+   "title": "Wikipedia: Louis XIII",
+   "url": "https://en.wikipedia.org/wiki/Louis_XIII"
+  },
+  "Louis_XIV": {
+   "title": "Wikipedia: Louis XIV",
+   "url": "https://en.wikipedia.org/wiki/Louis_XIV"
+  },
+  "Maastricht_Treaty": {
+   "title": "Wikipedia: Maastricht Treaty",
+   "url": "https://en.wikipedia.org/wiki/Maastricht_Treaty"
+  },
+  "Magna_Carta": {
+   "title": "Wikipedia: Magna Carta",
+   "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+  },
+  "Majapahit": {
+   "title": "Wikipedia: Majapahit",
+   "url": "https://en.wikipedia.org/wiki/Majapahit"
+  },
+  "March_1st_Movement": {
+   "title": "Wikipedia: March 1st Movement",
+   "url": "https://en.wikipedia.org/wiki/March_1st_Movement"
+  },
+  "May_1968_in_France": {
+   "title": "Wikipedia: May 1968 in France",
+   "url": "https://en.wikipedia.org/wiki/May_1968_in_France"
+  },
+  "Maya_civilization": {
+   "title": "Wikipedia: Maya civilization",
+   "url": "https://en.wikipedia.org/wiki/Maya_civilization"
+  },
+  "Meiji_Restoration": {
+   "title": "Wikipedia: Meiji Restoration",
+   "url": "https://en.wikipedia.org/wiki/Meiji_Restoration"
+  },
+  "Miguel_López_de_Legazpi": {
+   "title": "Wikipedia: Miguel López de Legazpi",
+   "url": "https://en.wikipedia.org/wiki/Miguel_L%C3%B3pez_de_Legazpi"
+  },
+  "Ming_dynasty": {
+   "title": "Wikipedia: Ming dynasty",
+   "url": "https://en.wikipedia.org/wiki/Ming_dynasty"
+  },
+  "Muromachi_period": {
+   "title": "Wikipedia: Muromachi period",
+   "url": "https://en.wikipedia.org/wiki/Muromachi_period"
+  },
+  "National_Health_Service": {
+   "title": "Wikipedia: National Health Service",
+   "url": "https://en.wikipedia.org/wiki/National_Health_Service"
+  },
+  "New_Netherland": {
+   "title": "Wikipedia: New Netherland",
+   "url": "https://en.wikipedia.org/wiki/New_Netherland"
+  },
+  "Norman_conquest_of_England": {
+   "title": "Wikipedia: Norman conquest of England",
+   "url": "https://en.wikipedia.org/wiki/Norman_conquest_of_England"
+  },
+  "North_American_Free_Trade_Agreement": {
+   "title": "Wikipedia: North American Free Trade Agreement",
+   "url": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement"
+  },
+  "North_Sea_flood_of_1953": {
+   "title": "Wikipedia: North Sea flood of 1953",
+   "url": "https://en.wikipedia.org/wiki/North_Sea_flood_of_1953"
+  },
+  "November_2015_Paris_attacks": {
+   "title": "Wikipedia: November 2015 Paris attacks",
+   "url": "https://en.wikipedia.org/wiki/November_2015_Paris_attacks"
+  },
+  "Occupation_of_Japan": {
+   "title": "Wikipedia: Occupation of Japan",
+   "url": "https://en.wikipedia.org/wiki/Occupation_of_Japan"
+  },
+  "Oliver_Cromwell": {
+   "title": "Wikipedia: Oliver Cromwell",
+   "url": "https://en.wikipedia.org/wiki/Oliver_Cromwell"
+  },
+  "Olmecs": {
+   "title": "Wikipedia: Olmecs",
+   "url": "https://en.wikipedia.org/wiki/Olmecs"
+  },
+  "Palace_of_Versailles": {
+   "title": "Wikipedia: Palace of Versailles",
+   "url": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+  },
+  "Panama_Canal": {
+   "title": "Wikipedia: Panama Canal",
+   "url": "https://en.wikipedia.org/wiki/Panama_Canal"
+  },
+  "Peace_of_Münster": {
+   "title": "Wikipedia: Peace of Münster",
+   "url": "https://en.wikipedia.org/wiki/Peace_of_M%C3%BCnster"
+  },
+  "People_Power_Revolution": {
+   "title": "Wikipedia: People Power Revolution",
+   "url": "https://en.wikipedia.org/wiki/People_Power_Revolution"
+  },
+  "Perry_Expedition": {
+   "title": "Wikipedia: Perry Expedition",
+   "url": "https://en.wikipedia.org/wiki/Perry_Expedition"
+  },
+  "Philippine_Revolution": {
+   "title": "Wikipedia: Philippine Revolution",
+   "url": "https://en.wikipedia.org/wiki/Philippine_Revolution"
+  },
+  "Portuguese_Restoration_War": {
+   "title": "Wikipedia: Portuguese Restoration War",
+   "url": "https://en.wikipedia.org/wiki/Portuguese_Restoration_War"
+  },
+  "Prehistoric_Korea": {
+   "title": "Wikipedia: Prehistoric Korea",
+   "url": "https://en.wikipedia.org/wiki/Prehistoric_Korea"
+  },
+  "Pueblo_Revolt": {
+   "title": "Wikipedia: Pueblo Revolt",
+   "url": "https://en.wikipedia.org/wiki/Pueblo_Revolt"
+  },
+  "Qin_dynasty": {
+   "title": "Wikipedia: Qin dynasty",
+   "url": "https://en.wikipedia.org/wiki/Qin_dynasty"
+  },
+  "Qing_dynasty": {
+   "title": "Wikipedia: Qing dynasty",
+   "url": "https://en.wikipedia.org/wiki/Qing_dynasty"
+  },
+  "Rampjaar": {
+   "title": "Wikipedia: Rampjaar",
+   "url": "https://en.wikipedia.org/wiki/Rampjaar"
+  },
+  "Reconquista": {
+   "title": "Wikipedia: Reconquista",
+   "url": "https://en.wikipedia.org/wiki/Reconquista"
+  },
+  "Reiwa_period": {
+   "title": "Wikipedia: Reiwa period",
+   "url": "https://en.wikipedia.org/wiki/Reiwa_period"
+  },
+  "Republic_of_China_(1912–1949)": {
+   "title": "Wikipedia: Republic of China (1912–1949)",
+   "url": "https://en.wikipedia.org/wiki/Republic_of_China_(1912%E2%80%931949)"
+  },
+  "Restoration_(England)": {
+   "title": "Wikipedia: Restoration (England)",
+   "url": "https://en.wikipedia.org/wiki/Restoration_(England)"
+  },
+  "Roman_Hispania": {
+   "title": "Wikipedia: Roman Hispania",
+   "url": "https://en.wikipedia.org/wiki/Roman_Hispania"
+  },
+  "Sakoku": {
+   "title": "Wikipedia: Sakoku",
+   "url": "https://en.wikipedia.org/wiki/Sakoku"
+  },
+  "Same-sex_marriage_in_the_Netherlands": {
+   "title": "Wikipedia: Same-sex marriage in the Netherlands",
+   "url": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_the_Netherlands"
+  },
+  "Scottish_Parliament": {
+   "title": "Wikipedia: Scottish Parliament",
+   "url": "https://en.wikipedia.org/wiki/Scottish_Parliament"
+  },
+  "Second_Manchu_invasion_of_Korea": {
+   "title": "Wikipedia: Second Manchu invasion of Korea",
+   "url": "https://en.wikipedia.org/wiki/Second_Manchu_invasion_of_Korea"
+  },
+  "Second_Punic_War": {
+   "title": "Wikipedia: Second Punic War",
+   "url": "https://en.wikipedia.org/wiki/Second_Punic_War"
+  },
+  "Second_Sino-Japanese_War": {
+   "title": "Wikipedia: Second Sino-Japanese War",
+   "url": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War"
+  },
+  "Seonjo_of_Joseon": {
+   "title": "Wikipedia: Seonjo of Joseon",
+   "url": "https://en.wikipedia.org/wiki/Seonjo_of_Joseon"
+  },
+  "September_11_attacks": {
+   "title": "Wikipedia: September 11 attacks",
+   "url": "https://en.wikipedia.org/wiki/September_11_attacks"
+  },
+  "Settlement_of_the_Americas": {
+   "title": "Wikipedia: Settlement of the Americas",
+   "url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
+  },
+  "Seventeen_Provinces": {
+   "title": "Wikipedia: Seventeen Provinces",
+   "url": "https://en.wikipedia.org/wiki/Seventeen_Provinces"
+  },
+  "Shimabara_Rebellion": {
+   "title": "Wikipedia: Shimabara Rebellion",
+   "url": "https://en.wikipedia.org/wiki/Shimabara_Rebellion"
+  },
+  "Shunzhi_Emperor": {
+   "title": "Wikipedia: Shunzhi Emperor",
+   "url": "https://en.wikipedia.org/wiki/Shunzhi_Emperor"
+  },
+  "Sino-French_War": {
+   "title": "Wikipedia: Sino-French War",
+   "url": "https://en.wikipedia.org/wiki/Sino-French_War"
+  },
+  "Spanish_American_wars_of_independence": {
+   "title": "Wikipedia: Spanish American wars of independence",
+   "url": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence"
+  },
+  "Spanish_Armada": {
+   "title": "Wikipedia: Spanish Armada",
+   "url": "https://en.wikipedia.org/wiki/Spanish_Armada"
+  },
+  "Spanish_Civil_War": {
+   "title": "Wikipedia: Spanish Civil War",
+   "url": "https://en.wikipedia.org/wiki/Spanish_Civil_War"
+  },
+  "Spanish_East_Indies": {
+   "title": "Wikipedia: Spanish East Indies",
+   "url": "https://en.wikipedia.org/wiki/Spanish_East_Indies"
+  },
+  "Spanish_Formosa": {
+   "title": "Wikipedia: Spanish Formosa",
+   "url": "https://en.wikipedia.org/wiki/Spanish_Formosa"
+  },
+  "Spanish_conquest_of_the_Aztec_Empire": {
+   "title": "Wikipedia: Spanish conquest of the Aztec Empire",
+   "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"
+  },
+  "Spanish_transition_to_democracy": {
+   "title": "Wikipedia: Spanish transition to democracy",
+   "url": "https://en.wikipedia.org/wiki/Spanish_transition_to_democracy"
+  },
+  "Spanish–American_War": {
+   "title": "Wikipedia: Spanish–American War",
+   "url": "https://en.wikipedia.org/wiki/Spanish%E2%80%93American_War"
+  },
+  "St._Bartholomew's_Day_massacre": {
+   "title": "Wikipedia: St. Bartholomew's Day massacre",
+   "url": "https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre"
+  },
+  "Stonehenge": {
+   "title": "Wikipedia: Stonehenge",
+   "url": "https://en.wikipedia.org/wiki/Stonehenge"
+  },
+  "Sukjong_of_Joseon": {
+   "title": "Wikipedia: Sukjong of Joseon",
+   "url": "https://en.wikipedia.org/wiki/Sukjong_of_Joseon"
+  },
+  "Sunshine_Policy": {
+   "title": "Wikipedia: Sunshine Policy",
+   "url": "https://en.wikipedia.org/wiki/Sunshine_Policy"
+  },
+  "Surrender_of_Japan": {
+   "title": "Wikipedia: Surrender of Japan",
+   "url": "https://en.wikipedia.org/wiki/Surrender_of_Japan"
+  },
+  "Tang_dynasty": {
+   "title": "Wikipedia: Tang dynasty",
+   "url": "https://en.wikipedia.org/wiki/Tang_dynasty"
+  },
+  "Tokaimura_nuclear_accident": {
+   "title": "Wikipedia: Tokaimura nuclear accident",
+   "url": "https://en.wikipedia.org/wiki/Tokaimura_nuclear_accident"
+  },
+  "Tokugawa_Tsunayoshi": {
+   "title": "Wikipedia: Tokugawa Tsunayoshi",
+   "url": "https://en.wikipedia.org/wiki/Tokugawa_Tsunayoshi"
+  },
+  "Torrijos–Carter_Treaties": {
+   "title": "Wikipedia: Torrijos–Carter Treaties",
+   "url": "https://en.wikipedia.org/wiki/Torrijos%E2%80%93Carter_Treaties"
+  },
+  "Treaty_of_Ganghwa": {
+   "title": "Wikipedia: Treaty of Ganghwa",
+   "url": "https://en.wikipedia.org/wiki/Treaty_of_Ganghwa"
+  },
+  "Treaty_of_Lisbon_(1668)": {
+   "title": "Wikipedia: Treaty of Lisbon (1668)",
+   "url": "https://en.wikipedia.org/wiki/Treaty_of_Lisbon_(1668)"
+  },
+  "Trunajaya_rebellion": {
+   "title": "Wikipedia: Trunajaya rebellion",
+   "url": "https://en.wikipedia.org/wiki/Trunajaya_rebellion"
+  },
+  "Typhoon_Haiyan": {
+   "title": "Wikipedia: Typhoon Haiyan",
+   "url": "https://en.wikipedia.org/wiki/Typhoon_Haiyan"
+  },
+  "United_States_Declaration_of_Independence": {
+   "title": "Wikipedia: United States Declaration of Independence",
+   "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+  },
+  "Vasco_da_Gama": {
+   "title": "Wikipedia: Vasco da Gama",
+   "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+  },
+  "Viceroyalty_of_New_Spain": {
+   "title": "Wikipedia: Viceroyalty of New Spain",
+   "url": "https://en.wikipedia.org/wiki/Viceroyalty_of_New_Spain"
+  },
+  "War_of_the_Spanish_Succession": {
+   "title": "Wikipedia: War of the Spanish Succession",
+   "url": "https://en.wikipedia.org/wiki/War_of_the_Spanish_Succession"
+  },
+  "William_I_of_the_Netherlands": {
+   "title": "Wikipedia: William I of the Netherlands",
+   "url": "https://en.wikipedia.org/wiki/William_I_of_the_Netherlands"
+  },
+  "World_War_I": {
+   "title": "Wikipedia: World War I",
+   "url": "https://en.wikipedia.org/wiki/World_War_I"
+  },
+  "Yayoi_period": {
+   "title": "Wikipedia: Yayoi period",
+   "url": "https://en.wikipedia.org/wiki/Yayoi_period"
+  },
+  "Zheng_He": {
+   "title": "Wikipedia: Zheng He",
+   "url": "https://en.wikipedia.org/wiki/Zheng_He"
+  }
+ },
+ "cells": {
+  "p1": {
+   "china": {
+    "name": "舊石器至新石器時代",
+    "lead": "狩獵採集社群；後期出現農業聚落（如仰韶文化）",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "約前5000年起，黃河中游出現仰韶文化的農耕聚落。",
+    "src": [
+     "List_of_Neolithic_cultures_of_China"
+    ]
+   },
+   "japan": {
+    "name": "舊石器時代",
+    "lead": "狩獵採集社群",
+    "years": "約前30000–約前14000",
+    "start": -30000,
+    "end": -3000,
+    "event": "約前14000年起出現繩文陶器（年代說法不一）。",
+    "src": [
+     "Jōmon_period"
+    ]
+   },
+   "korea": {
+    "name": "舊石器時代",
+    "lead": "狩獵採集社群",
+    "years": "約前30000–約前8000",
+    "start": -30000,
+    "end": -3000,
+    "event": "約前8000年起出現櫛文陶器的新石器文化（年代說法不一）。",
+    "src": [
+     "Prehistoric_Korea"
+    ]
+   },
+   "sea": {
+    "name": "舊石器、中石器時代（和平文化等）",
+    "lead": "狩獵採集社群",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "和平文化（越南、泰國一帶）使用礫石工具，約前一萬年前後出現。",
+    "src": [
+     "Hoabinhian"
+    ]
+   },
+   "uk": {
+    "name": "舊石器至中石器時代",
+    "lead": "狩獵採集社群",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "約前6000年前後，連接不列顛與歐陸的多格蘭陸地被海水淹沒。",
+    "src": [
+     "Doggerland"
+    ]
+   },
+   "france": {
+    "name": "舊石器時代",
+    "lead": "克羅馬儂人等狩獵採集社群",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "拉斯科洞窟壁畫約作於前17000年前後。",
+    "src": [
+     "Lascaux",
+     "Chauvet_Cave"
+    ]
+   },
+   "netherlands": {
+    "name": "舊石器時代（北海低地）",
+    "lead": "狩獵採集社群",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "今日北海南部的多格蘭當時是陸地，後被海水淹沒。",
+    "src": [
+     "Doggerland"
+    ]
+   },
+   "iberia": {
+    "name": "舊石器時代",
+    "lead": "尼安德塔人與現代智人",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "阿爾塔米拉洞窟壁畫的年代約為3.6萬年前至1.3萬年前。",
+    "src": [
+     "Cave_of_Altamira"
+    ]
+   },
+   "americas": {
+    "name": "古印地安人時期",
+    "lead": "最早的美洲居民",
+    "years": "約前30000–約前3000",
+    "start": -30000,
+    "end": -3000,
+    "event": "人類抵達美洲的時間仍有爭議，至少約1.5萬年前已有證據。",
+    "src": [
+     "Settlement_of_the_Americas",
+     "Clovis_culture"
+    ]
+   }
+  },
+  "p2": {
+   "china": {
+    "name": "新石器晚期、夏商周至秦漢",
+    "lead": "商王朝（約前1600–前1046）、秦始皇（前221年統一）、漢武帝（前141–前87在位）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "前221年秦統一六國，設郡縣制。",
+    "src": [
+     "Qin_dynasty",
+     "Han_dynasty"
+    ]
+   },
+   "japan": {
+    "name": "繩文時代晚期至彌生時代",
+    "lead": "彌生時代（約前300–公元250）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "彌生時代引入稻作與金屬器（起始年代有爭議）。",
+    "src": [
+     "Yayoi_period"
+    ]
+   },
+   "korea": {
+    "name": "新石器、青銅器時代、古朝鮮",
+    "lead": "古朝鮮（傳統紀年前2333，屬傳說）；衛滿朝鮮（約前194–前108）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "前108年漢武帝滅衛氏朝鮮，設漢四郡。",
+    "src": [
+     "Gojoseon"
+    ]
+   },
+   "sea": {
+    "name": "南島語族擴散、東山文化",
+    "lead": "南島語族（自台灣向南擴散）；越南東山文化（約前700起）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "約前2000年前後，南島語族進入菲律賓北部（學界估計）。",
+    "src": [
+     "Austronesian_peoples"
+    ]
+   },
+   "uk": {
+    "name": "新石器、青銅器、鐵器時代",
+    "lead": "巨石陣主要建造階段（約前3000–前2000）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "約前3000年起建造巨石陣；前55–前54年凱撒兩度遠征不列顛。",
+    "src": [
+     "Stonehenge",
+     "Caesar's_invasions_of_Britain"
+    ]
+   },
+   "france": {
+    "name": "新石器時代、高盧、羅馬征服",
+    "lead": "高盧諸部族；凱撒（前58–前50征服高盧）；維欽托利",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "前52年阿萊西亞戰役，凱撒擊敗維欽托利。",
+    "src": [
+     "Gallic_Wars",
+     "Battle_of_Alesia"
+    ]
+   },
+   "netherlands": {
+    "name": "新石器、鐵器時代、羅馬邊境",
+    "lead": "漏斗杯文化；日耳曼與凱爾特部族",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "荷蘭德倫特省留有約前3500年建造的巨石墓（hunebed）。",
+    "src": [
+     "Drenthe"
+    ]
+   },
+   "iberia": {
+    "name": "新石器、青銅器、迦太基與羅馬征服",
+    "lead": "伊比利人與塞爾特伊比利人；迦太基（前237起）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "前218–前201年第二次布匿戰爭，羅馬取得半島大部。",
+    "src": [
+     "Roman_Hispania",
+     "Second_Punic_War"
+    ]
+   },
+   "americas": {
+    "name": "奧爾梅克、查文、瑪雅前古典期",
+    "lead": "奧爾梅克（約前1200–前400）；查文（約前900–前200）",
+    "years": "約前3000–公元初",
+    "start": -3000,
+    "end": 0,
+    "event": "奧爾梅克人在墨西哥灣沿岸雕造巨石頭像。",
+    "src": [
+     "Olmecs",
+     "Chavín_culture"
+    ]
+   }
+  },
+  "p3": {
+   "china": {
+    "name": "東漢至明代中葉",
+    "lead": "唐太宗（626–649在位）、宋太祖（960–976）、元世祖忽必烈（1260–1294）、明成祖（1402–1424）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1405–1433年，鄭和七次下西洋。",
+    "src": [
+     "Tang_dynasty",
+     "Zheng_He"
+    ]
+   },
+   "japan": {
+    "name": "古墳、飛鳥、奈良、平安、鎌倉、室町時代",
+    "lead": "桓武天皇（794年遷都平安京）、源賴朝（鎌倉幕府）、足利義滿（1368–1394任將軍）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1543年，葡萄牙人漂流至種子島，火繩槍傳入。",
+    "src": [
+     "Heian_period",
+     "Muromachi_period"
+    ]
+   },
+   "korea": {
+    "name": "三國、統一新羅、高麗、朝鮮初期",
+    "lead": "新羅統一（676）；高麗太祖王建（918–943）；朝鮮世宗（1418–1450在位）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1443年世宗創製訓民正音（1446年頒布）。",
+    "src": [
+     "Goryeo",
+     "Hangul"
+    ]
+   },
+   "sea": {
+    "name": "室利佛逝、吳哥、麻喏巴歇",
+    "lead": "室利佛逝（約7–13世紀）；吳哥王朝（802–1431）；麻喏巴歇（約1293–約1527）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1521年麥哲倫抵達菲律賓。",
+    "src": [
+     "Majapahit",
+     "Ferdinand_Magellan"
+    ]
+   },
+   "uk": {
+    "name": "羅馬不列顛、盎格魯撒克遜、諾曼、金雀花、都鐸初期",
+    "lead": "羅馬統治（43–約410）；阿爾弗雷德大王（871–899）；威廉一世（1066）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1066年諾曼征服；1215年《大憲章》。",
+    "src": [
+     "Norman_conquest_of_England",
+     "Magna_Carta"
+    ]
+   },
+   "france": {
+    "name": "羅馬高盧、墨洛溫、卡洛林、卡佩、瓦盧瓦初期",
+    "lead": "克洛維一世（約481–511）；查理曼（768–814）；法蘭索瓦一世（1515–1547）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "800年查理曼加冕；1337–1453年英法百年戰爭。",
+    "src": [
+     "Charlemagne",
+     "Hundred_Years'_War"
+    ]
+   },
+   "netherlands": {
+    "name": "法蘭克、神聖羅馬帝國、勃艮第、哈布斯堡尼德蘭",
+    "lead": "勃艮第公爵（15世紀）；查理五世（1515年起統治低地）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1421年聖伊莉莎白洪水；中世紀起修築堤壩與圩田。",
+    "src": [
+     "Seventeen_Provinces"
+    ]
+   },
+   "iberia": {
+    "name": "西哥特、安達魯斯、基督教諸王國、天主教雙王",
+    "lead": "711年穆斯林入侵；伊莎貝拉一世與費爾南多二世；葡萄牙曼努埃爾一世（1495–1521）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1492年格拉納達陷落、哥倫布抵美洲；1498年達伽馬抵印度。",
+    "src": [
+     "Reconquista",
+     "Vasco_da_Gama"
+    ]
+   },
+   "americas": {
+    "name": "瑪雅古典期、阿茲特克、印加",
+    "lead": "瑪雅古典期（約250–900）；阿茲特克（1428起）；印加（約1438起）",
+    "years": "1–1544",
+    "start": 0,
+    "end": 1544,
+    "event": "1492年哥倫布抵美洲；1521年特諾奇提特蘭陷落；1532–1533年皮薩羅征服印加。",
+    "src": [
+     "Maya_civilization",
+     "Spanish_conquest_of_the_Aztec_Empire"
+    ]
+   }
+  },
+  "p4": {
+   "china": {
+    "name": "明朝",
+    "lead": "嘉靖帝後期至萬曆帝（1572–1620在位）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1567年隆慶開海，部分開放民間海外貿易。",
+    "src": [
+     "Ming_dynasty",
+     "Haijin"
+    ]
+   },
+   "japan": {
+    "name": "戰國末期、安土桃山、江戶初期",
+    "lead": "織田信長、豐臣秀吉、德川家康（1603年開江戶幕府）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1592–1598年豐臣秀吉出兵朝鮮；1603年江戶幕府成立。",
+    "src": [
+     "Azuchi–Momoyama_period",
+     "Edo_period"
+    ]
+   },
+   "korea": {
+    "name": "朝鮮王朝",
+    "lead": "宣祖（1567–1608在位）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1592–1598年壬辰倭亂（日本入侵朝鮮）。",
+    "src": [
+     "Imjin_War",
+     "Seonjo_of_Joseon"
+    ]
+   },
+   "sea": {
+    "name": "西班牙殖民初期、爪哇與蘇門答臘諸蘇丹國",
+    "lead": "黎牙實比（Legazpi，1565年抵宿霧）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1565年西班牙在宿霧建立據點，1571年建馬尼拉。",
+    "src": [
+     "Spanish_East_Indies",
+     "Miguel_López_de_Legazpi"
+    ]
+   },
+   "uk": {
+    "name": "都鐸王朝、斯圖亞特王朝初期",
+    "lead": "伊麗莎白一世（1558–1603）、詹姆斯一世（1603–1625）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1588年擊退西班牙無敵艦隊；1600年成立東印度公司。",
+    "src": [
+     "Spanish_Armada",
+     "East_India_Company"
+    ]
+   },
+   "france": {
+    "name": "瓦盧瓦王朝、波旁王朝初期",
+    "lead": "亨利四世（1589–1610）、路易十三（1610–1643）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1572年聖巴托羅繆日大屠殺；1598年南特敕令。",
+    "src": [
+     "St._Bartholomew's_Day_massacre",
+     "Edict_of_Nantes"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭起義、荷蘭共和國成立",
+    "lead": "沉默者威廉（1533–1584）；拿騷的莫里斯（1585年起任執政）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1568年起八十年戰爭；1602年荷蘭東印度公司成立。",
+    "src": [
+     "Eighty_Years'_War",
+     "Dutch_East_India_Company"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙哈布斯堡王朝；葡萄牙（1580–1640與西班牙共主）",
+    "lead": "腓力二世（1556–1598）、腓力三世（1598–1621）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1571年勒班陀海戰；1580年葡萄牙與西班牙合併王位。",
+    "src": [
+     "Iberian_Union",
+     "Battle_of_Lepanto"
+    ]
+   },
+   "americas": {
+    "name": "西班牙、法國、英國殖民地初期",
+    "lead": "新西班牙總督轄區（1535起）；新法蘭西（1608年建魁北克）",
+    "years": "1544–1624",
+    "start": 1544,
+    "end": 1624,
+    "event": "1565年西班牙建聖奧古斯丁；1607年英國建詹姆斯鎮。",
+    "src": [
+     "Jamestown,_Virginia",
+     "Viceroyalty_of_New_Spain"
+    ]
+   }
+  },
+  "dutch-spanish": {
+   "china": {
+    "name": "明末至清初",
+    "lead": "崇禎帝（1627–1644）、順治帝（1643–1661）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1644年清軍入關，定都北京。",
+    "src": [
+     "Qing_dynasty",
+     "Shunzhi_Emperor"
+    ]
+   },
+   "japan": {
+    "name": "江戶時代（德川幕府）",
+    "lead": "德川家光（1623–1651任將軍）、德川家綱（1651–1680）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1630年代起實施鎖國政策，限制對外往來。",
+    "src": [
+     "Sakoku",
+     "Shimabara_Rebellion"
+    ]
+   },
+   "korea": {
+    "name": "朝鮮王朝",
+    "lead": "仁祖（1623–1649）、孝宗（1649–1659）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1636–1637年丙子胡亂，朝鮮與清朝訂立君臣盟約。",
+    "src": [
+     "Second_Manchu_invasion_of_Korea",
+     "Injo_of_Joseon"
+    ]
+   },
+   "sea": {
+    "name": "西屬菲律賓、荷蘭東印度公司",
+    "lead": "荷蘭東印度公司（1619年建巴達維亞）；西班牙總督",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1619年荷蘭東印度公司在雅加達建立巴達維亞。",
+    "src": [
+     "Dutch_East_India_Company"
+    ]
+   },
+   "uk": {
+    "name": "斯圖亞特王朝、英格蘭內戰與共和國",
+    "lead": "查理一世（1625–1649）；克倫威爾（護國公1653–1658）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1642–1651年英格蘭內戰；1649年查理一世被處死。",
+    "src": [
+     "English_Civil_War",
+     "Oliver_Cromwell"
+    ]
+   },
+   "france": {
+    "name": "波旁王朝",
+    "lead": "路易十三；路易十四（1643年即位，早年由母后與馬薩林主政）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1648–1653年投石黨之亂。",
+    "src": [
+     "Louis_XIII",
+     "Fronde"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭共和國（黃金時代）",
+    "lead": "執政腓特烈·亨德里克（1625–1647）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1624年荷蘭東印度公司在大員設據點；1648年《明斯特和約》承認荷蘭獨立。",
+    "src": [
+     "Peace_of_Münster",
+     "Dutch_Golden_Age"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙哈布斯堡王朝；葡萄牙1640年復國",
+    "lead": "腓力四世（1621–1665）；葡萄牙若昂四世（1640–1656）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1626–1642年西班牙人在北台灣設據點；1640年葡萄牙脫離西班牙。",
+    "src": [
+     "Spanish_Formosa",
+     "Portuguese_Restoration_War"
+    ]
+   },
+   "americas": {
+    "name": "殖民地時期（新尼德蘭、英屬殖民地、新西班牙）",
+    "lead": "荷蘭西印度公司（1621年成立）",
+    "years": "1624–1662",
+    "start": 1624,
+    "end": 1662,
+    "event": "1624年起荷蘭人在哈德遜河口建立新尼德蘭殖民地。",
+    "src": [
+     "New_Netherland"
+    ]
+   }
+  },
+  "zheng": {
+   "china": {
+    "name": "清朝",
+    "lead": "康熙帝早期（1661–1722在位，此為前期）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1673–1681年三藩之亂；1683年清廷取得台灣。",
+    "src": [
+     "Kangxi_Emperor"
+    ]
+   },
+   "japan": {
+    "name": "江戶時代前期（德川幕府）",
+    "lead": "德川家綱（1651–1680）、德川綱吉（1680–1709）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1680年德川綱吉繼任第五代將軍。",
+    "src": [
+     "Tokugawa_Tsunayoshi"
+    ]
+   },
+   "korea": {
+    "name": "朝鮮王朝",
+    "lead": "顯宗（1659–1674）、肅宗（1674–1720在位，此為前期）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1680年庚申換局，朝廷黨爭轉趨激烈。",
+    "src": [
+     "Sukjong_of_Joseon"
+    ]
+   },
+   "sea": {
+    "name": "西屬菲律賓、荷蘭東印度公司、馬打藍蘇丹國",
+    "lead": "馬打藍蘇丹阿芒古拉特一世（1646–1677）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1674–1680年特魯諾佳雅叛亂，荷蘭介入馬打藍內政。",
+    "src": [
+     "Trunajaya_rebellion"
+    ]
+   },
+   "uk": {
+    "name": "斯圖亞特王朝復辟時期",
+    "lead": "查理二世（1660–1685在位）",
+    "years": "1660–1685",
+    "start": 1660,
+    "end": 1685,
+    "event": "1665年倫敦大瘟疫；1666年倫敦大火。",
+    "src": [
+     "Restoration_(England)",
+     "Great_Fire_of_London"
+    ]
+   },
+   "france": {
+    "name": "波旁王朝，路易十四親政、絕對君主專制全盛期",
+    "lead": "路易十四（1643–1715在位）；財政總監柯爾貝（1665–1683）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1682年宮廷遷往凡爾賽宮。",
+    "src": [
+     "Louis_XIV",
+     "Palace_of_Versailles"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭共和國（第一次無執政時期）",
+    "lead": "大議長約翰·德·維特（1653–1672）；威廉三世（1672年起任執政）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1672年「災難之年」，荷蘭遭多國入侵。",
+    "src": [
+     "Rampjaar"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙哈布斯堡末期；葡萄牙布拉干薩王朝",
+    "lead": "卡洛斯二世（1665–1700）；葡萄牙佩德羅二世（1683–1706）",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1668年西班牙在里斯本條約中承認葡萄牙獨立。",
+    "src": [
+     "Charles_II_of_Spain",
+     "Treaty_of_Lisbon_(1668)"
+    ]
+   },
+   "americas": {
+    "name": "殖民地時期（英屬殖民地、新法蘭西、新西班牙）",
+    "lead": "英王查理二世；法王路易十四",
+    "years": "1662–1683",
+    "start": 1662,
+    "end": 1683,
+    "event": "1664年英國接管新阿姆斯特丹並改名紐約；1680年普韋布洛起義。",
+    "src": [
+     "New_Netherland",
+     "Pueblo_Revolt"
+    ]
+   }
+  },
+  "qing": {
+   "china": {
+    "name": "清朝",
+    "lead": "康熙帝後期、雍正、乾隆（1735–1796）至光緒帝（1875–1908）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1840–1842年鴉片戰爭；1894–1895年甲午戰爭。",
+    "src": [
+     "First_Opium_War",
+     "First_Sino-Japanese_War"
+    ]
+   },
+   "japan": {
+    "name": "江戶時代中後期至明治時代",
+    "lead": "德川吉宗（1716–1745）；明治天皇（1867–1912在位）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1853年佩里艦隊來航；1868年明治維新。",
+    "src": [
+     "Perry_Expedition",
+     "Meiji_Restoration"
+    ]
+   },
+   "korea": {
+    "name": "朝鮮王朝",
+    "lead": "英祖（1724–1776）、正祖（1776–1800）、高宗（1863起）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1876年江華島條約，朝鮮開港；1894年東學農民運動。",
+    "src": [
+     "Treaty_of_Ganghwa",
+     "Donghak_Peasant_Revolution"
+    ]
+   },
+   "sea": {
+    "name": "西屬菲律賓、荷屬東印度",
+    "lead": "西班牙統治（至1898）；荷蘭殖民統治",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1762–1764年英軍短暫占領馬尼拉；1830年爪哇實施強制種植制度。",
+    "src": [
+     "British_occupation_of_Manila",
+     "Cultivation_System"
+    ]
+   },
+   "uk": {
+    "name": "斯圖亞特晚期、漢諾威王朝、維多利亞時代",
+    "lead": "威廉三世與瑪麗二世（1689起）；喬治一世（1714起）；維多利亞女王（1837–1901）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1688–1689年光榮革命；1707年大不列顛王國成立；1840–1842年鴉片戰爭。",
+    "src": [
+     "Glorious_Revolution",
+     "Industrial_Revolution"
+    ]
+   },
+   "france": {
+    "name": "波旁王朝、法國大革命、拿破崙、復辟、第二帝國、第三共和",
+    "lead": "路易十四後期、路易十五、路易十六；拿破崙一世（1804–1815）；拿破崙三世（1852–1870）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1789年法國大革命；1884–1885年中法戰爭（含基隆之役）。",
+    "src": [
+     "French_Revolution",
+     "Sino-French_War"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭共和國、巴達維亞共和國、荷蘭王國",
+    "lead": "威廉三世（1672–1702）；威廉一世（荷蘭王國，1815起）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1795年巴達維亞共和國成立；1815年荷蘭王國成立。",
+    "src": [
+     "William_I_of_the_Netherlands"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙波旁王朝；葡萄牙",
+    "lead": "腓力五世（1700–1746）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1700–1714年西班牙王位繼承戰爭；1755年里斯本大地震。",
+    "src": [
+     "War_of_the_Spanish_Succession",
+     "1755_Lisbon_earthquake"
+    ]
+   },
+   "americas": {
+    "name": "美國建國與拉美獨立",
+    "lead": "華盛頓（總統1789–1797）；玻利瓦爾；林肯（總統1861–1865）",
+    "years": "1683–1895",
+    "start": 1683,
+    "end": 1895,
+    "event": "1776年美國獨立宣言；1861–1865年美國內戰。",
+    "src": [
+     "United_States_Declaration_of_Independence",
+     "Spanish_American_wars_of_independence"
+    ]
+   }
+  },
+  "japan": {
+   "china": {
+    "name": "清末、中華民國",
+    "lead": "光緒帝、宣統帝（1908–1912）；中華民國北洋政府、國民政府",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1912年清帝退位、中華民國成立；1937–1945年全面對日戰爭。",
+    "src": [
+     "Republic_of_China_(1912–1949)",
+     "Second_Sino-Japanese_War"
+    ]
+   },
+   "japan": {
+    "name": "明治後期、大正、昭和前期",
+    "lead": "明治天皇、大正天皇（1912–1926）、昭和天皇（1926–1989）",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1904–1905年日俄戰爭；1945年8月宣布投降。",
+    "src": [
+     "Empire_of_Japan",
+     "Surrender_of_Japan"
+    ]
+   },
+   "korea": {
+    "name": "朝鮮王朝末期、大韓帝國、日本統治",
+    "lead": "高宗（1897年建大韓帝國）；1910–1945日本統治",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1910年日韓合併；1919年三一運動。",
+    "src": [
+     "Korean_Empire",
+     "March_1st_Movement"
+    ]
+   },
+   "sea": {
+    "name": "美屬菲律賓、荷屬東印度、日本占領",
+    "lead": "美國統治菲律賓（1898–1946）；1942–1945日本占領",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1896年菲律賓革命；1945年8月17日印尼宣布獨立。",
+    "src": [
+     "Philippine_Revolution",
+     "Japanese_occupation_of_the_Dutch_East_Indies"
+    ]
+   },
+   "uk": {
+    "name": "維多利亞末期、愛德華時代、溫莎王朝",
+    "lead": "愛德華七世（1901–1910）、喬治五世（1910–1936）、喬治六世（1936–1952）；邱吉爾（首相1940–1945）",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1914–1918年第一次世界大戰；1940年不列顛戰役。",
+    "src": [
+     "World_War_I",
+     "Battle_of_Britain"
+    ]
+   },
+   "france": {
+    "name": "第三共和",
+    "lead": "第三共和歷任總統；1940年後維琪政權與戴高樂的自由法國",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1940年6月法國戰敗；1944年8月巴黎解放。",
+    "src": [
+     "Dreyfus_affair",
+     "Liberation_of_Paris"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭王國",
+    "lead": "威廉明娜女王（1890–1948在位）",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1940年5月德軍入侵並占領荷蘭；1944–1945年「饑餓之冬」。",
+    "src": [
+     "German_occupation_of_the_Netherlands",
+     "Dutch_famine_of_1944–1945"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙君主制、第二共和、佛朗哥體制；葡萄牙君主制、共和",
+    "lead": "阿方索十三世（1886–1931）；佛朗哥（1939–1975）",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1898年美西戰爭，西班牙失去古巴與菲律賓；1936–1939年西班牙內戰。",
+    "src": [
+     "Spanish–American_War",
+     "Spanish_Civil_War"
+    ]
+   },
+   "americas": {
+    "name": "美國、拉丁美洲各國",
+    "lead": "老羅斯福（1901–1909）、威爾遜（1913–1921）、小羅斯福（1933–1945）",
+    "years": "1895–1945",
+    "start": 1895,
+    "end": 1945,
+    "event": "1914年巴拿馬運河通航；1941年珍珠港事件。",
+    "src": [
+     "Panama_Canal",
+     "Attack_on_Pearl_Harbor"
+    ]
+   }
+  },
+  "martial-law": {
+   "china": {
+    "name": "中華民國（中國大陸，至1949）、中華人民共和國（1949起）",
+    "lead": "蔣中正（國民政府）；毛澤東（中華人民共和國，1949–1976）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1949年10月1日中華人民共和國成立；1966–1976年文化大革命。",
+    "src": [
+     "Chinese_Civil_War",
+     "Cultural_Revolution"
+    ]
+   },
+   "japan": {
+    "name": "盟軍占領期、戰後日本",
+    "lead": "昭和天皇；吉田茂首相；1945–1952盟軍占領",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1947年日本國憲法施行；1964年東京奧運。",
+    "src": [
+     "Occupation_of_Japan",
+     "1964_Summer_Olympics"
+    ]
+   },
+   "korea": {
+    "name": "美蘇分占、大韓民國與朝鮮民主主義人民共和國",
+    "lead": "李承晚（韓國總統1948–1960）、朴正熙（1961–1979）；金日成（北方）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1950–1953年韓戰；1987年六月民主抗爭。",
+    "src": [
+     "Korean_War",
+     "June_Democratic_Struggle"
+    ]
+   },
+   "sea": {
+    "name": "菲律賓共和國、印尼共和國",
+    "lead": "馬可仕（菲，1965–1986）；蘇卡諾（印尼，1945–1967）、蘇哈托（1967–1998）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1946年菲律賓獨立；1986年EDSA人民力量革命。",
+    "src": [
+     "Indonesian_National_Revolution",
+     "People_Power_Revolution"
+    ]
+   },
+   "uk": {
+    "name": "戰後英國",
+    "lead": "艾德禮（首相1945–1951）；伊麗莎白二世（1952–2022在位）；柴契爾（首相1979–1990）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1948年國民保健署（NHS）成立；1982年福克蘭戰爭。",
+    "src": [
+     "National_Health_Service",
+     "Falklands_War"
+    ]
+   },
+   "france": {
+    "name": "第四共和、第五共和",
+    "lead": "戴高樂（臨時政府1944–1946；總統1959–1969）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1958年第五共和成立；1968年五月風暴。",
+    "src": [
+     "French_Fifth_Republic",
+     "May_1968_in_France"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭王國",
+    "lead": "朱莉安娜女王（1948–1980）、貝娅特麗克絲女王（1980–2013）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1949年承認印尼主權；1953年北海洪水後興建三角洲工程。",
+    "src": [
+     "North_Sea_flood_of_1953",
+     "Delta_Works"
+    ]
+   },
+   "iberia": {
+    "name": "佛朗哥體制、民主轉型；葡萄牙新國家體制",
+    "lead": "佛朗哥（至1975）；胡安·卡洛斯一世（1975–2014）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1974年葡萄牙康乃馨革命；1975年佛朗哥去世後西班牙民主轉型。",
+    "src": [
+     "Carnation_Revolution",
+     "Spanish_transition_to_democracy"
+    ]
+   },
+   "americas": {
+    "name": "美國、拉丁美洲各國",
+    "lead": "杜魯門（1945–1953）、甘迺迪（1961–1963）、尼克森（1969–1974）；古巴革命（1959）",
+    "years": "1945–1987",
+    "start": 1945,
+    "end": 1987,
+    "event": "1962年古巴飛彈危機；1969年阿波羅11號登月。",
+    "src": [
+     "Cuban_Missile_Crisis",
+     "Apollo_11"
+    ]
+   }
+  },
+  "democracy": {
+   "china": {
+    "name": "中華人民共和國",
+    "lead": "鄧小平主導改革開放（1978起）；江澤民（1989–2002任中共中央總書記）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1989年天安門廣場抗議與軍事鎮壓；1997年香港主權移交。",
+    "src": [
+     "1989_Tiananmen_Square_protests_and_massacre",
+     "Handover_of_Hong_Kong"
+    ]
+   },
+   "japan": {
+    "name": "昭和末期、平成時代",
+    "lead": "明仁天皇（平成，1989–2019在位）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1989年昭和天皇逝世，改元平成；1990年代初泡沫經濟破滅。",
+    "src": [
+     "Heisei_period",
+     "Japanese_asset_price_bubble"
+    ]
+   },
+   "korea": {
+    "name": "大韓民國（第六共和國）",
+    "lead": "盧泰愚（1988–1993）、金泳三（1993–1998）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1988年首爾奧運；1997年亞洲金融風暴，韓國向IMF求援。",
+    "src": [
+     "1988_Summer_Olympics",
+     "1997_Asian_financial_crisis"
+    ]
+   },
+   "sea": {
+    "name": "菲律賓共和國、印尼共和國",
+    "lead": "拉莫斯（菲，1992–1998）；蘇哈托（印尼，至1998）、哈比比",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1997–1998年亞洲金融風暴；1998年5月蘇哈托下台。",
+    "src": [
+     "Fall_of_Suharto"
+    ]
+   },
+   "uk": {
+    "name": "伊麗莎白二世在位",
+    "lead": "柴契爾（至1990）、梅傑（1990–1997）、布萊爾（1997–2007）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1997年7月1日香港主權移交；1998年《耶穌受難日協議》。",
+    "src": [
+     "Handover_of_Hong_Kong",
+     "Good_Friday_Agreement"
+    ]
+   },
+   "france": {
+    "name": "第五共和",
+    "lead": "密特朗（1981–1995）、席哈克（1995–2007）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1992年《馬斯垂克條約》簽署；1998年法國主辦並奪得世界盃。",
+    "src": [
+     "Maastricht_Treaty",
+     "1998_FIFA_World_Cup"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭王國",
+    "lead": "貝娅特麗克絲女王；首相呂貝斯（1982–1994）、科克（1994–2002）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1992年《馬斯垂克條約》於荷蘭簽署。",
+    "src": [
+     "Maastricht_Treaty"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙君主立憲；葡萄牙民主共和",
+    "lead": "西班牙首相岡薩雷斯（1982–1996）、阿斯納爾（1996–2004）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1992年巴塞隆納奧運。",
+    "src": [
+     "1992_Summer_Olympics"
+    ]
+   },
+   "americas": {
+    "name": "美國、拉丁美洲各國",
+    "lead": "雷根（至1989）、老布希（1989–1993）、柯林頓（1993–2001）",
+    "years": "1987–1999",
+    "start": 1987,
+    "end": 1999,
+    "event": "1994年北美自由貿易協定生效。",
+    "src": [
+     "North_American_Free_Trade_Agreement"
+    ]
+   }
+  },
+  "quake": {
+   "china": {
+    "name": "中華人民共和國",
+    "lead": "江澤民時期；朱鎔基任總理（1998–2003）",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年12月20日澳門主權移交。",
+    "src": [
+     "Handover_of_Macau"
+    ]
+   },
+   "japan": {
+    "name": "平成時代",
+    "lead": "明仁天皇；小淵惠三首相（1998–2000）",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年9月東海村JCO臨界事故。",
+    "src": [
+     "Tokaimura_nuclear_accident"
+    ]
+   },
+   "korea": {
+    "name": "大韓民國",
+    "lead": "金大中（1998–2003在位）",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "金大中推行陽光政策；2000年6月舉行首次南北韓高峰會。",
+    "src": [
+     "Sunshine_Policy"
+    ]
+   },
+   "sea": {
+    "name": "菲律賓共和國、印尼共和國",
+    "lead": "瓦希德（印尼，1999–2001）；艾斯特拉達（菲，1998–2001）",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年8月30日東帝汶公投。",
+    "src": [
+     "1999_East_Timorese_independence_referendum"
+    ]
+   },
+   "uk": {
+    "name": "伊麗莎白二世在位",
+    "lead": "首相布萊爾",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年蘇格蘭議會與威爾斯議會成立（權力下放）。",
+    "src": [
+     "Scottish_Parliament"
+    ]
+   },
+   "france": {
+    "name": "第五共和",
+    "lead": "席哈克總統；若斯班總理（1997–2002）",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年1月1日歐元啟用，法國為首批採用國。",
+    "src": [
+     "Euro"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭王國",
+    "lead": "貝娅特麗克絲女王；首相科克",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "2000年5月恩斯赫德煙火工廠爆炸。",
+    "src": [
+     "Enschede_fireworks_disaster"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙君主立憲；葡萄牙民主共和",
+    "lead": "葡萄牙總理古特雷斯（1995–2002）；西班牙首相阿斯納爾",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年12月20日葡萄牙將澳門主權移交中國。",
+    "src": [
+     "Handover_of_Macau"
+    ]
+   },
+   "americas": {
+    "name": "美國、拉丁美洲各國",
+    "lead": "柯林頓總統",
+    "years": "1999–2000",
+    "start": 1999,
+    "end": 2000,
+    "event": "1999年12月31日美國將巴拿馬運河交還巴拿馬。",
+    "src": [
+     "Torrijos–Carter_Treaties"
+    ]
+   }
+  },
+  "modern": {
+   "china": {
+    "name": "中華人民共和國",
+    "lead": "胡錦濤（2002–2012任總書記）、習近平（2012起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2001年加入世界貿易組織；2008年北京奧運。",
+    "src": [
+     "2008_Summer_Olympics"
+    ]
+   },
+   "japan": {
+    "name": "平成後期、令和時代",
+    "lead": "明仁天皇（至2019）；德仁天皇（2019起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2011年3月11日東日本大震災；2019年5月1日改元令和。",
+    "src": [
+     "2011_Tōhoku_earthquake_and_tsunami",
+     "Reiwa_period"
+    ]
+   },
+   "korea": {
+    "name": "大韓民國",
+    "lead": "盧武鉉（2003–2008）、李明博（2008–2013）、朴槿惠（2013–2017）、文在寅（2017–2022）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2002年韓日共同主辦世界盃；2017年朴槿惠遭彈劾去職。",
+    "src": [
+     "2002_FIFA_World_Cup",
+     "Impeachment_of_Park_Geun-hye"
+    ]
+   },
+   "sea": {
+    "name": "菲律賓共和國、印尼共和國",
+    "lead": "尤多約諾（印尼，2004–2014）；杜特蒂（菲，2016–2022）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2004年12月南亞大海嘯，印尼亞齊受創最重；2013年海燕颱風襲菲。",
+    "src": [
+     "2004_Indian_Ocean_earthquake_and_tsunami",
+     "Typhoon_Haiyan"
+    ]
+   },
+   "uk": {
+    "name": "伊麗莎白二世、查爾斯三世",
+    "lead": "伊麗莎白二世（至2022）；查爾斯三世（2022起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2016年脫歐公投；2020年1月31日正式退出歐盟。",
+    "src": [
+     "Brexit"
+    ]
+   },
+   "france": {
+    "name": "第五共和",
+    "lead": "席哈克、薩科吉（2007–2012）、歐蘭德（2012–2017）、馬克宏（2017起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2002年歐元紙鈔與硬幣開始流通；2015年11月巴黎恐怖攻擊。",
+    "src": [
+     "Euro",
+     "November_2015_Paris_attacks"
+    ]
+   },
+   "netherlands": {
+    "name": "荷蘭王國",
+    "lead": "貝娅特麗克絲女王（至2013）；威廉-亞歷山大國王（2013起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2001年荷蘭成為世界上第一個承認同性婚姻的國家。",
+    "src": [
+     "Same-sex_marriage_in_the_Netherlands"
+    ]
+   },
+   "iberia": {
+    "name": "西班牙君主立憲；葡萄牙民主共和",
+    "lead": "胡安·卡洛斯一世（至2014）；費利佩六世（2014起）",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2004年3月馬德里火車爆炸；2010年代歐債危機。",
+    "src": [
+     "2004_Madrid_train_bombings",
+     "European_debt_crisis"
+    ]
+   },
+   "americas": {
+    "name": "美國、拉丁美洲各國",
+    "lead": "小布希、歐巴馬、川普、拜登、川普",
+    "years": "2000–今",
+    "start": 2000,
+    "end": 2030,
+    "event": "2001年9月11日攻擊事件；2010年海地大地震。",
+    "src": [
+     "September_11_attacks",
+     "2010_Haiti_earthquake"
+    ]
+   }
+  }
+ }
+}

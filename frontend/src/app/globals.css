@@ -135,3 +135,54 @@ body, .header, .tl, .card, .tl-arrow, .tl-mark, .tl-axis, .tl-dot, .tl-label, .t
 .world .yrs { margin-left: 6px; opacity: .65; font-size: 11px; }
 .world .note { opacity: .85; }
 @media (max-width: 820px) { .np { top: auto; bottom: 12px; height: 60%; } }
+
+/* 世界對照面板（古地圖紙張；嚴肅模式沿用墨色變數） */
+.header .btn.ghost + .btn.ghost { margin-left: 0; }
+.world-more { display: block; margin: 6px 0 2px; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.world-more:hover, .world-more:focus-visible { background: var(--accent); color: #fff; outline: none; }
+.wp { position: absolute; inset: 12px; z-index: 8; display: flex; flex-direction: column; min-height: 0; background: var(--bg-soft); color: var(--ink); border: 2px solid var(--line); outline: 1px solid var(--line); outline-offset: -6px; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.35); font-size: 13px; line-height: 1.45; padding: 4px 10px 8px; }
+.wp-head { display: flex; align-items: center; gap: 10px; padding: 4px 4px 0; }
+.wp-head h2 { margin: 0; font-size: 18px; margin-right: auto; }
+.wp-head h2 small { font-weight: 400; font-size: 12px; opacity: .7; margin-left: 10px; }
+.wp-views { display: flex; gap: 4px; }
+.wp-views button, .wp-eras button { border: 2px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; padding: 3px 10px; cursor: pointer; }
+.wp-views button.on, .wp-eras button.on { background: var(--accent); color: #fff; }
+.wp-regions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; padding: 4px 8px; border: 1px dashed var(--line); border-radius: 6px; }
+.wp-regions legend { font-size: 12px; padding: 0 4px; opacity: .8; }
+.wp-regions label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.wp-scroll { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 6px; overscroll-behavior: contain; background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(62,44,28,.05) 31px 32px); }
+.wp-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.wp-table th, .wp-table td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; vertical-align: top; }
+.wp-table thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-soft); padding: 6px 8px; min-width: 150px; text-align: left; border-bottom: 2px solid var(--line); }
+.wp-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg-soft); min-width: 130px; max-width: 130px; padding: 6px 8px; text-align: left; border-left: 8px solid transparent; }
+.wp-table tbody th b, .wp-table tbody th span { display: block; }
+.wp-table tbody th span { font-size: 11px; font-weight: 400; opacity: .7; }
+.wp-table thead .wp-corner { left: 0; z-index: 3; min-width: 130px; max-width: 130px; }
+.wp-table td button { display: block; width: 100%; min-width: 150px; height: 100%; text-align: left; padding: 6px 8px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.wp-table td button b { display: block; font-size: 12.5px; }
+.wp-table td button span { font-size: 11px; opacity: .7; }
+.wp-table td button:hover { background: rgba(59,169,156,.15); }
+.wp-table td button.on { background: var(--accent); color: #fff; }
+.wp-table tr.cur th, .wp-table tr.cur td { background: rgba(240,138,93,.22); }
+.wp-table tr.cur th { background: color-mix(in srgb, var(--orange) 35%, var(--bg-soft)); box-shadow: inset 0 2px 0 var(--seal), inset 0 -2px 0 var(--seal); }
+.wp-table tr.cur td button.on { background: var(--accent); }
+.wp-table button:focus-visible, .wp-scroll:focus-visible, .wp button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.wp-detail { margin-top: 6px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 6px; background: var(--bg); max-height: 30%; overflow-y: auto; }
+.wp-detail h3 { margin: 0; font-size: 14px; }
+.wp-detail p { margin: 4px 0; }
+.wp-detail ul, .wp-list ul { margin: 0; padding-left: 18px; font-size: 12px; }
+.wp-yrs { font-size: 12px; opacity: .8; }
+.wp a { color: var(--accent); }
+.wp-hint, .wp-note { margin: 6px 0 0; font-size: 12px; opacity: .75; }
+.wp-cards { flex: 1; min-height: 0; overflow-y: auto; }
+.wp-eras { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; }
+.wp-eras button { flex: none; border-bottom-width: 6px; text-align: left; }
+.wp-eras small, .wp-list small { display: block; font-size: 11px; opacity: .7; }
+.wp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wp-list > li { border: 1.5px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--bg); }
+.wp-list summary { cursor: pointer; }
+[data-mode="solemn"] .wp-table tr.cur th { background: #3a2f27; }
+[data-mode="solemn"] .wp-table tr.cur td { background: rgba(178,58,72,.2); }
+[data-mode="solemn"] .wp a { color: #e9b8a6; }
+@media (max-width: 820px) { .wp { inset: 8px; padding: 4px 8px 8px; } .wp-head h2 small { display: none; } .wp-regions { max-height: 84px; overflow-y: auto; } }
+@media (max-width: 820px) { .header { padding: 8px 10px; gap: 6px; } .header h1 { font-size: 18px; white-space: nowrap; } .header .btn { padding: 6px 8px; font-size: 13px; white-space: nowrap; } .header .btn.ghost { margin-right: 0; } }
