@@ -55,7 +55,7 @@ const FIX = {
   ],
 };
 for (const e of d) {
-  e.aka = AKA[e.id];
+  e.aka = AKA[e.id] ?? e.aka;
   for (const [k, a, b] of FIX[e.id] ?? []) {
     if (e[k].includes(b)) continue; // 已套用，可重跑
     if (!e[k].includes(a)) throw new Error(`${e.id}.${k} 找不到：${a}`);
@@ -71,6 +71,7 @@ const LIC = (t) => ({
   "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
 })[t];
 const live = d.map((e) => {
+  if (e.round2) { const { round2, note, ...rest } = e; return { ...rest, sources: e.sources.map((s) => ({ title: s.title, url: s.url })) }; } // 第二輪事件已是上線格式
   const photos = e.photos
     .filter((p) => p.license_status === "ok" && !BANNED.includes(p.file))
     .map((p) => ({

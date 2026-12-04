@@ -1,11 +1,11 @@
-export type Era = { id: string; name: string; start: number; end: number; width: number; color: string };
+export type Era = { id: string; name: string; start: number; end: number; width: number; color: string; /** 時代內的分段錨點 [年, 位置 0~1]；省略時為等比例 */ anchors?: [number, number][] };
 
 /**
  * 時代分段（年份採常見學術通說的分期；width 為時間軸像素寬度，非等比例）。
- * 史前 -3000..1624 共用一段固定寬度（壓縮刻度），避免畫面被拉得過長。
+ * 史前 -30000..1624 共用一段固定寬度，內部以錨點壓縮刻度（舊石器、南島語族、公元後各佔一段），避免畫面被拉得過長。
  */
 export const ERAS: Era[] = [
-  { id: "prehistory", name: "原住民／史前", start: -3000, end: 1624, width: 360, color: "#8fb98a" },
+  { id: "prehistory", name: "原住民／史前", start: -30000, end: 1624, width: 440, color: "#8fb98a", anchors: [[-30000, 0], [-3000, 0.24], [200, 0.62], [1544, 0.93], [1624, 1]] },
   { id: "dutch-spanish", name: "荷西時期", start: 1624, end: 1662, width: 220, color: "#6aa7c9" },
   { id: "zheng", name: "鄭氏時期", start: 1662, end: 1683, width: 180, color: "#c98f6a" },
   { id: "qing", name: "清治時期", start: 1683, end: 1895, width: 440, color: "#c9b36a" },
@@ -27,11 +27,19 @@ export function eraIndexOf(year: number): number {
 }
 
 /** 年份 -> 時間軸 x（分段線性；超出範圍會夾在兩端） */
+const anchorsOf = (e: Era): [number, number][] => e.anchors ?? [[e.start, 0], [e.end, 1]];
+/** 分段線性內插：from 欄位 -> to 欄位（0 = 年、1 = 位置） */
+function interp(a: [number, number][], v: number, from: 0 | 1): number {
+  const to = 1 - from;
+  let k = 0;
+  while (k < a.length - 2 && v >= a[k + 1][from]) k++;
+  const t = (v - a[k][from]) / (a[k + 1][from] - a[k][from]);
+  return a[k][to] + Math.min(1, Math.max(0, t)) * (a[k + 1][to] - a[k][to]);
+}
 export function yearToX(year: number): number {
   const i = eraIndexOf(year);
   const e = ERAS[i];
-  const t = Math.min(1, Math.max(0, (year - e.start) / (e.end - e.start)));
-  return ERA_LEFTS[i] + t * e.width;
+  return ERA_LEFTS[i] + interp(anchorsOf(e), Math.max(e.start, year), 0) * e.width;
 }
 
 /** 時間軸 x -> 年份（yearToX 的反函數） */
@@ -40,7 +48,7 @@ export function xToYear(x: number): number {
   let i = ERAS.length - 1;
   while (i > 0 && cx < ERA_LEFTS[i]) i--;
   const e = ERAS[i];
-  return e.start + ((cx - ERA_LEFTS[i]) / e.width) * (e.end - e.start);
+  return interp(anchorsOf(e), Math.min(1, Math.max(0, (cx - ERA_LEFTS[i]) / e.width)), 1);
 }
 
 export const formatYear = (y: number) => (y < 0 ? `前${-y}年` : `${y}年`);

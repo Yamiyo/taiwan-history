@@ -1536,5 +1536,649 @@
       "莫拉克風災",
       "Typhoon Morakot"
     ]
+  },
+  {
+    "id": "n-01",
+    "era": "原住民／史前",
+    "year": -3000,
+    "year_label": "約 5000 年前起（估計）",
+    "title": "出台灣說：南島語族的老家",
+    "title_en": "Out of Taiwan: Homeland of the Austronesians",
+    "summary": "語言學、考古學與遺傳學研究者提出，南島語族（今日分布於東南亞、太平洋島嶼與馬達加斯加的族群）的祖先約在距今 5000 年前後自台灣向外擴散，這稱為「出台灣說」，是目前學界的主流假說，但仍有不同意見，例如主張起源於東南亞島嶼區域，或認為台灣本身也經歷多波移入。新北市八里的大坌坑遺址是台灣新石器時代早期大坌坑文化的命名遺址，常被用來說明這段歷史。各項年代均為估計。",
+    "summary_en": "Many linguists and archaeologists propose that Austronesian-speaking peoples dispersed from Taiwan around 5,000 years ago; this is the leading hypothesis but remains debated, and all dates are estimates.",
+    "aka": [
+      "Out of Taiwan 假說",
+      "南島語族台灣起源說",
+      "大坌坑文化"
+    ],
+    "location": "新北市八里區（大坌坑遺址，大坌坑文化命名遺址，象徵位置）",
+    "lat": 25.142,
+    "lng": 121.404,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "Ko et al. (2014), Early Austronesians: Into and Out Of Taiwan, American Journal of Human Genetics 94(3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3951936/",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "劉益昌，〈台灣的史前文化〉，吳三連台灣史料基金會「台灣歷史之窗」",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010319",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "大坌坑文化（維基百科，引 Bellwood & 洪曉純、臧振華等學者著作）",
+        "url": "https://zh.wikipedia.org/wiki/大坌坑文化",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Austronesian peoples（維基百科，含 Out of Taiwan 與其他起源假說）",
+        "url": "https://en.wikipedia.org/wiki/Austronesian_peoples",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-02",
+    "era": "原住民／史前",
+    "year": 1544,
+    "year_label": "約 1544 年（估計，有爭議）",
+    "title": "福爾摩沙：歐洲人眼中的台灣",
+    "title_en": "Ilha Formosa: Taiwan in European Eyes",
+    "summary": "16 世紀中葉，葡萄牙航海者以 Ilha Formosa（美麗之島）稱呼航線上所見的島嶼，後來歐洲長期以「福爾摩沙」稱台灣。常見說法為 1544 年前後，但最早紀錄的年份有爭議，也有學者主張早期地圖上的 Formosa 可能指琉球一帶，或對命名者提出不同看法。因此本事件年份屬估計。地點選台南安平，僅象徵西海岸與後來歐洲人活動的起點。",
+    "summary_en": "Portuguese sailors reportedly called the island Ilha Formosa ('beautiful island') around the mid-1500s; the earliest record and even which island is meant are disputed among scholars.",
+    "aka": [
+      "Ilha Formosa",
+      "美麗之島",
+      "艾爾摩沙（西班牙語 Hermosa）"
+    ],
+    "location": "台南市安平區（象徵位置，與早期歐洲航海及後來荷蘭人活動相關）",
+    "lat": 22.999,
+    "lng": 120.1637,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "戴寶村，〈台灣歷史的鏡與窗〉，吳三連台灣史料基金會",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010305",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "福爾摩沙（維基百科，含 1554 年洛波·奧梅姆地圖與琉球說之討論）",
+        "url": "https://zh.wikipedia.org/wiki/福爾摩沙",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "駐墨西哥台北經濟文化辦事處：中央研究院研究者翁佳音等對 Ilha Formosa 所指島嶼的新說",
+        "url": "https://www.taiwanembassy.org/mx_es/post/16725.html",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Spanish Formosa（維基百科，採 1544 年葡萄牙人抵達說）",
+        "url": "https://en.wikipedia.org/wiki/Spanish_Formosa",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-03",
+    "era": "日治時期",
+    "year": 1895,
+    "year_label": "1895 年（5 月 29 日～10 月下旬）",
+    "title": "乙未戰爭：割讓之後的抵抗",
+    "title_en": "The 1895 War of Resistance (Yiwei War)",
+    "summary": "1895 年 4 月《馬關條約》將台灣割讓予日本。5 月台灣民主國成立；5 月 29 日日軍近衛師團自澳底（今新北市貢寮）登陸，6 月 7 日進入台北，之後與各地義軍、清軍及黑旗軍交戰，10 月下旬日軍進入台南。戰事造成大量死傷，日軍病死人數多於戰死，台灣一方死傷與平民受害數字未有定論，學者推估自數千至上萬以上（估計），也是日治時期的起點。",
+    "summary_en": "After the Treaty of Shimonoseki ceded Taiwan to Japan, Japanese forces landed at Aodi on 29 May 1895 and fought local militias and Qing troops until Tainan fell in October; casualty figures are estimates.",
+    "aka": [
+      "乙未之役",
+      "日軍征台之役",
+      "台灣民主國之戰"
+    ],
+    "location": "新北市貢寮區澳底（日軍登陸處）",
+    "lat": 25.0545,
+    "lng": 121.9024,
+    "island": "taiwan",
+    "severity": "major",
+    "reflection": "當一座島嶼的命運由遠方的條約決定時，居住其上的人，有沒有被問過意見的權利？",
+    "sources": [
+      {
+        "title": "乙未戰爭（維基百科，含日軍登陸日期、傷亡統計之各家數字）",
+        "url": "https://zh.wikipedia.org/wiki/乙未戰爭",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "JACAR（日本亞洲歷史資料中心）：明治 28 年 5 月 29 日日軍登陸台灣北部",
+        "url": "https://www.jacar.go.jp/jacarbl-fsjwar-j/smart/main/18950529/index.html",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "國立臺灣歷史博物館典藏網：北白川宮能久親王與乙未戰爭",
+        "url": "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2017.017.0330.0022",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "蔡錦堂，〈從日本時代始政紀念日談起〉，吳三連台灣史料基金會",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010618",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prince_Kitashirakawa_Yoshihisa_camping_on_the_coast_of_Aodi.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Prince_Kitashirakawa_Yoshihisa_camping_on_the_coast_of_Aodi.jpg",
+        "attribution": "臺灣教育會（攝於 1895 年 5 月 31 日，北白川宮能久親王於澳底海岸露營），公有領域（PD-Japan-oldphoto / PD-1996），取自 Wikimedia Commons",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Prince_Kitashirakawa_Yoshihisa_camping_on_the_coast_of_Aodi.jpg"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_soldiers_entering_Taipei,_1895.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Japanese_soldiers_entering_Taipei,_1895.jpg",
+        "attribution": "石川寅治繪《台灣平定》（1928 年奉納，日軍進入台北城情景之後世想像畫，非當時照片），公有領域，取自 Wikimedia Commons",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Japanese_soldiers_entering_Taipei,_1895.jpg",
+        "imagined": true
+      }
+    ],
+    "round2": true
+  },
+  {
+    "id": "n-04",
+    "era": "二二八與戒嚴",
+    "year": 1949,
+    "year_label": "1949 年（5 月戒嚴令；12 月 7 日政府遷台北）",
+    "title": "1949 國民政府遷台與兩岸分治",
+    "title_en": "1949: The ROC Government Relocates to Taiwan",
+    "summary": "1949 年國共內戰後期，中華民國政府自南京輾轉遷往廣州、重慶、成都，12 月 7 日遷到台北辦公，10 月 1 日中華人民共和國在北京成立。同年 5 月 19 日台灣省警備總司令部公布戒嚴令，次日生效，持續至 1987 年 7 月。10 月的古寧頭戰役使金門仍由中華民國控制。此後兩岸形成長期分治，也影響台灣的政治、社會與人口組成。",
+    "summary_en": "In 1949, as the Chinese Civil War ended on the mainland, the ROC government moved to Taipei (7 December), martial law took effect in May, and the two sides of the Strait have been governed separately since.",
+    "aka": [
+      "中華民國政府遷臺",
+      "國共內戰撤退來台",
+      "戒嚴令頒布"
+    ],
+    "location": "臺北市中正區（總統府一帶，政府遷台後的中央所在地）",
+    "lat": 25.04,
+    "lng": 121.512,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "李筱峰，〈蔣政權流亡入台〉，吳三連台灣史料基金會",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20011210",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "李筱峰，〈從主宰人民到人民作主〉（1949 年 5 月 19 日戒嚴令），吳三連台灣史料基金會",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010521",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Retreat of the government of the Republic of China to Taiwan（維基百科）",
+        "url": "https://en.wikipedia.org/wiki/Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Martial law in Taiwan（維基百科，1949 年 5 月 19 日頒布、1987 年 7 月 15 日解除）",
+        "url": "https://en.wikipedia.org/wiki/Martial_law_in_Taiwan",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Battle of Guningtou（維基百科，1949 年 10 月 25 日）",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Guningtou",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-05",
+    "era": "二二八與戒嚴",
+    "year": 1958,
+    "year_label": "1958 年 8 月 23 日起",
+    "title": "八二三砲戰：金門的砲火",
+    "title_en": "The 823 Artillery Bombardment of Kinmen (Second Taiwan Strait Crisis)",
+    "summary": "1958 年 8 月 23 日下午，中國人民解放軍對金門展開大規模砲擊，雙方文獻記載當日兩小時內落彈約 3 萬至 5.7 萬發（估計），砲戰斷續持續，總落彈量各方估計約 40 萬至 48 萬發以上。中華民國國軍、金門居民均有死傷，官方說法為國軍陣亡 456 人、居民死亡 162 人。美國第七艦隊協助護航補給。後來演變為「單打雙不打」的象徵性砲擊，持續至 1979 年。",
+    "summary_en": "From 23 August 1958 the PLA shelled Kinmen heavily; shell counts are estimated at roughly 400,000-480,000 overall, with hundreds of soldiers and civilians killed on the island.",
+    "aka": [
+      "金門砲戰",
+      "第二次台海危機",
+      "823 砲戰"
+    ],
+    "location": "金門縣金城鎮（金門本島）",
+    "lat": 24.4328,
+    "lng": 118.3206,
+    "island": "kinmen",
+    "severity": "major",
+    "reflection": "當砲火落在居民生活的島上，我們該如何記住戰爭帶給普通人的代價？",
+    "sources": [
+      {
+        "title": "薛化元，〈八二三砲戰及其歷史意義〉，吳三連台灣史料基金會（政治大學歷史系教授）",
+        "url": "https://www.twcenter.org.tw/thematic_series/history_class/tw_window/e02_20010820",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "駐日代表處：八二三戰役 56 周年慰靈祭（金門防衛指揮部，傷亡與落彈統計）",
+        "url": "https://www.roc-taiwan.org/jp_ja/post/4303.html",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "八二三砲戰（維基百科，含各家落彈數與傷亡之不同記載）",
+        "url": "https://zh.wikipedia.org/wiki/八二三砲戰",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Second Taiwan Strait Crisis（維基百科）",
+        "url": "https://en.wikipedia.org/wiki/Second_Taiwan_Strait_Crisis",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Hai_(LST-201)_damaged_by_torpedo_during_the_Second_Taiwan_Strait_Crisis.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Chung_Hai_(LST-201)_damaged_by_torpedo_during_the_Second_Taiwan_Strait_Crisis.jpg",
+        "attribution": "佚名（1958 年 8 月 24 日料羅灣海戰後，中華民國海軍中海號戰車登陸艦被魚雷命中艦尾），公有領域（PD-ROC-exempt），取自 Wikimedia Commons",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Chung_Hai_(LST-201)_damaged_by_torpedo_during_the_Second_Taiwan_Strait_Crisis.jpg"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bomb_shells_fired_from_Mainland_China,_Kinmen,_Taiwan.JPG?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Bomb_shells_fired_from_Mainland_China,_Kinmen,_Taiwan.JPG",
+        "attribution": "Shoestring（2009 年攝於金門，戰時射來的砲彈殼，後世拍攝之實物照），CC BY-SA 4.0，取自 Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "round2": true
+  },
+  {
+    "id": "n-06",
+    "era": "二二八與戒嚴",
+    "year": 1951,
+    "year_label": "1951 年起",
+    "title": "白色恐怖與綠島政治犯監獄",
+    "title_en": "White Terror and the Green Island Political Prison",
+    "summary": "1951年，台灣省保安司令部在綠島設立「新生訓導處」，關押被當局認定思想或政治上有問題的人，1970年代又在北側興建「國防部綠島感訓監獄」（綠洲山莊），1972年起集中關押各地政治犯，1987年解嚴後不再關押。白色恐怖時期受難人數說法不一：補償基金會2009年統計逮捕者約8,296人、其中1,061人被處死；另有學者推計政治案件牽涉約14萬人（估計）。今日園區由國家人權博物館管理，人權紀念碑刻有受難者姓名。",
+    "summary_en": "From 1951 the authorities held political prisoners on Green Island, first at the Reorientation Camp and later at the Oasis Villa prison until martial law ended in 1987; the site is now the National Human Rights Museum's White Terror memorial park.",
+    "aka": [
+      "綠島新生訓導處",
+      "綠洲山莊",
+      "火燒島",
+      "Green Island White Terror Memorial Park"
+    ],
+    "location": "臺東縣綠島鄉 白色恐怖綠島紀念園區（人權紀念碑附近）",
+    "lat": 22.6755,
+    "lng": 121.4944,
+    "island": "green",
+    "severity": "major",
+    "reflection": "當國家以安全為名限制思想與言論時，社會要靠什麼機制，確保不再有人因信念而被關押？",
+    "sources": [
+      {
+        "title": "國家人權博物館籌備處：綠島人權文化園區簡介（網路典藏 2013）",
+        "url": "https://web.archive.org/web/20131203115124/http://www.nhrm.gov.tw/NHRM/Code/gi_park_about.aspx",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：白色恐怖綠島紀念園區",
+        "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E7%B6%A0%E5%B3%B6%E7%B4%80%E5%BF%B5%E5%9C%92%E5%8D%80",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：臺灣白色恐怖時期（含補償基金會統計與國史館集刊推計）",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E6%99%82%E6%9C%9F",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Taiwan%20GreenIsland%20Human%20Rights%20Memorial%20Monument%202022.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Taiwan_GreenIsland_Human_Rights_Memorial_Monument_2022.jpg",
+        "attribution": "S8321414，2022 年攝於綠島人權紀念碑；CC BY-SA 4.0",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Island%20Human%20Rights%20Memorial%20Park%202008.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Green_Island_Human_Rights_Memorial_Park_2008.jpg",
+        "attribution": "A-giâu，2008 年攝於綠島人權紀念公園（刻有政治受難者姓名的牆）；公有領域（作者自行釋出）",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Green_Island_Human_Rights_Memorial_Park_2008.jpg"
+      }
+    ],
+    "round2": true
+  },
+  {
+    "id": "n-07",
+    "era": "二二八與戒嚴",
+    "year": 1956,
+    "year_label": "1956–1992",
+    "title": "馬祖戰地政務時期",
+    "title_en": "Matsu Under Battlefield Administration",
+    "summary": "1956年，行政院頒布「金門、馬祖地區戰地政務實驗辦法」，馬祖設立由軍事指揮官擔任主任委員的戰地政務委員會，採軍政一元、軍民一體管理，以「管、教、養、衛」為原則，對宵禁、燈火、出入境、通訊等實施管制，連江縣政府須受其指揮。1987年台灣本島解嚴後馬祖仍維持戰地政務，1991年金馬民間團體發起「五〇七反金馬二度戒嚴運動」，1992年11月7日戰地政務正式終止。",
+    "summary_en": "From 1956 to 1992 Matsu was governed under a military-led 'Battlefield Administration' regime with curfews and travel controls; it ended on 7 November 1992.",
+    "aka": [
+      "馬祖戰地政務委員會",
+      "戰地政務實驗",
+      "Matsu Battlefield Administration"
+    ],
+    "location": "連江縣南竿鄉（連江縣政府所在地附近，馬祖南竿島）",
+    "lat": 26.1579,
+    "lng": 119.9518,
+    "island": "matsu",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "文化部臺灣文化記憶庫：507反金馬二度戒嚴運動（取材自《連江縣志》）",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=154522",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：戰地政務",
+        "url": "https://zh.wikipedia.org/wiki/%E6%88%B0%E5%9C%B0%E6%94%BF%E5%8B%99",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：馬祖列島",
+        "url": "https://zh.wikipedia.org/wiki/%E9%A6%AC%E7%A5%96%E5%88%97%E5%B3%B6",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-08",
+    "era": "民主化",
+    "year": 1996,
+    "year_label": "1996",
+    "title": "首次總統直選",
+    "title_en": "Taiwan's First Direct Presidential Election",
+    "summary": "1996年3月23日，中華民國舉行第一次由公民直接投票的總統、副總統選舉，此前總統由國民大會間接選出，1994年修憲明定改由自由地區全體人民直選。依中央選舉委員會資料，選舉人14,313,288人，投票率76.04%；李登輝、連戰獲5,813,699票（54.00%）當選，彭明敏、謝長廷2,274,586票（21.13%），林洋港、郝柏村1,603,790票（14.90%），陳履安、王清峰1,074,044票（9.98%）。選前中國曾在台灣海峽附近試射飛彈。",
+    "summary_en": "On 23 March 1996 Taiwan held its first direct presidential election; turnout was 76.04% and Lee Teng-hui won with 54.00% of the vote (Central Election Commission data).",
+    "aka": [
+      "第九任總統副總統選舉",
+      "民選總統",
+      "1996 Taiwanese presidential election"
+    ],
+    "location": "臺北市中正區（總統府）",
+    "lat": 25.04,
+    "lng": 121.5119,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "中央選舉委員會選舉資料庫：第09任總統副總統選舉（全國得票與投開票概況）",
+        "url": "https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=c818e628012243a0ea7eb3c3c3b81565&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：1996年中華民國總統選舉",
+        "url": "https://zh.wikipedia.org/wiki/1996%E5%B9%B4%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B8%BD%E7%B5%B1%E9%81%B8%E8%88%89",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Wikipedia: 1996 Taiwanese presidential election",
+        "url": "https://en.wikipedia.org/wiki/1996_Taiwanese_presidential_election",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-09",
+    "era": "現代",
+    "year": 2000,
+    "year_label": "2000",
+    "title": "首次政黨輪替",
+    "title_en": "First Transfer of Power Between Parties",
+    "summary": "2000年3月18日舉行第二次總統直選。依中央選舉委員會資料，選舉人15,462,625人，投票率82.69%；民主進步黨的陳水扁、呂秀蓮獲4,977,697票（39.30%）當選，無黨籍宋楚瑜、張昭雄4,664,972票（36.84%），中國國民黨連戰、蕭萬長2,925,513票（23.10%）。這是中華民國首次由在野黨取得總統職位的政黨輪替，結束國民黨長期執政；呂秀蓮也成為首位女性副總統。",
+    "summary_en": "In the 18 March 2000 election, DPP candidate Chen Shui-bian won with 39.30% of the vote on 82.69% turnout, the first peaceful transfer of presidential power between parties (Central Election Commission data).",
+    "aka": [
+      "第十任總統副總統選舉",
+      "政黨輪替",
+      "2000 Taiwanese presidential election"
+    ],
+    "location": "臺北市中正區（總統府）",
+    "lat": 25.04,
+    "lng": 121.5119,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "中央選舉委員會選舉資料庫：第10任總統副總統選舉（全國得票與投開票概況）",
+        "url": "https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=ELC&subjectId=P0&legisId=00&themeId=bc69efc4ab84479137e749aac2078116&dataLevel=N&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：2000年中華民國總統選舉",
+        "url": "https://zh.wikipedia.org/wiki/2000%E5%B9%B4%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B8%BD%E7%B5%B1%E9%81%B8%E8%88%89",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "Wikipedia: 2000 Taiwanese presidential election",
+        "url": "https://en.wikipedia.org/wiki/2000_Taiwanese_presidential_election",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
+  },
+  {
+    "id": "n-10",
+    "era": "現代",
+    "year": 2014,
+    "year_label": "2014",
+    "title": "太陽花運動",
+    "title_en": "Sunflower Student Movement",
+    "summary": "2014年3月17日，立法院聯席委員會中國民黨籍立委宣布《海峽兩岸服務貿易協議》審查已逾90天視為已審查、送院會存查，引發反對者對審查程序與協議影響的不滿。3月18日晚，學生與公民團體進入並佔領立法院議場，至4月10日退出，約585小時。3月23日另有群眾進入行政院，隨後被警方驅離；3月30日凱達格蘭大道遊行參加者約數十萬人（估計）。立法院長王金平承諾先立監督機制，協議後續被擱置。",
+    "summary_en": "Students and civic groups occupied Taiwan's Legislative Yuan from 18 March to 10 April 2014 (about 585 hours) in protest at how the cross-strait services trade agreement was handled.",
+    "aka": [
+      "318學運",
+      "佔領立法院",
+      "反服貿運動",
+      "Sunflower Movement"
+    ],
+    "location": "臺北市中正區（立法院）",
+    "lat": 25.0444,
+    "lng": 121.5195,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "維基百科：太陽花學運",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%99%BD%E8%8A%B1%E5%AD%B8%E9%81%8B",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "The Diplomat: Sunflowers End Occupation of Taiwan's Legislature (2014)",
+        "url": "https://thediplomat.com/2014/04/sunflowers-end-occupation-of-taiwans-legislature/",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "BBC News: Protesters occupy Taiwan parliament over China trade deal (2014)",
+        "url": "https://www.bbc.com/news/world-asia-26641525",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunflower%20student%20movement%20in%20Taiwan%20(3).jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Sunflower_student_movement_in_Taiwan_(3).jpg",
+        "attribution": "Artemas Liu（Flickr），2014 年 4 月 10 日學生結束佔領當日群眾；CC BY 2.0",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ],
+    "round2": true
+  },
+  {
+    "id": "n-11",
+    "era": "現代",
+    "year": 2019,
+    "year_label": "2017–2019",
+    "title": "同婚專法上路",
+    "title_en": "Same-Sex Marriage Act Takes Effect",
+    "summary": "2017年5月24日，司法院釋字第748號解釋認定民法婚姻章未使相同性別二人成立親密且排他的永久結合關係，違反憲法第22條婚姻自由與第7條平等權，要求有關機關2年內完成修法或立法。2019年5月17日立法院三讀通過《司法院釋字第七四八號解釋施行法》，5月22日公布，5月24日施行，同性二人可向戶政機關辦理結婚登記。中央社報導稱台灣成為亞洲第一個同性婚姻法制化的國家。",
+    "summary_en": "After Judicial Yuan Interpretation No. 748 (24 May 2017), the Act for Implementation of J.Y. Interpretation No. 748 took effect on 24 May 2019, letting same-sex couples register marriages.",
+    "aka": [
+      "婚姻平權",
+      "釋字第748號",
+      "748施行法",
+      "Marriage equality"
+    ],
+    "location": "臺北市中正區（司法院）",
+    "lat": 25.0379,
+    "lng": 121.5121,
+    "island": "taiwan",
+    "severity": "normal",
+    "sources": [
+      {
+        "title": "司法院憲法法庭：釋字第748號【同性二人婚姻自由案】",
+        "url": "https://cons.judicial.gov.tw/jcc/zh-tw/jep03/show?expno=748",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "全國法規資料庫：司法院釋字第七四八號解釋施行法",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000008",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "中央社：同婚專法亞洲第一 立院三讀通過（2019-05-17）",
+        "url": "https://www.cna.com.tw/news/firstnews/201905175004.aspx",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "維基百科：司法院釋字第七四八號解釋施行法",
+        "url": "https://zh.wikipedia.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%87%8B%E5%AD%97%E7%AC%AC%E4%B8%83%E5%9B%9B%E5%85%AB%E8%99%9F%E8%A7%A3%E9%87%8B%E6%96%BD%E8%A1%8C%E6%B3%95",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      }
+    ],
+    "photos": [],
+    "round2": true
   }
 ]

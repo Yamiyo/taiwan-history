@@ -1,13 +1,13 @@
 // node --experimental-strip-types scripts/check-events-draft.mjs
 // 檢查 src/data/events.draft.json：數量、時代覆蓋、來源、座標在島內、major 事件有反思問題。
-import { insideTaiwan } from "../src/lib/geo.ts";
+import { islandAt } from "../src/lib/geo.ts";
 import { ERAS, eraIndexOf } from "../src/lib/timeline.ts";
 import events from "../src/data/events.draft.json" with { type: "json" };
 
 let fail = 0;
 const check = (name, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", name, extra); if (!ok) fail++; };
 
-check("事件數 >= 18", events.length >= 18, `(${events.length})`);
+check("事件數 >= 31", events.length >= 31, `(${events.length})`);
 check("id 不重複", new Set(events.map((e) => e.id)).size === events.length);
 for (const era of ERAS) {
   const n = events.filter((e) => e.era === era.name).length;
@@ -21,7 +21,7 @@ for (const e of events) {
   check(`${tag}：>= 1 個來源`, e.sources.length >= 1, `(${e.sources.length})`);
   check(`${tag}：來源皆有 http 狀態`, e.sources.every((s) => s.http !== undefined && s.url.startsWith("http")));
   check(`${tag}：來源皆標 verified`, e.sources.every((s) => ["content", "status-only", "unverified"].includes(s.verified)));
-  check(`${tag}：座標在島內`, insideTaiwan(e.lat, e.lng), `(${e.lat}, ${e.lng})`);
+  check(`${tag}：座標在對應島嶼內（含離島）`, islandAt(e.lat, e.lng) === (e.island ?? "taiwan"), `(${e.lat}, ${e.lng})`);
   check(`${tag}：有中英文標題與摘要`, !!(e.title && e.title_en && e.summary && e.summary_en));
   if (e.severity === "major") {
     check(`${tag}：major 有反思問題`, !!e.reflection);

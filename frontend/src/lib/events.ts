@@ -6,7 +6,7 @@ export type EventPhoto = {
 export type HistoryEvent = {
   id: string; era: string; year: number; year_label: string; title: string; title_en: string;
   summary: string; summary_en: string; aka: string[]; location: string; reflection?: string;
-  lat: number; lng: number; severity: "normal" | "major";
+  lat: number; lng: number; island?: string; severity: "normal" | "major";
   sources: { title: string; url: string }[]; photos: EventPhoto[];
 };
 
