@@ -65,7 +65,7 @@ const SEAL_TEX = (() => {
 })();
 
 /** 島 + 海 + 標點 + 小船。ink（0 水彩 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進，島貼圖以 shader 褪色 */
-function Island({ mode, selectedId, onSelect, onReady }: { mode: Mode; selectedId: string; onSelect: (id: string) => void; onReady: () => void }) {
+function Island({ mode, selectedId, eraName, onSelect, onReady }: { mode: Mode; selectedId: string; eraName: string | null; onSelect: (id: string) => void; onReady: () => void }) {
   const [map, setMap] = useState<THREE.CanvasTexture | null>(null);
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
@@ -140,7 +140,7 @@ function Island({ mode, selectedId, onSelect, onReady }: { mode: Mode; selectedI
       <mesh geometry={slab} rotation={[-Math.PI / 2, 0, 0]}>
         <meshStandardMaterial ref={slabMat} color={SLAB_N} roughness={1} />
       </mesh>
-      {pins && events.map((e) => {
+      {pins && events.filter((e) => eraName === null || e.era === eraName).map((e) => { // 非所選時代的標點不建立，因此不可點
         const [x, y, z] = latLngToScene(e.lat, e.lng);
         return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} onClick={() => onSelect(e.id)} />;
       })}
@@ -296,7 +296,7 @@ class CanvasBoundary extends Component<{ onError: () => void; children: ReactNod
   render() { return this.state.bad ? null : this.props.children; }
 }
 
-export default function Taiwan({ selectedId, onSelect, onIsland }: { selectedId: string; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
+export default function Taiwan({ selectedId, eraName, onSelect, onIsland }: { selectedId: string; eraName: string | null; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   const [ready, setReady] = useState(false);
@@ -321,7 +321,7 @@ export default function Taiwan({ selectedId, onSelect, onIsland }: { selectedId:
     <Canvas frameloop={live ? "always" : "never"} dpr={[1, narrow ? 1 : 1.5]} gl={{ antialias: !narrow, powerPreference: "high-performance" }} camera={{ position: [0, 10, 6.5], fov: 45 }} onCreated={({ gl }) => { gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; /* 正式版不查著色器錯誤訊息，避免逐一同步等待編譯 */ }}>
       <ambientLight intensity={1.15} />
       <directionalLight position={[-3, 6, 3]} intensity={0.8} />
-      <Island mode={mode} selectedId={selectedId} onSelect={onSelect} onReady={onReady} />
+      <Island mode={mode} selectedId={selectedId} eraName={eraName} onSelect={onSelect} onReady={onReady} />
       <FirstFrame live={live} onFrame={onFrame} />
       <Warmup go={loaded} onDone={onWarm} />
       <CameraRig selectedId={selectedId} controls={controls} />

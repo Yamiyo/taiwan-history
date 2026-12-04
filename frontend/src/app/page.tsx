@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import Timeline from "@/components/Timeline";
 import { EVENTS } from "@/lib/events";
+import { ALL, ERAS, eraById, eventsInEra } from "@/lib/timeline";
 
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
@@ -57,6 +58,8 @@ export default function Home() {
   }, []);
   const [selectedId, setSelectedId] = useState(EVENTS[0].id);
   const [mode, setMode] = useState<"normal" | "solemn">("normal");
+  // 時代篩選：預設跟著目前事件所在的時代；"all" 顯示全部
+  const [eraId, setEraId] = useState<string>(() => ERAS.find((e) => e.name === EVENTS[0].era)?.id ?? ALL);
   const ev = EVENTS.find((e) => e.id === selectedId)!;
   useEffect(() => {
     document.documentElement.dataset.mode = mode;
@@ -64,14 +67,33 @@ export default function Home() {
   // 選事件時自動切模式；之後仍可用按鈕手動切換
   const select = (id: string) => {
     setSelectedId(id);
+    const era = ERAS.find((e) => e.name === EVENTS.find((x) => x.id === id)?.era);
+    if (era) setEraId((cur) => (cur === ALL ? cur : era.id));
     setMode(EVENTS.find((e) => e.id === id)?.severity === "major" ? "solemn" : "normal");
   };
   // 支援 ?e=事件id 直接開啟指定事件（分享連結與截圖驗證用）
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("e");
     if (id && EVENTS.some((x) => x.id === id)) select(id);
+    const era = new URLSearchParams(window.location.search).get("era"); // ?era=dutch-spanish 或 ?era=all
+    if (era === ALL || eraById(era ?? "")) onEra(era!, "click");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  /** 換時代：點色帶／「全部」／拖動時間軸。選到的事件不在該時代時，改選該時代第一件（拖動則等停下來再換） */
+  const onEra = (id: string, source: "click" | "scroll") => {
+    setEraId(id);
+    if (id === ALL) return;
+    const inEra = eventsInEra(EVENTS, id);
+    if (inEra.length && !inEra.some((x) => x.id === selectedId) && source === "click") select(inEra[0].id);
+  };
+  // 拖動停下來後，若目前事件不屬於所在時代，就改選該時代第一件
+  useEffect(() => {
+    if (eraId === ALL || eventsInEra(EVENTS, eraId).some((x) => x.id === selectedId)) return;
+    const t = setTimeout(() => select(eventsInEra(EVENTS, eraId)[0].id), 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eraId, selectedId]);
+  const era = eraById(eraId);
   return (
     <main className="page">
       <header className="header">
@@ -95,7 +117,7 @@ export default function Home() {
           </g>
           <text x="-3" y="-40" fontSize="8" fill="currentColor">N</text>
         </svg>
-        <Taiwan selectedId={selectedId} onSelect={select} onIsland={onIsland} />
+        <Taiwan selectedId={selectedId} eraName={era?.name ?? null} onSelect={select} onIsland={onIsland} />
         <IslandLoading />
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
@@ -124,7 +146,7 @@ export default function Home() {
           </ul>
         </article>
       </section>
-      <Timeline events={EVENTS} selectedId={selectedId} onSelect={select} />
+      <Timeline events={EVENTS} selectedId={selectedId} eraId={eraId} onSelect={select} onEra={onEra} />
     </main>
   );
 }

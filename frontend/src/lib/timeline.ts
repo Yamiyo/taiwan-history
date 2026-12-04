@@ -44,3 +44,14 @@ export function xToYear(x: number): number {
 }
 
 export const formatYear = (y: number) => (y < 0 ? `前${-y}年` : `${y}年`);
+
+/** 時代篩選：ALL 表示全部 */
+export const ALL = "all";
+export const eraById = (id: string) => ERAS.find((e) => e.id === id);
+/** 只留下屬於該時代的事件；ALL 或未知 id 回傳全部 */
+export function eventsInEra<T extends { era: string }>(events: T[], eraId: string): T[] {
+  const era = eraById(eraId);
+  return era ? events.filter((e) => e.era === era.name) : events;
+}
+/** 時間軸 x -> 該位置所屬時代 id */
+export const eraIdAtX = (x: number) => ERAS[eraIndexOf(xToYear(x))].id;

@@ -1,28 +1,51 @@
 "use client";
 import { useCallback, useEffect, useRef } from "react";
-import { ERAS, ERA_LEFTS, TOTAL_WIDTH, formatYear, yearToX } from "@/lib/timeline";
+import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, yearToX } from "@/lib/timeline";
 import type { HistoryEvent } from "@/lib/events";
 
-type Props = { events: HistoryEvent[]; selectedId: string; onSelect: (id: string) => void };
+type Props = {
+  events: HistoryEvent[]; selectedId: string; eraId: string;
+  onSelect: (id: string) => void;
+  /** 點時代色帶、按「全部」，或拖動時間軸跨入另一個時代時呼叫 */
+  onEra: (eraId: string, source: "click" | "scroll") => void;
+};
 const PAD = 60; // 兩端留白，讓第一／最後事件可置中
 
-export default function Timeline({ events, selectedId, onSelect }: Props) {
+export default function Timeline({ events, selectedId, eraId, onSelect, onEra }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const auto = useRef(0); // 程式捲動進行中的截止時間（ms），期間不依捲動位置換時代
   const idx = Math.max(0, events.findIndex((e) => e.id === selectedId));
+  const scoped = eraId === ALL ? events : eventsInEra(events, eraId);
 
   const go = useCallback((d: number) => {
-    const n = events[Math.min(events.length - 1, Math.max(0, idx + d))];
+    const i = Math.max(0, scoped.findIndex((e) => e.id === selectedId));
+    const n = scoped[Math.min(scoped.length - 1, Math.max(0, i + d))];
     if (n) onSelect(n.id);
-  }, [events, idx, onSelect]);
+  }, [scoped, selectedId, onSelect]);
 
   // 選中事件後，把它捲到中央；偏好減少動態時不做平滑動畫
   useEffect(() => {
     const el = scroller.current, ev = events[idx];
     if (!el || !ev) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    auto.current = Date.now() + (reduce ? 200 : 1200);
     el.scrollTo({ left: PAD + yearToX(ev.year) - el.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
   }, [idx, events]);
+
+  // 拖動時間軸：捲動中心所在的時代變了，就跟著換（「全部」模式不跟）
+  const raf = useRef(0);
+  const onScroll = () => {
+    if (eraId === ALL || Date.now() < auto.current || raf.current) return;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0;
+      const el = scroller.current;
+      if (!el) return;
+      const id = eraIdAtX(el.scrollLeft + el.clientWidth / 2 - PAD);
+      if (id !== eraId) onEra(id, "scroll");
+    });
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,14 +59,19 @@ export default function Timeline({ events, selectedId, onSelect }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
+  const pos = Math.max(0, scoped.findIndex((e) => e.id === selectedId));
   return (
     <section className="tl" role="region" aria-label="台灣歷史時間軸">
-      <button className="tl-arrow" aria-label="上一個事件" onClick={() => go(-1)} disabled={idx === 0}>‹</button>
+      <button className="tl-arrow" aria-label="上一個事件" onClick={() => go(-1)} disabled={pos === 0}>‹</button>
+      <button className={`tl-all${eraId === ALL ? " on" : ""}`} aria-pressed={eraId === ALL} onClick={() => onEra(ALL, "click")} title="顯示全部時代的事件標點">
+        全部
+      </button>
       <div
         ref={scroller}
         className="tl-scroll"
         tabIndex={0}
         aria-label="時間軸，可拖拉捲動，按左右方向鍵切換事件"
+        onScroll={onScroll}
         onPointerDown={(e) => {
           const el = scroller.current!;
           drag.current = { x: e.clientX, left: el.scrollLeft, moved: false };
@@ -65,17 +93,25 @@ export default function Timeline({ events, selectedId, onSelect }: Props) {
       >
         <div className="tl-track" style={{ width: TOTAL_WIDTH + PAD * 2 }}>
           {ERAS.map((e, i) => (
-            <div key={e.id} className="tl-era" style={{ left: PAD + ERA_LEFTS[i], width: e.width, background: e.color }}>
+            <button
+              key={e.id}
+              className={`tl-era${eraId === e.id ? " on" : ""}${eraId !== ALL && eraId !== e.id ? " dim" : ""}`}
+              style={{ left: PAD + ERA_LEFTS[i], width: e.width, background: e.color }}
+              aria-pressed={eraId === e.id}
+              aria-label={`切換到${e.name}`}
+              onClick={() => { if (!drag.current?.moved) onEra(e.id, "click"); }}
+            >
               <span>{e.name}</span>
-            </div>
+            </button>
           ))}
           <div className="tl-axis" />
           {events.map((e, i) => {
             const on = e.id === selectedId;
+            const dim = eraId !== ALL && !scoped.includes(e);
             return (
               <button
                 key={e.id}
-                className={`tl-dot${e.severity === "major" ? " major" : ""}${on ? " on" : ""}${i % 2 ? " low" : ""}`}
+                className={`tl-dot${e.severity === "major" ? " major" : ""}${on ? " on" : ""}${i % 2 ? " low" : ""}${dim ? " dim" : ""}`}
                 style={{ left: PAD + yearToX(e.year) }}
                 aria-label={`${formatYear(e.year)}：${e.title}${e.severity === "major" ? "（重大事件）" : ""}`}
                 aria-current={on ? "true" : undefined}
@@ -88,7 +124,7 @@ export default function Timeline({ events, selectedId, onSelect }: Props) {
           })}
         </div>
       </div>
-      <button className="tl-arrow" aria-label="下一個事件" onClick={() => go(1)} disabled={idx === events.length - 1}>›</button>
+      <button className="tl-arrow" aria-label="下一個事件" onClick={() => go(1)} disabled={pos === scoped.length - 1}>›</button>
     </section>
   );
 }
