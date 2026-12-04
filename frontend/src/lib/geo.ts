@@ -1,20 +1,66 @@
 import outline from "../data/taiwan-outline.json" with { type: "json" };
 import heightmap from "../data/taiwan-heightmap.json" with { type: "json" };
+import islandsRaw from "../data/taiwan-islands.json" with { type: "json" };
+import insetHeights from "../data/islands-heightmap.json" with { type: "json" };
 
-export const POLYGON = outline.polygon as [number, number][]; // [lng, lat]
+export const POLYGON = outline.polygon as [number, number][]; // [lng, lat]，本島
 export const HM = heightmap;
+
+type Ring = [number, number][];
+type Grid = { width: number; height: number; bbox: Bbox; data: number[] };
+type Bbox = { lngMin: number; lngMax: number; latMin: number; latMax: number };
+export type IslandId = "taiwan" | "penghu" | "green" | "lanyu" | "kinmen" | "matsu";
+const ISLANDS = islandsRaw.islands as unknown as { id: Exclude<IslandId, "taiwan">; name: string; bbox: Bbox; polygons: Ring[] }[];
+const RINGS: { id: IslandId; ring: Ring; box: [number, number, number, number] }[] = [
+  { id: "taiwan", ring: POLYGON, box: bboxOf(POLYGON) },
+  ...ISLANDS.flatMap((i) => i.polygons.map((ring) => ({ id: i.id, ring, box: bboxOf(ring) }))),
+];
+function bboxOf(r: Ring): [number, number, number, number] {
+  const xs = r.map((p) => p[0]), ys = r.map((p) => p[1]);
+  return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+}
 
 /** 場景尺度：1 緯度 = SCALE 單位；中心點 */
 export const SCALE = 2.2;
 export const CENTER = { lat: 23.6, lng: 121.0 };
 /** Q 版高度誇張倍率（相對真實比例） */
 export const HEIGHT_EXAG = 3;
+/** 離島（澎湖、綠島、蘭嶼、金門、馬祖）相對本島再放大的倍率，否則比例尺下幾乎是平的 */
+export const ISLAND_BOOST = 8;
 const COS = Math.cos((CENTER.lat * Math.PI) / 180);
 const M_TO_UNIT = SCALE / 111_000; // 1 公尺 = 多少場景單位（真實比例）
+const toX = (lng: number) => (lng - CENTER.lng) * COS * SCALE;
+const toZ = (lat: number) => -(lat - CENTER.lat) * SCALE;
 
-/** 取得 (lat,lng) 的高程（公尺），雙線性內插；範圍外為 0 */
-export function elevationAt(lat: number, lng: number): number {
-  const { width: w, height: h, bbox: b, data } = HM;
+/**
+ * 地圖分三塊（patch）：本島＋澎湖＋綠島＋蘭嶼照真實位置；金門、馬祖離福建很近，
+ * 以「插圖」方式搬到本島西北方的海面，維持同樣比例尺，避免鏡頭拉遠讓本島變小。
+ */
+export type Patch = {
+  id: "main" | "kinmen" | "matsu"; bbox: Bbox; grid: Grid; polygons: Ring[];
+  dx: number; dz: number; w: number; d: number; cx: number; cz: number; sx: number; sy: number; texW: number; label?: string;
+};
+function makePatch(id: Patch["id"], bbox: Bbox, grid: Grid, polygons: Ring[], target: [number, number] | null, sx: number, texW: number, label?: string): Patch {
+  const w = toX(bbox.lngMax) - toX(bbox.lngMin), d = toZ(bbox.latMin) - toZ(bbox.latMax);
+  const rx = (toX(bbox.lngMin) + toX(bbox.lngMax)) / 2, rz = (toZ(bbox.latMin) + toZ(bbox.latMax)) / 2;
+  const dx = target ? target[0] - rx : 0, dz = target ? target[1] - rz : 0;
+  return { id, bbox, grid, polygons, dx, dz, w, d, cx: rx + dx, cz: rz + dz, sx, sy: Math.round((sx * d) / w), texW, label };
+}
+const isl = (id: string) => ISLANDS.find((i) => i.id === id)!;
+const ih = insetHeights as unknown as Record<string, Grid>;
+export const PATCHES: Patch[] = [
+  makePatch("main", HM.bbox, HM as unknown as Grid, [POLYGON, ...ISLANDS.filter((i) => ["penghu", "green", "lanyu"].includes(i.id)).flatMap((i) => i.polygons)], null, 192, 512),
+  makePatch("kinmen", isl("kinmen").bbox, ih.kinmen, isl("kinmen").polygons, [-3.75, -2.0], 64, 256, "金門 Kinmen"),
+  makePatch("matsu", isl("matsu").bbox, ih.matsu, isl("matsu").polygons, [-3.2, -4.2], 80, 256, "馬祖 Matsu"),
+];
+const inBox = (b: Bbox, lat: number, lng: number) => lng >= b.lngMin && lng <= b.lngMax && lat >= b.latMin && lat <= b.latMax;
+/** (lat,lng) 屬於哪一塊地圖：金門、馬祖的範圍優先，其餘為主圖 */
+export function patchOf(lat: number, lng: number): Patch {
+  return inBox(PATCHES[1].bbox, lat, lng) ? PATCHES[1] : inBox(PATCHES[2].bbox, lat, lng) ? PATCHES[2] : PATCHES[0];
+}
+
+function sample(grid: Grid, lat: number, lng: number): number {
+  const { width: w, height: h, bbox: b, data } = grid;
   const fx = ((lng - b.lngMin) / (b.lngMax - b.lngMin)) * w - 0.5;
   const fy = ((b.latMax - lat) / (b.latMax - b.latMin)) * h - 0.5;
   if (fx < -0.5 || fy < -0.5 || fx > w - 0.5 || fy > h - 0.5) return 0;
@@ -24,20 +70,42 @@ export function elevationAt(lat: number, lng: number): number {
   return (g(x0, y0) * (1 - tx) + g(x0 + 1, y0) * tx) * (1 - ty) + (g(x0, y0 + 1) * (1 - tx) + g(x0 + 1, y0 + 1) * tx) * ty;
 }
 
-/** 高程（公尺）-> 場景 y */
-export const heightToScene = (m: number) => m * M_TO_UNIT * HEIGHT_EXAG;
-
-/** 經緯度 -> 場景座標 [x, y, z]：x 向東、z 向南（北在畫面上方）、y 為地表高度 */
-export function latLngToScene(lat: number, lng: number, lift = 0): [number, number, number] {
-  return [(lng - CENTER.lng) * COS * SCALE, heightToScene(elevationAt(lat, lng)) + lift, -(lat - CENTER.lat) * SCALE];
-}
-
-/** 點是否在本島海岸多邊形內（ray casting） */
-export function insideTaiwan(lat: number, lng: number): boolean {
+function inRing(ring: Ring, lat: number, lng: number): boolean {
   let c = false;
-  for (let i = 0, j = POLYGON.length - 1; i < POLYGON.length; j = i++) {
-    const [xi, yi] = POLYGON[i], [xj, yj] = POLYGON[j];
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
     if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) c = !c;
   }
   return c;
+}
+
+/** 點落在哪個島的海岸多邊形內；都不在則 null */
+export function islandAt(lat: number, lng: number): IslandId | null {
+  for (const r of RINGS) if (lng >= r.box[0] && lng <= r.box[1] && lat >= r.box[2] && lat <= r.box[3] && inRing(r.ring, lat, lng)) return r.id;
+  return null;
+}
+/** 點是否在本島海岸多邊形內（ray casting） */
+export const insideTaiwan = (lat: number, lng: number) => inRing(POLYGON, lat, lng);
+/** 點是否在某一塊地圖的陸地內（本島或離島） */
+export const insidePatchLand = (p: Patch, lat: number, lng: number) => p.polygons.some((r) => inRing(r, lat, lng));
+
+/** 本島格點的真實高程（公尺），雙線性內插；範圍外為 0 */
+export const elevationAt = (lat: number, lng: number) => sample(HM as unknown as Grid, lat, lng);
+
+/** 某一塊地圖格點的真實高程（公尺） */
+export const rawElevationOf = (p: Patch, lat: number, lng: number) => sample(p.grid, lat, lng);
+
+/** 顯示用高程（公尺）：離島乘上 ISLAND_BOOST，並至少 10 m，確保低平島嶼也有立體感 */
+export function displayElevationAt(lat: number, lng: number): number {
+  const p = patchOf(lat, lng), raw = sample(p.grid, lat, lng), id = islandAt(lat, lng);
+  return id && id !== "taiwan" ? Math.max(raw, 10) * ISLAND_BOOST : raw;
+}
+
+/** 高程（公尺）-> 場景 y */
+export const heightToScene = (m: number) => m * M_TO_UNIT * HEIGHT_EXAG;
+
+/** 經緯度 -> 場景座標 [x, y, z]：x 向東、z 向南（北在畫面上方）、y 為地表高度；金門、馬祖落在插圖內 */
+export function latLngToScene(lat: number, lng: number, lift = 0): [number, number, number] {
+  const p = patchOf(lat, lng);
+  return [toX(lng) + p.dx, heightToScene(displayElevationAt(lat, lng)) + lift, toZ(lat) + p.dz];
 }

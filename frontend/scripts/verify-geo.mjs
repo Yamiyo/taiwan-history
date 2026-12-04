@@ -1,5 +1,5 @@
 // node --experimental-strip-types scripts/verify-geo.mjs
-import { POLYGON, insideTaiwan, elevationAt, latLngToScene } from "../src/lib/geo.ts";
+import { POLYGON, insideTaiwan, islandAt, elevationAt, latLngToScene } from "../src/lib/geo.ts";
 import events from "../src/data/events.json" with { type: "json" };
 
 let fail = 0;
@@ -16,5 +16,7 @@ let best = 0;
 for (let la = 23.44; la < 23.5; la += 0.001) for (let ln = 120.93; ln < 121.0; ln += 0.001) best = Math.max(best, elevationAt(la, ln));
 console.log("玉山附近最高高程", best.toFixed(0), "m");
 check("玉山 ~3952m (±3%)", Math.abs(best - 3952) / 3952 < 0.03);
-for (const e of events) check(`事件落在島內 ${e.id}`, insideTaiwan(e.lat, e.lng), JSON.stringify(latLngToScene(e.lat, e.lng)));
+for (const [k, [a, b, id]] of Object.entries({ 馬公: [23.57, 119.58, "penghu"], 綠島燕子洞附近: [22.66, 121.49, "green"], 蘭嶼椰油: [22.05, 121.55, "lanyu"], 金城: [24.43, 118.32, "kinmen"], 南竿: [26.155, 119.94, "matsu"] })) check(`離島在島內 ${k}`, islandAt(a, b) === id, String(islandAt(a, b)));
+check("金門海面不在陸地", islandAt(24.6, 118.9) === null);
+for (const e of events) check(`事件落在島內 ${e.id}`, islandAt(e.lat, e.lng) !== null, JSON.stringify(latLngToScene(e.lat, e.lng)));
 process.exit(fail ? 1 : 0);

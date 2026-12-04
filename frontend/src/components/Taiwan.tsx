@@ -3,45 +3,54 @@ import { Component, useCallback, useEffect, useMemo, useRef, useState, type Reac
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { EVENTS as events } from "@/lib/events";
-import { CENTER, HM, POLYGON, SCALE, heightToScene, latLngToScene } from "@/lib/geo";
+import { CENTER, PATCHES, SCALE, heightToScene, islandAt, latLngToScene, type Patch } from "@/lib/geo";
 
 type Mode = "normal" | "solemn";
 const COS = Math.cos((CENTER.lat * Math.PI) / 180);
-const B = HM.bbox;
 const toX = (lng: number) => (lng - CENTER.lng) * COS * SCALE;
 const toZ = (lat: number) => -(lat - CENTER.lat) * SCALE;
-const PLANE_W = toX(B.lngMax) - toX(B.lngMin);
-const PLANE_D = toZ(B.latMin) - toZ(B.latMax);
-const PLANE_CX = (toX(B.lngMin) + toX(B.lngMax)) / 2;
-const PLANE_CZ = (toZ(B.latMin) + toZ(B.latMax)) / 2;
+const MAIN = PATCHES[0];
+const SUFFIX = { main: "", kinmen: "-kinmen", matsu: "-matsu" } as const;
 
 /** 水彩古地圖貼圖：高度配色、山影、紙纖維已於建置時烘成 public/terrain/map.png（scripts/bake-terrain.mjs）；此處只載入並疊畫海岸墨線 */
-async function makeTexture() {
+async function makeTexture(P: Patch) {
   const img = new Image();
-  img.src = "/terrain/map.png";
+  img.src = `/terrain/map${SUFFIX[P.id]}.png`;
   await img.decode();
-  const TW = img.naturalWidth, TH = img.naturalHeight;
+  const TW = img.naturalWidth, TH = img.naturalHeight, B = P.bbox;
   const cv = document.createElement("canvas");
   cv.width = TW; cv.height = TH;
   const ctx = cv.getContext("2d")!;
   ctx.drawImage(img, 0, 0);
   const path = new Path2D();
-  POLYGON.forEach(([ln, la], i) => {
-    const px = ((ln - B.lngMin) / (B.lngMax - B.lngMin)) * TW, py = ((B.latMax - la) / (B.latMax - B.latMin)) * TH;
-    i ? path.lineTo(px, py) : path.moveTo(px, py);
-  });
-  path.closePath();
+  for (const poly of P.polygons) {
+    poly.forEach(([ln, la], i) => {
+      const px = ((ln - B.lngMin) / (B.lngMax - B.lngMin)) * TW, py = ((B.latMax - la) / (B.latMax - B.latMin)) * TH;
+      i ? path.lineTo(px, py) : path.moveTo(px, py);
+    });
+    path.closePath();
+  }
   // 手繪海岸墨線：外圈淡水彩暈 + 主線 + 略偏移的虛線副線
+  const f = TW / 512; // 小張貼圖的線寬等比縮放，離島不會被墨線吃掉
   ctx.lineJoin = "round"; ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(120,150,150,0.28)"; ctx.lineWidth = 10; ctx.stroke(path);
-  ctx.strokeStyle = "#4a3422"; ctx.lineWidth = 2.6; ctx.stroke(path);
-  ctx.save(); ctx.translate(1.5, -1.2); ctx.setLineDash([46, 7, 14, 9]); ctx.strokeStyle = "rgba(74,52,34,0.55)"; ctx.lineWidth = 1.2; ctx.stroke(path); ctx.restore();
+  ctx.strokeStyle = "rgba(120,150,150,0.28)"; ctx.lineWidth = 10 * f; ctx.stroke(path);
+  ctx.strokeStyle = "#4a3422"; ctx.lineWidth = 2.6 * f; ctx.stroke(path);
+  ctx.save(); ctx.translate(1.5 * f, -1.2 * f); ctx.setLineDash([46 * f, 7 * f, 14 * f, 9 * f]); ctx.strokeStyle = "rgba(74,52,34,0.55)"; ctx.lineWidth = 1.2 * f; ctx.stroke(path); ctx.restore();
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
+}
+
+function labelTexture(text: string) {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 64;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#4a3422"; x.font = "bold 30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 128, 34);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 const INK_SECS = 1; // 色彩褪成墨色約 1 秒
@@ -66,18 +75,11 @@ const SEAL_TEX = (() => {
 
 /** 島 + 海 + 標點 + 小船。ink（0 水彩 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進，島貼圖以 shader 褪色 */
 function Island({ mode, selectedId, eraName, onSelect, onReady }: { mode: Mode; selectedId: string; eraName: string | null; onSelect: (id: string) => void; onReady: () => void }) {
-  const [map, setMap] = useState<THREE.CanvasTexture | null>(null);
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
-  const slabMat = useRef<THREE.MeshStandardMaterial>(null);
   const seaMat = useRef<THREE.MeshStandardMaterial>(null);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
-  useEffect(() => {
-    let live = true;
-    makeTexture().then((t) => live && setMap(t));
-    return () => { live = false; };
-  }, []);
   const onBeforeCompile = (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => {
     sh.uniforms.uInk = uni.current.uInk;
     sh.fragmentShader = sh.fragmentShader
@@ -94,58 +96,89 @@ function Island({ mode, selectedId, eraName, onSelect, onReady }: { mode: Mode; 
     const k = smooth(ink.current), k_ = k;
     uni.current.uInk.value = k;
     for (const [, m, base] of INK_MATS) m.color.copy(base).lerp(GREY, k_);
-    slabMat.current?.color.copy(SLAB_N).lerp(SLAB_S, k);
     seaMat.current?.color.copy(SEA_N).lerp(SEA_S, k);
   });
-  const [heights, setHeights] = useState<Int16Array | null>(null);
-  useEffect(() => {
-    let live = true;
-    fetch("/terrain/heights.bin").then((r) => r.arrayBuffer()).then((buf) => live && setHeights(new Int16Array(buf)));
-    return () => { live = false; };
-  }, []);
-  const terrain = useMemo(() => {
-    if (!heights) return null;
-    const SX = 192, SY = Math.round((SX * PLANE_D) / PLANE_W);
-    const geo = new THREE.PlaneGeometry(PLANE_W, PLANE_D, SX, SY);
-    const p = geo.attributes.position; // 高度由建置時烘好的格點讀入，不再逐頂點算雙線性內插
-    for (let i = 0; i < p.count; i++) p.setZ(i, heightToScene(heights[i]));
-    geo.computeVertexNormals();
-    return geo;
-  }, [heights]);
   const [pins, setPins] = useState(false); // 標點在第一幀畫完後的下一個任務才建立，把初始化拆成較短的任務
   useEffect(() => { let id = 0; const r = requestAnimationFrame(() => { id = window.setTimeout(() => setPins(true), 0); }); return () => { cancelAnimationFrame(r); clearTimeout(id); }; }, []);
-  useEffect(() => { if (map && terrain && pins) onReady(); }, [map, terrain, pins, onReady]);
+  const [mainOk, setMainOk] = useState(false);
+  useEffect(() => { if (mainOk && pins) onReady(); }, [mainOk, pins, onReady]);
   const [late, setLate] = useState(false); // 小船延後到地形就緒後的閒置時間再建
   useEffect(() => {
-    if (!map || !terrain) return;
+    if (!mainOk) return;
     const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => number };
     const id = w.requestIdleCallback ? w.requestIdleCallback(() => setLate(true), { timeout: 1500 }) : window.setTimeout(() => setLate(true), 300);
     return () => { if (w.requestIdleCallback) (window as unknown as { cancelIdleCallback: (n: number) => void }).cancelIdleCallback(id); else clearTimeout(id); };
-  }, [map, terrain]);
-  const slab = useMemo(() => {
-    const shape = new THREE.Shape(POLYGON.map(([ln, la]) => new THREE.Vector2(toX(ln), -toZ(la))));
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.18, bevelEnabled: false });
-    geo.translate(0, 0, -0.19);
-    return geo;
-  }, []);
+  }, [mainOk]);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[PLANE_CX, -0.1, PLANE_CZ]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[MAIN.cx, -0.1, MAIN.cz]}>
         <circleGeometry args={[9, 48]} />
         <meshStandardMaterial ref={seaMat} color={SEA_N} transparent opacity={0.55} roughness={1} />
       </mesh>
-      {terrain && <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[PLANE_CX, 0, PLANE_CZ]}>
-        <meshStandardMaterial map={map ?? undefined} visible={!!map} transparent alphaTest={0.5} roughness={1} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "ink"} />
-      </mesh>}
-      <mesh geometry={slab} rotation={[-Math.PI / 2, 0, 0]}>
-        <meshStandardMaterial ref={slabMat} color={SLAB_N} roughness={1} />
-      </mesh>
+      {PATCHES.map((P) => <PatchMesh key={P.id} P={P} uni={uni} onBeforeCompile={onBeforeCompile} ink={ink} onReady={P.id === "main" ? () => setMainOk(true) : undefined} />)}
       {pins && events.filter((e) => eraName === null || e.era === eraName).map((e) => { // 非所選時代的標點不建立，因此不可點
         const [x, y, z] = latLngToScene(e.lat, e.lng);
         return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} onClick={() => onSelect(e.id)} />;
       })}
       {late && <Boat x={-3.6} z={1.2} phase={0} reduce={reduce} />}
       {late && <Boat x={3.4} z={-1.6} phase={2} reduce={reduce} />}
+    </group>
+  );
+}
+
+/** 一塊地圖（本島＋近離島，或金門／馬祖插圖）：地形、水彩貼圖、底座；插圖另有框線與名牌 */
+function PatchMesh({ P, uni, onBeforeCompile, ink, onReady }: { P: Patch; uni: React.RefObject<{ uInk: { value: number } }>; onBeforeCompile: (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => void; ink: React.RefObject<number>; onReady?: () => void }) {
+  void uni;
+  const [map, setMap] = useState<THREE.CanvasTexture | null>(null);
+  const [heights, setHeights] = useState<Int16Array | null>(null);
+  const slabMat = useRef<THREE.MeshStandardMaterial>(null);
+  const frameMat = useRef<THREE.MeshBasicMaterial>(null);
+  useEffect(() => {
+    let live = true;
+    makeTexture(P).then((t) => live && setMap(t));
+    fetch(`/terrain/heights${SUFFIX[P.id]}.bin`).then((r) => r.arrayBuffer()).then((buf) => live && setHeights(new Int16Array(buf)));
+    return () => { live = false; };
+  }, [P]);
+  const terrain = useMemo(() => {
+    if (!heights) return null;
+    const geo = new THREE.PlaneGeometry(P.w, P.d, P.sx, P.sy);
+    const p = geo.attributes.position; // 高度由建置時烘好的格點讀入，不再逐頂點算雙線性內插
+    for (let i = 0; i < p.count; i++) p.setZ(i, heightToScene(heights[i]));
+    geo.computeVertexNormals();
+    return geo;
+  }, [heights, P]);
+  useEffect(() => { if (map && terrain) onReady?.(); }, [map, terrain, onReady]);
+  const slab = useMemo(() => {
+    const geos = P.polygons.map((poly) => {
+      const shape = new THREE.Shape(poly.map(([ln, la]) => new THREE.Vector2(toX(ln) + P.dx, -(toZ(la) + P.dz))));
+      const g = new THREE.ExtrudeGeometry(shape, { depth: 0.18, bevelEnabled: false });
+      g.translate(0, 0, -0.19);
+      return g;
+    });
+    return mergeGeometries(geos)!;
+  }, [P]);
+  const label = useMemo(() => (P.label && typeof document !== "undefined" ? labelTexture(P.label) : null), [P]);
+  const frame = useMemo(() => new THREE.EdgesGeometry(new THREE.PlaneGeometry(P.w + 0.16, P.d + 0.16)), [P]);
+  useFrame(() => {
+    const k = smooth(ink.current);
+    slabMat.current?.color.copy(SLAB_N).lerp(SLAB_S, k);
+    frameMat.current?.color.set("#6b4a2e").lerp(GREY, k);
+  });
+  return (
+    <group>
+      {terrain && <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[P.cx, 0, P.cz]}>
+        <meshStandardMaterial map={map ?? undefined} visible={!!map} transparent alphaTest={0.5} roughness={1} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "ink"} />
+      </mesh>}
+      <mesh geometry={slab} rotation={[-Math.PI / 2, 0, 0]}>
+        <meshStandardMaterial ref={slabMat} color={SLAB_N} roughness={1} />
+      </mesh>
+      {P.id !== "main" && (
+        <group position={[P.cx, -0.06, P.cz]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh><planeGeometry args={[P.w + 0.16, P.d + 0.16]} /><meshBasicMaterial color="#f3e7c8" transparent opacity={0.35} depthWrite={false} /></mesh>
+          <lineSegments geometry={frame}><lineBasicMaterial ref={frameMat as unknown as React.RefObject<THREE.LineBasicMaterial>} color="#6b4a2e" /></lineSegments>
+          {label && <mesh position={[0, -(P.d / 2 + 0.2), 0.01]}><planeGeometry args={[0.9, 0.225]} /><meshBasicMaterial map={label} transparent depthWrite={false} /></mesh>}
+        </group>
+      )}
     </group>
   );
 }
@@ -227,7 +260,8 @@ function CameraRig({ selectedId, controls }: { selectedId: string; controls: Rea
     const e = events.find((x) => x.id === selectedId), c = controls.current;
     if (!e || !c) return;
     const t = new THREE.Vector3(...latLngToScene(e.lat, e.lng, 0.2));
-    const p = t.clone().add(new THREE.Vector3(0, 4.2, 3.6));
+    const isle = islandAt(e.lat, e.lng) !== "taiwan"; // 離島範圍小，鏡頭靠近一些
+    const p = t.clone().add(isle ? new THREE.Vector3(0, 2.6, 2.2) : new THREE.Vector3(0, 4.2, 3.6));
     if (reduce.current) { c.target.copy(t); c.object.position.copy(p); c.update(); return; }
     goal.current = { t, p };
   }, [selectedId, controls]);
@@ -325,7 +359,7 @@ export default function Taiwan({ selectedId, eraName, onSelect, onIsland }: { se
       <FirstFrame live={live} onFrame={onFrame} />
       <Warmup go={loaded} onDone={onWarm} />
       <CameraRig selectedId={selectedId} controls={controls} />
-      <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={5} maxDistance={16} />
+      <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={2.6} maxDistance={16} />
     </Canvas>
     </CanvasBoundary>
   );
