@@ -46,3 +46,42 @@ test("每個時代都有事件，且 eraIdAtX 與 yearToX 一致", () => {
     assert.equal(eraById(e.id).name, e.name);
   }
 });
+
+import { stepEvent } from "../src/lib/timeline.ts";
+import evs from "../src/data/events.json" with { type: "json" };
+const sorted = evs.slice().sort((a, b) => a.year - b.year);
+const ofEra = (n) => sorted.filter((e) => e.era === n);
+test("stepEvent：史前最後一件 › 跳到荷西時期第一件並換時代", () => {
+  const last = ofEra("原住民／史前").at(-1);
+  const r = stepEvent(sorted, last.id, "prehistory", 1);
+  assert.equal(r.eraId, "dutch-spanish");
+  assert.equal(r.id, ofEra("荷西時期")[0].id);
+});
+test("stepEvent：荷西第一件 ‹ 回到史前最後一件", () => {
+  const r = stepEvent(sorted, ofEra("荷西時期")[0].id, "dutch-spanish", -1);
+  assert.deepEqual(r, { id: ofEra("原住民／史前").at(-1).id, eraId: "prehistory" });
+});
+test("stepEvent：時代內正常前進，不換時代", () => {
+  const l = ofEra("日治時期");
+  const r = stepEvent(sorted, l[0].id, "japan", 1);
+  assert.deepEqual(r, { id: l[1].id, eraId: "japan" });
+});
+test("stepEvent：只有整條時間軸頭尾回 null", () => {
+  assert.equal(stepEvent(sorted, sorted[0].id, "prehistory", -1), null);
+  const last = sorted.at(-1);
+  assert.equal(stepEvent(sorted, last.id, "modern", 1), null);
+  assert.equal(stepEvent(sorted, sorted[0].id, ALL, -1), null);
+});
+test("stepEvent：全部模式在所有事件間移動、篩選維持 all", () => {
+  for (let i = 0; i < sorted.length - 1; i++) assert.deepEqual(stepEvent(sorted, sorted[i].id, ALL, 1), { id: sorted[i + 1].id, eraId: ALL });
+});
+test("stepEvent：逐件走完整條，每個事件恰好走過一次且時代篩選與事件一致", () => {
+  let id = sorted[0].id, era = "prehistory", n = 1;
+  for (let r; (r = stepEvent(sorted, id, era, 1)); n++) { id = r.id; era = r.eraId; assert.equal(ERAS.find((e) => e.id === era).name, sorted.find((e) => e.id === id).era); }
+  assert.equal(n, sorted.length);
+});
+test("stepEvent：略過沒有事件的時代", () => {
+  const sub = sorted.filter((e) => e.era !== "鄭氏時期");
+  const r = stepEvent(sub, sub.filter((e) => e.era === "荷西時期").at(-1).id, "dutch-spanish", 1);
+  assert.equal(r.eraId, "qing");
+});

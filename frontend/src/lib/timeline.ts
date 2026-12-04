@@ -63,3 +63,25 @@ export function eventsInEra<T extends { era: string }>(events: T[], eraId: strin
 }
 /** 時間軸 x -> 該位置所屬時代 id */
 export const eraIdAtX = (x: number) => ERAS[eraIndexOf(xToYear(x))].id;
+
+/**
+ * 上一件／下一件。events 需已依年份排序。
+ * 「全部」模式在所有事件間移動；單一時代模式走到該時代邊緣時，跳到相鄰時代（略過沒有事件的時代）的第一件／最後一件。
+ * 整條時間軸的頭尾回傳 null（箭頭才禁用）。回傳的 eraId 為應切換到的篩選。
+ */
+export function stepEvent<T extends { id: string; era: string }>(events: T[], selectedId: string, eraId: string, d: 1 | -1): { id: string; eraId: string } | null {
+  const cur = events.find((e) => e.id === selectedId);
+  if (!cur) return null;
+  if (eraId === ALL || !eraById(eraId)) {
+    const n = events[events.indexOf(cur) + d];
+    return n ? { id: n.id, eraId } : null;
+  }
+  const inEra = eventsInEra(events, eraId);
+  const n = inEra[inEra.indexOf(cur) + d];
+  if (n) return { id: n.id, eraId };
+  for (let i = ERAS.findIndex((e) => e.id === eraId) + d; i >= 0 && i < ERAS.length; i += d) {
+    const list = eventsInEra(events, ERAS[i].id);
+    if (list.length) return { id: (d > 0 ? list[0] : list[list.length - 1]).id, eraId: ERAS[i].id };
+  }
+  return null;
+}

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef } from "react";
-import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, yearToX } from "@/lib/timeline";
+import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, stepEvent, yearToX } from "@/lib/timeline";
 import type { HistoryEvent } from "@/lib/events";
 
 type Props = {
@@ -18,11 +18,11 @@ export default function Timeline({ events, selectedId, eraId, onSelect, onEra }:
   const idx = Math.max(0, events.findIndex((e) => e.id === selectedId));
   const scoped = eraId === ALL ? events : eventsInEra(events, eraId);
 
-  const go = useCallback((d: number) => {
-    const i = Math.max(0, scoped.findIndex((e) => e.id === selectedId));
-    const n = scoped[Math.min(scoped.length - 1, Math.max(0, i + d))];
-    if (n) onSelect(n.id);
-  }, [scoped, selectedId, onSelect]);
+  const go = useCallback((d: 1 | -1) => {
+    const n = stepEvent(events, selectedId, eraId, d);
+    if (!n) return;
+    onSelect(n.id); // 父層 select 會同步把篩選換成該事件所屬時代（「全部」模式除外）
+  }, [events, selectedId, eraId, onSelect]);
 
   // 選中事件後，把它捲到中央；偏好減少動態時不做平滑動畫
   useEffect(() => {
@@ -59,10 +59,11 @@ export default function Timeline({ events, selectedId, eraId, onSelect, onEra }:
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  const pos = Math.max(0, scoped.findIndex((e) => e.id === selectedId));
+  const hasPrev = stepEvent(events, selectedId, eraId, -1) !== null;
+  const hasNext = stepEvent(events, selectedId, eraId, 1) !== null;
   return (
     <section className="tl" role="region" aria-label="台灣歷史時間軸">
-      <button className="tl-arrow" aria-label="上一個事件" onClick={() => go(-1)} disabled={pos === 0}>‹</button>
+      <button className="tl-arrow" aria-label="上一個事件" onClick={() => go(-1)} disabled={!hasPrev}>‹</button>
       <button className={`tl-all${eraId === ALL ? " on" : ""}`} aria-pressed={eraId === ALL} onClick={() => onEra(ALL, "click")} title="顯示全部時代的事件標點">
         全部
       </button>
@@ -124,7 +125,7 @@ export default function Timeline({ events, selectedId, eraId, onSelect, onEra }:
           })}
         </div>
       </div>
-      <button className="tl-arrow" aria-label="下一個事件" onClick={() => go(1)} disabled={pos === scoped.length - 1}>›</button>
+      <button className="tl-arrow" aria-label="下一個事件" onClick={() => go(1)} disabled={!hasNext}>›</button>
     </section>
   );
 }
