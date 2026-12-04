@@ -1,0 +1,426 @@
+{
+ "regions": {
+  "china": [
+   {
+    "start": -30000,
+    "end": -2070,
+    "label": "舊石器至新石器時代",
+    "label_en": "Paleolithic–Neolithic"
+   },
+   {
+    "start": -2070,
+    "end": -1600,
+    "label": "夏（傳統年代）",
+    "label_en": "Xia (traditional dates)",
+    "note": "考古上是否存在仍有討論"
+   },
+   {
+    "start": -1600,
+    "end": -1046,
+    "label": "商",
+    "label_en": "Shang",
+    "note": "約前 1600–前 1046"
+   },
+   {
+    "start": -1046,
+    "end": -771,
+    "label": "西周",
+    "label_en": "Western Zhou"
+   },
+   {
+    "start": -771,
+    "end": -221,
+    "label": "東周（春秋、戰國）",
+    "label_en": "Eastern Zhou"
+   },
+   {
+    "start": -221,
+    "end": -206,
+    "label": "秦",
+    "label_en": "Qin",
+    "note": "前 221 年統一"
+   },
+   {
+    "start": -206,
+    "end": 220,
+    "label": "漢",
+    "label_en": "Han",
+    "note": "西漢、新、東漢"
+   },
+   {
+    "start": 220,
+    "end": 280,
+    "label": "三國",
+    "label_en": "Three Kingdoms"
+   },
+   {
+    "start": 280,
+    "end": 420,
+    "label": "晉",
+    "label_en": "Jin",
+    "note": "西晉、東晉；另有十六國"
+   },
+   {
+    "start": 420,
+    "end": 581,
+    "label": "南北朝",
+    "label_en": "Northern and Southern dynasties"
+   },
+   {
+    "start": 581,
+    "end": 618,
+    "label": "隋",
+    "label_en": "Sui"
+   },
+   {
+    "start": 618,
+    "end": 907,
+    "label": "唐",
+    "label_en": "Tang"
+   },
+   {
+    "start": 907,
+    "end": 960,
+    "label": "五代十國",
+    "label_en": "Five Dynasties and Ten Kingdoms"
+   },
+   {
+    "start": 960,
+    "end": 1127,
+    "label": "北宋",
+    "label_en": "Northern Song",
+    "note": "遼、西夏並立"
+   },
+   {
+    "start": 1127,
+    "end": 1279,
+    "label": "南宋",
+    "label_en": "Southern Song",
+    "note": "金並立"
+   },
+   {
+    "start": 1279,
+    "end": 1368,
+    "label": "元",
+    "label_en": "Yuan",
+    "note": "1271 年建國號元，1279 年滅南宋"
+   },
+   {
+    "start": 1368,
+    "end": 1644,
+    "label": "明",
+    "label_en": "Ming"
+   },
+   {
+    "start": 1644,
+    "end": 1912,
+    "label": "清",
+    "label_en": "Qing"
+   },
+   {
+    "start": 1912,
+    "end": 1949,
+    "label": "中華民國（中國大陸）",
+    "label_en": "Republic of China (mainland)"
+   },
+   {
+    "start": 1949,
+    "end": 2030,
+    "label": "中華民國（遷台北）／中華人民共和國",
+    "label_en": "ROC (Taiwan) / PRC",
+    "note": "兩個政府並存至今"
+   }
+  ],
+  "japan": [
+   {
+    "start": -30000,
+    "end": -13000,
+    "label": "舊石器時代",
+    "label_en": "Paleolithic",
+    "note": "約 3.8 萬年前起有人居住"
+   },
+   {
+    "start": -13000,
+    "end": -1000,
+    "label": "繩文",
+    "label_en": "Jōmon",
+    "note": "約前 1.3 萬年至前 1000 年"
+   },
+   {
+    "start": -1000,
+    "end": 250,
+    "label": "彌生",
+    "label_en": "Yayoi",
+    "note": "起訖年代有不同說法"
+   },
+   {
+    "start": 250,
+    "end": 538,
+    "label": "古墳",
+    "label_en": "Kofun",
+    "note": "約 250–538"
+   },
+   {
+    "start": 538,
+    "end": 710,
+    "label": "飛鳥",
+    "label_en": "Asuka"
+   },
+   {
+    "start": 710,
+    "end": 794,
+    "label": "奈良",
+    "label_en": "Nara"
+   },
+   {
+    "start": 794,
+    "end": 1185,
+    "label": "平安",
+    "label_en": "Heian"
+   },
+   {
+    "start": 1185,
+    "end": 1333,
+    "label": "鎌倉",
+    "label_en": "Kamakura"
+   },
+   {
+    "start": 1333,
+    "end": 1568,
+    "label": "室町",
+    "label_en": "Muromachi",
+    "note": "含戰國時代"
+   },
+   {
+    "start": 1568,
+    "end": 1600,
+    "label": "安土桃山",
+    "label_en": "Azuchi–Momoyama"
+   },
+   {
+    "start": 1600,
+    "end": 1868,
+    "label": "江戶",
+    "label_en": "Edo",
+    "note": "1603 年開幕；鎖國政策"
+   },
+   {
+    "start": 1868,
+    "end": 1912,
+    "label": "明治",
+    "label_en": "Meiji"
+   },
+   {
+    "start": 1912,
+    "end": 1926,
+    "label": "大正",
+    "label_en": "Taishō"
+   },
+   {
+    "start": 1926,
+    "end": 1989,
+    "label": "昭和",
+    "label_en": "Shōwa",
+    "note": "1945 年戰敗"
+   },
+   {
+    "start": 1989,
+    "end": 2019,
+    "label": "平成",
+    "label_en": "Heisei"
+   },
+   {
+    "start": 2019,
+    "end": 2030,
+    "label": "令和",
+    "label_en": "Reiwa"
+   }
+  ],
+  "europe": [
+   {
+    "start": -30000,
+    "end": -6000,
+    "label": "舊石器時代",
+    "label_en": "Paleolithic",
+    "note": "洞穴壁畫"
+   },
+   {
+    "start": -6000,
+    "end": -3000,
+    "label": "新石器時代",
+    "label_en": "Neolithic",
+    "note": "農業傳入"
+   },
+   {
+    "start": -3000,
+    "end": -800,
+    "label": "青銅時代",
+    "label_en": "Bronze Age"
+   },
+   {
+    "start": -800,
+    "end": -27,
+    "label": "古典時代",
+    "label_en": "Classical antiquity",
+    "note": "古希臘、羅馬共和"
+   },
+   {
+    "start": -27,
+    "end": 476,
+    "label": "羅馬帝國",
+    "label_en": "Roman Empire",
+    "note": "476 年西羅馬帝國結束"
+   },
+   {
+    "start": 476,
+    "end": 1000,
+    "label": "中世紀早期",
+    "label_en": "Early Middle Ages"
+   },
+   {
+    "start": 1000,
+    "end": 1300,
+    "label": "中世紀盛期",
+    "label_en": "High Middle Ages",
+    "note": "十字軍東征"
+   },
+   {
+    "start": 1300,
+    "end": 1492,
+    "label": "中世紀晚期",
+    "label_en": "Late Middle Ages",
+    "note": "1453 年君士坦丁堡陷落"
+   },
+   {
+    "start": 1492,
+    "end": 1648,
+    "label": "大航海與宗教改革",
+    "label_en": "Age of Discovery & Reformation",
+    "note": "1517 路德；1648 西發里亞和約"
+   },
+   {
+    "start": 1648,
+    "end": 1789,
+    "label": "啟蒙時代",
+    "label_en": "Early modern Europe",
+    "note": "1789 年法國大革命"
+   },
+   {
+    "start": 1789,
+    "end": 1914,
+    "label": "革命與工業化",
+    "label_en": "Revolutions & industrialization",
+    "note": "民族國家興起"
+   },
+   {
+    "start": 1914,
+    "end": 1945,
+    "label": "兩次世界大戰",
+    "label_en": "World Wars",
+    "note": "一戰 1914–18；二戰 1939–45"
+   },
+   {
+    "start": 1945,
+    "end": 1991,
+    "label": "冷戰",
+    "label_en": "Cold War",
+    "note": "1947–1991；1989 柏林圍牆倒塌"
+   },
+   {
+    "start": 1991,
+    "end": 2030,
+    "label": "冷戰後",
+    "label_en": "Post–Cold War",
+    "note": "1993 歐洲聯盟成立"
+   }
+  ],
+  "americas": [
+   {
+    "start": -30000,
+    "end": -8000,
+    "label": "石器階段（古印第安人）",
+    "label_en": "Lithic stage",
+    "note": "人類抵達美洲的時間仍有爭議"
+   },
+   {
+    "start": -8000,
+    "end": -800,
+    "label": "古期階段",
+    "label_en": "Archaic stage"
+   },
+   {
+    "start": -800,
+    "end": 1492,
+    "label": "古典階段",
+    "label_en": "Classic stage",
+    "note": "馬雅、特奧蒂瓦坎、印加、阿茲特克等"
+   },
+   {
+    "start": 1492,
+    "end": 1607,
+    "label": "歐洲人抵達與征服",
+    "label_en": "European arrival",
+    "note": "1492 哥倫布；1533 印加被征服"
+   },
+   {
+    "start": 1607,
+    "end": 1776,
+    "label": "殖民地時期",
+    "label_en": "Colonial period",
+    "note": "1607 年英國建立詹姆士鎮"
+   },
+   {
+    "start": 1776,
+    "end": 1914,
+    "label": "獨立與擴張",
+    "label_en": "Independence & expansion",
+    "note": "1776 美國獨立宣言"
+   },
+   {
+    "start": 1914,
+    "end": 1945,
+    "label": "兩次世界大戰",
+    "label_en": "World Wars era"
+   },
+   {
+    "start": 1945,
+    "end": 1991,
+    "label": "冷戰",
+    "label_en": "Cold War"
+   },
+   {
+    "start": 1991,
+    "end": 2030,
+    "label": "冷戰後",
+    "label_en": "Post–Cold War"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Chinese dynasties（Wikipedia；朝代年表）",
+   "url": "https://en.wikipedia.org/wiki/Chinese_dynasties"
+  },
+  {
+   "title": "History of Japan（Wikipedia；繩文至令和的分期）",
+   "url": "https://en.wikipedia.org/wiki/History_of_Japan"
+  },
+  {
+   "title": "History of Europe（Wikipedia）",
+   "url": "https://en.wikipedia.org/wiki/History_of_Europe"
+  },
+  {
+   "title": "History of the Americas（Wikipedia；石器、古期、古典階段）",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_Americas"
+  },
+  {
+   "title": "Colonial history of the United States（Wikipedia；詹姆士鎮 1607）",
+   "url": "https://en.wikipedia.org/wiki/Colonial_history_of_the_United_States"
+  },
+  {
+   "title": "Cold War（Wikipedia；1947–1991）",
+   "url": "https://en.wikipedia.org/wiki/Cold_War"
+  }
+ ],
+ "notes": "區段含 start、不含 end；史前與古代年代為概略，各地分期方式不同，僅供對照。"
+}

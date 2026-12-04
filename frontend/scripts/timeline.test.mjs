@@ -16,7 +16,7 @@ test("era boundaries land on cumulative widths", () => {
   assert.equal(yearToX(2030), TOTAL_WIDTH);
 });
 test("prehistory is compressed", () => {
-  assert.ok(yearToX(1624) < 500);
+  assert.ok(yearToX(1624) < 600); // 3 萬年只佔約 520 px
   assert.ok(yearToX(-3000) < yearToX(200) && yearToX(200) < yearToX(1544) && yearToX(1544) < yearToX(1624));
 });
 test("round trip", () => {

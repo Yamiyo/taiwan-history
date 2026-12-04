@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { EVENTS as events } from "@/lib/events";
+import type { PlaceEntry } from "@/lib/names";
 import { CENTER, PATCHES, SCALE, heightToScene, islandAt, latLngToScene, type Patch } from "@/lib/geo";
 
 type Mode = "normal" | "solemn";
@@ -49,13 +50,13 @@ function labelTexture(text: string) {
   const c = document.createElement("canvas");
   c.width = 256; c.height = 64;
   const x = c.getContext("2d")!;
-  x.fillStyle = "#4a3422"; x.font = "bold 30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 128, 34);
+  x.fillStyle = "#ffffff"; x.font = "bold 30px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 128, 34);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 const INK_SECS = 1; // 色彩褪成墨色約 1 秒
 const WARM = new THREE.Color("#f2a56b"), WARM_POLE = new THREE.Color("#8a5a35"), SEAL = new THREE.Color("#b23a48");
-const GREY = new THREE.Color("#8b857b");
+const GREY = new THREE.Color("#8b857b"), LABEL_S = new THREE.Color("#d8cfc0");
 const SLAB_N = new THREE.Color("#c9ab7a"), SLAB_S = new THREE.Color("#3a342c");
 const SEA_N = new THREE.Color("#bfd8d2"), SEA_S = new THREE.Color("#2b2620");
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -74,7 +75,7 @@ const SEAL_TEX = (() => {
 })();
 
 /** 島 + 海 + 標點 + 小船。ink（0 水彩 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進，島貼圖以 shader 褪色 */
-function Island({ mode, selectedId, eraName, onSelect, onReady }: { mode: Mode; selectedId: string; eraName: string | null; onSelect: (id: string) => void; onReady: () => void }) {
+function Island({ mode, selectedId, eraName, showEvents, places, placeId, onPlace, onSelect, onReady }: { mode: Mode; selectedId: string; eraName: string | null; showEvents: boolean; places: PlaceEntry[]; placeId: string | null; onPlace: (id: string) => void; onSelect: (id: string) => void; onReady: () => void }) {
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
@@ -116,9 +117,13 @@ function Island({ mode, selectedId, eraName, onSelect, onReady }: { mode: Mode; 
         <meshStandardMaterial ref={seaMat} color={SEA_N} transparent opacity={0.55} roughness={1} />
       </mesh>
       {PATCHES.map((P) => <PatchMesh key={P.id} P={P} uni={uni} onBeforeCompile={onBeforeCompile} ink={ink} onReady={P.id === "main" ? () => setMainOk(true) : undefined} />)}
-      {pins && events.filter((e) => eraName === null || e.era === eraName).map((e) => { // 非所選時代的標點不建立，因此不可點
+      {pins && showEvents && events.filter((e) => eraName === null || e.era === eraName).map((e) => { // 非所選時代的標點不建立，因此不可點
         const [x, y, z] = latLngToScene(e.lat, e.lng);
-        return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} onClick={() => onSelect(e.id)} />;
+        return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.4} onClick={() => onSelect(e.id)} />;
+      })}
+      {places.map((p) => {
+        const [x, y, z] = latLngToScene(p.lat, p.lng);
+        return <PlaceMarker key={p.id} pos={[x, y, z]} on={p.id === placeId} name={p.old_name} onClick={() => onPlace(p.id)} />;
       })}
       {late && <Boat x={-3.6} z={1.2} phase={0} reduce={reduce} />}
       {late && <Boat x={3.4} z={-1.6} phase={2} reduce={reduce} />}
@@ -133,6 +138,7 @@ function PatchMesh({ P, uni, onBeforeCompile, ink, onReady }: { P: Patch; uni: R
   const [heights, setHeights] = useState<Int16Array | null>(null);
   const slabMat = useRef<THREE.MeshStandardMaterial>(null);
   const frameMat = useRef<THREE.MeshBasicMaterial>(null);
+  const labelMat = useRef<THREE.MeshBasicMaterial>(null);
   useEffect(() => {
     let live = true;
     makeTexture(P).then((t) => live && setMap(t));
@@ -163,6 +169,7 @@ function PatchMesh({ P, uni, onBeforeCompile, ink, onReady }: { P: Patch; uni: R
     const k = smooth(ink.current);
     slabMat.current?.color.copy(SLAB_N).lerp(SLAB_S, k);
     frameMat.current?.color.set("#6b4a2e").lerp(GREY, k);
+    labelMat.current?.color.set("#4a3422").lerp(LABEL_S, k);
   });
   return (
     <group>
@@ -176,15 +183,31 @@ function PatchMesh({ P, uni, onBeforeCompile, ink, onReady }: { P: Patch; uni: R
         <group position={[P.cx, -0.06, P.cz]} rotation={[-Math.PI / 2, 0, 0]}>
           <mesh><planeGeometry args={[P.w + 0.16, P.d + 0.16]} /><meshBasicMaterial color="#f3e7c8" transparent opacity={0.35} depthWrite={false} /></mesh>
           <lineSegments geometry={frame}><lineBasicMaterial ref={frameMat as unknown as React.RefObject<THREE.LineBasicMaterial>} color="#6b4a2e" /></lineSegments>
-          {label && <mesh position={[0, -(P.d / 2 + 0.2), 0.01]}><planeGeometry args={[0.9, 0.225]} /><meshBasicMaterial map={label} transparent depthWrite={false} /></mesh>}
+          {label && <mesh position={[0, -(P.d / 2 + 0.2), 0.01]}><planeGeometry args={[0.9, 0.225]} /><meshBasicMaterial ref={labelMat} map={label} color="#4a3422" transparent depthWrite={false} /></mesh>}
         </group>
       )}
     </group>
   );
 }
 
+/** 地名標點：藍綠色小路牌（與事件的旗子、印章區隔）；選中時放大並顯示舊名 */
+function PlaceMarker({ pos, on, name, onClick }: { pos: [number, number, number]; on: boolean; name: string; onClick: () => void }) {
+  const g = useRef<THREE.Group>(null);
+  const tex = useMemo(() => (on && typeof document !== "undefined" ? labelTexture(name) : null), [on, name]);
+  useFrame(() => { g.current?.scale.setScalar(THREE.MathUtils.lerp(g.current.scale.x, on ? 1.6 : 1, 0.2)); });
+  return (
+    <group position={pos} onClick={(ev) => { ev.stopPropagation(); onClick(); }} onPointerOver={() => (document.body.style.cursor = "pointer")} onPointerOut={() => (document.body.style.cursor = "")}>
+      <group ref={g}>
+        <mesh position={[0, 0.14, 0]}><cylinderGeometry args={[0.012, 0.012, 0.28, 6]} /><meshStandardMaterial color="#6b4a2e" /></mesh>
+        <mesh position={[0, 0.3, 0]}><boxGeometry args={[0.22, 0.12, 0.03]} /><meshStandardMaterial color={on ? "#2f8f83" : "#3ba99c"} emissive={on ? "#3ba99c" : "#000"} emissiveIntensity={on ? 0.4 : 0} /></mesh>
+        {tex && <sprite position={[0, 0.62, 0]} scale={[0.9, 0.225, 1]}><spriteMaterial map={tex} color="#4a3422" transparent depthTest={false} /></sprite>}
+      </group>
+    </group>
+  );
+}
+
 /** Q版小旗子（平常，暖色）或紅印章（major）。進入嚴肅模式、色彩褪過半時，印章從上方「蓋」下 */
-function Marker({ pos, major, on, ink, reduce, label, onClick }: { pos: [number, number, number]; major: boolean; on: boolean; ink: React.RefObject<number>; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
+function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos: [number, number, number]; base?: number; major: boolean; on: boolean; ink: React.RefObject<number>; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
   const g = useRef<THREE.Group>(null);
   const stamp = useRef<THREE.Group>(null);
   const flagMat = useRef<THREE.MeshStandardMaterial>(null);
@@ -193,7 +216,7 @@ function Marker({ pos, major, on, ink, reduce, label, onClick }: { pos: [number,
   const goal = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ clock }, dt) => {
     if (!g.current) return;
-    const s = on ? 1.7 + Math.sin(clock.elapsedTime * 4) * 0.08 * (reduce.current ? 0 : 1) : 1;
+    const s = base * (on ? 1.7 + Math.sin(clock.elapsedTime * 4) * 0.08 * (reduce.current ? 0 : 1) : 1);
     goal.set(s, s, s);
     g.current.scale.lerp(goal, 0.2);
     flagMat.current?.color.copy(WARM).lerp(GREY, smooth(ink.current));
@@ -251,20 +274,21 @@ function Boat({ x, z, phase, reduce }: { x: number; z: number; phase: number; re
   );
 }
 
-/** 選中事件時，把 OrbitControls 的 target 與相機位置平滑移到標點；到位後交還使用者操作 */
-function CameraRig({ selectedId, controls }: { selectedId: string; controls: React.RefObject<OrbitControlsImpl | null> }) {
+export type Focus = { key: string; lat: number; lng: number };
+/** 選中事件或地名時，把 OrbitControls 的 target 與相機位置平滑移到標點；到位後交還使用者操作 */
+function CameraRig({ focus, controls }: { focus: Focus | null; controls: React.RefObject<OrbitControlsImpl | null> }) {
   const goal = useRef<{ t: THREE.Vector3; p: THREE.Vector3 } | null>(null);
   const reduce = useRef(false);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
   useEffect(() => {
-    const e = events.find((x) => x.id === selectedId), c = controls.current;
-    if (!e || !c) return;
-    const t = new THREE.Vector3(...latLngToScene(e.lat, e.lng, 0.2));
-    const isle = islandAt(e.lat, e.lng) !== "taiwan"; // 離島範圍小，鏡頭靠近一些
+    const c = controls.current;
+    if (!focus || !c) return;
+    const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng, 0.2));
+    const isle = islandAt(focus.lat, focus.lng) !== "taiwan"; // 離島範圍小，鏡頭靠近一些
     const p = t.clone().add(isle ? new THREE.Vector3(0, 2.6, 2.2) : new THREE.Vector3(0, 4.2, 3.6));
     if (reduce.current) { c.target.copy(t); c.object.position.copy(p); c.update(); return; }
     goal.current = { t, p };
-  }, [selectedId, controls]);
+  }, [focus, controls]);
   useFrame(() => {
     const c = controls.current, g = goal.current;
     if (!c || !g) return;
@@ -330,7 +354,7 @@ class CanvasBoundary extends Component<{ onError: () => void; children: ReactNod
   render() { return this.state.bad ? null : this.props.children; }
 }
 
-export default function Taiwan({ selectedId, eraName, onSelect, onIsland }: { selectedId: string; eraName: string | null; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
+export default function Taiwan({ selectedId, eraName, focus, showEvents, places, placeId, onPlace, onSelect, onIsland }: { selectedId: string; eraName: string | null; focus: Focus | null; showEvents: boolean; places: PlaceEntry[]; placeId: string | null; onPlace: (id: string) => void; onSelect: (id: string) => void; onIsland: (s: "ready" | "failed") => void }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   const [ready, setReady] = useState(false);
@@ -355,10 +379,10 @@ export default function Taiwan({ selectedId, eraName, onSelect, onIsland }: { se
     <Canvas frameloop={live ? "always" : "never"} dpr={[1, narrow ? 1 : 1.5]} gl={{ antialias: !narrow, powerPreference: "high-performance" }} camera={{ position: [0, 10, 6.5], fov: 45 }} onCreated={({ gl }) => { gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; /* 正式版不查著色器錯誤訊息，避免逐一同步等待編譯 */ }}>
       <ambientLight intensity={1.15} />
       <directionalLight position={[-3, 6, 3]} intensity={0.8} />
-      <Island mode={mode} selectedId={selectedId} eraName={eraName} onSelect={onSelect} onReady={onReady} />
+      <Island mode={mode} selectedId={selectedId} eraName={eraName} showEvents={showEvents} places={places} placeId={placeId} onPlace={onPlace} onSelect={onSelect} onReady={onReady} />
       <FirstFrame live={live} onFrame={onFrame} />
       <Warmup go={loaded} onDone={onWarm} />
-      <CameraRig selectedId={selectedId} controls={controls} />
+      <CameraRig focus={focus} controls={controls} />
       <OrbitControls ref={controls} makeDefault enablePan={false} minDistance={2.6} maxDistance={16} />
     </Canvas>
     </CanvasBoundary>

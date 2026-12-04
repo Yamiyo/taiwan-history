@@ -2,6 +2,9 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import Timeline from "@/components/Timeline";
+import NamesPanel from "@/components/NamesPanel";
+import WorldTable from "@/components/WorldTable";
+import { PLACES } from "@/lib/names";
 import { EVENTS } from "@/lib/events";
 import { ALL, ERAS, eraById, eventsInEra } from "@/lib/timeline";
 
@@ -60,6 +63,9 @@ export default function Home() {
   const [mode, setMode] = useState<"normal" | "solemn">("normal");
   // 時代篩選：預設跟著目前事件所在的時代；"all" 顯示全部
   const [eraId, setEraId] = useState<string>(() => ERAS.find((e) => e.name === EVENTS[0].era)?.id ?? ALL);
+  const [namesOpen, setNamesOpen] = useState(false);
+  const [placeId, setPlaceId] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ key: string; lat: number; lng: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng }));
   const ev = EVENTS.find((e) => e.id === selectedId)!;
   useEffect(() => {
     document.documentElement.dataset.mode = mode;
@@ -67,6 +73,8 @@ export default function Home() {
   // 選事件時自動切模式；之後仍可用按鈕手動切換
   const select = (id: string) => {
     setSelectedId(id);
+    const t = EVENTS.find((x) => x.id === id);
+    if (t) setFocus({ key: id, lat: t.lat, lng: t.lng });
     const era = ERAS.find((e) => e.name === EVENTS.find((x) => x.id === id)?.era);
     if (era) setEraId((cur) => (cur === ALL ? cur : era.id));
     setMode(EVENTS.find((e) => e.id === id)?.severity === "major" ? "solemn" : "normal");
@@ -94,10 +102,16 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eraId, selectedId]);
   const era = eraById(eraId);
+  const pickPlace = (id: string | null) => {
+    setPlaceId(id);
+    const p = PLACES.find((x) => x.id === id);
+    if (p) setFocus({ key: `place:${id}`, lat: p.lat, lng: p.lng });
+  };
   return (
     <main className="page">
       <header className="header">
         <h1 style={{ margin: 0 }}>Q版台灣歷史</h1>
+        <button className={`btn ghost${namesOpen ? " on" : ""}`} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
         <button className="btn" onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>
           切換模式：{mode === "normal" ? "平常" : "嚴肅"}
         </button>
@@ -117,8 +131,9 @@ export default function Home() {
           </g>
           <text x="-3" y="-40" fontSize="8" fill="currentColor">N</text>
         </svg>
-        <Taiwan selectedId={selectedId} eraName={era?.name ?? null} onSelect={select} onIsland={onIsland} />
+        <Taiwan selectedId={selectedId} eraName={era?.name ?? null} focus={focus} showEvents={!namesOpen} places={namesOpen ? PLACES : []} placeId={placeId} onPlace={pickPlace} onSelect={select} onIsland={onIsland} />
         <IslandLoading />
+        {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
         <article className={`card${ev.severity === "major" ? " major" : ""}`} aria-live="polite">
           <h2>{ev.title}{ev.severity === "major" && <span className="stamp">重大事件</span>}</h2>
           <div className="sub" lang="en">{ev.title_en}</div>
@@ -126,6 +141,7 @@ export default function Home() {
           <p>{ev.summary}</p>
           <p className="en" lang="en">{ev.summary_en}</p>
           {ev.aka.length > 0 && <p className="aka">其他稱呼：{ev.aka.join("、")}</p>}
+          <WorldTable year={ev.year} />
           {ev.reflection && <p className="think"><strong>想一想：</strong>{ev.reflection}</p>}
           {ev.photos.map((ph) => (
             <figure key={ph.url}>
