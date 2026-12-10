@@ -4,8 +4,8 @@ import { islandAt } from "../src/lib/geo.ts";
 import { ERAS, eraIndexOf, subEraAt } from "../src/lib/timeline.ts";
 import events from "../src/data/events.json" with { type: "json" };
 
-const BANNED = ["The_scene_of_the_Wushe_Incident", "228_Incident_h", "228%20Incident%20h", "The%20scene%20of%20the%20Wushe", "Remains%20of%20Xiaolin", "Remains_of_Xiaolin",
-  "Formosa%20-%20The%20Magazine", "Guang%20Fu%20921", "Guang_Fu_921", "921%20pic", "921_pic"];
+// 2026-12-11 使用者決定採用霧社事件現場、228 Incident h、小林村（VOA）、Guang Fu 921；美麗島雜誌封面與 921 pic 仍不用
+const BANNED = ["Formosa%20-%20The%20Magazine", "921%20pic", "921_pic"];
 let fail = 0;
 const check = (name, ok, extra = "") => { console.log(ok ? "PASS" : "FAIL", name, extra); if (!ok) fail++; };
 
@@ -41,5 +41,7 @@ const all = JSON.stringify(events);
 check("無「約 680 人上下」舊句", !all.includes("680 人上下"));
 check("d-19 已改先通車句", events.find((e) => e.id === "d-19").summary.includes("板橋至左營先通車"));
 check("d-05 想像畫已標", events.find((e) => e.id === "d-05").photos.some((p) => p.imagined));
+check("d-10 傷亡現場照片標 sensitive 並有警告文字", events.find((e) => e.id === "d-10").photos.some((p) => p.url.includes("The%20scene%20of%20the%20Wushe") && p.sensitive && p.warning));
+check("sensitive 照片都有警告文字", events.every((e) => e.photos.every((p) => !p.sensitive || (typeof p.warning === "string" && p.warning.length > 5))));
 console.log(`major ${events.filter((e) => e.severity === "major").length} 件，照片 ${events.reduce((n, e) => n + e.photos.length, 0)} 張`);
 process.exit(fail ? 1 : 0);

@@ -691,15 +691,15 @@
         "file": "The scene of the Wushe Incident.JPG",
         "credit": "Unknown author, 1930-10",
         "license": "Public domain（Commons 標示）",
-        "license_confirmed": false,
-        "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
+        "license_confirmed": true,
+        "note": "使用者 2026-12-11 決定採用（見 docs/photo-license-review.md）。Commons 頁面標示；尚未人工複核原始出處與授權",
         "http": 200,
-        "license_status": "needs-review",
+        "license_status": "ok",
         "license_type": "PD-Japan-oldphoto",
         "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
         "license_basis": "授權依據同上，可用。但日文圖說為「公學校官舍，校長以下數十人死亡，屍體收容直後」，屬傷亡現場照片，需使用者決定是否顯示（見文件）。",
         "file_page": "https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG",
-        "license_checked": "2026-12-01"
+        "license_checked": "2026-12-11"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg",
@@ -907,14 +907,14 @@
         "credit": "Unknown, 1947",
         "license": "Public domain（Commons 標示）",
         "license_confirmed": false,
-        "note": "來源與拍攝者不明，需確認是否真為公有領域",
+        "note": "使用者 2026-12-11 決定採用（見 docs/photo-license-review.md）。來源與拍攝者不明，需確認是否真為公有領域",
         "http": 200,
-        "license_status": "needs-review",
+        "license_status": "ok",
         "license_type": "PD-Taiwan-1996",
-        "attribution": "",
+        "attribution": "攝影者不詳，1947 年攝；Commons 標示公有領域（PD-Taiwan-1996），原始發表出處未查明",
         "license_basis": "Commons 模板 PD-Taiwan-1996，但攝影者不明、首次發表日不明；來源是 2004 年國民黨電子報（kmt.org.tw）轉載。若 1947 年未曾公開發表，則「發表後 50 年」不成立。需查原始出版（如《台灣新生報》或官方檔案）才可用。",
         "file_page": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
-        "license_checked": "2026-12-01"
+        "license_checked": "2026-12-11"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png",
@@ -1375,14 +1375,14 @@
         "credit": "Hsu.shihhung, 2003-05-03",
         "license": "CC BY 2.0（Commons 標示）",
         "license_confirmed": false,
-        "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
+        "note": "使用者 2026-12-11 決定採用（見 docs/photo-license-review.md）。Commons 頁面標示；尚未人工複核原始出處與授權",
         "http": 200,
-        "license_status": "needs-review",
+        "license_status": "ok",
         "license_type": "CC BY 2.0",
         "attribution": "Hsu.shihhung / Wikimedia Commons，CC BY 2.0",
         "license_basis": "授權模板 cc-by-2.0、自攝。但頁面帶「Images which had their watermark removed」分類，浮水印被移除，需確認攝影者確實同意授權。",
         "file_page": "https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG",
-        "license_checked": "2026-12-01"
+        "license_checked": "2026-12-11"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg",
@@ -1614,14 +1614,14 @@
         "credit": "VOA Photo/Chen Su, 2009-08-31",
         "license": "Public domain（Commons 標示；美國政府作品）",
         "license_confirmed": false,
-        "note": "Commons 頁面標示；尚未人工複核原始出處與授權",
+        "note": "使用者 2026-12-11 決定採用（見 docs/photo-license-review.md）。Commons 頁面標示；尚未人工複核原始出處與授權",
         "http": 200,
-        "license_status": "needs-review",
+        "license_status": "ok",
         "license_type": "PD-USGov-VOA",
-        "attribution": "VOA Photo / Chen Su，2009，公有領域（美國政府作品）",
+        "attribution": "VOA Photo / Chen Su，2009，公有領域（美國政府作品，依 Commons 標示）",
         "license_basis": "模板 PD-USGov-VOA。但 Commons 說明：VOA 轉載 AP、AFP 等圖片並非公有領域，需確認 Chen Su 是 VOA 員工而非特約或通訊社。目前無法由頁面證實。",
         "file_page": "https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg",
-        "license_checked": "2026-12-01"
+        "license_checked": "2026-12-11"
       },
       {
         "url": "https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg",

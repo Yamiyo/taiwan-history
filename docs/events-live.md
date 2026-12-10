@@ -23,6 +23,7 @@
 - d-05 的 1810 年 Pieneman 畫作標「後人想像畫，非當時紀錄」。
 - 每張下方顯示 attribution、授權連結（CC 類連到 creativecommons.org；公有領域連到 Commons 檔案頁）、Commons 檔案頁連結。
 - d-20 只剩 NASA 衛星雲圖 1 張（無地面災情照）。
+- 2026-12-11 更新：使用者決定採用指定 5 張中的 4 張（d-10 霧社事件現場、d-12 228 Incident h、d-20 VOA 小林村、d-17 Guang Fu 921），d-14 美麗島雜誌封面仍不用；`921 pic.jpg` 照舊不放。d-10 那張是傷亡現場，資料標 `sensitive`，網站預設模糊、點一下才顯示，並排在該事件最後。d-12、d-20 兩張的授權只依 Commons 標示，原始發表出處沒有查到，已寫在照片標示裡。現在共 29 張。`build-events-live.mjs` 也改成保留 `sub_era`（之前重跑會漏掉）。
 
 ## 事件卡
 標題（中英）、年份標籤、時代、地點、摘要、英文摘要、其他稱呼、major 的「想一想」、照片、來源連結（`target=_blank rel="noopener noreferrer"`）。卡片 `max-height: 55%` 可捲動。嚴肅模式連結改淺色以便閱讀。

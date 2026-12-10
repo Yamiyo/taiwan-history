@@ -5,14 +5,17 @@ const draftPath = new URL("../src/data/events.draft.json", import.meta.url);
 const livePath = new URL("../src/data/events.json", import.meta.url);
 const d = JSON.parse(fs.readFileSync(draftPath, "utf8"));
 
-// 禁用照片（授權／內容審查未過）與已確認內容不符者
+// 禁用照片（授權／內容審查未過）與已確認內容不符者。
+// 2026-12-11 使用者決定：霧社事件現場、228 Incident h、小林村（VOA）、Guang Fu 921 四張採用；美麗島雜誌封面仍不用。
 export const BANNED = [
-  "The scene of the Wushe Incident.JPG", "228 Incident h.jpg",
-  "Remains of Xiaolin 31aug09.jpg",
-  "美麗島雜誌 Formosa - The Magazine of TAIWAN's Democratic Movement.jpg", "Guang Fu 921.JPG",
+  "美麗島雜誌 Formosa - The Magazine of TAIWAN's Democratic Movement.jpg",
   // 開啟 Commons 頁確認：是 2009 年九二一十週年紀念活動的室內照，不是災情，不放在災害事件卡
   "921 pic.jpg",
 ];
+// 傷亡現場照片：網站預設模糊，點一下才顯示；這段文字顯示在照片上
+export const SENSITIVE = {
+  "The scene of the Wushe Incident.JPG": "這張是傷亡現場：霧社事件後的公學校官舍（1930 年 10 月）。",
+};
 const AKA = {
   "d-01": ["八仙洞遺址", "Baxian Cave Site"],
   "d-02": ["十三行文化", "Shisanhang Culture"],
@@ -65,6 +68,7 @@ for (const e of d) {
 fs.writeFileSync(draftPath, JSON.stringify(d, null, 2) + "\n");
 
 const LIC = (t) => ({
+  "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
   "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -81,9 +85,11 @@ const live = d.map((e) => {
       license: p.license_type,
       license_url: LIC(p.license_type) ?? p.file_page,
       ...(p.file.startsWith("De zelfopoffering") ? { imagined: true } : {}),
-    }));
+      ...(SENSITIVE[p.file] ? { sensitive: true, warning: SENSITIVE[p.file] } : {}),
+    }))
+    .sort((a, b) => (a.sensitive ? 1 : 0) - (b.sensitive ? 1 : 0)); // 傷亡現場照片排最後
   return {
-    id: e.id, era: e.era, year: e.year, year_label: e.year_label, title: e.title, title_en: e.title_en,
+    id: e.id, era: e.era, ...(e.sub_era ? { sub_era: e.sub_era } : {}), year: e.year, year_label: e.year_label, title: e.title, title_en: e.title_en,
     summary: e.summary, summary_en: e.summary_en, aka: e.aka, location: e.location,
     lat: e.lat, lng: e.lng, severity: e.severity,
     ...(e.reflection ? { reflection: e.reflection } : {}),

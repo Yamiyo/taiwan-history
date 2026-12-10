@@ -414,6 +414,15 @@
         "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
         "license": "PD-Japan-oldphoto",
         "license_url": "https://commons.wikimedia.org/wiki/File:Mona_Rudao_and_Seediq_tribal_leaders.jpg"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20scene%20of%20the%20Wushe%20Incident.JPG?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG",
+        "attribution": "《霧社討伐寫眞帖》（臺北：共進商會，1931），攝影者不詳，公有領域",
+        "license": "PD-Japan-oldphoto",
+        "license_url": "https://commons.wikimedia.org/wiki/File:The_scene_of_the_Wushe_Incident.JPG",
+        "sensitive": true,
+        "warning": "這張是傷亡現場：霧社事件後的公學校官舍（1930 年 10 月）。"
       }
     ]
   },
@@ -520,6 +529,13 @@
       }
     ],
     "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/228%20Incident%20h.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
+        "attribution": "攝影者不詳，1947 年攝；Commons 標示公有領域（PD-Taiwan-1996），原始發表出處未查明",
+        "license": "PD-Taiwan-1996",
+        "license_url": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg"
+      },
       {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97%20(cropped).png?width=640",
         "file_page": "https://commons.wikimedia.org/wiki/File:1947%E5%B9%B43%E6%9C%88%EF%BC%8C%E9%99%B8%E8%BB%8D%E6%95%B4%E7%B7%A8%E7%AC%AC21%E5%B8%AB%E9%80%B2%E9%A7%90%E5%8F%B0%E5%8D%97_(cropped).png",
@@ -760,6 +776,13 @@
     ],
     "photos": [
       {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Guang%20Fu%20921.JPG?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Guang_Fu_921.JPG",
+        "attribution": "Hsu.shihhung / Wikimedia Commons，CC BY 2.0",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Destroyed%20Shihkang%20Station%20Platform%20after%20921%20Earthquake.jpg?width=640",
         "file_page": "https://commons.wikimedia.org/wiki/File:Destroyed_Shihkang_Station_Platform_after_921_Earthquake.jpg",
         "attribution": "SSR2000 / Wikimedia Commons，CC BY-SA 3.0",
@@ -892,6 +915,13 @@
       }
     ],
     "photos": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Remains%20of%20Xiaolin%2031aug09.jpg?width=640",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg",
+        "attribution": "VOA Photo / Chen Su，2009，公有領域（美國政府作品，依 Commons 標示）",
+        "license": "PD-USGov-VOA",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Remains_of_Xiaolin_31aug09.jpg"
+      },
       {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Morakot%20aug%209%202009.jpg?width=640",
         "file_page": "https://commons.wikimedia.org/wiki/File:Morakot_aug_9_2009.jpg",
