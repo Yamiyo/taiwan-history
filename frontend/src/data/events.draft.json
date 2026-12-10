@@ -196,6 +196,16 @@
         "http": 200,
         "status": "ok",
         "verified": "content"
+      },
+      {
+        "key": "panorama1624en",
+        "title": "台灣光華雜誌（Taiwan Panorama）：What Happened in 1624? —The Legacy of Dutch Rule in Taiwan（英文版；講 1624 年荷蘭人來台與熱蘭遮城）",
+        "url": "https://www.taiwan-panorama.com/en/Articles/Details?CatId=10&Guid=fc99eb0d-6e9f-4d5b-be6f-6ce22cdfcbce",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
@@ -757,6 +767,26 @@
         "http": 200,
         "status": "ok",
         "verified": "content"
+      },
+      {
+        "key": "cwa_faq203",
+        "title": "中央氣象署地震測報中心 FAQ：台灣最慘重的地震災害（1935 年 4 月 21 日 06:02 新竹台中大地震，死亡 3,276 人）",
+        "url": "https://scweb.cwa.gov.tw/en-US/Guidance/FAQdetail/203",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "yen_1935",
+        "title": "Yen, Lee, Ma：Reconstructed the source rupture and strong ground motions of the 1935 Hsinchu-Taichung Earthquake (ML 7.1)（中央大學、中研院地球所研究者；1935 年 4 月 21 日、ML 7.1、1600 年以來破壞最大的地震之一）",
+        "url": "https://www.j-shis.bosai.go.jp/intl/tem/doc/workshop/6th/P6-1_20161031_Ming-HsuanYen.pdf",
+        "kind": "academic",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -854,6 +884,16 @@
         "title": "February 28 incident（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/February_28_incident",
         "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "nhrm_wt_tl_12",
+        "title": "國家人權博物館：White Terror Period（大事年表，列有 1947 年 2 月 28 日二二八事件爆發）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period",
+        "kind": "official",
         "content_checked": true,
         "http": 200,
         "status": "ok",
@@ -958,6 +998,16 @@
         "http": 200,
         "status": "ok",
         "verified": "content"
+      },
+      {
+        "key": "nhrm_wt_tl_13",
+        "title": "國家人權博物館：White Terror Period（1949 年戒嚴、1987 年 7 月 15 日解除；該館把白色恐怖時期界定為 1949–1992）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [
@@ -1038,6 +1088,16 @@
         "key": "nhrm_vr",
         "title": "言論自由展覽總說（國家人權博物館 VR360）",
         "url": "https://vr360.nhrm.gov.tw/2020freedomofspeech/main_page/",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "nhrm_wt_tl_14",
+        "title": "國家人權博物館：White Terror Period（大事年表，列有 1979 年 12 月 10 日美麗島事件、1980 年 3 月 18 日首次公開審判）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period",
         "kind": "official",
         "content_checked": true,
         "http": 200,
@@ -1138,6 +1198,16 @@
         "title": "Martial law in Taiwan（Wikipedia）",
         "url": "https://en.wikipedia.org/wiki/Martial_law_in_Taiwan",
         "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "nhrm_wt_tl_15",
+        "title": "國家人權博物館：White Terror Period（大事年表，列有 1987 年 7 月 15 日台灣與澎湖解嚴）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period",
+        "kind": "official",
         "content_checked": true,
         "http": 200,
         "status": "ok",
@@ -1821,6 +1891,14 @@
         "status": "ok",
         "verified": "content",
         "content_checked": true
+      },
+      {
+        "title": "國家人權博物館：White Terror Period（大事年表，列有 1949 年戒嚴、12 月 7 日政府遷台、1987 年 7 月 15 日解除）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
       }
     ],
     "photos": [],
@@ -1941,6 +2019,14 @@
       {
         "title": "維基百科：臺灣白色恐怖時期（含補償基金會統計與國史館集刊推計）",
         "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E6%99%82%E6%9C%9F",
+        "http": 200,
+        "status": "ok",
+        "verified": "content",
+        "content_checked": true
+      },
+      {
+        "title": "國家人權博物館：Duration of 149 Sea Miles（1951 年 5 月 17 日首批政治犯從基隆出發前往綠島）",
+        "url": "https://www.nhrm.gov.tw/w/nhrmEN/Events_25090519463165280",
         "http": 200,
         "status": "ok",
         "verified": "content",
