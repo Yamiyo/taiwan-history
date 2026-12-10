@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, stepEvent, yearToX } from "@/lib/timeline";
+import { ALL, ERAS, ERA_LEFTS, TOTAL_WIDTH, eraIdAtX, eventsInEra, formatYear, scrollArrived, stepEvent, yearToX } from "@/lib/timeline";
 import type { HistoryEvent } from "@/lib/events";
 
 type Props = {
@@ -29,7 +29,8 @@ export function labelRows(xs: number[]): (0 | 1 | -1)[] {
 export default function Timeline({ events, selectedId, eraId, clayIds = [], onSelect, onEra }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
-  const auto = useRef(0); // 程式捲動進行中的截止時間（ms），期間不依捲動位置換時代
+  const auto = useRef<number | null>(null); // 程式捲動的目標位置；到位、scrollend 或使用者操作前，不依捲動位置換時代
+  const stopAuto = () => { auto.current = null; };
   const idx = Math.max(0, events.findIndex((e) => e.id === selectedId));
   const scoped = eraId === ALL ? events : eventsInEra(events, eraId);
   const rows = useMemo(() => labelRows(events.map((e) => yearToX(e.year))), [events]);
@@ -45,14 +46,21 @@ export default function Timeline({ events, selectedId, eraId, clayIds = [], onSe
     const el = scroller.current, ev = events[idx];
     if (!el || !ev) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    auto.current = Date.now() + (reduce ? 200 : 1200);
-    el.scrollTo({ left: PAD + yearToX(ev.year) - el.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    const left = PAD + yearToX(ev.year) - el.clientWidth / 2;
+    // 已在目標位置時不會有捲動事件，不能留著旗標
+    auto.current = scrollArrived(el.scrollLeft, left, el.scrollWidth - el.clientWidth) ? null : left;
+    el.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
   }, [idx, events]);
 
   // 拖動時間軸：捲動中心所在的時代變了，就跟著換（「全部」模式不跟）
   const raf = useRef(0);
   const onScroll = () => {
-    if (eraId === ALL || Date.now() < auto.current || raf.current) return;
+    const el0 = scroller.current;
+    if (auto.current !== null && el0) {
+      if (scrollArrived(el0.scrollLeft, auto.current, el0.scrollWidth - el0.clientWidth)) auto.current = null; // 到位：之後的捲動才是使用者的
+      return;
+    }
+    if (eraId === ALL || raf.current) return;
     raf.current = requestAnimationFrame(() => {
       raf.current = 0;
       const el = scroller.current;
@@ -89,7 +97,12 @@ export default function Timeline({ events, selectedId, eraId, clayIds = [], onSe
         tabIndex={0}
         aria-label="時間軸，可拖拉捲動，按左右方向鍵切換事件"
         onScroll={onScroll}
+        onScrollEnd={stopAuto}
+        onWheel={stopAuto}
+        onTouchStart={stopAuto}
+        onKeyDown={stopAuto}
         onPointerDown={(e) => {
+          stopAuto();
           const el = scroller.current!;
           drag.current = { x: e.clientX, left: el.scrollLeft, moved: false };
           el.setPointerCapture(e.pointerId);

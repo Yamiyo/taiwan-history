@@ -131,3 +131,13 @@ export function stepEvent<T extends { id: string } & EraTagged>(events: T[], sel
   }
   return null;
 }
+
+/**
+ * 程式捲動（選事件後把它捲到中央）是否已到位。
+ * 平滑捲動的時間隨距離與機器速度變動，固定計時器在長距離時會提早放行，
+ * 捲動途中的位置就被當成使用者拖到的時代。改看實際位置：到達目標（或被兩端夾住）才算結束。
+ */
+export function scrollArrived(left: number, target: number, max: number): boolean {
+  const goal = Math.min(max, Math.max(0, target));
+  return Math.abs(left - goal) <= 2;
+}
