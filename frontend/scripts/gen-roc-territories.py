@@ -65,6 +65,10 @@ atom = {a: unary_union(v) for a, v in atom.items()}
 for k in ["KEL", "TPE", "HSZ", "TC", "CHS", "CYS", "TN", "KH", "PTS", "XS", "XG"]:
     atom[k] = disc[k].intersection(land)
 pad = lambda b, d=0.04: box(b["lngMin"] - d, b["latMin"] - d, b["lngMax"] + d, b["latMax"] + d)
+# 小琉球屬屏東縣（1945–1949 年屬高雄縣，隨 PTC 原子）、龜山島屬宜蘭縣（1945–1949 年屬臺北縣，隨 ILA 原子）；用 taiwan-islands.json 的海岸線，略加外擴以免取樣點落在海岸線上
+isle = lambda i: unary_union([Polygon(r).buffer(0) for r in next(x for x in json.load(open(os.path.join(DATA, "taiwan-islands.json"), encoding="utf-8"))["islands"] if x["id"] == i)["polygons"]]).buffer(0.003)
+atom["PTC"] = unary_union([atom["PTC"], isle("xiaoliuqiu")])
+atom["ILA"] = unary_union([atom["ILA"], isle("guishan")])
 atom["PEN"], atom["KIN"], atom["LIE"] = pad(islands["penghu"]), pad(islands["kinmen"]), pad(islands["matsu"])
 atom["TTT"] = unary_union([atom["TTT"], pad(islands["green"]), pad(islands["lanyu"])])  # 綠島、蘭嶼屬臺東縣
 # CYC 的原子名稱在資料裡也代表「嘉義縣」本體；以下 CYCx / TNCx 等同 CYC / TNC，保留給閱讀
