@@ -1,5 +1,5 @@
 {
-  "_說明": "政府認定的 16 族與平埔族群。traditional_territory 為大致分布範圍（示意），地圖上以模糊色暈呈現，不代表精確的傳統領域界線。recognized_year：1954 年前後確立最早的九族，其餘為之後正名的年份。",
+  "_說明": "政府認定的 17 族與其他平埔族群。traditional_territory 為大致分布範圍（示意），地圖上以模糊色暈呈現，不代表精確的傳統領域界線。recognized_year：1954 年前後確立最早的九族，其餘為之後正名的年份。",
   "groups": [
     {
       "id": "amis",
@@ -1211,7 +1211,7 @@
       "name": "西拉雅族",
       "name_native": "Siraya",
       "name_en": "Siraya",
-      "category": "pingpu",
+      "category": "recognized",
       "language_family": "南島語系",
       "language_status": "reviving",
       "traditional_territory": {
@@ -1256,7 +1256,7 @@
         ],
         "language_note": "荷蘭傳教士以羅馬字書寫西拉雅語；後來族人用羅馬字書寫的土地契約稱為「新港文書」"
       },
-      "description": "17 世紀主要分布在今台南一帶，荷蘭人最先接觸的就是西拉雅族各社，新港、目加溜灣、蕭壟、麻豆常被並稱為四大社。清代以後受漢人移墾影響，部分族人往東遷到台南、高雄淺山與花東縱谷。2005 年台南縣認定為縣定原住民族；2022 年憲法法庭判決《原住民身分法》排除平埔族群違憲；2026 年 7 月 30 日行政院核定西拉雅族為第 17 個原住民族，是第一個獲中央認定的平埔原住民族群。",
+      "description": "17 世紀主要分布在今台南一帶，荷蘭人最先接觸的就是西拉雅族各社，新港、目加溜灣、蕭壟、麻豆常被並稱為四大社。清代以後受漢人移墾影響，部分族人往東遷到台南、高雄淺山與花東縱谷。2005 年台南縣認定為縣定原住民族；2022 年憲法法庭判決《原住民身分法》排除平埔族群違憲；2025 年 10 月立法院三讀通過《平埔原住民族群身分法》；2026 年 7 月 30 日行政院長卓榮泰在院會宣布核定西拉雅族，成為第 17 個政府認定的原住民族，也是第一個獲認定的平埔族群，8 月中旬起開放登記身分。",
       "description_en": "A Pingpu people of the Tainan plain, the first to have sustained contact with the Dutch.",
       "events": [
         "r3-04"
@@ -1269,6 +1269,16 @@
         "siraya-tikoalang"
       ],
       "sources": [
+        {
+          "title": "Cabinet officially recognizes Siraya as Taiwan's 17th Indigenous tribe（中央社 Focus Taiwan，2026-07-30）",
+          "url": "https://focustaiwan.tw/politics/202607300019",
+          "strength": "reference"
+        },
+        {
+          "title": "Siraya officially recognized as an indigenous group（Taipei Times，2026-07-30；引述原民會說明）",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/07/30/2003861661",
+          "strength": "reference"
+        },
         {
           "title": "西拉雅族（維基百科）",
           "url": "https://zh.wikipedia.org/wiki/西拉雅族",

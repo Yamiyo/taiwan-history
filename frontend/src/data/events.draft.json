@@ -88,7 +88,7 @@
     "year_label": "約 1,800 至 500 年前",
     "title": "十三行遺址：鐵器時代的淡水河口",
     "title_en": "Shisanhang Site: An Iron Age Port at the Tamsui River Mouth",
-    "summary": "十三行遺址在新北八里，面對淡水河口。這裡出土煉鐵爐、鐵器、陶器與中國及東南亞來的玻璃珠與銅錢，顯示約 1800 到 500 年前，島上的人群已和海外交易。考古學者推測居民可能與平埔族的凱達格蘭族有關，但仍有討論。",
+    "summary": "十三行遺址在新北八里，面對淡水河口。這裡出土煉鐵爐、鐵器、陶器與中國及東南亞來的玻璃珠與銅錢，顯示約 1800 到 500 年前，島上的人群已和海外交易。考古學者推測居民可能與平埔族的凱達格蘭族有關，但仍有討論。各資料的定年略有出入：中央研究院的介紹寫距今約 2000 到 1000 年，可能延續到 13、14 世紀。",
     "summary_en": "The Shisanhang site in Bali, New Taipei, shows an Iron Age community that smelted iron and traded across the sea.",
     "lat": 25.1569,
     "lng": 121.4044,
@@ -134,10 +134,20 @@
         "http": 200,
         "status": "ok",
         "verified": "content"
+      },
+      {
+        "key": "newtaipei_sshm",
+        "title": "Shisanhang Museum of Archaeology（新北市旅遊網；遺址距今約 500 至 1800 年）",
+        "url": "https://newtaipei.travel/en/attractions/detail/111463",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
-    "note": "座標取自中文維基百科〈十三行博物館〉。來源只有博物館與觀光署，建議補一篇台史所或考古期刊論文。",
+    "note": "座標取自中文維基百科〈十三行博物館〉。來源只有博物館與觀光署，建議補一篇台史所或考古期刊論文。　定年：觀光署與新北旅遊網寫約 1800–500 年前，中研院介紹寫距今 2000–1000 年。",
     "aka": [
       "十三行文化",
       "Shisanhang Culture"
@@ -347,11 +357,11 @@
     "id": "d-06",
     "era": "鄭氏時期",
     "year": 1665,
-    "year_label": "1665",
+    "year_label": "1665–1666",
     "title": "台灣第一座孔廟：全臺首學",
     "title_en": "Taiwan's First Confucian Temple",
-    "summary": "1665 年，鄭氏政權在承天府（今台南）建立孔廟與學校，一般認為是台灣最早的孔廟，後世稱為「全臺首學」。這代表當時政權開始把科舉與儒學教育帶進台灣。孔廟後來在清朝成為官學所在，今天是國定古蹟。",
-    "summary_en": "Built in 1665 under the Zheng regime, the Tainan Confucian Temple is regarded as the first in Taiwan.",
+    "summary": "1665 年（永曆 19 年），鄭氏政權在承天府（今台南）起建孔廟與學校，工程約在隔年（1666 年）初完成。一般認為這是台灣最早的孔廟，後世稱為「全臺首學」。這代表當時政權開始把科舉與儒學教育帶進台灣。孔廟後來在清朝成為官學所在，今天是國定古蹟。官方資料有 1665、1666 兩種寫法，這裡以起建的 1665 為準。",
+    "summary_en": "Construction began in 1665 under the Zheng regime and was completed around early 1666; the Tainan Confucian Temple is regarded as the first in Taiwan.",
     "lat": 22.9905,
     "lng": 120.2043,
     "location": "台南市中西區南門路 孔子廟",
@@ -396,10 +406,30 @@
         "http": 200,
         "status": "ok",
         "verified": "content"
+      },
+      {
+        "key": "tourism_confucian",
+        "title": "台南孔子廟（交通部觀光署；寫 1666 年創建）",
+        "url": "https://jp.taiwan.net.tw/m1.aspx?id=78&sNo=0003119",
+        "kind": "official",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
+      },
+      {
+        "key": "zhwp_confucian",
+        "title": "臺南孔子廟（中文維基百科；1665 年創建，《臺灣外記》記永曆二十年正月完工）",
+        "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E5%8D%97%E5%AD%94%E5%AD%90%E5%BB%9F",
+        "kind": "reference",
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
-    "note": "",
+    "note": "1665（永曆 19 年）起建、1666 年初完工；內政部寫 1665，觀光署寫 1666。",
     "aka": [
       "全臺首學",
       "台南孔子廟"
@@ -578,7 +608,7 @@
       },
       {
         "key": "zhwp_tcpark",
-        "title": "臺中公園（中文維基百科；1908 年「臺灣縱貫鐵路全通式」會場選在臺中公園）",
+        "title": "臺中公園（中文維基百科；1908 年「臺灣縱貫鐵路全通式」會場選在臺中公園，該段引用林良哲 2003 專書，專書本身未讀）",
         "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%85%AC%E5%9C%92",
         "kind": "reference",
         "content_checked": true,
@@ -1189,18 +1219,18 @@
         "verified": "content"
       },
       {
-        "key": "iacs_wildlily",
-        "title": "Inter-Asia Cultural Studies 6(4)：My Wild Lily: a self-criticism from a participant in the March 1990 student movement（DOI；站方擋機器人 HTTP 403，內容未讀）",
-        "url": "https://doi.org/10.1080/14649370500316927",
+        "key": "swarthmore_lily",
+        "title": "Global Nonviolent Action Database（Swarthmore College）：Taiwanese student sit-in for democratic reform (Wild Lily Movement) 1990",
+        "url": "https://nvdatabase.domains.swarthmore.edu/index.php/content/taiwanese-student-sit-democratic-reform-wild-lily-movement-1990",
         "kind": "academic",
-        "content_checked": false,
-        "http": 403,
-        "status": "blocked-bot-403",
-        "verified": "unverified"
+        "content_checked": true,
+        "http": 200,
+        "status": "ok",
+        "verified": "content"
       }
     ],
     "photos": [],
-    "note": "學術來源較弱（維基百科與文化部展覽新聞），建議補國家文化記憶庫或台史所的文獻。",
+    "note": "學術來源：Swarthmore 全球非暴力行動資料庫（已讀，與摘要日期、訴求、李登輝承諾召開國是會議相符）。原 Inter-Asia Cultural Studies DOI 連結對機器人回 403，內容未讀，已移除；學術來源仍可再補國家文化記憶庫或台史所文獻。",
     "aka": [
       "野百合學運",
       "Wild Lily movement"
