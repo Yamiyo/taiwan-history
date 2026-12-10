@@ -121,8 +121,8 @@ function Zeelandia() {
       <Box c="#eda077" p={[0, 0.19, 0]} s={[0.14, 0.09, 0.14]} />
       <Flag p={[0, 0.235, 0]} stripes={["#ef8a2e", "#fbf6ea", "#2f5f9f"]} />
       <Cyl c="#3a3d44" p={[-0.05, 0.172, 0.12]} s={[0.012, 0.08, 0.012]} r={[Math.PI / 2.3, 0, 0]} />
-      <Figure id="dutch-soldier" base p={[0.16, 0.06, 0.25]} ry={-0.35} s={0.62} />
-      <Figure id="dutch-merchant" base p={[-0.16, 0.06, 0.25]} ry={0.35} s={0.6} />
+      <Figure id="dutch-soldier" base p={[0.15, 0.06, 0.27]} ry={-0.2} s={0.8} />
+      <Figure id="dutch-merchant" base p={[-0.15, 0.06, 0.27]} ry={0.2} s={0.78} />
     </group>
   );
 }

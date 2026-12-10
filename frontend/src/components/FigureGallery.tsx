@@ -17,6 +17,9 @@ export default function FigureGallery({ initial, onClose, onScene }: Props) {
   const meta = FIGURES.find((f) => f.id === cur)!;
   const scene = meta.scene ? DIORAMAS.find((d) => d.id === meta.scene) : undefined;
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const info = useRef<HTMLDivElement>(null);
+  // 換角色後說明（含「尚待查證」提示）回到最上面，不停在角色清單的位置
+  useEffect(() => { info.current?.scrollTo({ top: 0 }); }, [cur]);
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
@@ -47,7 +50,7 @@ export default function FigureGallery({ initial, onClose, onScene }: Props) {
           </Canvas>
           <p className="fg-hint">拖曳可以轉動公仔</p>
         </div>
-        <div className="fg-info">
+        <div className="fg-info" ref={info}>
           <p className="hero-years">{meta.era}</p>
           <h3 className="fg-name">{meta.name}</h3>
           <p className="fg-note">{meta.note}</p>

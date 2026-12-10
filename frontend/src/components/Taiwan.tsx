@@ -296,6 +296,8 @@ const OCCLUDERS = [".sheet:not(.closed)", ".tl", ".topbar", ".np", ".key"];
 function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraCmd; controls: React.RefObject<OrbitControlsImpl | null> }) {
   const { camera, gl } = useThree();
   const goal = useRef<{ t: THREE.Vector3; p: THREE.Vector3 } | null>(null);
+  /** 最近一次對焦的地面點；縮放時以它為中心（使用者自己拖曳後就清掉） */
+  const anchor = useRef<THREE.Vector3 | null>(null);
   const reduce = useRef(false);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
   const go = useCallback((t: THREE.Vector3, dist: number) => {
@@ -324,6 +326,7 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
     if (!focus) return;
     const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng));
     t.y = 0;
+    anchor.current = t.clone();
     const d = focus.zoomFactor ? THREE.MathUtils.clamp(dist() * focus.zoomFactor, 2.2, 16) : Math.min(dist(), focus.zoom ?? 6.5);
     go(aimAt(t, d), d);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -332,9 +335,20 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
     const c = controls.current;
     if (!c || cmd.n === 0) return;
     if (cmd.kind === "home") go(HOME.target.clone(), HOME.dist);
-    else go(c.target.clone(), THREE.MathUtils.clamp(dist() * (cmd.kind === "in" ? 0.65 : 1.5), 2.2, 16));
+    else {
+      const d = THREE.MathUtils.clamp(dist() * (cmd.kind === "in" ? 0.65 : 1.5), 2.2, 16);
+      // 有對焦點就以它為中心縮放（它在畫面上留在卡片與按鈕以外的可視區中央），否則以畫面中心
+      go(anchor.current ? aimAt(anchor.current, d) : c.target.clone(), d);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cmd, go]);
+  useEffect(() => {
+    const c = controls.current;
+    if (!c) return;
+    const clear = () => { anchor.current = null; };
+    c.addEventListener("start", clear);
+    return () => c.removeEventListener("start", clear);
+  }, [controls]);
   useFrame(() => {
     const c = controls.current;
     if (!c) return;

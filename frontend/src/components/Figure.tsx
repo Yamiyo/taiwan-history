@@ -229,8 +229,8 @@ function HatMesh({ hat }: { hat: Hat }) {
     );
     case "dutch": return (
       <group position={[0, y + R * 0.66, 0]} rotation={[0, 0, 0.08]}>
-        <P g="cyl" c="#26262c" p={[0, 0, 0]} s={[R * 1.36, R * 0.08, R * 1.36]} />
-        <P g="cyl" c="#26262c" p={[0, R * 0.32, 0]} s={[R * 0.92, R * 0.6, R * 0.92]} />
+        <P g="cyl" c="#6a5744" p={[0, 0, 0]} s={[R * 1.36, R * 0.08, R * 1.36]} />
+        <P g="cyl" c="#6a5744" p={[0, R * 0.32, 0]} s={[R * 0.92, R * 0.6, R * 0.92]} />
         <P g="cyl" c="#c9a24a" f="gloss" p={[0, R * 0.08, 0]} s={[R * 0.95, R * 0.1, R * 0.95]} />
         <P g="sphere" c="#fbf6ea" p={[R * 0.75, R * 0.5, -R * 0.4]} r={[0.3, 0, -0.6]} s={[R * 0.18, R * 0.62, R * 0.1]} />
       </group>
@@ -448,9 +448,9 @@ const SPECS: Record<FigureId, Spec> = {
   "zheng-soldier": { skin: SKIN.han, hair: "bun", hairC: "#241f22", face: { iris: "#4a3426", eyes: "round", brows: "sharp", mouth: "open" }, hat: "iron",
     top: "#2f4d7a", bottom: "pants", bottomC: "#2a3a5a", shoes: "#2a2224", armL: "shield", armR: "hold", holdL: "shield", holdR: "spear", extras: ["iron-vest"] },
   "dutch-soldier": { skin: SKIN.euro, hair: "wavy", hairC: "#a8743c", face: { iris: "#3f78c8", eyes: "round", mouth: "smile", stache: "curl", browColor: "#7a5434" }, hat: "dutch",
-    top: "#2f3e5c", bottom: "pants", bottomC: "#3a3a44", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "musket", extras: ["ruff", "orange-sash"] },
+    top: "#3f66a8", bottom: "pants", bottomC: "#5a5a66", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "musket", extras: ["ruff", "orange-sash"] },
   "dutch-merchant": { skin: SKIN.euro, hair: "wavy", hairC: "#e0bf7a", face: { iris: "#4a8a6a", eyes: "happy", mouth: "open", browColor: "#b8925a" }, hat: "dutch",
-    top: "#26262c", bottom: "pants", bottomC: "#26262c", shoes: "#3a2a22", armL: "front", armR: "wave", holdL: "ledger", waveR: true, extras: ["ruff", "buttons"] },
+    top: "#7a5640", bottom: "pants", bottomC: "#4a4a56", shoes: "#3a2a22", armL: "front", armR: "wave", holdL: "ledger", waveR: true, extras: ["ruff", "buttons"] },
   "spanish-soldier": { skin: SKIN.euro, hair: "short", hairC: "#3a2620", face: { iris: "#3f7a4a", eyes: "sharp", brows: "sharp", mouth: "flat", stache: "curl" }, hat: "morion",
     top: "#8e2f3e", bottom: "pants", bottomC: "#c8a24a", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "halberd", extras: ["breastplate", "belt"] },
   "spanish-friar": { skin: SKIN.euro, hair: "tonsure", hairC: "#5a3a2a", face: { iris: "#5a3a2a", eyes: "calm", mouth: "smile" }, hat: "none",
@@ -464,9 +464,9 @@ const SPECS: Record<FigureId, Spec> = {
   "qing-soldier": { skin: SKIN.han, hair: "queue", hairC: "#241f22", face: { iris: "#4a3426", eyes: "sharp", brows: "sharp", mouth: "flat" }, hat: "qing",
     top: "#2f4d7a", bottom: "pants", bottomC: "#2a2a34", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "spear", extras: ["yong", "belt"] },
   "qing-official": { skin: SKIN.han, hair: "queue", hairC: "#241f22", face: { iris: "#4a3426", eyes: "calm", brows: "soft", mouth: "flat", stache: "full", beard: true, blush: false }, hat: "official",
-    top: "#2a2f4a", bottom: "robe", bottomC: "#2a2f4a", shoes: "#1a1a1e", armL: "front", armR: "down", extras: ["mandarin", "beads"] },
+    top: "#3a4c80", bottom: "robe", bottomC: "#3a4c80", shoes: "#1a1a1e", armL: "front", armR: "down", extras: ["mandarin", "beads"] },
   "jp-conductor": { skin: SKIN.jp, hair: "neat", hairC: "#1f1b1e", face: { iris: "#3a2a22", eyes: "round", mouth: "smile", stache: "small" }, hat: "railcap",
-    top: "#1f2b4a", bottom: "pants", bottomC: "#1f2b4a", shoes: "#141418", armL: "down", armR: "front", holdR: "lantern", extras: ["buttons"] },
+    top: "#2f4a80", bottom: "pants", bottomC: "#2f4a80", shoes: "#141418", armL: "down", armR: "front", holdR: "lantern", extras: ["buttons"] },
   "roc-worker": { skin: SKIN.han, hair: "short", hairC: "#1f1b1e", face: { iris: "#3a2a22", eyes: "happy", mouth: "grin" }, hat: "hardhat",
     top: "#3f6ea8", bottom: "pants", bottomC: "#34588a", shoes: "#3a2a22", armL: "hip", armR: "front", holdR: "blueprint", extras: ["towel", "belt"] },
   "roc-student": { skin: SKIN.han, hair: "neat", hairC: "#1f1b1e", face: { iris: "#3a2a22", eyes: "round", mouth: "open" }, hat: "studentcap",

@@ -119,7 +119,7 @@ export default function Home() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const id = q.get("e");
-    if (id && EVENTS.some((x) => x.id === id)) select(id);
+    if (id && EVENTS.some((x) => x.id === id)) { select(id); setSheetOpen(true); } // 手機預設收起的抽屜，用 ?e= 進來時要打開
     if (q.get("panel") === "names") setNamesOpen(true);
     if (q.get("panel") === "world") setWorldOpen(true);
     const era = q.get("era");

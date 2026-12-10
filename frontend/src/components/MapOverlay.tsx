@@ -4,6 +4,7 @@
 // - OverlayProjector（Canvas 內）：每幀把 3D 位置投影到螢幕，做聚合與避讓，直接改元素的 transform／class。
 //   只有鏡頭動了、資料變了或介面面板變了才重新排版。
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { createPortal } from "react-dom";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { centerBox, clusterPins, grow, placeLabels, type Box, type LabelCand } from "@/lib/screenLayout";
@@ -33,8 +34,8 @@ export type OverlayReg = {
   /** 被併進數字泡泡的圖釘（Marker 每幀讀這個決定要不要畫） */
   hiddenPins: Set<string>;
   dirty: boolean;
-  /** 鏡頭移動時通知（關閉泡泡的事件清單） */
-  onMove?: () => void;
+  /** 每次重新排版後通知（事件清單跟著泡泡走；泡泡消失就關掉） */
+  onLayout?: () => void;
 };
 export const newOverlayReg = (): OverlayReg => ({ items: [], pins: [], blockers: [], els: new Map(), sizes: new Map(), clusterEls: [], clusters: [], hiddenPins: new Set(), dirty: true });
 
@@ -59,18 +60,51 @@ export function MapOverlayDom({ reg, items, onZoom, onPick }: { reg: MutableRefO
   }, [reg]);
   const pool = useMemo(() => Array.from({ length: CLUSTER_POOL }, (_, i) => i), []);
   const [open, setOpen] = useState<ClusterHit | null>(null);
-  const openedAt = useRef(0);
-  useEffect(() => { if (open) openedAt.current = performance.now(); }, [open]);
+  const listEl = useRef<HTMLDivElement>(null);
+  const ovEl = useRef<HTMLDivElement>(null);
+  const pos = useRef({ x: 0, y: 0 });
+  // 桌機：清單貼在泡泡上方；手機由 CSS 固定在畫面下方（忽略 transform）
+  const place = () => {
+    const r = ovEl.current?.getBoundingClientRect();
+    const el = listEl.current;
+    if (!el || !r) return;
+    // 上方放得下就放泡泡上方，否則放下方；左右夾在畫面內
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.min(Math.max(r.left + pos.current.x, w / 2 + 8), window.innerWidth - w / 2 - 8);
+    const y = r.top + pos.current.y;
+    const above = y - 40 - h >= 8;
+    el.style.transform = `translate3d(${x.toFixed(0)}px, ${(above ? y - 40 : y + 16).toFixed(0)}px, 0) translate(-50%, ${above ? "-100%" : "0"})`;
+  };
   useEffect(() => {
-    // 鏡頭一動就關掉清單（位置已不對）；剛打開的 0.4 秒內忽略，避免平移的慣性滑動一點就關掉
-    reg.current.onMove = () => { if (performance.now() - openedAt.current > 400) setOpen(null); };
+    // 鏡頭還在滑動時也能點：清單跟著泡泡走，不會自己關掉
+    const share = (a: string[], b: string[]) => a.some((id) => b.includes(id));
+    reg.current.onLayout = () => {
+      if (!open) return;
+      // 重新分組時，跟著含有最多同一批事件的泡泡；找不到（移出畫面）就留在原處，由使用者自己關
+      let c: ClusterHit | undefined, best = 0;
+      for (const k of reg.current.clusters) { const n = k ? k.ids.filter((id) => open.ids.includes(id)).length : 0; if (n > best) { best = n; c = k; } }
+      if (!c || !share(c.ids, open.ids)) return;
+      if (c.x !== pos.current.x || c.y !== pos.current.y) { pos.current = { x: c.x, y: c.y }; place(); }
+    };
+    return () => { reg.current.onLayout = undefined; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reg, open]);
+  useEffect(() => {
+    if (!open) return;
+    pos.current = { x: open.x, y: open.y };
+    place();
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    // 點清單與泡泡以外的地方就關閉
+    const away = (e: PointerEvent) => { const t = e.target as Element | null; if (!t?.closest(".map-cluster-list, .map-cluster")) setOpen(null); };
     window.addEventListener("keydown", esc);
-    return () => { reg.current.onMove = undefined; window.removeEventListener("keydown", esc); };
-  }, [reg]);
+    window.addEventListener("pointerdown", away);
+    return () => { window.removeEventListener("keydown", esc); window.removeEventListener("pointerdown", away); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   const list = open ? open.ids.map((id) => reg.current.pins.find((p) => p.id === id)).filter((p): p is OverlayPin => !!p) : [];
   return (
-    <div className="map-overlay" aria-hidden="false">
+    <>
+    <div className="map-overlay" aria-hidden="false" ref={ovEl}>
       {items.map((it) => (
         <div
           key={it.key}
@@ -96,18 +130,24 @@ export function MapOverlayDom({ reg, items, onZoom, onPick }: { reg: MutableRefO
           onClick={() => { const c = reg.current.clusters[i]; if (c) setOpen((o) => (o && o.x === c.x && o.y === c.y ? null : c)); }}
         />
       ))}
-      {open && (
-        <div className="map-cluster-list" role="dialog" aria-label={`這裡有 ${list.length} 個事件`} style={{ transform: `translate3d(${open.x.toFixed(0)}px, ${(open.y - 40).toFixed(0)}px, 0) translate(-50%, -100%)` }}>
-          <p>這裡有 {list.length} 個事件</p>
-          <ul>
-            {list.map((p) => (
-              <li key={p.id}><button className={p.major ? "major" : ""} onClick={() => { setOpen(null); onPick(p.id); }}><span>{p.year}</span>{p.title}</button></li>
-            ))}
-          </ul>
-          <button className="zoom" onClick={() => { setOpen(null); onZoom(open); }}>放大這一區</button>
-        </div>
-      )}
     </div>
+    {open && createPortal(
+      // 放在 body：不被地圖層裁切，也不會被事件卡蓋住
+      <div ref={listEl} className="map-cluster-list" role="dialog" aria-label={`這裡有 ${list.length} 個事件`}>
+        <div className="mcl-head">
+          <p>這裡有 {list.length} 個事件</p>
+          <button className="mcl-close" aria-label="關閉清單" onClick={() => setOpen(null)}>✕</button>
+        </div>
+        <ul>
+          {list.map((p) => (
+            <li key={p.id}><button className={p.major ? "major" : ""} onClick={() => { setOpen(null); onPick(p.id); }}><span>{p.year}</span><b>{p.title}</b></button></li>
+          ))}
+        </ul>
+        <button className="zoom" onClick={() => { setOpen(null); onZoom(open); }}>放大這一區</button>
+      </div>,
+      document.body,
+    )}
+    </>
   );
 }
 
@@ -136,7 +176,6 @@ export function OverlayProjector({ reg }: { reg: MutableRefObject<OverlayReg> })
     camera.updateMatrixWorld();
     const moved = !S.m.equals(camera.matrixWorld) || !S.p.equals(camera.projectionMatrix) || W !== S.W || H !== S.H;
     if (!moved && !uiChanged && !R.dirty) return;
-    if (moved) R.onMove?.();
     S.m.copy(camera.matrixWorld); S.p.copy(camera.projectionMatrix); S.W = W; S.H = H;
     R.dirty = false;
 
@@ -218,6 +257,7 @@ export function OverlayProjector({ reg }: { reg: MutableRefObject<OverlayReg> })
       el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0) ${t}`;
       el.classList.remove("off");
     }
+    R.onLayout?.();
   });
   return null;
 }
