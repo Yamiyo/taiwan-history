@@ -15,5 +15,13 @@ docker compose up --build
 - `frontend/public/models/` 放 Blender 匯出的 glTF（目前用程式生成的佔位幾何）
 - `frontend/src/app/globals.css` 主題 token；`data-mode="normal|solemn"` 切換
 
+## 資料與圖片授權
+本專案沒有 LICENSE 檔，程式碼授權尚未決定。以下只說明資料與圖片的來源。
+
+- **地形輪廓**：[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。該站使用條款寫明資料屬公有領域，使用不需許可，也不需署名；建議引用寫法為「Made with Natural Earth.」。
+- **地形高程**：[AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)（Terrarium 編碼）。各來源資料集的署名要求見 [Tilezen 的 attribution 說明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)；其中 SRTM 一項寫「courtesy of the U.S. Geological Survey」。本站未逐一核對 Tile 實際混用了哪些資料集，細節請見原網站。
+- **事件照片**：以外連方式顯示 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) 上的檔案，不存在本 repo。網站內每張照片標示作者與授權，並連到該檔案的 Commons 頁面。Commons 說明各檔授權不同，需以該檔頁面為準，且基金會不保證授權資訊正確。
+- **其他資料來源**：見 [`frontend/src/data/SOURCES.md`](frontend/src/data/SOURCES.md)。
+
 ## 之後
 可加後端：Go + Gin + GORM + PostgreSQL（在 docker-compose.yml 新增服務）。

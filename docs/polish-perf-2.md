@@ -27,12 +27,12 @@
 
 量測時主機負載（`uptime` load average，1 分鐘）：改前約 5.4 → 7.7；改後約 9.9 → 10.0（macOS 回報記憶體壓力 WARN）。改後是在較高負載下量的。
 
-量測指令同 `docs/perf-report.md`（手機預設、swiftshader）。報告：`$KIROCREW_SCRATCH/lh/m1..m3`（改前）、`$KIROCREW_SCRATCH/lh/t5a..t5c`（改後），不進 git。
+量測指令同 `docs/perf-report.md`（手機預設、swiftshader）。報告：`$TMPDIR/lh/m1..m3`（改前）、`$TMPDIR/lh/t5a..t5c`（改後），不進 git。
 
 ## 截圖
 
-- 平常模式：`/Users/edwardhuang/.kiro/crew/scratch/586b028d/shots/normal.png`（地形、旗、船、印章「印」字與改前一致）
-- `?e=ev-002`（嚴肅）：`/Users/edwardhuang/.kiro/crew/scratch/586b028d/shots/ev002.png`（地形、小旗、小船皆為墨灰，只有印章是紅色）
+- 平常模式：`$TMPDIR/shots/normal.png`（地形、旗、船、印章「印」字與改前一致）
+- `?e=ev-002`（嚴肅）：`$TMPDIR/shots/ev002.png`（地形、小旗、小船皆為墨灰，只有印章是紅色）
 
 ## 限制
 

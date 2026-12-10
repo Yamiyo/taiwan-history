@@ -35,8 +35,8 @@
 75、76、78；中位數 **76**（TBT 990–1,400 ms，LCP 0.8 s，CLS 0）。
 
 ## 截圖（headless Chrome，swiftshader）
-- 平常事件 d-09：`/Users/edwardhuang/.kiro/crew/scratch/bd735997/shot-d-09.png`
-- major 事件 d-05（高 1700，可見兩張照片與標示）：`/Users/edwardhuang/.kiro/crew/scratch/bd735997/shot-d-05-tall.png`
+- 平常事件 d-09：`$TMPDIR/shot-d-09.png`
+- major 事件 d-05（高 1700，可見兩張照片與標示）：`$TMPDIR/shot-d-05-tall.png`
 - 另有 d-05 一般尺寸、d-17：同目錄 `shot-d-05.png`、`shot-d-17.png`。
 - Commons 外連照片在 headless 載得到（d-05 兩張都顯示）。嚴肅模式截圖時 3D 島在 40 秒虛擬時間內仍顯示「島嶼繪製中」（軟體渲染慢），所以 major 截圖沒有島；平常模式 d-09 有島。
 

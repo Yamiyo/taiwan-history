@@ -4,8 +4,8 @@
 做法：把本島切成最小的「原子」（城市用圓、其他縣用多個代表點的 Voronoi 分區），
 每一階段的縣市範圍 = 若干原子的聯集，所以同一年的各區一定不重疊、不留縫。
 範圍是示意（approximate），不是精確邊界。要重新產生：
-  python3 -m venv $KIROCREW_SCRATCH/v && $KIROCREW_SCRATCH/v/bin/pip install shapely
-  $KIROCREW_SCRATCH/v/bin/python scripts/gen-roc-territories.py
+  python3 -m venv $TMPDIR/v && $TMPDIR/v/bin/pip install shapely
+  $TMPDIR/v/bin/python scripts/gen-roc-territories.py
 年份與數字依據：臺灣行政區劃（維基百科，引國史館臺灣文獻館與內政部沿革）：
   1945 八縣九市；1949 草山管理局；1950 重劃為 16 縣 5 市 1 管理局；1967 臺北市升格、1968 併入六鄉鎮；
   1979 高雄市升格並納入小港；1982 新竹、嘉義升格省轄市；2010 五都；2014 桃園市（6 直轄市、13 縣、3 市）。

@@ -45,10 +45,10 @@
 - `docker-compose up --build -d` 後 `curl http://127.0.0.1:3000` 回 200。
 
 ## 截圖（headless Chrome，已逐張看過）
-- `/Users/edwardhuang/Documents/side-project/taiwan-history/docs/screenshots/era-dutch.png`：荷西時期篩選（時間軸只剩該時代，其他淡化）
-- `/Users/edwardhuang/Documents/side-project/taiwan-history/docs/screenshots/kinmen-823.png`：金門事件，嚴肅模式，金門／馬祖插圖框
-- `/Users/edwardhuang/Documents/side-project/taiwan-history/docs/screenshots/names-panel.png`：名稱的故事面板
-- `/Users/edwardhuang/Documents/side-project/taiwan-history/docs/screenshots/world-compare.png`：事件卡「同一時間的世界」
+- `docs/screenshots/era-dutch.png`：荷西時期篩選（時間軸只剩該時代，其他淡化）
+- `docs/screenshots/kinmen-823.png`：金門事件，嚴肅模式，金門／馬祖插圖框
+- `docs/screenshots/names-panel.png`：名稱的故事面板
+- `docs/screenshots/world-compare.png`：事件卡「同一時間的世界」
 
 ## Lighthouse（手機，容器 production build，3 次）
 71 / 73 / 72，**中位數 72**（≥70）。LCP 0.8 s，TBT 1.9–2.8 s。指令見 `docs/perf-report.md`。未做額外優化。

@@ -28,8 +28,8 @@
 
 截圖（headless Chrome，swiftshader，1100×1000）：
 
-- 平常模式：`/Users/edwardhuang/.kiro/crew/scratch/206231a6/shots/phase4-normal.png`
-- major 事件（`?e=ev-002`，921 大地震）：`/Users/edwardhuang/.kiro/crew/scratch/206231a6/shots/phase4-major-ev-002.png`
+- 平常模式：`$TMPDIR/shots/phase4-normal.png`
+- major 事件（`?e=ev-002`，921 大地震）：`$TMPDIR/shots/phase4-major-ev-002.png`
 
 ## Lighthouse 手機（3 次，指令同 `docs/perf-report.md`）
 
@@ -41,7 +41,7 @@
 
 **中位數：70**。第 3 次量測時主機負載 29（前兩次 9~18），偏低屬負載干擾。
 
-報告：`$KIROCREW_SCRATCH/lh/phase4-m{1,2,3}.report.{json,html}`（不進 git）。
+報告：`$TMPDIR/lh/phase4-m{1,2,3}.report.{json,html}`（不進 git）。
 
 ### 踩過的效能坑
 

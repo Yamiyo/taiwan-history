@@ -117,7 +117,7 @@
 
 - 結論：這次的改動沒有讓分數變差（HEAD 反而最高，在雜訊內）。分數低於 70 在工作開始前就已存在。
 - FCP / LCP 都約 0.8 s；扣分幾乎全來自 TBT：一個約 5.2 s 的「Unattributable」長任務（swiftshader 軟體 WebGL 的著色器編譯／首次繪製）加上 three.js 主程式約 1.8 s。舊報告 `docs/polish-perf-2.md` 的 TBT 中位數約 600 ms，可見差距主要在主機負載與軟體渲染，也可能有 `ee781dc` 加入的勢力疆域／圖層造成的負擔，這次沒有細查。
-- 報告 JSON 在 `$KIROCREW_SCRATCH/lh/`，不進 git。
+- 報告 JSON 在 `$TMPDIR/lh/`，不進 git。
 
 ## 限制
 

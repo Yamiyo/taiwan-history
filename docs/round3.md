@@ -34,7 +34,7 @@
 
 ## 來源
 - 全部 173 個來源皆為英文維基百科條目（`sources` 內，每格 ≥1）。這是可信百科，但屬三級來源；入門對照用，要引用請再追學術文獻。
-- 已實際連線：173 筆 GET 皆回 HTTP 200（`$KIROCREW_SCRATCH` 內的檢查紀錄；腳本 `frontend/scripts/check-world-eras-links.mjs` 可重跑，需網路）。另以 MediaWiki API 確認沒有條目是消歧義頁，也沒有缺頁。部分條目會被維基百科轉址到新名稱（例如 Heisei period → Heisei era），瀏覽器開啟正常。
+- 已實際連線：173 筆 GET 皆回 HTTP 200（`$TMPDIR` 內的檢查紀錄；腳本 `frontend/scripts/check-world-eras-links.mjs` 可重跑，需網路）。另以 MediaWiki API 確認沒有條目是消歧義頁，也沒有缺頁。部分條目會被維基百科轉址到新名稱（例如 Heisei period → Heisei era），瀏覽器開啟正常。
 - 「荷蘭巨石墓」一格改引 Drenthe 條目（該頁寫明約前 3500 年建造的巨石墓 hunebedden，荷蘭 54 座中 53 座在德倫特）；其餘事件年份依各條目內容撰寫，未逐句比對全文。
 
 ## 檢查

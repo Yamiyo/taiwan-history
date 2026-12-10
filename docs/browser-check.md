@@ -46,7 +46,7 @@
 
 ## Lighthouse（手機預設，swiftshader）
 
-指令同 `docs/perf-report.md`。每次開始前等 1 分鐘負載 < 4.5。報告在 `$KIROCREW_SCRATCH/lh/`，不進 git。
+指令同 `docs/perf-report.md`。每次開始前等 1 分鐘負載 < 4.5。報告在 `$TMPDIR/lh/`，不進 git。
 
 | 次 | 分數 | 開始時 1 分鐘負載 | LCP | TBT | Speed Index |
 |---|---|---|---|---|---|

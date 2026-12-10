@@ -26,10 +26,10 @@
 ```
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 npx lighthouse http://127.0.0.1:3000 [--preset=desktop] \
-  --chrome-flags="--headless=new --no-sandbox --disable-crash-reporter --user-data-dir=$KIROCREW_SCRATCH/chrome --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader" \
-  --output=json --output=html --output-path=$KIROCREW_SCRATCH/lh/<tag>
+  --chrome-flags="--headless=new --no-sandbox --disable-crash-reporter --user-data-dir=$TMPDIR/chrome --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader" \
+  --output=json --output=html --output-path=$TMPDIR/lh/<tag>
 ```
-手機為預設（4x 慢速 CPU 模擬）。報告放在 `$KIROCREW_SCRATCH/lh/`，不進 git。
+手機為預設（4x 慢速 CPU 模擬）。報告放在 `$TMPDIR/lh/`，不進 git。
 
 ## 限制
 

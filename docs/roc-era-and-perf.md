@@ -109,7 +109,7 @@
 ### 量測方式
 
 - Lighthouse 13 手機預設（simulate，4x CPU），只量 performance。用本機 Chrome 與 swiftshader 軟體繪圖。
-- 舊版 `ee31006` 用 `git worktree` 在 `$KIROCREW_SCRATCH` 建置，跑在 `next start` 127.0.0.1:3101；用完已 `git worktree remove`。
+- 舊版 `ee31006` 用 `git worktree` 在 `$TMPDIR` 建置，跑在 `next start` 127.0.0.1:3101；用完已 `git worktree remove`。
 - 「優化前 HEAD」是 `a4ec01f`（127.0.0.1:3102）。「優化後」是 docker 容器 127.0.0.1:3000。
 - 負載：每次量之前讀 `uptime` 的 1 分鐘 load average，目標是 < 4。
   - 這段時間主機被其他工作佔用，負載常在 7–74 之間跳動。

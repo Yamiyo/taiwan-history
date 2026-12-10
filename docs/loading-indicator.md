@@ -36,10 +36,10 @@ TBT 約 750~960 ms，與上一版相同。分數低的那幾次是 LCP 變成 3.
 - 在掛載時先用主執行緒 `getContext` 偵測 WebGL，會抵銷 Worker 預熱，TBT 升到 4400 ms。已移除，改靠錯誤邊界。
 
 ## 截圖
-- 載入中（virtual-time 2000）：/Users/edwardhuang/.kiro/crew/scratch/f4891fbb/shots/vt2000.png
-- 島已出現（virtual-time 40000）：/Users/edwardhuang/.kiro/crew/scratch/f4891fbb/shots/vt40000.png。此圖提示文字仍淡淡疊在島上，因為 virtual-time 不推進 CSS 淡出與計時器。
-- 真實時間、island-ready 後 2 秒（提示已移除）：/Users/edwardhuang/.kiro/crew/scratch/f4891fbb/shots/real-after-ready.png
-- WebGL 失敗備援：/Users/edwardhuang/.kiro/crew/scratch/f4891fbb/shots/fallback.png
+- 載入中（virtual-time 2000）：$TMPDIR/shots/vt2000.png
+- 島已出現（virtual-time 40000）：$TMPDIR/shots/vt40000.png。此圖提示文字仍淡淡疊在島上，因為 virtual-time 不推進 CSS 淡出與計時器。
+- 真實時間、island-ready 後 2 秒（提示已移除）：$TMPDIR/shots/real-after-ready.png
+- WebGL 失敗備援：$TMPDIR/shots/fallback.png
 
 ## 限制
 - 軟體繪製，真機 GPU 應更快；數字只能互相比較。

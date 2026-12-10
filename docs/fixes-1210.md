@@ -31,7 +31,7 @@
 
 ### 量測方式
 
-- Lighthouse 手機預設（simulate，4 倍 CPU 降速），只量 performance，指令同 `docs/perf-report.md`。報告在 `$KIROCREW_SCRATCH/lh/`，不進 git。
+- Lighthouse 手機預設（simulate，4 倍 CPU 降速），只量 performance，指令同 `docs/perf-report.md`。報告在 `$TMPDIR/lh/`，不進 git。
 - 找原因用 puppeteer 的 Chrome trace（4 倍 CPU 降速，412×823），分類包含 `devtools.timeline`、`disabled-by-default-v8.cpu_profiler`、`gpu`、`cc`。
 - 這段時間主機 1 分鐘負載多在 6–18，量測雜訊很大。下面的實驗數字都註明負載；只拿來判斷方向，最後的分數看「正式量測」。
 
