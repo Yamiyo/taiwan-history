@@ -54,7 +54,7 @@ function hatch(ctx: CanvasRenderingContext2D, color: string, f: number) {
   const s = Math.max(8, Math.round(14 * f));
   const c = document.createElement("canvas");
   c.width = c.height = s;
-  const x = c.getContext("2d")!;
+  const x = c.getContext("2d", { willReadFrequently: true })!; // CPU 畫布：小貼圖走 GPU 光柵，上傳到 WebGL 時主執行緒要同步等 GPU
   x.strokeStyle = color; x.lineWidth = Math.max(1, 1.6 * f);
   x.beginPath(); x.moveTo(0, s); x.lineTo(s, 0); x.moveTo(-s / 2, s / 2); x.lineTo(s / 2, -s / 2); x.moveTo(s / 2, s * 1.5); x.lineTo(s * 1.5, s / 2); x.stroke();
   return ctx.createPattern(c, "repeat")!;

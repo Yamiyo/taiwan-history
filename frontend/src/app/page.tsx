@@ -90,6 +90,9 @@ export default function Home() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(true);
+  // 第一個畫面先只畫標題與地圖底色；時間軸與卡片稍後才畫（見 globals.css 的 .chrome-wait）
+  const [chromeReady, setChromeReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setChromeReady(true), 400); return () => clearTimeout(t); }, []);
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng, zoom: 9 }));
   const [cmd, setCmd] = useState<CameraCmd>({ kind: "home", n: 0 });
@@ -221,7 +224,7 @@ export default function Home() {
   else card = <EventCard ev={ev} eraColor={eraColor} diorama={evDiorama && eraDioramas.includes(evDiorama) ? evDiorama : undefined} onDiorama={openDiorama} onOpenWorld={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />;
 
   return (
-    <main className="app" style={{ "--era": shownEra.color } as React.CSSProperties}>
+    <main className={`app${chromeReady ? "" : " chrome-wait"}`} style={{ "--era": shownEra.color } as React.CSSProperties}>
       <section className="stage" aria-label="台灣立體地圖，可拖曳平移、滾輪縮放">
         <Taiwan
           selectedId={selectedId}

@@ -33,7 +33,7 @@ const Box = ({ c, p, s, r }: Part) => <mesh geometry={RBOX} material={clay(c)} p
 function textTexture(text: string, bg: string, fg: string) {
   const c = document.createElement("canvas");
   c.width = 128; c.height = 96;
-  const x = c.getContext("2d")!;
+  const x = c.getContext("2d", { willReadFrequently: true })!; // CPU 畫布：小貼圖走 GPU 光柵，上傳到 WebGL 時主執行緒要同步等 GPU
   x.fillStyle = bg; x.fillRect(0, 0, 128, 96);
   x.fillStyle = fg; x.font = 'bold 44px "Noto Serif TC", serif'; x.textAlign = "center"; x.textBaseline = "middle";
   x.fillText(text, 64, 50);

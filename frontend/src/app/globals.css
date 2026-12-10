@@ -269,19 +269,20 @@ a { color: var(--link); text-underline-offset: 3px; }
 .tl-arrow:disabled { opacity: 0.3; cursor: default; }
 .tl-all { flex: none; width: 40px; border: 0; border-radius: 18px; background: var(--card-2); cursor: pointer; font: 400 var(--t-s)/1.2 var(--display); writing-mode: vertical-rl; letter-spacing: 0.2em; }
 .tl-all.on { background: var(--ink); color: var(--card); }
-.tl-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; touch-action: pan-y; user-select: none; scrollbar-width: none; border-radius: 18px; }
+.tl-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; touch-action: pan-y; user-select: none; scrollbar-width: none; }
 .tl-scroll::-webkit-scrollbar { display: none; }
 .tl-scroll:active { cursor: grabbing; }
 .tl-track { position: relative; height: 100%; min-height: 164px; }
 
-.tl-era { position: absolute; top: 0; height: 28px; padding: 0 12px; border: 0; border-right: 3px solid var(--card); border-radius: 14px; cursor: pointer; color: #fff; font: 400 var(--t-s)/28px var(--display); text-align: left; white-space: nowrap; overflow: clip; /* clip 不會變成捲動容器，名稱的 sticky 才能跟著時間軸捲動 */ letter-spacing: 0.04em; opacity: 0.85; transition: opacity .2s, transform .15s; }
-.tl-era span { position: sticky; left: 12px; }
+.tl-era { position: absolute; top: 0; height: 28px; padding: 0 12px; border: 0; border-right: 3px solid var(--card); border-radius: 14px; cursor: pointer; color: #fff; font: 400 var(--t-s)/28px var(--display); text-align: left; white-space: nowrap; letter-spacing: 0.04em; opacity: 0.85; transition: opacity .2s, transform .15s; }
+/* 名稱自己裁切，不在色帶上用 overflow:clip + 圓角（軟體繪圖下光柵化很慢，手機 TBT 多出 1 秒左右） */
+.tl-era span { position: sticky; left: 12px; display: inline-block; max-width: calc(100% - 12px); overflow: hidden; vertical-align: top; }
 .tl-era:hover { opacity: 1; }
 .tl-era.dim { opacity: 0.35; }
 .tl-era.on { opacity: 1; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
 .tl-era:focus-visible { outline-offset: -3px; outline-color: #fff; }
-.tl-sub { position: absolute; top: 30px; height: 18px; padding: 0 10px; border: 0; border-right: 3px solid var(--card); border-radius: 9px; cursor: pointer; color: #fff; font: 400 var(--t-xs)/18px var(--display); text-align: left; white-space: nowrap; overflow: clip; /* clip 不會變成捲動容器，名稱的 sticky 才能跟著時間軸捲動 */ opacity: 0.85; transition: opacity .2s; }
-.tl-sub span { position: sticky; left: 10px; }
+.tl-sub { position: absolute; top: 30px; height: 18px; padding: 0 10px; border: 0; border-right: 3px solid var(--card); border-radius: 9px; cursor: pointer; color: #fff; font: 400 var(--t-xs)/18px var(--display); text-align: left; white-space: nowrap; opacity: 0.85; transition: opacity .2s; }
+.tl-sub span { position: sticky; left: 10px; display: inline-block; max-width: calc(100% - 10px); overflow: hidden; vertical-align: top; }
 .tl-sub:hover { opacity: 1; }
 .tl-sub.dim { opacity: 0.35; }
 .tl-sub.on { opacity: 1; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
@@ -511,3 +512,7 @@ a { color: var(--link); text-underline-offset: 3px; }
   .iv-lab small { display: block; }
 }
 .wp-regions[hidden] { display: none; }
+
+/* 第一個畫面先不畫時間軸、卡片、頂列、縮放鈕：它們有大量圓角與陰影，手機（軟體繪圖）光柵化很慢，
+   會讓主執行緒在換頁時等上一秒以上。版面照舊保留（visibility 不影響排版），約 0.4 秒後（水合完成後）才畫出來。 */
+.chrome-wait .tl, .chrome-wait .sheet, .chrome-wait .topbar, .chrome-wait .map-tools { visibility: hidden; }

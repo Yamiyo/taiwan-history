@@ -43,7 +43,9 @@ const HOME_TARGET = HOME.target.toArray() as [number, number, number];
 /** 可平移範圍：涵蓋本島、澎湖、金門、馬祖 */
 const BOUNDS = { x0: -6.5, x1: 3.5, z0: -6.5, z1: 5.5 };
 /** 各塊地圖的格點數與貼圖寬度。sxWide 給桌機：格點越密，層與層的圓角輪廓越平順；手機維持原密度以免拖慢 */
-const RES: Record<Patch["id"], { sx: number; sxWide: number; tex: number }> = { main: { sx: 288, sxWide: 420, tex: 1536 }, kinmen: { sx: 120, sxWide: 160, tex: 512 }, matsu: { sx: 120, sxWide: 160, tex: 512 } };
+/** 地形分段建立時，每段最多算幾毫秒 */
+const SLICE_MS = 8;
+const RES: Record<Patch["id"], { sx: number; sxWide: number; tex: number; texNarrow?: number }> = { main: { sx: 288, sxWide: 420, tex: 1536, texNarrow: 1024 }, kinmen: { sx: 120, sxWide: 160, tex: 512 }, matsu: { sx: 120, sxWide: 160, tex: 512 } };
 
 /**
  * 離島名稱：lat/lng 為標籤位置（放在島的南側海面上，不壓在島上）。
@@ -60,7 +62,7 @@ const ISLAND_NAMES = [
 function labelTexture(text: string, w = 256) {
   const c = document.createElement("canvas");
   c.width = w; c.height = 64;
-  const x = c.getContext("2d")!;
+  const x = c.getContext("2d", { willReadFrequently: true })!; // CPU 畫布：小貼圖走 GPU 光柵，上傳到 WebGL 時主執行緒要同步等 GPU
   x.font = '900 34px "Huninn", "Noto Sans TC", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle";
   x.lineWidth = 10; x.lineJoin = "round"; x.strokeStyle = "#ffffff"; x.strokeText(text, w / 2, 34);
   x.fillStyle = "#24323c"; x.fillText(text, w / 2, 34);
@@ -130,7 +132,7 @@ function Island(props: IslandProps) {
     <group>
       {PATCHES.map((P) => <Terrain key={P.id} P={P} narrow={narrow} onBeforeCompile={onBeforeCompile} ink={ink} overlay={overlay} onReady={P.id === "main" ? onMain : undefined} onPick={onPickArea} />)}
 
-      {/* 黏土場景 */}
+      {/* 黏土場景（跟著島一起在 Warmup 編著色器。試過島出現後才建：那時每幀都在畫，第一次編譯要排在畫面後面等 GPU，手機上反而卡近 1 秒） */}
       {pins && <Dioramas items={dioramas} selectedId={selectedDiorama} pulse={pulse} reduce={reduce} onPick={onPickDiorama} />}
 
       {/* 歷史事件圖釘：一般橘色圓頭、重大事件紅色方頭（「重」字牌在螢幕層）。太近的會被螢幕層併成數字泡泡而隱藏 */}
@@ -158,45 +160,58 @@ function Terrain({ P, narrow, onBeforeCompile, ink, overlay, onReady, onPick }: 
   // ExtrudeGeometry 的群組 0 = 頂底面、1 = 側邊
   const slabMats = useMemo(() => [new THREE.MeshStandardMaterial({ color: CAP_N, roughness: 0.9 }), new THREE.MeshStandardMaterial({ color: EDGE_N, roughness: 0.9 })], []);
 
-  const terrain = useMemo(() => {
+  // 地形分段建立：每段只算幾列就讓出主執行緒（手機 4 倍降速下一次算完約 0.18 秒，會卡住畫面與點擊）
+  const [terrain, setTerrain] = useState<THREE.PlaneGeometry | null>(null);
+  useEffect(() => {
     const sx = narrow ? res.sx : res.sxWide, sy = Math.max(2, Math.round((sx * P.d) / P.w));
     const geo = new THREE.PlaneGeometry(P.w, P.d, sx, sy);
     const pos = geo.attributes.position;
     const col = new Float32Array(pos.count * 3);
     const c = new THREE.Color();
-    // PlaneGeometry 頂點由左上（西北）逐列往下，與經緯度格點同序
-    for (let j = 0; j <= sy; j++) {
-      const lat = B.latMax - (j / sy) * (B.latMax - B.latMin);
-      for (let i = 0; i <= sx; i++) {
-        const k = j * (sx + 1) + i;
-        const m = smoothElevationOf(P, lat, B.lngMin + (i / sx) * (B.lngMax - B.lngMin));
-        // 高度與顏色都在層邊緣平滑過渡（見 geo.ts 的 bandBlend）
-        const { b, t } = bandBlend(m);
-        pos.setZ(k, terrainY(m));
-        c.copy(BAND_COLORS[b]);
-        if (t > 0) c.lerp(BAND_COLORS[b + 1], t);
-        c.toArray(col, k * 3);
+    let j = 0, live = true, timer = 0;
+    const step = () => {
+      if (!live) return;
+      const t0 = performance.now();
+      // PlaneGeometry 頂點由左上（西北）逐列往下，與經緯度格點同序
+      for (; j <= sy && performance.now() - t0 < SLICE_MS; j++) {
+        const lat = B.latMax - (j / sy) * (B.latMax - B.latMin);
+        for (let i = 0; i <= sx; i++) {
+          const k = j * (sx + 1) + i;
+          const m = smoothElevationOf(P, lat, B.lngMin + (i / sx) * (B.lngMax - B.lngMin));
+          // 高度與顏色都在層邊緣平滑過渡（見 geo.ts 的 bandBlend）
+          const { b, t } = bandBlend(m);
+          pos.setZ(k, terrainY(m));
+          c.copy(BAND_COLORS[b]);
+          if (t > 0) c.lerp(BAND_COLORS[b + 1], t);
+          c.toArray(col, k * 3);
+        }
       }
-    }
-    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    geo.computeVertexNormals();
-    return geo;
+      if (j <= sy) { timer = window.setTimeout(step, 0); return; }
+      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      // 法線另外一段
+      timer = window.setTimeout(() => { if (!live) return; geo.computeVertexNormals(); setTerrain(geo); }, 0);
+    };
+    step();
+    return () => { live = false; clearTimeout(timer); geo.dispose(); };
   }, [P, B, res, narrow]);
 
   // 疊印貼圖；海岸外透明。離島貼圖像素密度高，線寬與字級依密度換算成與本島一致
+  // 手機用較小的本島貼圖：1536 寬（約 1536×2700）第一次上傳在 4 倍降速下要 0.25 秒；1024 寬在手機螢幕上看不出差別。
+  // f 以實際像素密度換算，線寬在場景裡維持一樣粗。
   const { canvas, tex, f } = useMemo(() => {
+    const px = narrow && res.texNarrow ? res.texNarrow : res.tex;
     const c = document.createElement("canvas");
-    c.width = res.tex; c.height = Math.max(8, Math.round((res.tex * P.d) / P.w));
+    c.width = px; c.height = Math.max(8, Math.round((px * P.d) / P.w));
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const f = (res.tex / P.w) / (RES.main.tex / MAIN.w);
+    const f = (px / P.w) / (RES.main.tex / MAIN.w);
     return { canvas: c, tex: t, f };
-  }, [P, res]);
+  }, [P, res, narrow]);
   useEffect(() => {
     paintOverlay(canvas, B, { coast: P.polygons, ...overlay }, f);
     tex.needsUpdate = true;
   }, [canvas, tex, f, B, P, overlay]); // 貼圖上沒有文字，不必等字型載入後重畫
-  useEffect(() => { onReady?.(); }, [onReady]);
+  useEffect(() => { if (terrain) onReady?.(); }, [terrain, onReady]);
 
   // 黏土板：海岸線擠出的厚度，頂面在最低層下方一點（澎湖這類平坦小島只看得到這片板子）
   const slabs = useMemo(() => {
@@ -225,9 +240,9 @@ function Terrain({ P, narrow, onBeforeCompile, ink, overlay, onReady, onPick }: 
 
   return (
     <group>
-      <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[P.cx, 0, P.cz]} onClick={pick} receiveShadow>
+      {terrain && <mesh geometry={terrain} rotation={[-Math.PI / 2, 0, 0]} position={[P.cx, 0, P.cz]} onClick={pick} receiveShadow>
         <meshStandardMaterial vertexColors map={tex} alphaTest={0.5} roughness={0.88} onBeforeCompile={onBeforeCompile} customProgramCacheKey={() => "clay-ink"} />
-      </mesh>
+      </mesh>}
       {slabs.map((g, i) => <mesh key={i} geometry={g} material={slabMats} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />)}
     </group>
   );
@@ -374,11 +389,47 @@ function Warmup({ go, onDone }: { go: boolean; onDone: () => void }) {
     if (!go) return;
     let live = true;
     const t = setTimeout(() => live && onDone(), 4000); // 保底：最多等 4 秒
-    gl.compileAsync(scene, camera).catch(() => {}).then(() => { if (live) { clearTimeout(t); onDone(); } });
-    return () => { live = false; clearTimeout(t); };
+    const stop = warmShaders(gl, scene, camera, scene, () => { if (live) { clearTimeout(t); onDone(); } });
+    return () => { live = false; clearTimeout(t); stop(); };
   }, [go, gl, scene, camera, onDone]);
   return null;
 }
+
+/**
+ * 先把 root 底下物件的著色器編好，再呼叫 done。回傳取消函式。
+ * 有 KHR_parallel_shader_compile 就用 compileAsync（不卡主執行緒）。
+ * 沒有的話（軟體繪圖、部分舊手機），第一次用到程式時才同步等連結，全部擠在第一幀會卡住 0.2 秒以上（4 倍降速）：
+ * 改成每個材質挑一個代表物件，一個短任務只編一兩個（整個場景一起編，第一個程式會等全部編完），getUniforms 會等連結完成。
+ */
+function warmShaders(gl: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene, done: () => void) {
+  let live = true, timer = 0;
+  if (gl.extensions.has("KHR_parallel_shader_compile")) {
+    gl.compileAsync(root, camera, scene).catch(() => {}).then(() => { if (live) done(); });
+    return () => { live = false; };
+  }
+  const seen = new Set<THREE.Material>();
+  const list: THREE.Object3D[] = [];
+  root.traverse((o) => {
+    const m = (o as THREE.Mesh).material;
+    const ms = Array.isArray(m) ? m : m ? [m] : [];
+    if (ms.some((x) => !seen.has(x))) { ms.forEach((x) => seen.add(x)); list.push(o); }
+  });
+  let i = 0;
+  const next = () => {
+    if (!live) return;
+    const t0 = performance.now();
+    while (i < list.length && performance.now() - t0 < 8) {
+      for (const m of gl.compile(list[i++], camera, scene)) {
+        (gl.properties.get(m) as { currentProgram?: { getUniforms: () => unknown } }).currentProgram?.getUniforms();
+      }
+    }
+    if (i < list.length) timer = window.setTimeout(next, 0);
+    else done();
+  };
+  timer = window.setTimeout(next, 0);
+  return () => { live = false; clearTimeout(timer); };
+}
+
 
 /** 先在 Web Worker 建 OffscreenCanvas WebGL2 context，讓瀏覽器在背景啟動 GPU 通道；最多等 3 秒 */
 let gpuWarm: Promise<void> | null = null;

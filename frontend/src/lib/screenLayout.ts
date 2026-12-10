@@ -93,3 +93,13 @@ export function freeAreaOffset(W: number, H: number, occluders: Box[]): { ox: nu
   if (y1 - y0 < H * 0.3) { y0 = 0; y1 = H; }
   return { ox: (x0 + x1) / 2 - W / 2, oy: (y0 + y1) / 2 - H / 2 };
 }
+
+/**
+ * 泡泡事件清單的位置（螢幕座標）：上方放得下就放泡泡上方，否則放下方；左右夾在畫面內（留 m 像素邊）。
+ * 回傳清單的中心 x、錨點 y，以及是否在泡泡上方（上方時 y 是清單底邊，下方時是頂邊）。
+ */
+export function clusterListPos(bx: number, by: number, w: number, h: number, W: number, m = 8): { x: number; y: number; above: boolean } {
+  const x = Math.min(Math.max(bx, w / 2 + m), W - w / 2 - m);
+  const above = by - 40 - h >= m;
+  return { x, y: above ? by - 40 : by + 16, above };
+}

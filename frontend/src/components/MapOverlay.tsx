@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import { createPortal } from "react-dom";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { centerBox, clusterPins, grow, placeLabels, type Box, type LabelCand } from "@/lib/screenLayout";
+import { centerBox, clusterListPos, clusterPins, grow, placeLabels, type Box, type LabelCand } from "@/lib/screenLayout";
 
 export type OverlayKind = "territory" | "group" | "place" | "island" | "seal";
 export type OverlayItem = {
@@ -69,11 +69,8 @@ export function MapOverlayDom({ reg, items, onZoom, onPick }: { reg: MutableRefO
     const el = listEl.current;
     if (!el || !r) return;
     // 上方放得下就放泡泡上方，否則放下方；左右夾在畫面內
-    const w = el.offsetWidth, h = el.offsetHeight;
-    const x = Math.min(Math.max(r.left + pos.current.x, w / 2 + 8), window.innerWidth - w / 2 - 8);
-    const y = r.top + pos.current.y;
-    const above = y - 40 - h >= 8;
-    el.style.transform = `translate3d(${x.toFixed(0)}px, ${(above ? y - 40 : y + 16).toFixed(0)}px, 0) translate(-50%, ${above ? "-100%" : "0"})`;
+    const { x, y, above } = clusterListPos(r.left + pos.current.x, r.top + pos.current.y, el.offsetWidth, el.offsetHeight, window.innerWidth);
+    el.style.transform = `translate3d(${x.toFixed(0)}px, ${y.toFixed(0)}px, 0) translate(-50%, ${above ? "-100%" : "0"})`;
   };
   useEffect(() => {
     // 鏡頭還在滑動時也能點：清單跟著泡泡走，不會自己關掉

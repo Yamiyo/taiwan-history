@@ -60,7 +60,7 @@ function faceTexture(f: Face): THREE.CanvasTexture {
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = c.height = 256;
-  const x = c.getContext("2d")!;
+  const x = c.getContext("2d", { willReadFrequently: true })!; // CPU 畫布：小貼圖走 GPU 光柵，上傳到 WebGL 時主執行緒要同步等 GPU
   x.clearRect(0, 0, 256, 256);
   const ink = "#2a1f1f", brow = f.browColor ?? "#3a2a24";
   const eye = (cx: number, side: -1 | 1) => {
@@ -143,7 +143,7 @@ function badgeTexture(text: string, bg: string, fg: string) {
   if (hit) return hit;
   const c = document.createElement("canvas");
   c.width = c.height = 128;
-  const x = c.getContext("2d")!;
+  const x = c.getContext("2d", { willReadFrequently: true })!; // CPU 畫布：小貼圖走 GPU 光柵，上傳到 WebGL 時主執行緒要同步等 GPU
   x.fillStyle = bg; x.beginPath(); x.arc(64, 64, 62, 0, Math.PI * 2); x.fill();
   x.strokeStyle = fg; x.lineWidth = 6; x.beginPath(); x.arc(64, 64, 52, 0, Math.PI * 2); x.stroke();
   x.fillStyle = fg; x.font = 'bold 70px "Noto Serif TC", serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 64, 68);

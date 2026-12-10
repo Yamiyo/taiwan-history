@@ -2,7 +2,7 @@
 // 地圖螢幕層的版面演算法：圖釘聚合、標籤避讓、對焦可視區
 import test from "node:test";
 import assert from "node:assert/strict";
-import { clusterPins, placeLabels, freeAreaOffset, centerBox } from "../src/lib/screenLayout.ts";
+import { clusterPins, placeLabels, freeAreaOffset, centerBox, clusterListPos } from "../src/lib/screenLayout.ts";
 
 test("太近的圖釘合併成泡泡，遠的保持單獨", () => {
   const { clusters, hidden } = clusterPins([
@@ -76,4 +76,11 @@ test("對焦：沒有遮擋時不偏移；可視區太窄時也不偏移", () =>
   assert.deepEqual(freeAreaOffset(1000, 800, []), { ox: 0, oy: 0 });
   const r = freeAreaOffset(1000, 800, [{ x0: 460, y0: 0, x1: 1000, y1: 800 }, { x0: 0, y0: 0, x1: 50, y1: 800 }]);
   assert.equal(r.ox, 460 / 2 - 500); // 左邊的窄條不算右側面板
+});
+
+test("泡泡事件清單：上方放得下放上方，否則放下方；左右不超出畫面", () => {
+  assert.deepEqual(clusterListPos(500, 600, 300, 320, 1440), { x: 500, y: 560, above: true });
+  assert.deepEqual(clusterListPos(500, 200, 300, 320, 1440), { x: 500, y: 216, above: false });
+  assert.equal(clusterListPos(20, 600, 300, 320, 1440).x, 158, "靠左時夾到 w/2 + 8");
+  assert.equal(clusterListPos(1430, 600, 300, 320, 1440).x, 1282, "靠右時夾到 W - w/2 - 8");
 });
