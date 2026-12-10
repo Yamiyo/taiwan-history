@@ -86,6 +86,8 @@ export function freeArea(W: number, H: number, occluders: Box[]): Box {
     if (o.x0 > W * 0.45 && h > H * 0.35) x1 = Math.min(x1, o.x0);
     // 貼底部的寬面板（時間軸、手機卡片）
     else if (o.y1 > H * 0.5 && o.y0 > H * 0.12 && w > W * 0.5) y1 = Math.min(y1, o.y0);
+    // 貼左側的高面板（桌機的族群總覽、圖層）
+    else if (o.x1 < W * 0.55 && o.x0 < W * 0.1 && w > W * 0.15 && h > H * 0.35) x0 = Math.max(x0, o.x1);
     // 貼頂部的寬條（頂列）
     else if (o.y1 < H * 0.2 && w > W * 0.3) y0 = Math.max(y0, o.y1);
   }

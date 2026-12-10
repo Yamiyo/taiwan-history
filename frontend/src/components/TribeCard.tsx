@@ -1,9 +1,18 @@
 "use client";
 import type { Tribe, IndigenousGroup } from "@/lib/indigenous";
+import type { TribeEra } from "@/lib/tribeEra";
 import { SourceList } from "./TerritoryCard";
 
+export type EraInfo = { label: string; year: number; state: TribeEra; linked: { id: string; title: string; year_label: string }[] };
+const PHASE = {
+  fixed: "資料沒有帶年份的遷徙，標記維持原座標",
+  before: "還沒有遷徙記載，標記在遷徙前的所在地",
+  moving: "正在遷徙期間（位置只是起訖點之間的示意，不是史料路線）",
+  after: "已完成這段遷徙，標記在遷入的地點",
+} as const;
+
 /** 卷宗：部落 */
-export default function TribeCard({ tribe, group, onViewGroup }: { tribe: Tribe; group: IndigenousGroup; onViewGroup: () => void }) {
+export default function TribeCard({ tribe, group, onViewGroup, era, onEvent }: { tribe: Tribe; group: IndigenousGroup; onViewGroup: () => void; era?: EraInfo; onEvent?: (id: string) => void }) {
   return (
     <article className="dos" style={{ "--era": group.territory_color } as React.CSSProperties}>
       <header className="dos-head">
@@ -17,6 +26,23 @@ export default function TribeCard({ tribe, group, onViewGroup }: { tribe: Tribe;
         <div><dt>現況</dt><dd>{tribe.still_exists ? "部落仍在" : "已無同名部落"}</dd></div>
       </dl>
       <div className="dos-body"><p>{tribe.description}</p></div>
+      {era && (
+        <section className="dos-section dos-era" aria-label="這個時代">
+          <h3>這個時代：{era.label}</h3>
+          {era.state.noData ? <p>資料不足：這個時代沒有這個部落的遷徙、大事或相關事件記載。</p> : (
+            <ul className="dos-era-list">
+              {era.state.notable.map((e) => <li key={e.year + e.event}><b>{e.year}</b> {e.event}</li>)}
+              {era.state.migrationsInEra.map((m, i) => <li key={i}><b>{m.period}{m.approximate ? "（約）" : ""}</b> {m.from.name} → {m.to.name}</li>)}
+              {era.state.linkedEventIds.map((id) => {
+                const e = era.linked.find((x) => x.id === id);
+                return e ? <li key={id}><b>{e.year_label}</b> <button className="link" onClick={() => onEvent?.(id)}>{e.title}</button></li> : null;
+              })}
+            </ul>
+          )}
+          <p className="dos-note"><small>時間軸目前在 {era.year} 年：{PHASE[era.state.phase]}。{era.state.undated > 0 ? `另有 ${era.state.undated} 段遷徙資料沒有年份（資料不足），不放上時間軸。` : ""}</small></p>
+          {!tribe.still_exists && <p className="dos-note"><small>現況：已無同名部落（資料沒有記載確切消失的年份）。</small></p>}
+        </section>
+      )}
 
       {tribe.name_historic && tribe.name_historic.length > 0 && (
         <section className="dos-section"><h3>文獻中的寫法</h3><p>{tribe.name_historic.join("、")}</p></section>

@@ -92,6 +92,17 @@ export function paintOverlay(canvas: HTMLCanvasElement, B: Bbox, input: OverlayI
     ctx.fillStyle = hexA(g.territory_color, (on ? 0.75 : 0.45) * input.opacity);
     ctx.fill(geomPath(g.traditional_territory), "evenodd");
     ctx.filter = "none";
+    if (on) {
+      // 選中的族群：再畫一圈虛線與淡淡的底色，從族群總覽點進來時一眼看得到領域範圍（仍是大致分布，不是精確界線）
+      const p = geomPath(g.traditional_territory);
+      ctx.fillStyle = hexA(g.territory_color, 0.55 * input.opacity);
+      ctx.fill(p, "evenodd");
+      ctx.strokeStyle = hexA(g.territory_color, 0.95);
+      ctx.lineWidth = 8 * f;
+      ctx.setLineDash([22 * f, 12 * f]);
+      ctx.stroke(p);
+      ctx.setLineDash([]);
+    }
   }
 
   // 勢力範圍：疊印色塊 + 邊界線；沒有單一統治者的範圍用斜線網紋

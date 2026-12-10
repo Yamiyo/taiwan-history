@@ -8,6 +8,9 @@ import EventCard from "@/components/EventCard";
 import TerritoryCard from "@/components/TerritoryCard";
 import TribeCard from "@/components/TribeCard";
 import GroupCard from "@/components/GroupCard";
+import GroupsPanel from "@/components/GroupsPanel";
+import SearchBox from "@/components/SearchBox";
+import type { EraInfo } from "@/components/TribeCard";
 import DioramaCard from "@/components/DioramaCard";
 import EraPanel from "@/components/EraPanel";
 import type { CameraCmd } from "@/components/Taiwan";
@@ -19,6 +22,9 @@ import type { MapData } from "@/lib/mapData";
 import { getTribesByGroup, type Tribe, type IndigenousGroup } from "@/lib/indigenous";
 import { DIORAMAS, dioramaOfEvent, dioramasInEra, type DioramaKind } from "@/lib/dioramas";
 import { inGeometry } from "@/lib/overlay";
+import { boundsOf, countByType, filterTerritoriesByType, filterTribesByGroup, toggleIn } from "@/lib/filters";
+import { tribeAtYear, type TribeEra } from "@/lib/tribeEra";
+import type { Hit, IndexInput } from "@/lib/search";
 
 const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
 // 角色圖鑑有自己的 3D 畫面，打開時才下載
@@ -89,6 +95,11 @@ export default function Home() {
   const [layersOpen, setLayersOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [groupsOpen, setGroupsOpen] = useState(false);
+  const [tribeFilter, setTribeFilter] = useState<string[]>([]);   // 圖層篩選：族群（複選）
+  const [typeFilter, setTypeFilter] = useState<string[]>([]);     // 圖層篩選：地區類型（複選）
+  /** 搜尋選到某個地區時，把地圖年份釘在該地區的起始年（選別的事件或時代就解除） */
+  const [yearPin, setYearPin] = useState<number | null>(null);
   const [sheetOpen, setSheetOpen] = useState(true);
   // 手機抽屜：預設約 36% 高；上滑拉高（約 54%），下滑縮回、再下滑收起
   const [sheetTall, setSheetTall] = useState(false);
@@ -127,6 +138,7 @@ export default function Home() {
   // 選事件：切模式、移鏡頭；有黏土場景的話讓它跳一下（鄭成功艦隊會重新出航）
   const select = (id: string) => {
     setSelectedId(id);
+    setYearPin(null);
     setView({ kind: "event" });
     const t = EVENTS.find((x) => x.id === id);
     if (t) setFocus({ key: id, lat: t.lat, lng: t.lng });
@@ -152,6 +164,7 @@ export default function Home() {
   }, []);
   const onEra = (id: string, source: "click" | "scroll") => {
     setEraId(id);
+    setYearPin(null);
     if (id === ALL) return;
     const inEra = eventsInEra(EVENTS, id);
     if (inEra.length && !inEra.some((x) => x.id === selectedId) && source === "click") select(inEra[0].id);
@@ -168,14 +181,27 @@ export default function Home() {
   // 子時期（中華民國時期內）共用所屬時代的資料：勢力範圍、黏土場景、世界對照都用時代 id
   const shownTop = topEraOf(shownEra.id) ?? ERAS[0];
   // 同一時代內依年份切換地區劃分：選中的事件屬於此時代就用事件年份，否則用時代起點
-  const mapYear = ev.era === shownTop.name ? ev.year : shownEra.start;
+  const mapYear = yearPin ?? (ev.era === shownTop.name ? ev.year : shownEra.start);
   const eraTerritories = useMemo(() => getTerritoriesAt(TERRITORIES, shownTop.id, mapYear), [TERRITORIES, shownTop.id, mapYear]);
   const eraDioramas = useMemo(() => dioramasInEra(shownTop.id), [shownTop.id]);
   const hiddenEventIds = useMemo(() => eraDioramas.flatMap((d) => (d.hides_marker && d.event_id ? [d.event_id] : [])), [eraDioramas]);
-  const mapTerritories = layers.territories ? eraTerritories : NONE;
+  const typeCounts = useMemo(() => countByType(eraTerritories), [eraTerritories]);
+  const shownTerritories = useMemo(() => filterTerritoriesByType(eraTerritories, typeFilter), [eraTerritories, typeFilter]);
+  const mapTerritories = layers.territories ? shownTerritories : NONE;
   // 依圖層開關挑出要疊印的族群（記憶化：陣列不變就不重畫貼圖）
   const mapGroups = useMemo(() => GROUPS.filter((g) => (g.category === "pingpu" ? layers.pingpu : layers.groups)), [GROUPS, layers.groups, layers.pingpu]);
-  const mapTribes = layers.tribes ? TRIBES : NONE;
+  // 時間軸聯動：每個部落在「目前時間軸年份」的位置與狀態（只用資料裡的遷徙年份、大事、相關事件）
+  const eventYear = useMemo(() => new Map(EVENTS.map((e) => [e.id, e.year])), []);
+  const tribeStates = useMemo(() => {
+    const m = new Map<string, TribeEra>();
+    for (const t of TRIBES) m.set(t.id, tribeAtYear(t, mapYear, { start: shownEra.start, end: shownEra.end }, (id) => eventYear.get(id)));
+    return m;
+  }, [TRIBES, mapYear, shownEra.start, shownEra.end, eventYear]);
+  const mapTribes = useMemo(
+    () => (layers.tribes ? filterTribesByGroup(TRIBES, tribeFilter).map((t) => { const p = tribeStates.get(t.id)!.pos; return p === t.location ? t : { ...t, location: p }; }) : NONE),
+    [layers.tribes, TRIBES, tribeFilter, tribeStates],
+  );
+  const activeTribeIds = useMemo(() => new Set(mapTribes.filter((t) => tribeStates.get(t.id)?.active).map((t) => t.id)), [mapTribes, tribeStates]);
 
   useEffect(() => {
     if (view.kind === "territory" && !eraTerritories.some((t) => t.id === view.id)) setView({ kind: "event" });
@@ -193,17 +219,45 @@ export default function Home() {
     const t = TERRITORIES.find((x) => x.id === id);
     if (t && move && t.type !== "uncontrolled") setFocus({ key: `territory:${id}`, lat: t.center[1], lng: t.center[0], zoom: 7.5 });
   };
-  const openGroup = (id: string) => {
+  /** move：鏡頭把整個傳統領域放在可見區正中間 */
+  const openGroup = (id: string, move = false) => {
     show({ kind: "group", id });
     const g = GROUPS.find((x) => x.id === id);
     setLayers((l) => (g?.category === "pingpu" ? { ...l, pingpu: true } : { ...l, groups: true }));
+    const b = g && boundsOf(g.traditional_territory);
+    if (b && move) setFocus({ key: `group:${id}:${Date.now()}`, lat: b.lat, lng: b.lng, zoom: Math.min(9, Math.max(4.5, 3 + b.span * 4)) });
+  };
+  const pickGroup = (id: string) => {
+    openGroup(id, true);
+    if (window.matchMedia("(max-width: 820px)").matches) setGroupsOpen(false); // 手機：抽屜讓位給族群卡片
   };
   const openTribe = (id: string) => {
     show({ kind: "tribe", id });
     setLayers((l) => ({ ...l, tribes: true }));
+    setTribeFilter((f) => (f.length && !f.includes(TRIBES.find((x) => x.id === id)?.group_id ?? "") ? [] : f));
     const t = TRIBES.find((x) => x.id === id);
-    if (t) setFocus({ key: `tribe:${id}`, lat: t.location.lat, lng: t.location.lng });
+    const p = tribeStates.get(id)?.pos ?? t?.location;
+    if (t && p) setFocus({ key: `tribe:${id}`, lat: p.lat, lng: p.lng });
   };
+  /** 搜尋結果：切到對應時代、鏡頭置中、打開對應的卡片 */
+  const pickHit = (h: Hit) => {
+    setGroupsOpen(false); setGuideOpen(false); setWorldOpen(false); setGalleryOpen(false); setNamesOpen(false);
+    if (h.kind === "event") { select(h.id); setSheetOpen(true); }
+    else if (h.kind === "territory") {
+      const t = TERRITORIES.find((x) => x.id === h.id);
+      if (!t) return;
+      const near = eventsInEra(EVENTS, t.era_id).reduce<typeof EVENTS[number] | null>((b, e) => (!b || Math.abs(e.year - t.year_start) < Math.abs(b.year - t.year_start) ? e : b), null);
+      if (near) select(near.id);
+      setEraId(t.era_id);
+      setYearPin(t.year_start);
+      setLayers((l) => ({ ...l, territories: true }));
+      setTypeFilter((f) => (f.includes(t.type) ? f : []));
+      openTerritory(t.id, true);
+    }
+    else if (h.kind === "tribe") openTribe(h.id);
+    else openGroup(h.id, true);
+  };
+  const searchData = useMemo<IndexInput>(() => ({ events: EVENTS, territories: TERRITORIES, tribes: TRIBES, groups: GROUPS, eraNameOf: (id) => eraById(id)?.name }), [TERRITORIES, TRIBES, GROUPS]);
   /** 點黏土場景：有對應事件就打開事件，部落打開族群，其他打開場景說明；鏡頭靠近並讓場景跳一下 */
   const openDiorama = (id: DioramaKind) => {
     const d = DIORAMAS.find((x) => x.id === id);
@@ -231,10 +285,16 @@ export default function Home() {
   const eraColor = (ev.sub_era ? ROC_SUBS.find((s) => s.name === ev.sub_era)?.color : undefined) ?? ERAS.find((e) => e.name === ev.era)?.color ?? shownEra.color;
   const eraYears = `${formatYear(shownEra.start)} – ${shownEra.end >= 2030 ? "今" : formatYear(shownEra.end)}`;
 
+  const tribeEra = (id: string): EraInfo | undefined => {
+    const state = tribeStates.get(id);
+    if (!state) return undefined;
+    const linked = state.linkedEventIds.flatMap((i) => { const e = EVENTS.find((x) => x.id === i); return e ? [{ id: i, title: e.title, year_label: e.year_label }] : []; });
+    return { label: `${shownEra.name}（${eraYears}）`, year: Math.round(mapYear), state, linked };
+  };
   let card;
   let cardTitle = ev.title;
   if (viewTerritory) { card = <TerritoryCard territory={viewTerritory} />; cardTitle = viewTerritory.name; }
-  else if (viewTribe && viewGroup) { card = <TribeCard tribe={viewTribe} group={viewGroup} onViewGroup={() => openGroup(viewGroup.id)} />; cardTitle = viewTribe.name; }
+  else if (viewTribe && viewGroup) { card = <TribeCard tribe={viewTribe} group={viewGroup} onViewGroup={() => openGroup(viewGroup.id)} era={tribeEra(viewTribe.id)} onEvent={(id) => { select(id); setSheetOpen(true); }} />; cardTitle = viewTribe.name; }
   else if (view.kind === "group" && viewGroup) { card = <GroupCard group={viewGroup} tribes={getTribesByGroup(TRIBES, viewGroup.id)} onSelectTribe={openTribe} />; cardTitle = viewGroup.name; }
   else if (viewDiorama) { card = <DioramaCard d={viewDiorama} onEvent={viewDiorama.event_id ? () => select(viewDiorama.event_id!) : undefined} />; cardTitle = viewDiorama.name; }
   else card = <EventCard ev={ev} eraColor={eraColor} diorama={evDiorama && eraDioramas.includes(evDiorama) ? evDiorama : undefined} onDiorama={openDiorama} onOpenWorld={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />;
@@ -261,6 +321,7 @@ export default function Home() {
           selectedTerritoryId={viewTerritory?.id ?? null}
           selectedGroupId={view.kind === "group" ? view.id : null}
           selectedTribeId={viewTribe?.id ?? null}
+          activeTribeIds={activeTribeIds}
           onSelectTribe={openTribe}
           onPickArea={pickArea}
           layerOpacity={opacity}
@@ -274,11 +335,13 @@ export default function Home() {
 
       <header className="topbar">
         <p className="brand">台灣歷史地圖</p>
+        <SearchBox data={searchData} onPick={pickHit} />
         <nav className="pills" aria-label="資料面板">
-          <button className={guideOpen ? "on" : ""} aria-pressed={guideOpen} onClick={() => { setGuideOpen(!guideOpen); setWorldOpen(false); setNamesOpen(false); setGalleryOpen(false); }}>時代重點</button>
-          <button className={galleryOpen ? "on" : ""} aria-pressed={galleryOpen} onClick={() => { setGalleryOpen(!galleryOpen); setGuideOpen(false); setWorldOpen(false); setNamesOpen(false); }}>角色圖鑑</button>
-          <button className={namesOpen ? "on" : ""} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setWorldOpen(false); setGuideOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
-          <button className={worldOpen ? "on" : ""} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setNamesOpen(false); setGuideOpen(false); setPlaceId(null); }}>世界對照</button>
+          <button className={groupsOpen ? "on" : ""} aria-pressed={groupsOpen} onClick={() => { setGroupsOpen(!groupsOpen); setGuideOpen(false); setWorldOpen(false); setNamesOpen(false); setGalleryOpen(false); }}>原住民族</button>
+          <button className={guideOpen ? "on" : ""} aria-pressed={guideOpen} onClick={() => { setGuideOpen(!guideOpen); setGroupsOpen(false); setWorldOpen(false); setNamesOpen(false); setGalleryOpen(false); }}>時代重點</button>
+          <button className={galleryOpen ? "on" : ""} aria-pressed={galleryOpen} onClick={() => { setGalleryOpen(!galleryOpen); setGroupsOpen(false); setGuideOpen(false); setWorldOpen(false); setNamesOpen(false); }}>角色圖鑑</button>
+          <button className={namesOpen ? "on" : ""} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setGroupsOpen(false); setWorldOpen(false); setGuideOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
+          <button className={worldOpen ? "on" : ""} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setGroupsOpen(false); setNamesOpen(false); setGuideOpen(false); setPlaceId(null); }}>世界對照</button>
           <button className={`mode${mode === "solemn" ? " on" : ""}`} aria-pressed={mode === "solemn"} onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>嚴肅模式</button>
         </nav>
       </header>
@@ -317,7 +380,7 @@ export default function Home() {
         <button aria-label="放大" onClick={() => setCmd((c) => ({ kind: "in", n: c.n + 1 }))}>＋</button>
         <button aria-label="縮小" onClick={() => setCmd((c) => ({ kind: "out", n: c.n + 1 }))}>－</button>
         <button aria-label="回到全島" onClick={() => setCmd((c) => ({ kind: "home", n: c.n + 1 }))}>全島</button>
-        <button className={layersOpen ? "on" : ""} aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}>圖層</button>
+        <button className={layersOpen ? "on" : ""} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setGroupsOpen(false); }}>圖層</button>
       </div>
       {layersOpen && (
         <LayerControl
@@ -326,16 +389,23 @@ export default function Home() {
           opacity={opacity}
           onOpacity={setOpacity}
           eraLabel={shownEra.name}
-          territories={eraTerritories}
+          territories={shownTerritories}
           groups={GROUPS}
           selectedTerritoryId={viewTerritory?.id ?? null}
           selectedGroupId={view.kind === "group" ? view.id : null}
           onTerritory={(id) => openTerritory(id, true)}
           onGroup={openGroup}
           onClose={() => setLayersOpen(false)}
+          tribeGroups={tribeFilter}
+          onTribeGroup={(id) => setTribeFilter((f) => toggleIn(f, id))}
+          territoryTypes={typeFilter}
+          onTerritoryType={(t) => setTypeFilter((f) => toggleIn(f, t))}
+          typeCounts={typeCounts}
+          onClearFilters={() => { setTribeFilter([]); setTypeFilter([]); }}
         />
       )}
 
+      {groupsOpen && <GroupsPanel groups={GROUPS} selectedId={view.kind === "group" ? view.id : null} onPick={pickGroup} onClose={() => setGroupsOpen(false)} />}
       {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
       {worldOpen && <WorldPanel eraId={shownTop.id} year={ev.year} onClose={() => setWorldOpen(false)} />}
       {galleryOpen && <FigureGallery onClose={() => setGalleryOpen(false)} onScene={(id) => openDiorama(id)} />}

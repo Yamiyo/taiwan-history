@@ -90,6 +90,7 @@ interface IslandProps {
   groupColors: Record<string, string>;
   tribes: Tribe[];
   selectedTribeId: string | null;
+  activeTribeIds?: ReadonlySet<string>;
   onSelectTribe: (id: string) => void;
   onPickArea: (lat: number, lng: number) => void;
   dioramas: Diorama[];
@@ -100,7 +101,7 @@ interface IslandProps {
 
 /** 黏土地形（本島、金門、馬祖）+ 標點 + 黏土場景。ink（0 原色 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進 */
 function Island(props: IslandProps) {
-  const { mode, narrow, selectedId, pinEvents, reg, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
+  const { mode, narrow, selectedId, pinEvents, reg, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, activeTribeIds, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
@@ -143,7 +144,7 @@ function Island(props: IslandProps) {
         return <Marker key={e.id} id={e.id} hidden={reg} pos={[x, y, z]} major={e.severity === "major"} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
       })}
 
-      {pins && tribes.length > 0 && <TribeMarker tribes={tribes} groupColors={groupColors} selectedId={selectedTribeId} onSelect={onSelectTribe} />}
+      {pins && tribes.length > 0 && <TribeMarker tribes={tribes} groupColors={groupColors} selectedId={selectedTribeId} activeIds={activeTribeIds} onSelect={onSelectTribe} />}
 
       {places.map((p) => {
         const [x, y, z] = latLngToScene(p.lat, p.lng);
@@ -305,7 +306,7 @@ function Marker({ id, hidden, pos, major, on, reduce, label, base = 1, onClick }
 /** zoom：鏡頭距離上限；zoomFactor：以目前距離乘上倍率（點數字泡泡時用） */
 export type Focus = { key: string; lat: number; lng: number; zoom?: number; zoomFactor?: number };
 /** 會蓋住地圖的面板：對焦時避開，讓目標落在剩下的可視區中央 */
-const OCCLUDERS = [".sheet", ".tl", ".topbar", ".np", ".key"];
+const OCCLUDERS = [".sheet", ".tl", ".topbar", ".np", ".key", ".gp"];
 /**
  * 鏡頭：固定俯角，選中事件／場景時平滑移過去（目標放在卡片與時間軸以外的可視區中央）；
  * 縮放按鈕與回到全島；平移不超出範圍。
@@ -521,6 +522,7 @@ export interface TaiwanProps {
   selectedTerritoryId: string | null;
   selectedGroupId: string | null;
   selectedTribeId: string | null;
+  activeTribeIds?: ReadonlySet<string>;
   onSelectTribe: (id: string) => void;
   onPickArea: (lat: number, lng: number) => void;
   layerOpacity: number;
