@@ -18,8 +18,8 @@ export default function FigureGallery({ initial, onClose, onScene }: Props) {
   const scene = meta.scene ? DIORAMAS.find((d) => d.id === meta.scene) : undefined;
   const closeBtn = useRef<HTMLButtonElement>(null);
   const info = useRef<HTMLDivElement>(null);
-  // 換角色後說明（含「尚待查證」提示）回到最上面，不停在角色清單的位置
-  useEffect(() => { info.current?.scrollTo({ top: 0 }); }, [cur]);
+  // 點角色後說明（含「尚待查證」提示）回到最上面，不停在角色清單的位置
+  const pick = (id: FigureId) => { setCur(id); info.current?.scrollTo({ top: 0 }); };
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
@@ -53,17 +53,18 @@ export default function FigureGallery({ initial, onClose, onScene }: Props) {
         <div className="fg-info" ref={info}>
           <p className="hero-years">{meta.era}</p>
           <h3 className="fg-name">{meta.name}</h3>
+          {/* 「待查證」提示緊接在名稱下，手機的小欄位也看得到 */}
+          {meta.unverified && <p className="fg-flag">服飾細節尚待查證：各族、各部落的傳統服飾差異很大，這裡是簡化的示意。</p>}
           <p className="fg-note">{meta.note}</p>
           <h4>造型重點</h4>
           <ul className="fg-outfit">{meta.outfit.map((o) => <li key={o}>{o}</li>)}</ul>
-          {meta.unverified && <p className="fg-flag">服飾細節尚待查證：各族、各部落的傳統服飾差異很大，這裡是簡化的示意。</p>}
           {scene && onScene && <button className="btn-soft" onClick={() => { onScene(scene.id); onClose(); }}>到地圖上看「{scene.name}」</button>}
           <nav className="fg-list" aria-label="選擇角色">
             {groups.map(({ era, list }) => (
               <div key={era.id} className="fg-group">
                 <span className="fg-era" style={{ "--c": era.color } as React.CSSProperties}>{era.name}</span>
                 <div className="fg-chips">
-                  {list.map((f) => <button key={f.id} className={f.id === cur ? "on" : ""} aria-pressed={f.id === cur} onClick={() => setCur(f.id)}>{f.name}</button>)}
+                  {list.map((f) => <button key={f.id} className={f.id === cur ? "on" : ""} aria-pressed={f.id === cur} onClick={() => pick(f.id)}>{f.name}</button>)}
                 </div>
               </div>
             ))}
