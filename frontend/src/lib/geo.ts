@@ -90,6 +90,23 @@ export const insideTaiwan = (lat: number, lng: number) => inRing(POLYGON, lat, l
 /** 點是否在某一塊地圖的陸地內（本島或離島） */
 export const insidePatchLand = (p: Patch, lat: number, lng: number) => p.polygons.some((r) => inRing(r, lat, lng));
 
+/**
+ * 平滑高程（公尺）：以 Catmull-Rom 雙三次內插取樣，給黏土地形頂點用。
+ * 雙線性在格點邊界會折角，等高層輪廓看起來一格一格；雙三次讓輪廓成為連續曲線。
+ * 量測與檢查（例如玉山高度）仍用 rawElevationOf。
+ */
+export function smoothElevationOf(p: Patch, lat: number, lng: number): number {
+  const { width: w, height: h, bbox: b, data } = p.grid;
+  const fx = ((lng - b.lngMin) / (b.lngMax - b.lngMin)) * w - 0.5;
+  const fy = ((b.latMax - lat) / (b.latMax - b.latMin)) * h - 0.5;
+  if (fx < -0.5 || fy < -0.5 || fx > w - 0.5 || fy > h - 0.5) return 0;
+  const x1 = Math.floor(fx), y1 = Math.floor(fy), tx = fx - x1, ty = fy - y1;
+  const g = (x: number, y: number) => data[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+  const cr = (a: number, b0: number, c: number, d: number, t: number) => b0 + 0.5 * t * (c - a + t * (2 * a - 5 * b0 + 4 * c - d + t * (3 * (b0 - c) + d - a)));
+  const row = (y: number) => cr(g(x1 - 1, y), g(x1, y), g(x1 + 1, y), g(x1 + 2, y), tx);
+  return cr(row(y1 - 1), row(y1), row(y1 + 1), row(y1 + 2), ty);
+}
+
 /** 本島格點的真實高程（公尺），雙線性內插；範圍外為 0 */
 export const elevationAt = (lat: number, lng: number) => sample(HM as unknown as Grid, lat, lng);
 
@@ -119,8 +136,27 @@ export function bandOf(m: number): number {
   return b;
 }
 export const bandToScene = (b: number) => LAND_Y + b * BAND_STEP;
-/** 真實高程（公尺）-> 紙雕層的場景 y */
-export const terrainY = (m: number) => bandToScene(bandOf(m));
+
+/**
+ * 等高層邊緣的圓角：每層高程區間最後 EDGE 比例的那一段，會用 smoothstep 平滑爬升到下一層。
+ * 層與層之間變成柔和的斜坡；頂點高度不再只有離散的幾個值，層的邊界會落在格點之間，
+ * 所以俯視時的輪廓是平順的曲線，而不是沿著格點走的鋸齒台階。
+ */
+export const BAND_EDGE = 0.3;
+/** 高程 -> 所在層 b 與往下一層的過渡量 t（0 = 本層平台，1 = 已到下一層） */
+export function bandBlend(m: number): { b: number; t: number } {
+  if (!(m > 0)) return { b: 0, t: 0 };
+  const b = bandOf(m);
+  if (b >= BANDS.length - 1) return { b, t: 0 };
+  const f = (m - BANDS[b]) / (BANDS[b + 1] - BANDS[b]);
+  const u = Math.min(1, Math.max(0, (f - (1 - BAND_EDGE)) / BAND_EDGE));
+  return { b, t: u * u * (3 - 2 * u) };
+}
+/** 真實高程（公尺）-> 黏土層的場景 y（含圓角過渡） */
+export const terrainY = (m: number) => {
+  const { b, t } = bandBlend(m);
+  return bandToScene(b) + t * BAND_STEP;
+};
 
 /** 離島資料 */
 export const OUTLYING = ISLANDS;
@@ -131,5 +167,6 @@ export const sceneXZ = (lat: number, lng: number): [number, number] => [toX(lng)
 /** 經緯度 -> 場景座標 [x, y, z]：x 向東、z 向南（北在畫面上方）、y 為紙雕層頂面高度 */
 export function latLngToScene(lat: number, lng: number, lift = 0): [number, number, number] {
   const p = patchOf(lat, lng);
-  return [toX(lng) + p.dx, terrainY(rawElevationOf(p, lat, lng)) + lift, toZ(lat) + p.dz];
+  // 與地形頂點用同一個平滑高程，標點才會剛好貼在黏土層上
+  return [toX(lng) + p.dx, terrainY(smoothElevationOf(p, lat, lng)) + lift, toZ(lat) + p.dz];
 }

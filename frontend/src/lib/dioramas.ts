@@ -2,7 +2,7 @@
 // 有 event_id 的場景，點下去會打開該事件；沒有的（部落、億載金城）打開場景本身的說明。
 // 屠殺、災難類事件（二二八、霧社、地震等）刻意不做成可愛的黏土人。
 
-export type DioramaKind = "portuguese-ship" | "zeelandia" | "san-salvador" | "koxinga-fleet" | "amis-village" | "eternal-castle" | "railway";
+export type DioramaKind = "portuguese-ship" | "zeelandia" | "san-salvador" | "koxinga-fleet" | "amis-village" | "eternal-castle" | "railway" | "freeway";
 
 export type Diorama = {
   id: DioramaKind;
@@ -53,6 +53,11 @@ export const DIORAMAS: Diorama[] = [
     id: "railway", name: "縱貫鐵路的蒸汽火車", year_label: "1908 年", eras: ["japan"],
     lat: 24.137, lng: 120.6868, rot: 1.2, event_id: "d-09", hides_marker: true,
     description: "1908 年基隆到打狗（高雄）的縱貫鐵路全線通車，通車典禮在台中公園舉行。南北往來從過去的好幾天大幅縮短。",
+  },
+  {
+    id: "freeway", name: "十大建設：中山高速公路", year_label: "1974–1979", eras: ["roc"],
+    lat: 24.98, lng: 121.28, rot: -0.35, event_id: "r3-39",
+    description: "1970 年代政府推動十大建設，中山高速公路 1978 年全線通車，是台灣第一條高速公路。場景裡的工人與穿卡其制服的學生，代表那個年代的生活樣貌。",
   },
 ];
 

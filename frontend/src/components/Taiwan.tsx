@@ -1,14 +1,16 @@
 "use client";
 import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Html, MapControls } from "@react-three/drei";
+import { MapControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl, MapControls as MapControlsImpl } from "three-stdlib";
-import { EVENTS as events } from "@/lib/events";
+import { EVENTS as events, type HistoryEvent } from "@/lib/events";
+import { freeAreaOffset, type Box } from "@/lib/screenLayout";
+import { MapOverlayDom, OverlayProjector, newOverlayReg, type ClusterHit, type OverlayItem, type OverlayReg } from "./MapOverlay";
 import { inEraScope } from "@/lib/timeline";
 import { placeName } from "@/lib/territories";
 import type { PlaceEntry } from "@/lib/names";
-import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandOf, bandToScene, islandAt, latLngToScene, rawElevationOf, type Patch } from "@/lib/geo";
+import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandBlend, islandAt, latLngToScene, smoothElevationOf, terrainY, type Patch } from "@/lib/geo";
 import type { Territory } from "@/lib/territories";
 import type { Tribe, IndigenousGroup } from "@/lib/indigenous";
 import type { Diorama, DioramaKind } from "@/lib/dioramas";
@@ -28,9 +30,8 @@ const BAND_COLORS = BAND_HEX.map((h) => new THREE.Color(h));
 if (BAND_COLORS.length !== BANDS.length) throw new Error("BAND_HEX 與 BANDS 數量不一致");
 
 const INK_SECS = 1; // 色彩褪成墨色約 1 秒
-const GREY = new THREE.Color("#8b857b");
-const EDGE_N = new THREE.Color("#e0bf8c"), EDGE_S = new THREE.Color("#3a342c"); // 島的側邊（黏土板厚度）
-const CAP_N = new THREE.Color(BAND_HEX[0]), CAP_S = new THREE.Color("#5a554d");
+const EDGE_N = new THREE.Color("#e0bf8c"), EDGE_S = new THREE.Color("#3b4248"); // 島的側邊（黏土板厚度）；嚴肅模式為冷灰
+const CAP_N = new THREE.Color(BAND_HEX[0]), CAP_S = new THREE.Color("#626a70");
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /** 鏡頭固定俯角（不旋轉），只平移與縮放 */
@@ -41,35 +42,13 @@ const HOME = { target: new THREE.Vector3(1.0, 0, -0.4), dist: 13 };
 const HOME_TARGET = HOME.target.toArray() as [number, number, number];
 /** 可平移範圍：涵蓋本島、澎湖、金門、馬祖 */
 const BOUNDS = { x0: -6.5, x1: 3.5, z0: -6.5, z1: 5.5 };
-/** 各塊地圖的格點數與貼圖寬度 */
-const RES: Record<Patch["id"], { sx: number; tex: number }> = { main: { sx: 288, tex: 1536 }, kinmen: { sx: 120, tex: 512 }, matsu: { sx: 120, tex: 512 } };
+/** 各塊地圖的格點數與貼圖寬度。sxWide 給桌機：格點越密，層與層的圓角輪廓越平順；手機維持原密度以免拖慢 */
+const RES: Record<Patch["id"], { sx: number; sxWide: number; tex: number }> = { main: { sx: 288, sxWide: 420, tex: 1536 }, kinmen: { sx: 120, sxWide: 160, tex: 512 }, matsu: { sx: 120, sxWide: 160, tex: 512 } };
 
-/** 重大事件的紅框「重」印章貼圖（白底紅框紅字，不透明底以確保字清楚）；螢幕上的固定大小（相對視窗高度） */
-const SEAL_SIZE = 0.055;
-const IMPRINT_TEX = (() => {
-  if (typeof document === "undefined") return null;
-  const c = document.createElement("canvas");
-  c.width = c.height = 128;
-  const x = c.getContext("2d")!;
-  x.fillStyle = "rgba(255,250,240,0.92)"; x.beginPath(); x.roundRect(8, 8, 112, 112, 20); x.fill();
-  x.strokeStyle = "#d8473b"; x.lineWidth = 11; x.lineJoin = "round";
-  x.beginPath(); x.roundRect(10, 10, 108, 108, 18); x.stroke();
-  x.fillStyle = "#d8473b"; x.font = 'bold 72px "Noto Serif TC", serif'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("重", 64, 70);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-})();
-
-/** 離島名稱（中文＋英文）。一般模式深字白框；嚴肅模式（墨色）淺字深框。 */
-function islandTexture(zh: string, en: string, solemn: boolean) {
-  const c = document.createElement("canvas");
-  c.width = 320; c.height = 112;
-  const x = c.getContext("2d")!;
-  x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 10;
-  const halo = solemn ? "#1b2024" : "#ffffff", ink = solemn ? "#efe6d6" : "#24323c";
-  x.font = '900 52px "Huninn", "Noto Sans TC", sans-serif'; x.strokeStyle = halo; x.strokeText(zh, 160, 36); x.fillStyle = ink; x.fillText(zh, 160, 36);
-  x.font = '700 32px "Huninn", "Noto Sans TC", sans-serif'; x.strokeText(en, 160, 82); x.fillText(en, 160, 82);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-/** lat/lng 為標籤位置（放在島的南側海面上），不壓在島上 */
+/**
+ * 離島名稱：lat/lng 為標籤位置（放在島的南側海面上，不壓在島上）。
+ * 和勢力名稱一樣放在螢幕層（MapOverlay）：字級固定、不隨縮放變巨大，也會避開介面與其他標籤。
+ */
 const ISLAND_NAMES = [
   { zh: "澎湖", en: "Penghu", lat: 23.1, lng: 119.49 },
   { zh: "金門", en: "Kinmen", lat: 24.3, lng: 118.34 },
@@ -77,36 +56,6 @@ const ISLAND_NAMES = [
   { zh: "綠島", en: "Green Island", lat: 22.55, lng: 121.48 },
   { zh: "蘭嶼", en: "Orchid Island", lat: 21.87, lng: 121.55 },
 ];
-/** 離島名稱 billboard：永遠面向鏡頭、不做深度測試（不被地形或標點擋住）、renderOrder 高；隨墨色（ink）換成水墨配色 */
-function IslandNames({ ink }: { ink: React.RefObject<number> }) {
-  // 網頁字型是延後載入的（DeferredFonts）：粉圓到了以後重畫名稱貼圖
-  const [fontsTick, setFontsTick] = useState(0);
-  useEffect(() => {
-    const f = document.fonts;
-    if (!f) return;
-    const on = () => setFontsTick((n) => n + 1);
-    f.addEventListener("loadingdone", on);
-    return () => f.removeEventListener("loadingdone", on);
-  }, []);
-  const items = useMemo(() => (typeof document === "undefined" || fontsTick < 0 ? [] : ISLAND_NAMES.map((n) => {
-    const [x, , z] = latLngToScene(n.lat, n.lng);
-    return { ...n, pos: [x, 0.3, z] as [number, number, number], day: islandTexture(n.zh, n.en, false), night: islandTexture(n.zh, n.en, true) };
-  })), [fontsTick]);
-  const mats = useRef<(THREE.SpriteMaterial | null)[]>([]);
-  useFrame(() => {
-    const solemn = ink.current >= 0.5;
-    items.forEach((it, i) => { const m = mats.current[i], want = solemn ? it.night : it.day; if (m && m.map !== want) { m.map = want; m.needsUpdate = true; } });
-  });
-  return (
-    <>
-      {items.map((it, i) => (
-        <sprite key={it.zh} position={it.pos} scale={[1.0, 0.35, 1]} renderOrder={15}>
-          <spriteMaterial ref={(m) => { mats.current[i] = m; }} map={it.day} transparent depthTest={false} depthWrite={false} toneMapped={false} />
-        </sprite>
-      ))}
-    </>
-  );
-}
 
 function labelTexture(text: string, w = 256) {
   const c = document.createElement("canvas");
@@ -123,10 +72,11 @@ export type CameraCmd = { kind: "in" | "out" | "home"; n: number };
 
 interface IslandProps {
   mode: Mode;
+  narrow: boolean;
   selectedId: string;
-  eraId: string | null;
-  showEvents: boolean;
-  hiddenEventIds: string[];
+  /** 要畫出的事件圖釘（已依時代、圖層、黏土場景篩選） */
+  pinEvents: HistoryEvent[];
+  reg: React.MutableRefObject<OverlayReg>;
   places: PlaceEntry[];
   placeId: string | null;
   onPlace: (id: string) => void;
@@ -146,7 +96,7 @@ interface IslandProps {
 
 /** 黏土地形（本島、金門、馬祖）+ 標點 + 黏土場景。ink（0 原色 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進 */
 function Island(props: IslandProps) {
-  const { mode, selectedId, eraId, showEvents, hiddenEventIds, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
+  const { mode, narrow, selectedId, pinEvents, reg, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
@@ -158,8 +108,9 @@ function Island(props: IslandProps) {
       .replace("#include <common>", "#include <common>\nuniform float uInk;")
       .replace("#include <color_fragment>", `#include <color_fragment>
         float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
-        float k = 0.1 + 0.55 * smoothstep(0.05, 0.7, l);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(k) * vec3(1.0, 0.96, 0.9), uInk);`);
+        // 嚴肅模式：褪成偏冷的石板灰（原本偏褐，看起來髒），亮度範圍拉開，山脈層次仍看得出來
+        float k = 0.2 + 0.5 * smoothstep(0.05, 0.75, l);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(k) * vec3(0.93, 0.97, 1.03), uInk);`);
   }, []);
   useFrame((_, dt) => {
     const goal = mode === "solemn" ? 1 : 0;
@@ -177,20 +128,15 @@ function Island(props: IslandProps) {
   const onMain = useCallback(() => setMainOk(true), []);
   return (
     <group>
-      {PATCHES.map((P) => <Terrain key={P.id} P={P} onBeforeCompile={onBeforeCompile} ink={ink} overlay={overlay} onReady={P.id === "main" ? onMain : undefined} onPick={onPickArea} />)}
-
-      <IslandNames ink={ink} />
-
-      {/* 勢力、族群、舊地名的文字標籤 */}
-      {pins && <MapLabels overlay={overlay} />}
+      {PATCHES.map((P) => <Terrain key={P.id} P={P} narrow={narrow} onBeforeCompile={onBeforeCompile} ink={ink} overlay={overlay} onReady={P.id === "main" ? onMain : undefined} onPick={onPickArea} />)}
 
       {/* 黏土場景 */}
       {pins && <Dioramas items={dioramas} selectedId={selectedDiorama} pulse={pulse} reduce={reduce} onPick={onPickDiorama} />}
 
-      {/* 歷史事件：一般為黏土圖釘、重大事件為紅印章（非所選時代的不建立，因此不可點） */}
-      {pins && showEvents && events.filter((e) => (eraId === null || inEraScope(e, eraId)) && !hiddenEventIds.includes(e.id)).map((e) => {
+      {/* 歷史事件圖釘：一般橘色圓頭、重大事件紅色方頭（「重」字牌在螢幕層）。太近的會被螢幕層併成數字泡泡而隱藏 */}
+      {pins && pinEvents.map((e) => {
         const [x, y, z] = latLngToScene(e.lat, e.lng);
-        return <Marker key={e.id} pos={[x, y, z]} major={e.severity === "major"} ink={ink} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
+        return <Marker key={e.id} id={e.id} hidden={reg} pos={[x, y, z]} major={e.severity === "major"} reduce={reduce} on={e.id === selectedId} label={e.title} base={islandAt(e.lat, e.lng) === "taiwan" ? 1 : 0.75} onClick={() => onSelect(e.id)} />;
       })}
 
       {pins && tribes.length > 0 && <TribeMarker tribes={tribes} groupColors={groupColors} selectedId={selectedTribeId} onSelect={onSelectTribe} />}
@@ -207,30 +153,35 @@ function Island(props: IslandProps) {
  * 一塊黏土地形：高程量化成 BANDS 的層，頂點顏色依層上色；勢力範圍等資訊畫在 CanvasTexture 上相乘疊印。
  * 金門、馬祖也用同一套，放在真實經緯度。
  */
-function Terrain({ P, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Patch; onBeforeCompile: (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => void; ink: React.RefObject<number>; overlay: Overlay; onReady?: () => void; onPick: (lat: number, lng: number) => void }) {
+function Terrain({ P, narrow, onBeforeCompile, ink, overlay, onReady, onPick }: { P: Patch; narrow: boolean; onBeforeCompile: (sh: { uniforms: Record<string, unknown>; fragmentShader: string }) => void; ink: React.RefObject<number>; overlay: Overlay; onReady?: () => void; onPick: (lat: number, lng: number) => void }) {
   const B = P.bbox, res = RES[P.id];
   // ExtrudeGeometry 的群組 0 = 頂底面、1 = 側邊
   const slabMats = useMemo(() => [new THREE.MeshStandardMaterial({ color: CAP_N, roughness: 0.9 }), new THREE.MeshStandardMaterial({ color: EDGE_N, roughness: 0.9 })], []);
 
   const terrain = useMemo(() => {
-    const sx = res.sx, sy = Math.max(2, Math.round((sx * P.d) / P.w));
+    const sx = narrow ? res.sx : res.sxWide, sy = Math.max(2, Math.round((sx * P.d) / P.w));
     const geo = new THREE.PlaneGeometry(P.w, P.d, sx, sy);
     const pos = geo.attributes.position;
     const col = new Float32Array(pos.count * 3);
+    const c = new THREE.Color();
     // PlaneGeometry 頂點由左上（西北）逐列往下，與經緯度格點同序
     for (let j = 0; j <= sy; j++) {
       const lat = B.latMax - (j / sy) * (B.latMax - B.latMin);
       for (let i = 0; i <= sx; i++) {
         const k = j * (sx + 1) + i;
-        const b = bandOf(rawElevationOf(P, lat, B.lngMin + (i / sx) * (B.lngMax - B.lngMin)));
-        pos.setZ(k, bandToScene(b));
-        BAND_COLORS[b].toArray(col, k * 3);
+        const m = smoothElevationOf(P, lat, B.lngMin + (i / sx) * (B.lngMax - B.lngMin));
+        // 高度與顏色都在層邊緣平滑過渡（見 geo.ts 的 bandBlend）
+        const { b, t } = bandBlend(m);
+        pos.setZ(k, terrainY(m));
+        c.copy(BAND_COLORS[b]);
+        if (t > 0) c.lerp(BAND_COLORS[b + 1], t);
+        c.toArray(col, k * 3);
       }
     }
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     geo.computeVertexNormals();
     return geo;
-  }, [P, B, res]);
+  }, [P, B, res, narrow]);
 
   // 疊印貼圖；海岸外透明。離島貼圖像素密度高，線寬與字級依密度換算成與本島一致
   const { canvas, tex, f } = useMemo(() => {
@@ -300,42 +251,27 @@ function PlaceMarker({ pos, on, name, onClick }: { pos: [number, number, number]
 
 /**
  * 事件標記，一律是細長的黏土圖釘，不擋住旁邊的黏土場景：
- * 一般事件是橘色圓頭；重大事件是紅色方頭，上方再浮一枚永遠面向鏡頭的朱印。進入嚴肅模式時朱印「蓋」下（由大縮小、由淡轉濃）。
+ * 一般事件是橘色圓頭；重大事件是紅色方頭，「重」字牌由螢幕層畫在圖釘上方（固定大小、會避讓）。
+ * 圖釘太近時，螢幕層把它們併成數字泡泡，這裡就不畫（讀 hidden.current.hiddenPins）。
  */
-function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos: [number, number, number]; base?: number; major: boolean; on: boolean; ink: React.RefObject<number>; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
+function Marker({ id, hidden, pos, major, on, reduce, label, base = 1, onClick }: { id: string; hidden: React.MutableRefObject<OverlayReg>; pos: [number, number, number]; base?: number; major: boolean; on: boolean; reduce: React.RefObject<boolean>; label: string; onClick: () => void }) {
+  const root = useRef<THREE.Group>(null);
   const g = useRef<THREE.Group>(null);
-  const imprint = useRef<THREE.Sprite>(null);
-  const imprintMat = useRef<THREE.SpriteMaterial>(null);
-  const prev = useRef(ink.current);
-  const t = useRef(1); // 蓋印進度 0~1
   const hop = useRef(1); // 選中時彈一下
   const [hover, setHover] = useState(false);
   useEffect(() => { if (on && !reduce.current) hop.current = 0; }, [on, reduce]);
   const goal = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, dt) => {
+    if (root.current) root.current.visible = on || !hidden.current.hiddenPins.has(id);
     if (!g.current) return;
     const s = base * (on ? 1.5 : hover ? 1.2 : 1);
     goal.set(s, s, s);
     g.current.scale.lerp(goal, 0.2);
     hop.current = Math.min(1, hop.current + dt / 0.6);
     g.current.position.y = Math.sin(Math.PI * hop.current) * 0.12;
-    if (major && imprint.current && imprintMat.current) {
-      if (prev.current < 0.45 && ink.current >= 0.45 && !reduce.current) t.current = 0;
-      prev.current = ink.current;
-      t.current = reduce.current ? 1 : Math.min(1, t.current + dt / 0.4);
-      const e = 1 - Math.pow(1 - t.current, 3);
-      imprint.current.scale.setScalar(SEAL_SIZE * (on ? 1.25 : 1) * (1 + (1 - e) * 0.9));
-      imprintMat.current.opacity = 0.25 + 0.65 * e;
-    }
   });
   return (
-    <group position={pos} onClick={(ev) => { if (ev.delta > 4) return; ev.stopPropagation(); onClick(); }} onPointerOver={(ev) => { ev.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ""; }}>
-      {major && (
-        // 「重」印章：永遠面向鏡頭的 billboard，浮在方塊上方；不受深度測試影響（不被地形、杆子或方塊擋住），螢幕大小固定（sizeAttenuation=false）
-        <sprite ref={imprint} position={[0, 0.42, 0]} renderOrder={20}>
-          <spriteMaterial ref={imprintMat} map={IMPRINT_TEX} transparent opacity={0.9} depthTest={false} depthWrite={false} sizeAttenuation={false} toneMapped={false} />
-        </sprite>
-      )}
+    <group ref={root} position={pos} onClick={(ev) => { if (ev.delta > 4 || !root.current?.visible) return; ev.stopPropagation(); onClick(); }} onPointerOver={(ev) => { if (!root.current?.visible) return; ev.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }} onPointerOut={() => { setHover(false); document.body.style.cursor = ""; }}>
       <group ref={g} name={label}>
         <mesh position={[0, 0.1, 0]} material={clay("#6b5a4a")} castShadow><cylinderGeometry args={[0.009, 0.009, 0.2, 8]} /></mesh>
         {major ? (
@@ -349,45 +285,16 @@ function Marker({ pos, major, on, ink, reduce, label, base = 1, onClick }: { pos
   );
 }
 
-type LabelItem = { key: string; pos: [number, number, number]; kind: "territory" | "group" | "place"; title: string; sub?: string; color: string; on: boolean };
+/** zoom：鏡頭距離上限；zoomFactor：以目前距離乘上倍率（點數字泡泡時用） */
+export type Focus = { key: string; lat: number; lng: number; zoom?: number; zoomFactor?: number };
+/** 會蓋住地圖的面板：對焦時避開，讓目標落在剩下的可視區中央 */
+const OCCLUDERS = [".sheet:not(.closed)", ".tl", ".topbar", ".np", ".key"];
 /**
- * 地圖上的文字標籤：勢力名稱、族群名稱、當時的舊地名。
- * 用 DOM 標籤浮在地形上方（永遠正對畫面、字級固定），不再畫進貼圖，避免跟著等高台階扭曲。
- */
-function MapLabels({ overlay }: { overlay: Overlay }) {
-  const items = useMemo<LabelItem[]>(() => {
-    const out: LabelItem[] = [];
-    const at = (lat: number, lng: number, lift: number): [number, number, number] => { const [x, y, z] = latLngToScene(lat, lng); return [x, y + lift, z]; };
-    for (const g of overlay.groups) {
-      const [lng, lat] = labelPoint(g.traditional_territory);
-      out.push({ key: `g:${g.id}`, pos: at(lat, lng, 0.08), kind: "group", title: g.name, sub: g.name_native, color: g.territory_color, on: g.id === overlay.selectedGroupId });
-    }
-    for (const t of overlay.territories) {
-      out.push({ key: `t:${t.id}`, pos: at(t.center[1], t.center[0], 0.1), kind: "territory", title: placeName(t.name), sub: undefined, color: t.color, on: t.id === overlay.selectedTerritoryId });
-      for (const p of t.places ?? []) out.push({ key: `p:${t.id}:${p.name}`, pos: at(p.lat, p.lng, 0.02), kind: "place", title: p.name, sub: p.name_local, color: t.color, on: false });
-    }
-    return out;
-  }, [overlay]);
-  return (
-    <>
-      {items.map((it) => (
-        <Html key={it.key} position={it.pos} center zIndexRange={[2, 0]} pointerEvents="none">
-          <div className={`map-label ${it.kind}${it.on ? " on" : ""}`} style={{ "--c": it.color } as React.CSSProperties}>
-            {it.kind === "place" && <i aria-hidden="true" />}
-            <b>{it.title}</b>
-            {it.sub && <small>{it.sub}</small>}
-          </div>
-        </Html>
-      ))}
-    </>
-  );
-}
-
-export type Focus = { key: string; lat: number; lng: number; zoom?: number };
-/**
- * 鏡頭：固定俯角，選中事件／場景時平滑移過去；縮放按鈕與回到全島；平移不超出範圍。
+ * 鏡頭：固定俯角，選中事件／場景時平滑移過去（目標放在卡片與時間軸以外的可視區中央）；
+ * 縮放按鈕與回到全島；平移不超出範圍。
  */
 function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraCmd; controls: React.RefObject<OrbitControlsImpl | null> }) {
+  const { camera, gl } = useThree();
   const goal = useRef<{ t: THREE.Vector3; p: THREE.Vector3 } | null>(null);
   const reduce = useRef(false);
   useEffect(() => { reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
@@ -399,13 +306,28 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
     goal.current = { t, p };
   }, [controls]);
   const dist = () => { const c = controls.current; return c ? c.object.position.distanceTo(c.target) : HOME.dist; };
+  /** 地面上的點 -> 鏡頭目標：往右下偏移，讓這個點在畫面上落在可視區中央 */
+  const aimAt = useCallback((pt: THREE.Vector3, d: number) => {
+    const rect = gl.domElement.getBoundingClientRect();
+    const boxes: Box[] = [];
+    for (const sel of OCCLUDERS) document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      boxes.push({ x0: r.left - rect.left, y0: r.top - rect.top, x1: r.right - rect.left, y1: r.bottom - rect.top });
+    });
+    const { ox, oy } = freeAreaOffset(rect.width, rect.height, boxes);
+    const fov = ((camera as THREE.PerspectiveCamera).fov ?? 38) * (Math.PI / 180);
+    const perPx = (2 * d * Math.tan(fov / 2)) / Math.max(1, rect.height); // 目標處每像素的場景長度
+    // 想讓點出現在中心左方（ox<0），目標就往右（+x）；出現在上方（oy<0），目標往觀眾方向（+z，地面上要除以俯角的 sin）
+    return pt.clone().add(new THREE.Vector3(-ox * perPx, 0, (-oy * perPx) / VIEW_DIR.y));
+  }, [camera, gl]);
   useEffect(() => {
     if (!focus) return;
     const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng));
     t.y = 0;
-    go(t, Math.min(dist(), focus.zoom ?? 6.5));
+    const d = focus.zoomFactor ? THREE.MathUtils.clamp(dist() * focus.zoomFactor, 2.2, 16) : Math.min(dist(), focus.zoom ?? 6.5);
+    go(aimAt(t, d), d);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus, go]);
+  }, [focus, go, aimAt]);
   useEffect(() => {
     const c = controls.current;
     if (!c || cmd.n === 0) return;
@@ -505,8 +427,44 @@ export interface TaiwanProps {
   onPickDiorama: (id: DioramaKind) => void;
 }
 
+/** 黏土場景在螢幕上佔的半徑（場景單位），標籤要讓開 */
+const BLOCK_R: Partial<Record<DioramaKind, number>> = { "koxinga-fleet": 0.34, "amis-village": 0.26, "railway": 0.28, "freeway": 0.3 };
+
 export default function Taiwan(props: TaiwanProps) {
-  const { focus, cmd, onIsland, territories, groups, selectedTerritoryId, selectedGroupId, layerOpacity } = props;
+  const { focus, cmd, onIsland, territories, groups, selectedTerritoryId, selectedGroupId, layerOpacity, selectedId, eraId, showEvents, hiddenEventIds, dioramas } = props;
+  // 點數字泡泡時鏡頭放大；外層的 focus 改變時照外層的
+  const [camFocus, setCamFocus] = useState<Focus | null>(focus);
+  useEffect(() => setCamFocus(focus), [focus]);
+
+  // 要畫的事件圖釘（3D 圖釘與螢幕層共用同一份）
+  const pinEvents = useMemo(() => (showEvents ? events.filter((e) => (eraId === null || inEraScope(e, eraId)) && !hiddenEventIds.includes(e.id)) : []), [showEvents, eraId, hiddenEventIds]);
+
+  // 螢幕層：勢力、族群、舊地名、離島名稱、「重」字牌
+  const reg = useRef<OverlayReg>(newOverlayReg());
+  const items = useMemo<OverlayItem[]>(() => {
+    const out: OverlayItem[] = [];
+    const at = (lat: number, lng: number, lift: number): [number, number, number] => { const [x, y, z] = latLngToScene(lat, lng); return [x, y + lift, z]; };
+    for (const n of ISLAND_NAMES) out.push({ key: `i:${n.zh}`, kind: "island", pos: at(n.lat, n.lng, 0.04), title: n.zh, sub: n.en, on: false, prio: 2 });
+    for (const t of territories) {
+      out.push({ key: `t:${t.id}`, kind: "territory", pos: at(t.center[1], t.center[0], 0.1), title: placeName(t.name), color: t.color, on: t.id === selectedTerritoryId, prio: 3 });
+      for (const p of t.places ?? []) out.push({ key: `p:${t.id}:${p.name}`, kind: "place", pos: at(p.lat, p.lng, 0.02), title: p.name, sub: p.name_local, color: t.color, on: false, prio: 4, maxDist: 9 });
+    }
+    for (const g of groups) {
+      const [lng, lat] = labelPoint(g.traditional_territory);
+      out.push({ key: `g:${g.id}`, kind: "group", pos: at(lat, lng, 0.08), title: g.name, sub: g.name_native, color: g.territory_color, on: g.id === selectedGroupId, prio: 5 });
+    }
+    for (const e of pinEvents) if (e.severity === "major") out.push({ key: `s:${e.id}`, kind: "seal", pos: at(e.lat, e.lng, 0), title: "重", on: e.id === selectedId, prio: 1, pinId: e.id });
+    return out;
+  }, [territories, groups, selectedTerritoryId, selectedGroupId, pinEvents, selectedId]);
+  useEffect(() => {
+    const R = reg.current;
+    R.items = items;
+    R.pins = pinEvents.map((e) => ({ id: e.id, pos: latLngToScene(e.lat, e.lng), lat: e.lat, lng: e.lng, major: e.severity === "major", on: e.id === selectedId, title: e.title, year: e.year_label }));
+    R.blockers = dioramas.map((d) => ({ pos: latLngToScene(d.lat, d.lng), r: BLOCK_R[d.id] ?? 0.22 }));
+    R.dirty = true;
+  }, [items, pinEvents, selectedId, dioramas]);
+  const onCluster = useCallback((c: ClusterHit) => setCamFocus({ key: `cluster:${Date.now()}`, lat: c.lat, lng: c.lng, zoomFactor: 0.5 }), []);
+
   const controls = useRef<MapControlsImpl>(null);
   const [mode, setMode] = useState<Mode>("normal");
   const [ready, setReady] = useState(false);
@@ -529,6 +487,7 @@ export default function Taiwan(props: TaiwanProps) {
   const cam = useMemo(() => HOME.target.clone().addScaledVector(VIEW_DIR, HOME.dist).toArray() as [number, number, number], []);
   if (!ready) return null;
   return (
+    <>
     <CanvasBoundary onError={onBad}>
       <Canvas
         className="map-canvas"
@@ -547,12 +506,16 @@ export default function Taiwan(props: TaiwanProps) {
         <directionalLight position={[-5, 9, 4]} intensity={1.9} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}>
           <orthographicCamera attach="shadow-camera" args={[-8, 8, 8, -8, 0.5, 30]} />
         </directionalLight>
-        <Island {...props} mode={mode} onReady={onReady} overlay={overlay} />
+        <Island {...props} mode={mode} narrow={narrow} pinEvents={pinEvents} reg={reg} onReady={onReady} overlay={overlay} />
         <FirstFrame live={live} onFrame={onFrame} />
         <Warmup go={loaded} onDone={onWarm} />
-        <CameraRig focus={focus} cmd={cmd} controls={controls} />
+        <CameraRig focus={camFocus} cmd={cmd} controls={controls} />
+        <OverlayProjector reg={reg} />
         <MapControls ref={controls} makeDefault target={HOME_TARGET} enableRotate={false} enableDamping dampingFactor={0.12} screenSpacePanning={false} zoomToCursor minDistance={2.2} maxDistance={16} zoomSpeed={0.9} />
       </Canvas>
     </CanvasBoundary>
+    <MapOverlayDom reg={reg} items={live ? items : NO_ITEMS} onZoom={onCluster} onPick={props.onSelect} />
+    </>
   );
 }
+const NO_ITEMS: OverlayItem[] = [];

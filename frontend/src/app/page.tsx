@@ -21,6 +21,8 @@ import { DIORAMAS, dioramaOfEvent, dioramasInEra, type DioramaKind } from "@/lib
 import { inGeometry } from "@/lib/overlay";
 
 const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
+// 角色圖鑑有自己的 3D 畫面，打開時才下載
+const FigureGallery = dynamic(() => import("@/components/FigureGallery"), { ssr: false });
 const Taiwan = dynamic(() => import("@/components/Taiwan"), { ssr: false });
 
 const NO_DATA: MapData = { TERRITORIES: [] as Territory[], GROUPS: [] as IndigenousGroup[], TRIBES: [] as Tribe[], GROUP_COLORS: {} };
@@ -86,6 +88,7 @@ export default function Home() {
   const [worldOpen, setWorldOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(true);
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng, zoom: 9 }));
@@ -253,7 +256,8 @@ export default function Home() {
       <header className="topbar">
         <p className="brand">台灣歷史地圖</p>
         <nav className="pills" aria-label="資料面板">
-          <button className={guideOpen ? "on" : ""} aria-pressed={guideOpen} onClick={() => { setGuideOpen(!guideOpen); setWorldOpen(false); setNamesOpen(false); }}>時代重點</button>
+          <button className={guideOpen ? "on" : ""} aria-pressed={guideOpen} onClick={() => { setGuideOpen(!guideOpen); setWorldOpen(false); setNamesOpen(false); setGalleryOpen(false); }}>時代重點</button>
+          <button className={galleryOpen ? "on" : ""} aria-pressed={galleryOpen} onClick={() => { setGalleryOpen(!galleryOpen); setGuideOpen(false); setWorldOpen(false); setNamesOpen(false); }}>角色圖鑑</button>
           <button className={namesOpen ? "on" : ""} aria-pressed={namesOpen} onClick={() => { setNamesOpen(!namesOpen); setWorldOpen(false); setGuideOpen(false); if (namesOpen) setPlaceId(null); }}>名稱的故事</button>
           <button className={worldOpen ? "on" : ""} aria-pressed={worldOpen} onClick={() => { setWorldOpen(!worldOpen); setNamesOpen(false); setGuideOpen(false); setPlaceId(null); }}>世界對照</button>
           <button className={`mode${mode === "solemn" ? " on" : ""}`} aria-pressed={mode === "solemn"} onClick={() => setMode(mode === "normal" ? "solemn" : "normal")}>嚴肅模式</button>
@@ -314,6 +318,7 @@ export default function Home() {
 
       {namesOpen && <NamesPanel placeId={placeId} onPlace={pickPlace} onClose={() => { setNamesOpen(false); setPlaceId(null); }} />}
       {worldOpen && <WorldPanel eraId={shownTop.id} year={ev.year} onClose={() => setWorldOpen(false)} />}
+      {galleryOpen && <FigureGallery onClose={() => setGalleryOpen(false)} onScene={(id) => openDiorama(id)} />}
       {guideOpen && <EraPanel eraId={shownEra.id} onClose={() => setGuideOpen(false)} onEra={(id) => onEra(id, "click")} />}
 
       <Timeline events={EVENTS} selectedId={selectedId} eraId={eraId} clayIds={CLAY_EVENT_IDS} onSelect={(id) => { select(id); setSheetOpen(true); }} onEra={onEra} />

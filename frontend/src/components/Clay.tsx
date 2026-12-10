@@ -7,32 +7,19 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { latLngToScene, sceneXZ } from "@/lib/geo";
 import { KOXINGA_ROUTE, type Diorama, type DioramaKind } from "@/lib/dioramas";
+import { clay, inkClay } from "./clayMaterials";
+import { Figure, type FigurePose } from "./Figure";
 
 type V3 = [number, number, number];
 
 /* ---------- 共用材質與幾何 ---------- */
-const MATS = new Map<string, { m: THREE.MeshPhysicalMaterial; base: THREE.Color }>();
-/** 依顏色取得（並快取）黏土材質 */
-export function clay(hex: string) {
-  let e = MATS.get(hex);
-  if (!e) {
-    const m = new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.72, metalness: 0, sheen: 0.6, sheenRoughness: 0.85, sheenColor: new THREE.Color("#fff6ea") });
-    e = { m, base: new THREE.Color(hex) };
-    MATS.set(hex, e);
-  }
-  return e.m;
-}
-const GREY = new THREE.Color("#8b857b");
-/** 嚴肅模式：所有黏土褪成灰色（k: 0 原色 ~ 1 灰） */
-export function inkClay(k: number) {
-  for (const { m, base } of MATS.values()) m.color.copy(base).lerp(GREY, k * 0.85);
-}
+// 材質表移到 clayMaterials.ts，公仔（Figure.tsx）與角色圖鑑也共用；這裡轉出給 Taiwan.tsx 沿用
+export { clay, inkClay };
 
 const SPHERE = new THREE.SphereGeometry(1, 24, 18);
 const CYL = new THREE.CylinderGeometry(1, 1, 1, 24);
 const CONE = new THREE.ConeGeometry(1, 1, 24);
 const CONE3 = new THREE.ConeGeometry(1, 1, 3);
-const CAPS = new THREE.CapsuleGeometry(0.5, 1, 6, 16); // 半徑 0.5、總高 2
 const RBOX = new RoundedBoxGeometry(1, 1, 1, 4, 0.2);
 const TORUS = new THREE.TorusGeometry(1, 0.08, 10, 40);
 
@@ -40,7 +27,6 @@ type Part = { c: string; p?: V3; s: number | V3; r?: V3 };
 const Ball = ({ c, p, s, r }: Part) => <mesh geometry={SPHERE} material={clay(c)} position={p} scale={s} rotation={r} castShadow />;
 const Cyl = ({ c, p, s, r }: Part) => <mesh geometry={CYL} material={clay(c)} position={p} scale={s} rotation={r} castShadow />;
 const Cone = ({ c, p, s, r }: Part) => <mesh geometry={CONE} material={clay(c)} position={p} scale={s} rotation={r} castShadow />;
-const Pill = ({ c, p, s, r }: Part) => <mesh geometry={CAPS} material={clay(c)} position={p} scale={s} rotation={r} castShadow />;
 const Box = ({ c, p, s, r }: Part) => <mesh geometry={RBOX} material={clay(c)} position={p} scale={s} rotation={r} castShadow receiveShadow />;
 
 /** 文字旗面（例：國姓） */
@@ -54,71 +40,10 @@ function textTexture(text: string, bg: string, fg: string) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-/* ---------- 黏土小人 ---------- */
-type Hat = "dutch" | "morion" | "beret" | "ming" | "official" | "qing" | "feather" | "cap" | "none";
-type Hold = "musket" | "spear" | "spyglass" | "none";
-type PersonProps = { shirt: string; pants?: string; skin?: string; hat?: Hat; hold?: Hold; arms?: "down" | "wave" | "spread"; p?: V3; ry?: number; s?: number; wave?: boolean };
-
-/** 約 0.2 單位高的 Q 版小人：大頭、圓身、豆豆眼、腮紅 */
-function Person({ shirt, pants = "#4a4f5a", skin = "#f2c6a0", hat = "none", hold = "none", arms = "down", p, ry = 0, s = 1, wave = false }: PersonProps) {
-  const armR = useRef<THREE.Group>(null);
-  const seed = useMemo(() => Math.random() * 10, []);
-  useFrame(({ clock }) => {
-    if (wave && armR.current) armR.current.rotation.z = 2.5 + Math.sin(clock.elapsedTime * 6 + seed) * 0.35;
-  });
-  const down = 0.22, spread = 1.3;
-  const aL = arms === "spread" ? -spread : -down;
-  const aR = arms === "spread" ? spread : arms === "wave" ? 2.5 : hold === "spyglass" ? 1.45 : down;
-  return (
-    <group position={p} rotation={[0, ry, 0]} scale={s}>
-      {/* 腳 */}
-      <Pill c={pants} p={[-0.014, 0.022, 0]} s={[0.024, 0.0225, 0.024]} />
-      <Pill c={pants} p={[0.014, 0.022, 0]} s={[0.024, 0.0225, 0.024]} />
-      {/* 身體 */}
-      <Pill c={shirt} p={[0, 0.08, 0]} s={[0.064, 0.034, 0.058]} />
-      {/* 頭 */}
-      <Ball c={skin} p={[0, 0.148, 0]} s={0.04} />
-      <Ball c="#1d1d22" p={[-0.013, 0.152, 0.036]} s={0.0058} />
-      <Ball c="#1d1d22" p={[0.013, 0.152, 0.036]} s={0.0058} />
-      <Ball c="#f19c8f" p={[-0.023, 0.14, 0.031]} s={[0.008, 0.0055, 0.004]} />
-      <Ball c="#f19c8f" p={[0.023, 0.14, 0.031]} s={[0.008, 0.0055, 0.004]} />
-      <HatMesh hat={hat} />
-      {/* 手臂：以肩膀為軸 */}
-      <group position={[-0.034, 0.1, 0]} rotation={[0, 0, aL]}>
-        <Pill c={shirt} p={[0, -0.022, 0]} s={[0.02, 0.022, 0.02]} />
-        <Ball c={skin} p={[0, -0.048, 0]} s={0.011} />
-      </group>
-      <group ref={armR} position={[0.034, 0.1, 0]} rotation={[hold === "spyglass" ? -1.2 : 0, 0, aR]}>
-        <Pill c={shirt} p={[0, -0.022, 0]} s={[0.02, 0.022, 0.02]} />
-        <Ball c={skin} p={[0, -0.048, 0]} s={0.011} />
-        <HoldMesh hold={hold} />
-      </group>
-    </group>
-  );
-}
-
-function HatMesh({ hat }: { hat: Hat }) {
-  switch (hat) {
-    case "dutch": return (<><Cyl c="#26262c" p={[0, 0.18, 0]} s={[0.055, 0.006, 0.055]} /><Cyl c="#26262c" p={[0, 0.196, 0]} s={[0.032, 0.03, 0.032]} /></>);
-    case "morion": return (<><Ball c="#c9ccd2" p={[0, 0.172, 0]} s={[0.043, 0.03, 0.045]} /><Cyl c="#c9ccd2" p={[0, 0.165, 0]} s={[0.054, 0.004, 0.054]} /><Box c="#b7bbc2" p={[0, 0.2, 0]} s={[0.006, 0.02, 0.05]} /></>);
-    case "beret": return <Ball c="#b8322c" p={[0.006, 0.183, 0]} s={[0.046, 0.015, 0.046]} />;
-    case "ming": return (<><Cone c="#3a3c48" p={[0, 0.19, 0]} s={[0.044, 0.04, 0.044]} /><Ball c="#d23b33" p={[0, 0.213, 0]} s={0.008} /></>);
-    case "official": return (<><Box c="#202026" p={[0, 0.188, -0.004]} s={[0.07, 0.034, 0.055]} /><Box c="#202026" p={[-0.05, 0.19, -0.02]} s={[0.04, 0.008, 0.012]} /><Box c="#202026" p={[0.05, 0.19, -0.02]} s={[0.04, 0.008, 0.012]} /></>);
-    case "qing": return (<><Cone c="#d9b56a" p={[0, 0.192, 0]} s={[0.062, 0.03, 0.062]} /><Ball c="#c4372f" p={[0, 0.21, 0]} s={0.007} /></>);
-    case "feather": return (<><Cyl c="#c8323c" p={[0, 0.162, 0]} s={[0.041, 0.012, 0.041]} /><Ball c="#fbf6ea" p={[0, 0.2, -0.03]} s={[0.008, 0.032, 0.005]} r={[-0.3, 0, 0]} /></>);
-    case "cap": return (<><Cyl c="#2b3a5a" p={[0, 0.182, 0]} s={[0.037, 0.022, 0.037]} /><Box c="#1d2740" p={[0, 0.174, 0.034]} s={[0.05, 0.005, 0.028]} /></>);
-    default: return null;
-  }
-}
-
-function HoldMesh({ hold }: { hold: Hold }) {
-  switch (hold) {
-    case "musket": return <Cyl c="#3b2e26" p={[0, -0.03, 0.012]} s={[0.004, 0.12, 0.004]} r={[0.25, 0, 0]} />;
-    case "spear": return (<><Cyl c="#8a6a45" p={[0, -0.02, 0.012]} s={[0.004, 0.15, 0.004]} /><Cone c="#c9ccd2" p={[0, 0.065, 0.012]} s={[0.008, 0.022, 0.008]} /></>);
-    case "spyglass": return <Cyl c="#c99a3e" p={[0, -0.065, 0]} s={[0.007, 0.04, 0.007]} />;
-    default: return null;
-  }
-}
+/* ---------- 公仔的動作變化 ---------- */
+// 角色造型在 Figure.tsx；這裡只放場景裡需要的動作變化（常數，避免每次重繪都產生新物件）
+const WAVE: FigurePose = { armR: "wave", waveR: true, holdR: "none" };
+const SAIL_WAVE: FigurePose = { armR: "wave", waveR: true, holdR: "none", armL: "hip" };
 
 /* ---------- 小道具 ---------- */
 /** 會飄的旗子：三色橫條、或自訂貼圖 */
@@ -178,8 +103,8 @@ function PortugueseShip() {
             {i === 0 && (<><Box c="#c8322c" p={[0.029, 0.21, 0]} s={[0.004, 0.06, 0.014]} /><Box c="#c8322c" p={[0.029, 0.22, 0]} s={[0.004, 0.014, 0.055]} /></>)}
           </group>
         ))}
-        <Person shirt="#3c5c8a" hat="beret" hold="spyglass" p={[0.11, 0.105, 0.02]} ry={-Math.PI / 2} s={0.7} />
-        <Person shirt="#e9d9b8" pants="#6b4a2e" hat="beret" arms="wave" wave p={[-0.11, 0.125, 0.02]} ry={0.4} s={0.7} />
+        <Figure id="portuguese-sailor" p={[0.11, 0.105, 0.02]} ry={-Math.PI / 2 + 0.5} s={0.62} />
+        <Figure id="portuguese-sailor" pose={SAIL_WAVE} p={[-0.11, 0.125, 0.02]} ry={0.5} s={0.62} />
       </Bob>
     </group>
   );
@@ -196,8 +121,8 @@ function Zeelandia() {
       <Box c="#eda077" p={[0, 0.19, 0]} s={[0.14, 0.09, 0.14]} />
       <Flag p={[0, 0.235, 0]} stripes={["#ef8a2e", "#fbf6ea", "#2f5f9f"]} />
       <Cyl c="#3a3d44" p={[-0.05, 0.172, 0.12]} s={[0.012, 0.08, 0.012]} r={[Math.PI / 2.3, 0, 0]} />
-      <Person shirt="#2f3e5c" hat="dutch" hold="musket" p={[0.05, 0.06, 0.25]} s={0.9} />
-      <Person shirt="#7a2f3a" hat="dutch" arms="wave" wave p={[-0.09, 0.06, 0.25]} s={0.85} />
+      <Figure id="dutch-soldier" base p={[0.16, 0.06, 0.25]} ry={-0.35} s={0.62} />
+      <Figure id="dutch-merchant" base p={[-0.16, 0.06, 0.25]} ry={0.35} s={0.6} />
     </group>
   );
 }
@@ -221,8 +146,8 @@ function SanSalvador() {
           <Box c="#c8322c" p={[0, 0, 0.004]} s={[0.1, 0.01, 0.003]} r={[0, 0, -0.6]} />
         </group>
       </group>
-      <Person shirt="#8e3b3b" hat="morion" hold="spear" p={[0.06, 0.05, 0.18]} s={0.9} />
-      <Person shirt="#2e2e36" hat="none" pants="#2e2e36" arms="wave" wave p={[-0.07, 0.05, 0.18]} s={0.85} />
+      <Figure id="spanish-soldier" base p={[0.07, 0.05, 0.19]} ry={-0.2} s={0.76} />
+      <Figure id="spanish-friar" base p={[-0.08, 0.05, 0.19]} ry={0.25} s={0.72} />
     </group>
   );
 }
@@ -247,11 +172,11 @@ function Junk({ lead = false }: { lead?: boolean }) {
         {[0.11, 0.14, 0.17, 0.2].map((y) => <Box key={y} c="#6b3a26" p={[0.025, y, 0]} s={[0.006, 0.004, 0.115]} />)}
         {tex ? <Flag p={[-0.11, 0.1, 0]} h={0.12} tex={tex} w={0.06} fh={0.045} /> : <Flag p={[-0.11, 0.1, 0]} h={0.1} stripes={["#c8322c"]} w={0.05} fh={0.03} />}
         {lead ? (
-          <Person shirt="#b7322c" pants="#3a2a22" hat="official" arms="spread" p={[-0.07, 0.1, 0]} ry={Math.PI / 2} s={0.75} />
+          <Figure id="koxinga" p={[0.075, 0.06, 0]} ry={Math.PI / 2} s={0.58} />
         ) : (
           <>
-            <Person shirt="#2f4d7a" hat="ming" hold="spear" p={[0.06, 0.06, 0.015]} ry={Math.PI / 2} s={0.65} />
-            <Person shirt="#2f4d7a" hat="ming" hold="spear" p={[-0.02, 0.06, -0.015]} ry={Math.PI / 2} s={0.65} />
+            <Figure id="zheng-soldier" p={[0.065, 0.06, 0.012]} ry={Math.PI / 2} s={0.52} />
+            <Figure id="zheng-soldier" p={[-0.035, 0.06, -0.014]} ry={Math.PI / 2} s={0.52} />
           </>
         )}
       </Bob>
@@ -309,7 +234,7 @@ function AmisVillage() {
       <group ref={ring} position={[0, 0.024, 0.06]}>
         {Array.from({ length: n }, (_, i) => {
           const a = (i / n) * Math.PI * 2;
-          return <Person key={i} shirt={i % 2 ? "#c8323c" : "#e04a3a"} pants="#1f1f26" hat="feather" arms="spread" p={[Math.sin(a) * 0.1, 0, Math.cos(a) * 0.1]} ry={a + Math.PI} s={0.62} />;
+          return <Figure key={i} id={i % 2 ? "amis-woman" : "amis-man"} p={[Math.sin(a) * 0.13, 0, Math.cos(a) * 0.13]} ry={a + Math.PI} s={0.46} />;
         })}
       </group>
     </group>
@@ -336,8 +261,8 @@ function EternalCastle() {
         <Cyl c="#6b4a2e" p={[0, 0.07, 0]} s={[0.004, 0.14, 0.004]} />
         <mesh geometry={CONE3} material={clay("#f0c23a")} position={[0.03, 0.12, 0]} scale={[0.03, 0.06, 0.004]} rotation={[0, 0, -Math.PI / 2]} castShadow />
       </group>
-      <Person shirt="#2f4d7a" hat="qing" hold="spear" p={[0.06, 0.106, 0.07]} s={0.75} />
-      <Person shirt="#3c3a5c" hat="qing" arms="wave" wave p={[0.1, 0.03, 0.24]} s={0.8} />
+      <Figure id="qing-soldier" p={[0.06, 0.106, 0.07]} ry={0.3} s={0.64} />
+      <Figure id="qing-official" base p={[0.12, 0.03, 0.27]} ry={-0.3} s={0.62} />
     </group>
   );
 }
@@ -360,6 +285,9 @@ function Railway({ reduce }: { reduce: React.RefObject<boolean> }) {
       {sleepers.map((x) => <Box key={x} c="#8a6a45" p={[x, 0.004, 0]} s={[0.014, 0.008, 0.07]} />)}
       <Box c="#8d9299" p={[0, 0.01, 0.02]} s={[0.52, 0.006, 0.006]} />
       <Box c="#8d9299" p={[0, 0.01, -0.02]} s={[0.52, 0.006, 0.006]} />
+      {/* 月台與拿信號燈的鐵道員 */}
+      <Box c="#d9cbb0" p={[0.02, 0.012, 0.085]} s={[0.3, 0.024, 0.07]} />
+      <Figure id="jp-conductor" base p={[0.08, 0.024, 0.09]} ry={-0.4} s={0.62} />
       <group ref={train}>
         {/* 火車頭 */}
         <Cyl c="#2f353b" p={[0.07, 0.055, 0]} s={[0.032, 0.12, 0.032]} r={[0, 0, Math.PI / 2]} />
@@ -368,7 +296,7 @@ function Railway({ reduce }: { reduce: React.RefObject<boolean> }) {
         <Box c="#3a4048" p={[0, 0.07, 0]} s={[0.055, 0.075, 0.07]} />
         <Box c="#c8322c" p={[0, 0.112, 0]} s={[0.065, 0.01, 0.08]} />
         {[0.03, 0.07, 0.11].map((x) => [-1, 1].map((z) => <Cyl key={`${x}${z}`} c="#c8322c" p={[x, 0.022, z * 0.036]} s={[0.018, 0.006, 0.018]} r={[Math.PI / 2, 0, 0]} />))}
-        <Person shirt="#2b3a5a" hat="cap" p={[0, 0.06, 0]} ry={Math.PI / 2} s={0.55} />
+        <Figure id="jp-conductor" pose={WAVE} p={[0, 0.05, 0]} ry={Math.PI / 2} s={0.46} />
         <group ref={puffs} position={[0.1, 0.13, 0]}>
           {[0, 1, 2].map((i) => <Ball key={i} c="#f6f4ef" s={0.015} />)}
         </group>
@@ -386,6 +314,40 @@ function Railway({ reduce }: { reduce: React.RefObject<boolean> }) {
   );
 }
 
+/** 十大建設：中山高速公路（1970 年代）。公路、路標、來回開的小汽車，旁邊站著工人與學生 */
+function Freeway({ reduce }: { reduce: React.RefObject<boolean> }) {
+  const car = useRef<THREE.Group>(null);
+  const sign = useMemo(() => (typeof document !== "undefined" ? textTexture("中山高", "#2f7d4f", "#fbf6ea") : null), []);
+  useFrame(({ clock }) => {
+    if (car.current && !reduce.current) car.current.position.x = ((clock.elapsedTime * 0.1) % 1) * 0.5 - 0.25;
+  });
+  const dashes = useMemo(() => Array.from({ length: 7 }, (_, i) => -0.24 + i * 0.08), []);
+  return (
+    <group>
+      <Box c="#9fcf7e" p={[0, 0.01, 0.02]} s={[0.58, 0.02, 0.4]} />
+      <Box c="#5d6268" p={[0, 0.024, -0.04]} s={[0.58, 0.012, 0.15]} />
+      {dashes.map((x) => <Box key={x} c="#fbf6ea" p={[x, 0.031, -0.04]} s={[0.04, 0.003, 0.006]} />)}
+      <Box c="#f2c230" p={[0, 0.031, 0.025]} s={[0.56, 0.003, 0.005]} />
+      <Box c="#f2c230" p={[0, 0.031, -0.105]} s={[0.56, 0.003, 0.005]} />
+      {/* 路標 */}
+      <group position={[0.22, 0.02, -0.15]}>
+        <Cyl c="#8d9299" p={[0, 0.07, 0]} s={[0.004, 0.14, 0.004]} />
+        {sign && <mesh position={[0, 0.15, 0]} castShadow><boxGeometry args={[0.08, 0.05, 0.006]} /><meshStandardMaterial map={sign} roughness={0.7} /></mesh>}
+      </group>
+      {/* 三角錐 */}
+      {[-0.2, -0.14].map((x) => <Cone key={x} c="#f08a3c" p={[x, 0.045, 0.04]} s={[0.012, 0.03, 0.012]} />)}
+      {/* 小汽車 */}
+      <group ref={car} position={[0, 0.03, -0.07]}>
+        <Box c="#3f78c8" p={[0, 0.018, 0]} s={[0.07, 0.022, 0.036]} />
+        <Box c="#cfe3f2" p={[-0.004, 0.036, 0]} s={[0.036, 0.02, 0.03]} />
+        {[-0.022, 0.022].map((x) => [-1, 1].map((z) => <Cyl key={`${x}${z}`} c="#2a2a30" p={[x, 0.008, z * 0.018]} s={[0.009, 0.006, 0.009]} r={[Math.PI / 2, 0, 0]} />))}
+      </group>
+      <Figure id="roc-worker" base p={[-0.1, 0.02, 0.12]} ry={0.3} s={0.7} />
+      <Figure id="roc-student" base p={[0.09, 0.02, 0.12]} ry={-0.3} s={0.68} />
+    </group>
+  );
+}
+
 const SCENES: Record<Exclude<DioramaKind, "koxinga-fleet">, (p: { reduce: React.RefObject<boolean> }) => React.ReactElement> = {
   "portuguese-ship": () => <PortugueseShip />,
   "zeelandia": () => <Zeelandia />,
@@ -393,6 +355,7 @@ const SCENES: Record<Exclude<DioramaKind, "koxinga-fleet">, (p: { reduce: React.
   "amis-village": () => <AmisVillage />,
   "eternal-castle": () => <EternalCastle />,
   "railway": ({ reduce }) => <Railway reduce={reduce} />,
+  "freeway": ({ reduce }) => <Freeway reduce={reduce} />,
 };
 /** 放在海上的場景（y = 0），其餘貼在紙雕地形上 */
 const AT_SEA: DioramaKind[] = ["portuguese-ship", "koxinga-fleet"];
