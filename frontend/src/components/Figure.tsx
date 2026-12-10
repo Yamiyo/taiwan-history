@@ -450,7 +450,7 @@ const SPECS: Record<FigureId, Spec> = {
   "dutch-soldier": { skin: SKIN.euro, hair: "wavy", hairC: "#a8743c", face: { iris: "#3f78c8", eyes: "round", mouth: "smile", stache: "curl", browColor: "#7a5434" }, hat: "dutch",
     top: "#3f66a8", bottom: "pants", bottomC: "#5a5a66", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "musket", extras: ["ruff", "orange-sash"] },
   "dutch-merchant": { skin: SKIN.euro, hair: "wavy", hairC: "#e0bf7a", face: { iris: "#4a8a6a", eyes: "happy", mouth: "open", browColor: "#b8925a" }, hat: "dutch",
-    top: "#7a5640", bottom: "pants", bottomC: "#4a4a56", shoes: "#3a2a22", armL: "front", armR: "wave", holdL: "ledger", waveR: true, extras: ["ruff", "buttons"] },
+    top: "#3b3b46", bottom: "pants", bottomC: "#4a4a56", shoes: "#3a2a22", armL: "front", armR: "wave", holdL: "ledger", waveR: true, extras: ["ruff", "buttons"] },
   "spanish-soldier": { skin: SKIN.euro, hair: "short", hairC: "#3a2620", face: { iris: "#3f7a4a", eyes: "sharp", brows: "sharp", mouth: "flat", stache: "curl" }, hat: "morion",
     top: "#8e2f3e", bottom: "pants", bottomC: "#c8a24a", shoes: "#2a2224", armL: "down", armR: "hold", holdR: "halberd", extras: ["breastplate", "belt"] },
   "spanish-friar": { skin: SKIN.euro, hair: "tonsure", hairC: "#5a3a2a", face: { iris: "#5a3a2a", eyes: "calm", mouth: "smile" }, hat: "none",
