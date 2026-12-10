@@ -15,7 +15,7 @@ repo 在 GitHub 是公開的，所以把本機路徑與內部工具字樣拿掉�
 
 events-live、loading-indicator、polish-perf-2、style-phase4 的截圖是當時的暫存檔，不在 repo 內，所以只留檔名與資料夾說明。
 
-### 2. 內部工具字樣（共 14 處，`$KIROCREW_SCRATCH` 改為 `$TMPDIR`）
+### 2. 內部工具字樣（共 14 處，內部暫存資料夾變數改為 `$TMPDIR`）
 browser-check.md 1、fixes-1210.md 1、inventions.md 1、perf-report.md 3、polish-perf-2.md 3、roc-era-and-perf.md 1、round3.md 1、style-phase4.md 1，以及 `frontend/scripts/gen-roc-territories.py` 2 處（只在檔頭用法註解）。`python3 -m py_compile` 通過。
 
 ### 3. README.md
@@ -31,4 +31,4 @@ browser-check.md 1、fixes-1210.md 1、inventions.md 1、perf-report.md 3、poli
 - LICENSE 檔與程式碼授權：由使用者決定。
 - 未逐一核對 25 張照片的授權是否都正確；以 Commons 檔案頁為準。
 - AWS Terrain Tiles 實際混用哪些資料集，沒有逐格核對。
-- `git grep -i kirocrew` 只確認在我負責的檔案範圍內已清空。
+- 內部工具字樣的搜尋只確認在我負責的檔案範圍內已清空。
