@@ -41,7 +41,26 @@ export function inkable<T extends Inkable>(key: string, make: () => T): T {
   return remember(`x:${key}`, make);
 }
 
+/**
+ * 變亮的複本：保留原本的顏色，另外讓材質自己微微發光（emissive = 顏色 x glow），陰影處與背光面不會黑成一塊。
+ * 不加燈光（加燈會讓整個場景重編著色器）。複本也登記在表裡，嚴肅模式會跟著褪色。
+ */
+/** 自發光 = 顏色 x glow，再加一點底光（純黑的頭髮與裙子也能看出形狀） */
+function setGlow(m: THREE.MeshPhysicalMaterial, glow: number) { m.emissive.copy(m.color).multiplyScalar(glow).addScalar(0.1); }
+export function glowClone<T extends THREE.MeshPhysicalMaterial>(m: T, glow: number): T {
+  return inkable(`glow:${m.uuid}:${glow}`, () => {
+    const c = m.clone() as T;
+    c.userData.glow = glow;
+    setGlow(c, glow);
+    return c;
+  });
+}
+
 /** 嚴肅模式：所有登記的材質褪成灰色（k: 0 原色 ~ 1 灰） */
 export function inkClay(k: number) {
-  for (const { m, base } of MATS.values()) m.color.copy(base).lerp(GREY, k * 0.85);
+  for (const { m, base } of MATS.values()) {
+    m.color.copy(base).lerp(GREY, k * 0.85);
+    const g = m.userData.glow as number | undefined;
+    if (g) setGlow(m as THREE.MeshPhysicalMaterial, g);
+  }
 }

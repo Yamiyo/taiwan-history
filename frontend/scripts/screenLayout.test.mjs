@@ -84,3 +84,14 @@ test("泡泡事件清單：上方放得下放上方，否則放下方；左右�
   assert.equal(clusterListPos(20, 600, 300, 320, 1440).x, 158, "靠左時夾到 w/2 + 8");
   assert.equal(clusterListPos(1430, 600, 300, 320, 1440).x, 1282, "靠右時夾到 W - w/2 - 8");
 });
+
+test("可視區：手機底部抽屜與時間軸、頂列都扣掉；抽屜太高（可視區 < 15%）才放棄偏移", async () => {
+  const { freeArea } = await import("../src/lib/screenLayout.ts");
+  const W = 390, H = 844;
+  const top = { x0: 10, y0: 10, x1: 380, y1: 56 }, sheet = { x0: 10, y0: 346, x1: 380, y1: 650 }, tl = { x0: 10, y0: 664, x1: 380, y1: 836 };
+  const a = freeArea(W, H, [top, sheet, tl]);
+  assert.deepEqual(a, { x0: 0, y0: 56, x1: 390, y1: 346 });
+  assert.deepEqual(freeArea(W, H, [top, { ...sheet, y0: 120 }, tl]), { x0: 0, y0: 0, x1: 390, y1: 844 });
+  // 抽屜收起（只剩一條標題列）時，可視區到標題列上緣
+  assert.equal(freeArea(W, H, [top, { x0: 10, y0: 560, x1: 380, y1: 650 }, tl]).y1, 560);
+});

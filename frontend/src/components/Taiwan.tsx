@@ -5,12 +5,12 @@ import { MapControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl, MapControls as MapControlsImpl } from "three-stdlib";
 import { EVENTS as events, type HistoryEvent } from "@/lib/events";
-import { freeAreaOffset, type Box } from "@/lib/screenLayout";
+import { freeArea, type Box } from "@/lib/screenLayout";
 import { MapOverlayDom, OverlayProjector, newOverlayReg, type ClusterHit, type OverlayItem, type OverlayReg } from "./MapOverlay";
 import { inEraScope } from "@/lib/timeline";
 import { placeName } from "@/lib/territories";
 import type { PlaceEntry } from "@/lib/names";
-import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandBlend, islandAt, latLngToScene, smoothElevationOf, terrainY, type Patch } from "@/lib/geo";
+import { BANDS, CENTER, LAND_Y, PATCHES, SCALE, bandBlend, sceneXZ, islandAt, latLngToScene, smoothElevationOf, terrainY, type Patch } from "@/lib/geo";
 import type { Territory } from "@/lib/territories";
 import type { Tribe, IndigenousGroup } from "@/lib/indigenous";
 import type { Diorama, DioramaKind } from "@/lib/dioramas";
@@ -36,8 +36,10 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /** 鏡頭固定俯角（不旋轉），只平移與縮放 */
 const VIEW_DIR = new THREE.Vector3(0, 0.84, 0.54).normalize();
-// 卡片在右側，目標點往東偏一點，讓島落在畫面中間偏左；同時讓西邊的金門還在畫面邊緣
-const HOME = { target: new THREE.Vector3(1.0, 0, -0.4), dist: 13 };
+// 預設鏡頭（真正的「全島」由 CameraRig 依可視區算：整個本島放在沒被卡片、時間軸蓋住的區域正中間）
+const HOME = { target: new THREE.Vector3(0, 0, 0), dist: 14 };
+/** 本島外框上的四個點（北端、南端、最西、最東；場景座標），用來把全島放進可視區 */
+const MAIN_OUTLINE = [[25.3, 121.55], [21.9, 120.85], [23.5, 120.03], [24.0, 122.0]].map(([la, ln]) => { const [x, z] = sceneXZ(la, ln); return new THREE.Vector3(x, 0.3, z); });
 /** 傳給 MapControls 的初始目標：固定同一個陣列，避免每次重繪都把鏡頭拉回原點 */
 const HOME_TARGET = HOME.target.toArray() as [number, number, number];
 /** 可平移範圍：涵蓋本島、澎湖、金門、馬祖 */
@@ -303,7 +305,7 @@ function Marker({ id, hidden, pos, major, on, reduce, label, base = 1, onClick }
 /** zoom：鏡頭距離上限；zoomFactor：以目前距離乘上倍率（點數字泡泡時用） */
 export type Focus = { key: string; lat: number; lng: number; zoom?: number; zoomFactor?: number };
 /** 會蓋住地圖的面板：對焦時避開，讓目標落在剩下的可視區中央 */
-const OCCLUDERS = [".sheet:not(.closed)", ".tl", ".topbar", ".np", ".key"];
+const OCCLUDERS = [".sheet", ".tl", ".topbar", ".np", ".key"];
 /**
  * 鏡頭：固定俯角，選中事件／場景時平滑移過去（目標放在卡片與時間軸以外的可視區中央）；
  * 縮放按鈕與回到全島；平移不超出範圍。
@@ -323,20 +325,48 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
     goal.current = { t, p };
   }, [controls]);
   const dist = () => { const c = controls.current; return c ? c.object.position.distanceTo(c.target) : HOME.dist; };
-  /** 地面上的點 -> 鏡頭目標：往右下偏移，讓這個點在畫面上落在可視區中央 */
-  const aimAt = useCallback((pt: THREE.Vector3, d: number) => {
+  const measure = useCallback(() => {
     const rect = gl.domElement.getBoundingClientRect();
     const boxes: Box[] = [];
     for (const sel of OCCLUDERS) document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
       const r = el.getBoundingClientRect();
       boxes.push({ x0: r.left - rect.left, y0: r.top - rect.top, x1: r.right - rect.left, y1: r.bottom - rect.top });
     });
-    const { ox, oy } = freeAreaOffset(rect.width, rect.height, boxes);
     const fov = ((camera as THREE.PerspectiveCamera).fov ?? 38) * (Math.PI / 180);
-    const perPx = (2 * d * Math.tan(fov / 2)) / Math.max(1, rect.height); // 目標處每像素的場景長度
+    return { rect, area: freeArea(rect.width, rect.height, boxes), perDist: (2 * Math.tan(fov / 2)) / Math.max(1, rect.height) };
+  }, [camera, gl]);
+  /** 地面上的點 -> 鏡頭目標：往右下偏移，讓這個點在畫面上落在可視區中央 */
+  const aimAt = useCallback((pt: THREE.Vector3, d: number) => {
+    const { rect, area, perDist } = measure();
+    const ox = (area.x0 + area.x1) / 2 - rect.width / 2, oy = (area.y0 + area.y1) / 2 - rect.height / 2;
+    const perPx = d * perDist; // 目標處每像素的場景長度
     // 想讓點出現在中心左方（ox<0），目標就往右（+x）；出現在上方（oy<0），目標往觀眾方向（+z，地面上要除以俯角的 sin）
     return pt.clone().add(new THREE.Vector3(-ox * perPx, 0, (-oy * perPx) / VIEW_DIR.y));
-  }, [camera, gl]);
+  }, [measure]);
+  /** 全島：整個本島放進可視區（扣掉卡片、頂列、時間軸），並在正中間。回傳 [目標, 距離] */
+  const homeView = useCallback((): [THREE.Vector3, number] => {
+    const { rect, area, perDist } = measure();
+    const fw = area.x1 - area.x0, fh = area.y1 - area.y0, cx = (area.x0 + area.x1) / 2, cy = (area.y0 + area.y1) / 2;
+    const cam = new THREE.PerspectiveCamera(((camera as THREE.PerspectiveCamera).fov ?? 38), rect.width / rect.height, 0.1, 200);
+    let d = 14;
+    const t = new THREE.Vector3();
+    const v = new THREE.Vector3();
+    // 用真的透視投影量：本島外框投到螢幕上的範圍，縮放到可視區的 90%，並移到可視區正中間（反覆 6 次收斂）
+    for (let i = 0; i < 6; i++) {
+      cam.position.copy(t).addScaledVector(VIEW_DIR, d); cam.lookAt(t); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const p of MAIN_OUTLINE) {
+        v.copy(p).project(cam);
+        const sx = (v.x + 1) / 2 * rect.width, sy = (1 - v.y) / 2 * rect.height;
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      }
+      const perPx = d * perDist;
+      t.x -= (cx - (x0 + x1) / 2) * perPx;
+      t.z -= ((cy - (y0 + y1) / 2) * perPx) / VIEW_DIR.y;
+      d = THREE.MathUtils.clamp(d / Math.min((fw * 0.9) / (x1 - x0), (fh * 0.9) / (y1 - y0)), 2.2, 16);
+    }
+    return [t, d];
+  }, [measure, camera]);
   useEffect(() => {
     if (!focus) return;
     const t = new THREE.Vector3(...latLngToScene(focus.lat, focus.lng));
@@ -349,7 +379,7 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
   useEffect(() => {
     const c = controls.current;
     if (!c || cmd.n === 0) return;
-    if (cmd.kind === "home") go(HOME.target.clone(), HOME.dist);
+    if (cmd.kind === "home") { anchor.current = null; const [t, d] = homeView(); go(t, d); }
     else {
       const d = THREE.MathUtils.clamp(dist() * (cmd.kind === "in" ? 0.65 : 1.5), 2.2, 16);
       // 有對焦點就以它為中心縮放（它在畫面上留在卡片與按鈕以外的可視區中央），否則以畫面中心
@@ -357,6 +387,14 @@ function CameraRig({ focus, cmd, controls }: { focus: Focus | null; cmd: CameraC
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cmd, go]);
+  // 第一個畫面：沒有指定事件（沒有 ?e=）就直接把全島放在可視區正中間（不播動畫）
+  useEffect(() => {
+    const c = controls.current;
+    if (!c || focus) return;
+    const [t, d] = homeView();
+    c.target.copy(t); c.object.position.copy(t).addScaledVector(VIEW_DIR, d); c.update();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const c = controls.current;
     if (!c) return;

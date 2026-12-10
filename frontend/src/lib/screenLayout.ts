@@ -77,7 +77,7 @@ export function placeLabels(cands: LabelCand[], obstacles: Box[], pins: Box[], v
  * 選中事件時，讓它落在「可視區」中央，而不是被右側卡片或底部時間軸蓋住。
  * 回傳相對畫面中心的位移（像素）：負值 = 目標應在中心的左方／上方。
  */
-export function freeAreaOffset(W: number, H: number, occluders: Box[]): { ox: number; oy: number } {
+export function freeArea(W: number, H: number, occluders: Box[]): Box {
   let x0 = 0, x1 = W, y0 = 0, y1 = H;
   for (const o of occluders) {
     const w = o.x1 - o.x0, h = o.y1 - o.y0;
@@ -85,13 +85,18 @@ export function freeAreaOffset(W: number, H: number, occluders: Box[]): { ox: nu
     // 貼右側的高面板（桌機卡片）
     if (o.x0 > W * 0.45 && h > H * 0.35) x1 = Math.min(x1, o.x0);
     // 貼底部的寬面板（時間軸、手機卡片）
-    else if (o.y0 > H * 0.35 && w > W * 0.5) y1 = Math.min(y1, o.y0);
+    else if (o.y1 > H * 0.5 && o.y0 > H * 0.12 && w > W * 0.5) y1 = Math.min(y1, o.y0);
     // 貼頂部的寬條（頂列）
     else if (o.y1 < H * 0.2 && w > W * 0.3) y0 = Math.max(y0, o.y1);
   }
   if (x1 - x0 < W * 0.3) { x0 = 0; x1 = W; } // 可視區太窄就不偏移
-  if (y1 - y0 < H * 0.3) { y0 = 0; y1 = H; }
-  return { ox: (x0 + x1) / 2 - W / 2, oy: (y0 + y1) / 2 - H / 2 };
+  if (y1 - y0 < H * 0.15) { y0 = 0; y1 = H; }
+  return { x0, y0, x1, y1 };
+}
+
+export function freeAreaOffset(W: number, H: number, occluders: Box[]): { ox: number; oy: number } {
+  const a = freeArea(W, H, occluders);
+  return { ox: (a.x0 + a.x1) / 2 - W / 2, oy: (a.y0 + a.y1) / 2 - H / 2 };
 }
 
 /**

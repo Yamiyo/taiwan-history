@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Timeline from "@/components/Timeline";
 import NamesPanel from "@/components/NamesPanel";
 import LayerControl, { type LayerState } from "@/components/LayerControl";
@@ -90,11 +90,14 @@ export default function Home() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(true);
+  // 手機抽屜：預設約 36% 高；上滑拉高（約 54%），下滑縮回、再下滑收起
+  const [sheetTall, setSheetTall] = useState(false);
+  const grip = useRef<{ y: number } | null>(null);
   // 第一個畫面先只畫標題與地圖底色；時間軸與卡片稍後才畫（見 globals.css 的 .chrome-wait）
   const [chromeReady, setChromeReady] = useState(false);
   useEffect(() => { const t = setTimeout(() => setChromeReady(true), 400); return () => clearTimeout(t); }, []);
   const [placeId, setPlaceId] = useState<string | null>(null);
-  const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(() => ({ key: EVENTS[0].id, lat: EVENTS[0].lat, lng: EVENTS[0].lng, zoom: 9 }));
+  const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(null);
   const [cmd, setCmd] = useState<CameraCmd>({ kind: "home", n: 0 });
   const [view, setView] = useState<View>({ kind: "event" });
   const [layers, setLayers] = useState<LayerState>({ events: true, territories: true, groups: false, pingpu: false, tribes: false });
@@ -105,6 +108,19 @@ export default function Home() {
   useEffect(() => { document.documentElement.dataset.mode = mode; }, [mode]);
   // 手機預設先收起卡片，讓地圖露出來
   useEffect(() => { if (window.matchMedia("(max-width: 820px)").matches) setSheetOpen(false); }, []);
+
+  /** 抽屜高度變了：把目前的對焦點重新放到露出來的地圖中間 */
+  const refocus = () => setFocus((f) => (f ? { ...f, key: `${f.key.split("#")[0]}#${Date.now()}` } : f));
+  const resizeSheet = (tall: boolean) => { setSheetTall(tall); refocus(); };
+  const onGripUp = (e: React.PointerEvent) => {
+    const g = grip.current; grip.current = null;
+    if (!g) return;
+    const dy = e.clientY - g.y;
+    if (Math.abs(dy) < 10) { setSheetOpen((o) => !o); return; } // 點一下：展開／收起
+    if (dy < 0) { if (!sheetOpen) setSheetOpen(true); else if (!sheetTall) resizeSheet(true); }
+    else if (sheetTall) resizeSheet(false);
+    else setSheetOpen(false);
+  };
 
   const bump = (id: DioramaKind) => setPulse((p) => ({ id, n: p.n + 1 }));
 
@@ -284,7 +300,8 @@ export default function Home() {
       </div>
 
       {!namesOpen && (
-        <aside className={`sheet${sheetOpen ? "" : " closed"}`} aria-label="詳細資料">
+        <aside className={`sheet${sheetOpen ? "" : " closed"}${sheetTall ? " tall" : ""}`} aria-label="詳細資料">
+          <div className="sheet-grip" role="separator" aria-label="拖拉調整卡片高度，點一下展開或收起" onPointerDown={(e) => { grip.current = { y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={onGripUp} onPointerCancel={() => { grip.current = null; }}><i /></div>
           <div className="sheet-bar">
             {view.kind !== "event" ? (
               <button className="sheet-back" onClick={() => setView({ kind: "event" })}>回到事件</button>

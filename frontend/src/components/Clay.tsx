@@ -1,13 +1,13 @@
 "use client";
 // 黏土小人與場景：全部用圓潤的基本形體（球、膠囊、圓角方塊）程式生成，材質霧面帶一點絨光，像捏出來的黏土。
 // 之後若有 Blender 做的 glTF，可以放進 public/models/ 取代個別場景。
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { latLngToScene, sceneXZ } from "@/lib/geo";
 import { KOXINGA_ROUTE, type Diorama, type DioramaKind } from "@/lib/dioramas";
-import { clay, inkClay } from "./clayMaterials";
+import { clay, glowClone, inkClay } from "./clayMaterials";
 import { Figure, type FigurePose } from "./Figure";
 
 type V3 = [number, number, number];
@@ -213,6 +213,13 @@ function AmisVillage() {
   const ring = useRef<THREE.Group>(null);
   useFrame((_, dt) => { if (ring.current) ring.current.rotation.y += dt * 0.35; });
   const n = 6;
+  // 預設縮放下公仔偏暗（黑髮、黑裙又在小屋與彼此的陰影裡）：只加自發光，不改服飾顏色
+  useLayoutEffect(() => {
+    ring.current?.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      if (m instanceof THREE.MeshPhysicalMaterial && !m.userData.glow) (o as THREE.Mesh).material = glowClone(m, 0.42);
+    });
+  }, []);
   return (
     <group>
       <Box c="#9fcf7e" p={[0, 0.012, 0]} s={[0.5, 0.024, 0.42]} />

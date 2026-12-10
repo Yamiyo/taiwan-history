@@ -6,7 +6,7 @@ import type { IndigenousGroup } from "@/lib/indigenous";
 export interface LayerState {
   events: boolean;
   territories: boolean;
-  groups: boolean;   // 政府認定的 16 族
+  groups: boolean;   // 政府認定的原住民族
   pingpu: boolean;   // 平埔族群
   tribes: boolean;
 }
@@ -28,6 +28,7 @@ type Props = {
 
 /** 圖層彈出面板：每一列同時是開關與色票說明；勢力範圍與族群可直接點選。Esc 關閉 */
 export default function LayerControl({ layers, onLayer, opacity, onOpacity, eraLabel, territories, groups, selectedTerritoryId, selectedGroupId, onTerritory, onGroup, onClose }: Props) {
+  const recognizedN = groups.filter((g) => g.category === "recognized").length;
   const box = useRef<HTMLElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -83,7 +84,7 @@ export default function LayerControl({ layers, onLayer, opacity, onOpacity, eraL
           </ul>
         ) : <p className="key-empty">這個時代的勢力範圍還沒建立（目前有荷西、鄭氏、清治初期、日治時期）。</p>
       )}
-      {toggle("groups", "原住民族（政府認定 16 族）", "sw-group")}
+      {toggle("groups", `原住民族（政府認定${recognizedN ? ` ${recognizedN} ` : ""}族）`, "sw-group")}
       {layers.groups && groupList(groups.filter((g) => g.category === "recognized"))}
       {toggle("pingpu", "平埔族群", "sw-group")}
       {layers.pingpu && groupList(groups.filter((g) => g.category === "pingpu"))}

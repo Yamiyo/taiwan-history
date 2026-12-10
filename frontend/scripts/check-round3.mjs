@@ -59,7 +59,7 @@ for (const era of ERAS.filter((e) => T.some((t) => t.era_id === e.id))) {
 
 const G = groups.groups;
 const gid = new Set(G.map((g) => g.id));
-check("族群：政府認定 16 族", G.filter((g) => g.category === "recognized").length === 16, `(${G.filter((g) => g.category === "recognized").length})`);
+check("族群：政府認定 17 族（含 2026 年核定的西拉雅族）", G.filter((g) => g.category === "recognized").length === 17, `(${G.filter((g) => g.category === "recognized").length})`);
 for (const g of G) for (const t of g.tribes) check(`族群 ${g.id}：部落 ${t} 存在`, tribes.tribes.some((x) => x.id === t));
 for (const g of G) for (const e of g.events) check(`族群 ${g.id}：事件 ${e} 存在`, ids.has(e));
 for (const t of tribes.tribes) {
