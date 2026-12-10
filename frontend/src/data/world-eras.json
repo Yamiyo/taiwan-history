@@ -820,6 +820,971 @@
   "Zheng_He": {
    "title": "Wikipedia: Zheng He",
    "url": "https://en.wikipedia.org/wiki/Zheng_He"
+  },
+  "x001": {
+   "title": "哥倫比亞大學 Asia for Educators：Neolithic Korea/China 年表（4000 BCE 頁）",
+   "url": "https://afe.easia.columbia.edu/tps/4000bce_ko.htm",
+   "kind": "academic"
+  },
+  "x002": {
+   "title": "繩文世界遺產官方網站（jomon-japan.jp）：About the Jomon period",
+   "url": "https://jomon-japan.jp/en/learn/jomon-culture",
+   "kind": "official"
+  },
+  "x003": {
+   "title": "EBSCO Research Starters：Korea in the Ancient World",
+   "url": "https://www.ebsco.com/research-starters/history/korea-ancient-world/",
+   "kind": "reference"
+  },
+  "x004": {
+   "title": "HAL / L'anthropologie 2023：Le façonnage unifacial sur galet en Asie du Sud-Est: l'Hoabinhien du Cambodge",
+   "url": "https://hal.science/hal-04655057",
+   "kind": "academic"
+  },
+  "x005": {
+   "title": "Archaeology（AIA）：Mapping a Vanished Landscape（Doggerland）",
+   "url": "https://archaeology.org/issues/march-april-2022/letters-from/doggerland-mesolithic-submerged-landscape/",
+   "kind": "reference"
+  },
+  "x006": {
+   "title": "Wessex Archaeology：The secrets of Doggerland",
+   "url": "https://www.wessexarch.co.uk/news/secrets-doggerland",
+   "kind": "academic"
+  },
+  "x007": {
+   "title": "UNESCO 世界遺產：Prehistoric Sites and Decorated Caves of the Vézère Valley",
+   "url": "https://whc.unesco.org/en/list/85/",
+   "kind": "official"
+  },
+  "x008": {
+   "title": "UNESCO 世界遺產：Cave of Altamira and Palaeolithic Cave Art of Northern Spain",
+   "url": "https://whc.unesco.org/en/list/310/",
+   "kind": "official"
+  },
+  "x009": {
+   "title": "美國國家公園管理局（NPS）：Paleo-Indian Period, 10,000 to 14,500 Years Ago",
+   "url": "https://www.nps.gov/articles/000/paleo-indian-period-10-000-to-14-500-years-ago.htm",
+   "kind": "official"
+  },
+  "x010": {
+   "title": "Smithsonian 國立亞洲藝術博物館：Qin dynasty (221–206 BCE)",
+   "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/qin-dynasty/",
+   "kind": "official"
+  },
+  "x011": {
+   "title": "京都國立博物館（kyohaku.go.jp）：Dotaku and the Yayoi Period",
+   "url": "https://www.kyohaku.go.jp/eng/learn/home/dictio/kouko/45dotaku/",
+   "kind": "official"
+  },
+  "x012": {
+   "title": "PMC / PNAS 系：Early Austronesians: Into and Out Of Taiwan（Delfin 等，菲律賓大學與清華大學作者）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3951936/",
+   "kind": "academic"
+  },
+  "x013": {
+   "title": "English Heritage：Stonehenge history",
+   "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/",
+   "kind": "official"
+  },
+  "x014": {
+   "title": "English Heritage：Introduction to Roman Britain",
+   "url": "https://www.english-heritage.org.uk/learn/story-of-england/romans/introduction",
+   "kind": "official"
+  },
+  "x015": {
+   "title": "法國文化部（archeologie.culture.gouv.fr）：Alésia",
+   "url": "https://archeologie.culture.gouv.fr/sources-archeologie/en/glossary/alesia",
+   "kind": "official"
+  },
+  "x016": {
+   "title": "荷蘭官方旅遊（holland.com）：Hunebedden",
+   "url": "https://www.holland.com/global/tourism/visit-the-netherlands/countryside-escapes/natural-areas/hunebedden",
+   "kind": "official"
+  },
+  "x017": {
+   "title": "Livius.org：Hasdrubal Barca",
+   "url": "https://www.livius.org/articles/person/hasdrubal-3-barca/",
+   "kind": "reference"
+  },
+  "x018": {
+   "title": "Livius.org：Appian, The Punic Wars 2",
+   "url": "https://www.livius.org/sources/content/appian/appian-the-punic-wars/appian-the-punic-wars-2/",
+   "kind": "reference"
+  },
+  "x019": {
+   "title": "UNESCO：Archaeological Ensemble of Tarraco",
+   "url": "https://whc.unesco.org/en/list/875/",
+   "kind": "official"
+  },
+  "x020": {
+   "title": "美國國家地理教育：Olmec Civilization",
+   "url": "https://education.nationalgeographic.org/resource/olmec-civilization",
+   "kind": "reference"
+  },
+  "x021": {
+   "title": "EBSCO Research Starters：Olmec Civilization",
+   "url": "https://www.ebsco.com/research-starters/arts-and-entertainment/olmec-civilization/",
+   "kind": "reference"
+  },
+  "x023": {
+   "title": "Smithsonian 國立亞洲藝術博物館：Song dynasty (960–1279)",
+   "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/song-dynasty/",
+   "kind": "official"
+  },
+  "x024": {
+   "title": "Smithsonian 國立亞洲藝術博物館：Yuan dynasty",
+   "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/yuan-dynasty/",
+   "kind": "official"
+  },
+  "x025": {
+   "title": "哥倫比亞大學 Asia for Educators：Japan timeline",
+   "url": "https://afe.easia.columbia.edu/timelines/japan_timeline.htm",
+   "kind": "academic"
+  },
+  "x026": {
+   "title": "日本國土交通省九州地方整備局：Introduction of Firearms",
+   "url": "https://www.qsr.mlit.go.jp/suishin/story2019/english/03_8.html",
+   "kind": "official"
+  },
+  "x027": {
+   "title": "韓國政府官方網站 Korea.net：Hangeul（Culture 專文）",
+   "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=145583",
+   "kind": "official"
+  },
+  "x028": {
+   "title": "韓國政府官方網站 Korea.net：Hangeul（Honorary Reporters）",
+   "url": "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=190540",
+   "kind": "official"
+  },
+  "x029": {
+   "title": "韓國國立韓文博物館：National Hangeul Museum",
+   "url": "https://www.hangeul.go.kr/en/exhi/dailyExhibition.do",
+   "kind": "official"
+  },
+  "x030": {
+   "title": "哥倫比亞大學 Asia for Educators：Korea timeline",
+   "url": "https://afe.easia.columbia.edu/timelines/korea_timeline.htm",
+   "kind": "academic"
+  },
+  "x031": {
+   "title": "哥倫比亞大學 Asia for Educators：1000 CE 年表頁",
+   "url": "https://afe.easia.columbia.edu/tps/1000ce_sa.htm",
+   "kind": "academic"
+  },
+  "x032": {
+   "title": "UNESCO 暫定名單：Former Capital City of Majapahit Kingdom（Trowulan）",
+   "url": "https://whc.unesco.org/en/tentativelists/5466",
+   "kind": "official"
+  },
+  "x033": {
+   "title": "EBSCO Research Starters：Ferdinand Magellan Expedition",
+   "url": "https://www.ebsco.com/research-starters/history/ferdinand-magellan-expedition/",
+   "kind": "reference"
+  },
+  "x034": {
+   "title": "English Heritage：1066 and the Norman Conquest",
+   "url": "https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/",
+   "kind": "official"
+  },
+  "x035": {
+   "title": "英國國家檔案館：Domesday Book research guide",
+   "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/",
+   "kind": "official"
+  },
+  "x036": {
+   "title": "英國國家檔案館：Magna Carta education resource",
+   "url": "https://www.nationalarchives.gov.uk/education/resources/magna-carta/",
+   "kind": "official"
+  },
+  "x037": {
+   "title": "英國王室官網 royal.uk：Alfred 'The Great' (r. 871-899)",
+   "url": "https://www.royal.uk/alfred-great-r-871-899",
+   "kind": "official"
+  },
+  "x038": {
+   "title": "EBSCO Research Starters：Charlemagne",
+   "url": "https://www.ebsco.com/research-starters/biography/charlemagne/",
+   "kind": "reference"
+  },
+  "x039": {
+   "title": "BBC History：British History in depth: The Hundred Years War",
+   "url": "https://www.bbc.com/history/british/middle_ages/hundred_years_war_01.shtml",
+   "kind": "reference"
+  },
+  "x040": {
+   "title": "Encyclopedia.com：Hundred Years War",
+   "url": "https://www.encyclopedia.com/history/modern-europe/wars-and-battles/hundred-years-war",
+   "kind": "reference"
+  },
+  "x041": {
+   "title": "阿姆斯特丹國立博物館（Rijksmuseum）：De Sint-Elisabethsvloed（SK-A-3147-B）",
+   "url": "https://www.rijksmuseum.nl/nl/collectie/object/De-Sint-Elisabethsvloed--f9caaa65ebb369e1731f57e9b4c97e3d",
+   "kind": "official"
+  },
+  "x042": {
+   "title": "Biesbosch MuseumEiland：Sint Elisabethsvloed",
+   "url": "https://www.museum.nl/en/biesbosch-museumeiland/showpiece/sint-elisabethsvloed",
+   "kind": "reference"
+  },
+  "x043": {
+   "title": "EBSCO Research Starters：The Fall of Granada",
+   "url": "https://www.ebsco.com/research-starters/history/fall-granada/",
+   "kind": "reference"
+  },
+  "x044": {
+   "title": "EBSCO Research Starters：Vasco da Gama Rounds the Cape of Good Hope",
+   "url": "https://www.ebsco.com/research-starters/history/vasco-da-gama-rounds-cape-good-hope/",
+   "kind": "reference"
+  },
+  "x045": {
+   "title": "EBSCO Research Starters：Cortés Takes Aztec Capital",
+   "url": "https://www.ebsco.com/research-starters/history/cortes-takes-aztec-capital/",
+   "kind": "reference"
+  },
+  "x046": {
+   "title": "EBSCO Research Starters：Pizarro Conquers the Incas in Peru",
+   "url": "https://www.ebsco.com/research-starters/history/pizarro-conquers-incas-peru/",
+   "kind": "reference"
+  },
+  "x047": {
+   "title": "EBSCO Research Starters：Ancient Maya",
+   "url": "https://www.ebsco.com/research-starters/history/ancient-maya/",
+   "kind": "reference"
+  },
+  "x048": {
+   "title": "哥倫比亞大學 Asia for Educators：中國年表",
+   "url": "https://afe.easia.columbia.edu/timelines/china_timeline.htm",
+   "kind": "academic"
+  },
+  "x049": {
+   "title": "EBSCO Research Starters：Longqing Emperor",
+   "url": "https://www.ebsco.com/research-starters/history/longqing/",
+   "kind": "reference"
+  },
+  "x050": {
+   "title": "EBSCO Research Starters：Wanli",
+   "url": "https://www.ebsco.com/research-starters/history/wanli/",
+   "kind": "reference"
+  },
+  "x051": {
+   "title": "EBSCO Research Starters：Toyotomi Hideyoshi",
+   "url": "https://www.ebsco.com/research-starters/history/toyotomi-hideyoshi/",
+   "kind": "reference"
+  },
+  "x052": {
+   "title": "EBSCO Research Starters：Tokugawa Ieyasu",
+   "url": "https://www.ebsco.com/research-starters/history/tokugawa-ieyasu/",
+   "kind": "reference"
+  },
+  "x053": {
+   "title": "EBSCO Research Starters：Oda Nobunaga",
+   "url": "https://www.ebsco.com/research-starters/history/oda-nobunaga/",
+   "kind": "reference"
+  },
+  "x054": {
+   "title": "EBSCO Research Starters：Miguel López de Legazpi",
+   "url": "https://www.ebsco.com/research-starters/history/miguel-lopez-de-legazpi/",
+   "kind": "reference"
+  },
+  "x055": {
+   "title": "菲律賓國家博物館：Birds of “Old” Manila",
+   "url": "https://www.nationalmuseum.gov.ph/2022/06/24/birds-of-old-manila/",
+   "kind": "official"
+  },
+  "x056": {
+   "title": "英國王室官網 royal.uk：Elizabeth I",
+   "url": "https://www.royal.uk/elizabeth-i",
+   "kind": "official"
+  },
+  "x057": {
+   "title": "EBSCO Research Starters：East India Company",
+   "url": "https://www.ebsco.com/research-starters/history/east-india-company/",
+   "kind": "reference"
+  },
+  "x058": {
+   "title": "EBSCO Research Starters：Defeat of the Spanish Armada",
+   "url": "https://www.ebsco.com/research-starters/history/defeat-spanish-armada/",
+   "kind": "reference"
+  },
+  "x059": {
+   "title": "EBSCO Research Starters：St. Bartholomew's Day Massacre",
+   "url": "https://www.ebsco.com/research-starters/history/st-bartholomews-day-massacre/",
+   "kind": "reference"
+  },
+  "x060": {
+   "title": "EBSCO Research Starters：Edict of Nantes",
+   "url": "https://www.ebsco.com/research-starters/history/edict-nantes/",
+   "kind": "reference"
+  },
+  "x061": {
+   "title": "EBSCO Research Starters：Henry IV of France",
+   "url": "https://www.ebsco.com/research-starters/history/henry-iv-france/",
+   "kind": "reference"
+  },
+  "x062": {
+   "title": "荷蘭國家檔案館 Nationaal Archief：VOC 檔案 1.04.02",
+   "url": "https://www.nationaalarchief.nl/en/research/archive/1.04.02",
+   "kind": "official"
+  },
+  "x063": {
+   "title": "EBSCO Research Starters：William the Silent",
+   "url": "https://www.ebsco.com/research-starters/history/william-silent/",
+   "kind": "reference"
+  },
+  "x064": {
+   "title": "EBSCO Research Starters：Battle of Lepanto",
+   "url": "https://www.ebsco.com/research-starters/history/battle-lepanto/",
+   "kind": "reference"
+  },
+  "x065": {
+   "title": "EBSCO Research Starters：Philip II of Spain",
+   "url": "https://www.ebsco.com/research-starters/history/philip-ii-spain/",
+   "kind": "reference"
+  },
+  "x066": {
+   "title": "EBSCO Research Starters：Philip IV（旁證王朝延續）",
+   "url": "https://www.ebsco.com/research-starters/history/philip-iv/",
+   "kind": "reference"
+  },
+  "x067": {
+   "title": "美國國家公園署 Jamestown：History & Culture",
+   "url": "https://www.nps.gov/jame/learn/historyculture/index.htm",
+   "kind": "official"
+  },
+  "x068": {
+   "title": "EBSCO Research Starters：St. Augustine, Florida",
+   "url": "https://www.ebsco.com/research-starters/history/st-augustine-florida/",
+   "kind": "reference"
+  },
+  "x069": {
+   "title": "EBSCO Research Starters：New Spain",
+   "url": "https://www.ebsco.com/research-starters/history/new-spain/",
+   "kind": "reference"
+  },
+  "x070": {
+   "title": "EBSCO Research Starters：Shunzhi Emperor",
+   "url": "https://www.ebsco.com/research-starters/history/shunzhi/",
+   "kind": "reference"
+  },
+  "x071": {
+   "title": "EBSCO Research Starters：Chongzhen Emperor",
+   "url": "https://www.ebsco.com/research-starters/history/chongzhen/",
+   "kind": "reference"
+  },
+  "x072": {
+   "title": "nippon.com：Foreign Relations in Early Modern Japan: Exploding the Myth of National Seclusion",
+   "url": "https://www.nippon.com/en/articles/-/13190",
+   "kind": "reference"
+  },
+  "x073": {
+   "title": "EBSCO Research Starters：Tokugawa Tsunayoshi（旁證將軍序列）",
+   "url": "https://www.ebsco.com/research-starters/history/tokugawa-tsunayoshi/",
+   "kind": "reference"
+  },
+  "x074": {
+   "title": "EBSCO Research Starters：Abahai (Hong Taiji)",
+   "url": "https://www.ebsco.com/research-starters/history/abahai/",
+   "kind": "reference"
+  },
+  "x075": {
+   "title": "荷蘭國家博物館 Rijksmuseum：總督 Jan Pietersz Coen",
+   "url": "https://www.rijksmuseum.nl/nl/collectie/object/Gouverneur-generaal-Jan-Pietersz-Coen--be72e4019f4ffbca515a4f05461fbfda",
+   "kind": "reference"
+  },
+  "x076": {
+   "title": "荷蘭國家博物館 Rijksmuseum：De wapens van de VOC en Batavia",
+   "url": "https://www.rijksmuseum.nl/nl/collectie/object/De-wapens-van-de-VOC-en-Batavia--c168a0bb084734e9c6a9bc0ee5c4319e",
+   "kind": "reference"
+  },
+  "x077": {
+   "title": "EBSCO Research Starters：Manila galleon",
+   "url": "https://www.ebsco.com/research-starters/history/manila-galleon/",
+   "kind": "reference"
+  },
+  "x078": {
+   "title": "EBSCO Research Starters：English Civil Wars",
+   "url": "https://www.ebsco.com/research-starters/history/english-civil-wars/",
+   "kind": "reference"
+  },
+  "x079": {
+   "title": "EBSCO Research Starters：Charles I",
+   "url": "https://www.ebsco.com/research-starters/history/charles-i/",
+   "kind": "reference"
+  },
+  "x080": {
+   "title": "EBSCO Research Starters：Oliver Cromwell",
+   "url": "https://www.ebsco.com/research-starters/history/oliver-cromwell/",
+   "kind": "reference"
+  },
+  "x081": {
+   "title": "EBSCO Research Starters：Louis XIV",
+   "url": "https://www.ebsco.com/research-starters/history/louis-xiv/",
+   "kind": "reference"
+  },
+  "x082": {
+   "title": "EBSCO Research Starters：Anne of Austria",
+   "url": "https://www.ebsco.com/research-starters/history/anne-austria/",
+   "kind": "reference"
+  },
+  "x083": {
+   "title": "EBSCO Research Starters：Peace of Westphalia",
+   "url": "https://www.ebsco.com/research-starters/history/peace-westphalia/",
+   "kind": "reference"
+  },
+  "x084": {
+   "title": "EBSCO Research Starters：Dutch West India Company",
+   "url": "https://www.ebsco.com/research-starters/history/dutch-west-india-company/",
+   "kind": "reference"
+  },
+  "x085": {
+   "title": "基隆市政府：History",
+   "url": "https://www.klcg.gov.tw/en/klcg2/3280.html",
+   "kind": "official"
+  },
+  "x086": {
+   "title": "EBSCO Research Starters：John IV of Portugal",
+   "url": "https://www.ebsco.com/research-starters/history/john-iv/",
+   "kind": "reference"
+  },
+  "x087": {
+   "title": "紐約州立博物館 NYSM：Fort Orange",
+   "url": "https://nysm.nysed.gov/exhibitions/ongoing/fort-orange",
+   "kind": "official"
+  },
+  "x088": {
+   "title": "美國國家公園署 Saint Paul’s Church NHS：New Netherland",
+   "url": "https://home.nps.gov/sapa/planyourvisit/new-netherland-the-dutch-commercial-colony.htm",
+   "kind": "official"
+  },
+  "x089": {
+   "title": "紐約市檔案局 DORIS：New Netherland",
+   "url": "https://www.archives.nyc/blog/tag/New+Netherland",
+   "kind": "official"
+  },
+  "x090": {
+   "title": "EBSCO Research Starters：Kangxi Emperor",
+   "url": "https://www.ebsco.com/research-starters/history/kangxi/",
+   "kind": "reference"
+  },
+  "x091": {
+   "title": "EBSCO Research Starters：Rebellion of the Three Feudatories",
+   "url": "https://www.ebsco.com/research-starters/history/rebellion-three-feudatories/",
+   "kind": "reference"
+  },
+  "x092": {
+   "title": "EBSCO Research Starters：Charles II of England",
+   "url": "https://www.ebsco.com/research-starters/history/charles-ii-england/",
+   "kind": "reference"
+  },
+  "x093": {
+   "title": "EBSCO Research Starters：Great Plague of London",
+   "url": "https://www.ebsco.com/research-starters/history/great-plague-london/",
+   "kind": "reference"
+  },
+  "x094": {
+   "title": "EBSCO Research Starters：Great Fire of London",
+   "url": "https://www.ebsco.com/research-starters/history/great-fire-london/",
+   "kind": "reference"
+  },
+  "x095": {
+   "title": "EBSCO Research Starters：Palace of Versailles",
+   "url": "https://www.ebsco.com/research-starters/history/palace-versailles/",
+   "kind": "reference"
+  },
+  "x096": {
+   "title": "EBSCO Research Starters：William III",
+   "url": "https://www.ebsco.com/research-starters/history/william-iii/",
+   "kind": "reference"
+  },
+  "x097": {
+   "title": "EBSCO Research Starters：Charles II of Spain",
+   "url": "https://www.ebsco.com/research-starters/history/charles-ii-spain/",
+   "kind": "reference"
+  },
+  "x098": {
+   "title": "EBSCO Research Starters：Pueblo Revolt",
+   "url": "https://www.ebsco.com/research-starters/history/pueblo-revolt/",
+   "kind": "reference"
+  },
+  "x099": {
+   "title": "EBSCO Research Starters：Peter Stuyvesant",
+   "url": "https://www.ebsco.com/research-starters/history/peter-stuyvesant/",
+   "kind": "reference"
+  },
+  "x100": {
+   "title": "美國國務院歷史學家辦公室：The Opening to China Part I: the First Opium War, the United States, and the Treaty of Wangxia, 1839–1844",
+   "url": "https://history.state.gov/milestones/1830-1860/china-1",
+   "kind": "official"
+  },
+  "x101": {
+   "title": "哥倫比亞大學 Asia for Educators",
+   "url": "https://afe.easia.columbia.edu/main_pop/kpct/kp_1750-1919.htm",
+   "kind": "academic"
+  },
+  "x102": {
+   "title": "Encyclopedia.com：Shimonoseki, Treaty of",
+   "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/shimonoseki-treaty",
+   "kind": "reference"
+  },
+  "x103": {
+   "title": "美國國務院歷史學家辦公室：The United States and the Opening to Japan, 1853",
+   "url": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
+   "kind": "official"
+  },
+  "x104": {
+   "title": "韓國學中央研究院 AKS Korea100：Japan Wins the First Port-Opening Pact of Joseon in 1876",
+   "url": "https://dhlab.aks.ac.kr/Korea100/wiki/index.php/Draft_The_Opening_of_Joseon",
+   "kind": "academic"
+  },
+  "x105": {
+   "title": "Korea.net（韓國政府官網）：Gov't to commemorate Donghak Peasant Revolution for 1st time",
+   "url": "https://www.korea.net/NewsFocus/Society/view?articleId=170844",
+   "kind": "official"
+  },
+  "x106": {
+   "title": "菲律賓社會科學理事會 PSSC：British-Philippine Relations (PDF)",
+   "url": "https://pssc.org.ph/wp-content/pssc-archives/Philippine%20Migration%20Research%20Network/In%20de%20Olde%20Worlde--Views%20of%20Filipino%20Migrants%20in%20Europe/British-Philippine%20Relations.pdf",
+   "kind": "reference"
+  },
+  "x107": {
+   "title": "Ulbe Bosma, 'The Cultivation System (1830-1870) and its private entrepreneurs on colonial Java', Journal of Southeast Asian Studies (2007, doi:10.1017/S0022463407000045)",
+   "url": "https://www.wistorian.com/uploads/1/0/7/8/107849133/the_cultivation_system_and_liberal_policy.pdf",
+   "kind": "academic"
+  },
+  "x108": {
+   "title": "英國王室官網 royal.uk：William III (r. 1689-1702) and Mary II (r. 1689-1694)",
+   "url": "https://www.royal.uk/william-and-mary",
+   "kind": "official"
+  },
+  "x109": {
+   "title": "英國王室官網 royal.uk：Queen Anne",
+   "url": "https://www.royal.uk/queen-anne",
+   "kind": "official"
+  },
+  "x110": {
+   "title": "英國王室官網 royal.uk：George I (r. 1714-1727)",
+   "url": "https://www.royal.uk/george-i",
+   "kind": "official"
+  },
+  "x111": {
+   "title": "英國王室官網 royal.uk：Victoria (r. 1837-1901)",
+   "url": "https://www.royal.uk/queen-victoria",
+   "kind": "official"
+  },
+  "x112": {
+   "title": "美國國務院歷史學家辦公室：The United States and the French Revolution, 1789–1799",
+   "url": "https://history.state.gov/milestones/1784-1800/french-rev",
+   "kind": "official"
+  },
+  "x113": {
+   "title": "美國國務院歷史學家辦公室：French Intervention in Mexico and the American Civil War, 1862–1867",
+   "url": "https://history.state.gov/milestones/1861-1865/french-intervention",
+   "kind": "official"
+  },
+  "x114": {
+   "title": "荷蘭王室 royal-house.nl：King Willem I (1772-1843)",
+   "url": "https://www.royal-house.nl/topics/history/kings-and-queens/king-willem-i-1772-1843",
+   "kind": "official"
+  },
+  "x115": {
+   "title": "烏特勒支大學論文 'Envisioning ...' (dspace.library.uu.nl PDF)",
+   "url": "https://dspace.library.uu.nl/bitstream/handle/1874/390900/envisioning.pdf?isAllowed=y&sequence=1",
+   "kind": "academic"
+  },
+  "x116": {
+   "title": "阿姆斯特丹大學 UvA 論文：Door gelijkheid gegrepen (Rutjes, 2012)",
+   "url": "https://pure.uva.nl/ws/files/2985783/145808_10.pdf",
+   "kind": "academic"
+  },
+  "x117": {
+   "title": "美國地質調查所 USGS：Far field tsunami simulations of the 1755 Lisbon earthquake (Marine Geology 2009)",
+   "url": "https://pubs.usgs.gov/publication/70036556",
+   "kind": "official"
+  },
+  "x118": {
+   "title": "EBSCO Research Starters：Treaty of Utrecht",
+   "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/treaty-utrecht/",
+   "kind": "reference"
+  },
+  "x119": {
+   "title": "美國國務院歷史學家辦公室：The Declaration of Independence, 1776",
+   "url": "https://history.state.gov/milestones/1776-1783/declaration",
+   "kind": "official"
+  },
+  "x120": {
+   "title": "美國國務院歷史學家辦公室：Washington's Farewell Address, 1796",
+   "url": "https://history.state.gov/milestones/1784-1800/washington-farewell",
+   "kind": "official"
+  },
+  "x121": {
+   "title": "美國國務院歷史學家辦公室：1861–1865: The Civil War and International Diplomacy",
+   "url": "https://history.state.gov/milestones/1861-1865/foreword",
+   "kind": "official"
+  },
+  "x122": {
+   "title": "美國國務院歷史學家辦公室：The Monroe Doctrine",
+   "url": "https://history.state.gov/milestones/1801-1829/monroe",
+   "kind": "official"
+  },
+  "x123": {
+   "title": "美國國務院歷史學家辦公室：The Chinese Revolution of 1911",
+   "url": "https://history.state.gov/milestones/1899-1913/chinese-rev",
+   "kind": "official"
+  },
+  "x124": {
+   "title": "美國國務院歷史學家辦公室：Japan, China, the United States and the Road to Pearl Harbor, 1937–41",
+   "url": "https://history.state.gov/milestones/1937-1945/pearl-harbor",
+   "kind": "official"
+  },
+  "x125": {
+   "title": "哥倫比亞大學 Asia for Educators",
+   "url": "https://afe.easia.columbia.edu/main_pop/kpct/kp_1900-1950.htm",
+   "kind": "academic"
+  },
+  "x126": {
+   "title": "美國國務院歷史學家辦公室：The Treaty of Portsmouth and the Russo-Japanese War, 1904–1905",
+   "url": "https://history.state.gov/milestones/1899-1913/portsmouth-treaty",
+   "kind": "official"
+  },
+  "x127": {
+   "title": "美國國務院歷史學家辦公室：Occupation and Reconstruction of Japan, 1945–52",
+   "url": "https://history.state.gov/milestones/1945-1952/japan-reconstruction",
+   "kind": "official"
+  },
+  "x128": {
+   "title": "Korea.net（韓國政府官網）：3 recommended spots to see vestiges of 1919 movement",
+   "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=247601",
+   "kind": "official"
+  },
+  "x129": {
+   "title": "Asia-Pacific Journal: Japan Focus：The 1919 Independence Movement in Korea and Interconnected East Asia (Baik)",
+   "url": "https://apjjf.org/2021/21/baik",
+   "kind": "academic"
+  },
+  "x130": {
+   "title": "菲律賓國家文化藝術委員會 NCCA（Internet Archive存檔）：Andres Bonifacio and the 1896 Revolution",
+   "url": "https://web.archive.org/web/20170211184657/http:/ncca.gov.ph/about-culture-and-arts/in-focus/andres-bonifacio-and-the-1896-revolution/",
+   "kind": "official"
+  },
+  "x131": {
+   "title": "美國國務院歷史學家辦公室：The Spanish-American War, 1898",
+   "url": "https://history.state.gov/milestones/1866-1898/spanish-american-war",
+   "kind": "official"
+  },
+  "x132": {
+   "title": "美國國務院歷史學家辦公室：Decolonization of Asia and Africa, 1945–1960",
+   "url": "https://history.state.gov/milestones/1945-1952/asia-and-africa",
+   "kind": "official"
+  },
+  "x133": {
+   "title": "英國王室官網 royal.uk：Edward VII (r.1901-1910)",
+   "url": "https://www.royal.uk/edward-vii",
+   "kind": "official"
+  },
+  "x134": {
+   "title": "英國王室官網 royal.uk：George V (r. 1910-1936)",
+   "url": "https://www.royal.uk/george-v",
+   "kind": "official"
+  },
+  "x135": {
+   "title": "英國王室官網 royal.uk：George VI (r.1936-1952)",
+   "url": "https://www.royal.uk/george-vi",
+   "kind": "official"
+  },
+  "x136": {
+   "title": "巴黎市檔案館 Archives de Paris：Paris en guerre, Paris occupé, Paris libéré (1939-1945)",
+   "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/paris-en-guerre-paris-occupe-paris-libere-1939-1945",
+   "kind": "official"
+  },
+  "x137": {
+   "title": "巴黎市檔案館 Archives de Paris：Été 1944-1945, combats de la Libération",
+   "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/paris-en-guerre-paris-occupe-paris-libere-1939-1945/ete-1944-1945-combats-de-la-liberation-nouveaux-pouvoirs-et-victoire-des-allies",
+   "kind": "official"
+  },
+  "x138": {
+   "title": "阿姆斯特丹大學 UvA 論文：The Hunger Winter: Fighting famine in the occupied Netherlands, 1944-1945 (de Zwarte, 2018)",
+   "url": "https://pure.uva.nl/ws/files/21698086/Thesis.pdf",
+   "kind": "academic"
+  },
+  "x139": {
+   "title": "荷蘭人口研究所 NIDI：The Dutch Famine of 1944-45 as a Human Laboratory (Lumey, 2013) PDF",
+   "url": "https://nidi.nl/shared/content/output/2013/lumey-2013-nutrition-health-famine.pdf",
+   "kind": "academic"
+  },
+  "x140": {
+   "title": "美國大屠殺紀念博物館 USHMM：Spanish Civil War",
+   "url": "https://encyclopedia.ushmm.org/content/en/article/spanish-civil-war",
+   "kind": "official"
+  },
+  "x141": {
+   "title": "美國國務院歷史學家辦公室：Building the Panama Canal, 1903–1914",
+   "url": "https://history.state.gov/milestones/1899-1913/panama-canal",
+   "kind": "official"
+  },
+  "x142": {
+   "title": "美國國務院歷史學家辦公室：U.S. Entry into World War I, 1917",
+   "url": "https://history.state.gov/milestones/1914-1920/wwi",
+   "kind": "official"
+  },
+  "x143": {
+   "title": "美國國務院歷史學家辦公室：Good Neighbor Policy, 1933",
+   "url": "https://history.state.gov/milestones/1921-1936/good-neighbor",
+   "kind": "official"
+  },
+  "x144": {
+   "title": "美國國務院歷史辦公室：The Chinese Revolution of 1949",
+   "url": "https://history.state.gov/milestones/1945-1952/chinese-rev",
+   "kind": "official"
+  },
+  "x145": {
+   "title": "史丹佛大學 SPICE：Introduction to the Cultural Revolution（Wayback存檔）",
+   "url": "https://web.archive.org/web/20240306163749/https:/spice.fsi.stanford.edu/docs/introduction_to_the_cultural_revolution",
+   "kind": "academic"
+  },
+  "x146": {
+   "title": "美國國務院歷史辦公室：The Korean War, 1950–1953",
+   "url": "https://history.state.gov/milestones/1945-1952/korean-war",
+   "kind": "official"
+  },
+  "x147": {
+   "title": "哥倫比亞大學 International Journal of Korean Studies：Democratization in Korea (Stueck)",
+   "url": "https://ciaotest.cc.columbia.edu/journals/ijoks/v2i1/index.html",
+   "kind": "academic"
+  },
+  "x148": {
+   "title": "美國國務院歷史辦公室：Countries – Indonesia",
+   "url": "https://history.state.gov/countries/indonesia",
+   "kind": "official"
+  },
+  "x149": {
+   "title": "美國國務院 FRUS 1949 文件403：Batavia總領事電報",
+   "url": "https://history.state.gov/historicaldocuments/frus1949v07p1/d403",
+   "kind": "official"
+  },
+  "x150": {
+   "title": "俄亥俄州立大學 Origins：The People Power Revolution, Philippines 1986",
+   "url": "https://origins.osu.edu/milestones/people-power-revolution-philippines-1986",
+   "kind": "academic"
+  },
+  "x151": {
+   "title": "英國國家檔案館：The foundation of the NHS",
+   "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-foundation-of-the-nhs/",
+   "kind": "official"
+  },
+  "x152": {
+   "title": "英國政府歷史部落格：The founding of the NHS, 75 years on",
+   "url": "https://history.blog.gov.uk/2023/07/13/the-founding-of-the-nhs-75-years-on/",
+   "kind": "official"
+  },
+  "x153": {
+   "title": "法國憲法委員會：67e anniversaire de la Constitution de la Ve République",
+   "url": "https://www.conseil-constitutionnel.fr/actualites/67e-anniversaire-de-la-constitution-de-la-ve-republique",
+   "kind": "official"
+  },
+  "x154": {
+   "title": "法國總統府：The Constitution of the Fifth Republic",
+   "url": "https://www.elysee.fr/en/french-presidency/constitution-of-4-october-1958",
+   "kind": "official"
+  },
+  "x155": {
+   "title": "荷蘭水利局 Rijkswaterstaat：De Deltawerken",
+   "url": "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken",
+   "kind": "official"
+  },
+  "x156": {
+   "title": "Watersnoodmuseum：Delta Works（Wayback存檔）",
+   "url": "https://web.archive.org/web/20210308123044/https://watersnoodmuseum.nl/en/knowledgecentre/delta-works/",
+   "kind": "reference"
+  },
+  "x157": {
+   "title": "葡萄牙國會：A construção da Democracia (1974-1976)",
+   "url": "https://www.parlamento.pt/Parlamento/Paginas/construcao-democracia_1974-1976.aspx",
+   "kind": "official"
+  },
+  "x158": {
+   "title": "BBC History Extra：Carnation Revolution",
+   "url": "https://www.historyextra.com/period/20th-century/carnation-revolution-guide-facts-coup-portugal-estado-novo-regime/",
+   "kind": "reference"
+  },
+  "x159": {
+   "title": "美國國務院歷史辦公室：The Cuban Missile Crisis, October 1962",
+   "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
+   "kind": "official"
+  },
+  "x160": {
+   "title": "NASA：Apollo 11",
+   "url": "https://www.nasa.gov/mission/apollo-11/",
+   "kind": "official"
+  },
+  "x161": {
+   "title": "美國國務院歷史辦公室：Tiananmen Square, 1989",
+   "url": "https://history.state.gov/milestones/1989-1992/tiananmen-square",
+   "kind": "official"
+  },
+  "x162": {
+   "title": "香港政制及內地事務局：The Joint Declaration",
+   "url": "https://www.cmab.gov.hk/en/issues/jd2.htm",
+   "kind": "official"
+  },
+  "x163": {
+   "title": "中國外交部（西班牙文）：中葡聯合聲明主要內容",
+   "url": "https://www.mfa.gov.cn/esp/ljzg/xgam/200304/t20030401_928753.html",
+   "kind": "official"
+  },
+  "x164": {
+   "title": "Nippon.com：Politics in the Heisei Era",
+   "url": "https://www.nippon.com/en/articles/-/14604",
+   "kind": "reference"
+  },
+  "x165": {
+   "title": "世界核能協會：Tokaimura Criticality Accident 1999",
+   "url": "https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/tokaimura-criticality-accident",
+   "kind": "reference"
+  },
+  "x166": {
+   "title": "挪威諾貝爾委員會：The Nobel Peace Prize 2000 Press release",
+   "url": "https://www.nobelprize.org/prizes/peace/2000/press-release/",
+   "kind": "reference"
+  },
+  "x167": {
+   "title": "諾貝爾獎官網：Kim Dae-jung Nobel Lecture",
+   "url": "https://www.nobelprize.org/prizes/peace/2000/dae-jung/lecture/",
+   "kind": "reference"
+  },
+  "x168": {
+   "title": "美國聯邦準備銀行歷史：Asian Financial Crisis",
+   "url": "https://www.federalreservehistory.org/essays/asian-financial-crisis",
+   "kind": "official"
+  },
+  "x169": {
+   "title": "Olympedia：1988 Summer Olympics",
+   "url": "https://www.olympedia.org/editions/22",
+   "kind": "reference"
+  },
+  "x170": {
+   "title": "聯合國安理會：S/PRST/1999/27 東帝汶聲明",
+   "url": "https://mandates.un.org/mandate/S/PRST/1999/27",
+   "kind": "official"
+  },
+  "x171": {
+   "title": "聯合國維和部門：UNTAET",
+   "url": "https://peacekeeping.un.org/mission/past/etimor/etimor.htm",
+   "kind": "official"
+  },
+  "x172": {
+   "title": "英國政府：The Belfast Agreement",
+   "url": "https://www.gov.uk/government/publications/the-belfast-agreement",
+   "kind": "official"
+  },
+  "x173": {
+   "title": "蘇格蘭議會：History of the Scottish Parliament",
+   "url": "https://www.parliament.scot/about/history-of-the-scottish-parliament",
+   "kind": "official"
+  },
+  "x174": {
+   "title": "歐盟官網：History of the EU 1990-99",
+   "url": "https://european-union.europa.eu/principles-countries-history/history-eu/1990-99_en",
+   "kind": "official"
+  },
+  "x175": {
+   "title": "歐洲央行：Joining the euro area",
+   "url": "https://www.ecb.europa.eu/euro/changeover/html/index.en.html",
+   "kind": "official"
+  },
+  "x176": {
+   "title": "NRC 檔案：Dossier Ramp Enschede",
+   "url": "https://retro.nrc.nl/W2/Lab/Enschede/",
+   "kind": "reference"
+  },
+  "x177": {
+   "title": "Olympedia：1992 Summer Olympics",
+   "url": "https://www.olympedia.org/editions/23",
+   "kind": "reference"
+  },
+  "x178": {
+   "title": "美國貿易代表署：NAFTA",
+   "url": "https://ustr.gov/about-us/policy-offices/press-office/ustr-archives/north-american-free-trade-agreement-nafta",
+   "kind": "official"
+  },
+  "x179": {
+   "title": "美國國務院歷史辦公室：The Panama Canal and the Torrijos-Carter Treaties",
+   "url": "https://history.state.gov/milestones/1977-1980/panama-canal",
+   "kind": "official"
+  },
+  "x180": {
+   "title": "世界貿易組織：Accessions – China",
+   "url": "https://www.wto.org/english/thewto_e/acc_e/a1_chine_e.htm",
+   "kind": "official"
+  },
+  "x181": {
+   "title": "Olympedia：2008 Summer Olympics",
+   "url": "https://www.olympedia.org/editions/53",
+   "kind": "reference"
+  },
+  "x182": {
+   "title": "NOAA NCEI：On This Day: 2011 Tohoku Earthquake and Tsunami",
+   "url": "https://www.ncei.noaa.gov/news/day-2011-japan-earthquake-and-tsunami",
+   "kind": "official"
+  },
+  "x183": {
+   "title": "日本氣象廳：2011 Great East Japan Earthquake",
+   "url": "https://www.jma.go.jp/jma/en/News/2011_Earthquake_01.html",
+   "kind": "official"
+  },
+  "x184": {
+   "title": "日本外務省外交藍皮書：From Heisei to Reiwa",
+   "url": "https://www.mofa.go.jp/policy/other/bluebook/2020/html/feature/f0101.html",
+   "kind": "official"
+  },
+  "x185": {
+   "title": "耶魯國際法期刊：A Closer Look at the Korean Constitutional Court's Ruling on Park Geun-hye's Impeachment",
+   "url": "https://yjil.yale.edu/posts/2017-05-18-a-closer-look-at-the-korean-constitutional-courts-ruling-on-park-geun-hyes",
+   "kind": "academic"
+  },
+  "x186": {
+   "title": "美國地質調查所：2005 Sumatra Tsunami Study",
+   "url": "https://cmgds.marine.usgs.gov/data/sumatra05/index.html",
+   "kind": "official"
+  },
+  "x187": {
+   "title": "NASA：Super Typhoon Haiyan",
+   "url": "https://science.nasa.gov/photojournal/super-typhoon-haiyan",
+   "kind": "official"
+  },
+  "x188": {
+   "title": "英國國會立法：European Union (Withdrawal Agreement) Act 2020",
+   "url": "https://www.legislation.gov.uk/ukpga/2020/1/contents/enacted",
+   "kind": "official"
+  },
+  "x189": {
+   "title": "歐盟執委會：The EU-UK Withdrawal Agreement",
+   "url": "https://commission.europa.eu/strategy-and-policy/relations-united-kingdom/eu-uk-withdrawal-agreement_en",
+   "kind": "official"
+  },
+  "x190": {
+   "title": "歐盟官網：History of the EU 2000-09",
+   "url": "https://european-union.europa.eu/principles-countries-history/history-eu/2000-09_en",
+   "kind": "official"
+  },
+  "x191": {
+   "title": "皮尤研究中心：Key facts about same-sex marriage, 25 years after the Netherlands legalized it",
+   "url": "https://www.pewresearch.org/short-reads/2026/03/25/key-facts-about-same-sex-marriage-around-the-world-25-years-after-the-netherlands-legalized-it/",
+   "kind": "reference"
+  },
+  "x192": {
+   "title": "歐盟對外行動署 EEAS：Remembering Victims of Terrorism",
+   "url": "https://www.eeas.europa.eu/eeas/remembering-victims-terrorism-growing-stronger-together_und_en",
+   "kind": "official"
+  },
+  "x193": {
+   "title": "美國911委員會：Executive Summary",
+   "url": "https://www.9-11commission.gov/report/911Report_Exec.htm",
+   "kind": "official"
+  },
+  "x194": {
+   "title": "美國地質調查所：The MW 7.0 Haiti Earthquake of January 12, 2010",
+   "url": "https://pubs.usgs.gov/of/2010/1048/",
+   "kind": "official"
   }
  },
  "cells": {
@@ -832,6 +1797,7 @@
     "end": -3000,
     "event": "約前5000年起，黃河中游出現仰韶文化的農耕聚落。",
     "src": [
+     "x001",
      "List_of_Neolithic_cultures_of_China"
     ]
    },
@@ -843,6 +1809,8 @@
     "end": -3000,
     "event": "約前14000年起出現繩文陶器（年代說法不一）。",
     "src": [
+     "x002",
+     "x001",
      "Jōmon_period"
     ]
    },
@@ -854,6 +1822,8 @@
     "end": -3000,
     "event": "約前8000年起出現櫛文陶器的新石器文化（年代說法不一）。",
     "src": [
+     "x001",
+     "x003",
      "Prehistoric_Korea"
     ]
    },
@@ -865,6 +1835,8 @@
     "end": -3000,
     "event": "和平文化（越南、泰國一帶）使用礫石工具，約前一萬年前後出現。",
     "src": [
+     "x004",
+     "x001",
      "Hoabinhian"
     ]
    },
@@ -876,6 +1848,8 @@
     "end": -3000,
     "event": "約前6000年前後，連接不列顛與歐陸的多格蘭陸地被海水淹沒。",
     "src": [
+     "x005",
+     "x006",
      "Doggerland"
     ]
    },
@@ -887,6 +1861,7 @@
     "end": -3000,
     "event": "拉斯科洞窟壁畫約作於前17000年前後。",
     "src": [
+     "x007",
      "Lascaux",
      "Chauvet_Cave"
     ]
@@ -899,6 +1874,8 @@
     "end": -3000,
     "event": "今日北海南部的多格蘭當時是陸地，後被海水淹沒。",
     "src": [
+     "x006",
+     "x005",
      "Doggerland"
     ]
    },
@@ -910,6 +1887,7 @@
     "end": -3000,
     "event": "阿爾塔米拉洞窟壁畫的年代約為3.6萬年前至1.3萬年前。",
     "src": [
+     "x008",
      "Cave_of_Altamira"
     ]
    },
@@ -921,6 +1899,7 @@
     "end": -3000,
     "event": "人類抵達美洲的時間仍有爭議，至少約1.5萬年前已有證據。",
     "src": [
+     "x009",
      "Settlement_of_the_Americas",
      "Clovis_culture"
     ]
@@ -935,6 +1914,7 @@
     "end": 0,
     "event": "前221年秦統一六國，設郡縣制。",
     "src": [
+     "x010",
      "Qin_dynasty",
      "Han_dynasty"
     ]
@@ -947,6 +1927,7 @@
     "end": 0,
     "event": "彌生時代引入稻作與金屬器（起始年代有爭議）。",
     "src": [
+     "x011",
      "Yayoi_period"
     ]
    },
@@ -958,6 +1939,7 @@
     "end": 0,
     "event": "前108年漢武帝滅衛氏朝鮮，設漢四郡。",
     "src": [
+     "x003",
      "Gojoseon"
     ]
    },
@@ -969,6 +1951,7 @@
     "end": 0,
     "event": "約前2000年前後，南島語族進入菲律賓北部（學界估計）。",
     "src": [
+     "x012",
      "Austronesian_peoples"
     ]
    },
@@ -980,6 +1963,8 @@
     "end": 0,
     "event": "約前3000年起建造巨石陣；前55–前54年凱撒兩度遠征不列顛。",
     "src": [
+     "x013",
+     "x014",
      "Stonehenge",
      "Caesar's_invasions_of_Britain"
     ]
@@ -992,6 +1977,7 @@
     "end": 0,
     "event": "前52年阿萊西亞戰役，凱撒擊敗維欽托利。",
     "src": [
+     "x015",
      "Gallic_Wars",
      "Battle_of_Alesia"
     ]
@@ -1004,6 +1990,7 @@
     "end": 0,
     "event": "荷蘭德倫特省留有約前3500年建造的巨石墓（hunebed）。",
     "src": [
+     "x016",
      "Drenthe"
     ]
    },
@@ -1015,6 +2002,9 @@
     "end": 0,
     "event": "前218–前201年第二次布匿戰爭，羅馬取得半島大部。",
     "src": [
+     "x017",
+     "x018",
+     "x019",
      "Roman_Hispania",
      "Second_Punic_War"
     ]
@@ -1027,6 +2017,8 @@
     "end": 0,
     "event": "奧爾梅克人在墨西哥灣沿岸雕造巨石頭像。",
     "src": [
+     "x020",
+     "x021",
      "Olmecs",
      "Chavín_culture"
     ]
@@ -1041,6 +2033,8 @@
     "end": 1544,
     "event": "1405–1433年，鄭和七次下西洋。",
     "src": [
+     "x023",
+     "x024",
      "Tang_dynasty",
      "Zheng_He"
     ]
@@ -1053,6 +2047,8 @@
     "end": 1544,
     "event": "1543年，葡萄牙人漂流至種子島，火繩槍傳入。",
     "src": [
+     "x025",
+     "x026",
      "Heian_period",
      "Muromachi_period"
     ]
@@ -1065,6 +2061,10 @@
     "end": 1544,
     "event": "1443年世宗創製訓民正音（1446年頒布）。",
     "src": [
+     "x027",
+     "x028",
+     "x029",
+     "x030",
      "Goryeo",
      "Hangul"
     ]
@@ -1077,6 +2077,9 @@
     "end": 1544,
     "event": "1521年麥哲倫抵達菲律賓。",
     "src": [
+     "x031",
+     "x032",
+     "x033",
      "Majapahit",
      "Ferdinand_Magellan"
     ]
@@ -1089,6 +2092,11 @@
     "end": 1544,
     "event": "1066年諾曼征服；1215年《大憲章》。",
     "src": [
+     "x034",
+     "x035",
+     "x036",
+     "x014",
+     "x037",
      "Norman_conquest_of_England",
      "Magna_Carta"
     ]
@@ -1101,6 +2109,9 @@
     "end": 1544,
     "event": "800年查理曼加冕；1337–1453年英法百年戰爭。",
     "src": [
+     "x038",
+     "x039",
+     "x040",
      "Charlemagne",
      "Hundred_Years'_War"
     ]
@@ -1113,6 +2124,8 @@
     "end": 1544,
     "event": "1421年聖伊莉莎白洪水；中世紀起修築堤壩與圩田。",
     "src": [
+     "x041",
+     "x042",
      "Seventeen_Provinces"
     ]
    },
@@ -1124,6 +2137,8 @@
     "end": 1544,
     "event": "1492年格拉納達陷落、哥倫布抵美洲；1498年達伽馬抵印度。",
     "src": [
+     "x043",
+     "x044",
      "Reconquista",
      "Vasco_da_Gama"
     ]
@@ -1136,6 +2151,9 @@
     "end": 1544,
     "event": "1492年哥倫布抵美洲；1521年特諾奇提特蘭陷落；1532–1533年皮薩羅征服印加。",
     "src": [
+     "x045",
+     "x046",
+     "x047",
      "Maya_civilization",
      "Spanish_conquest_of_the_Aztec_Empire"
     ]
@@ -1150,6 +2168,9 @@
     "end": 1624,
     "event": "1567年隆慶開海，部分開放民間海外貿易。",
     "src": [
+     "x048",
+     "x049",
+     "x050",
      "Ming_dynasty",
      "Haijin"
     ]
@@ -1162,6 +2183,10 @@
     "end": 1624,
     "event": "1592–1598年豐臣秀吉出兵朝鮮；1603年江戶幕府成立。",
     "src": [
+     "x025",
+     "x051",
+     "x052",
+     "x053",
      "Azuchi–Momoyama_period",
      "Edo_period"
     ]
@@ -1174,6 +2199,8 @@
     "end": 1624,
     "event": "1592–1598年壬辰倭亂（日本入侵朝鮮）。",
     "src": [
+     "x030",
+     "x051",
      "Imjin_War",
      "Seonjo_of_Joseon"
     ]
@@ -1186,6 +2213,8 @@
     "end": 1624,
     "event": "1565年西班牙在宿霧建立據點，1571年建馬尼拉。",
     "src": [
+     "x054",
+     "x055",
      "Spanish_East_Indies",
      "Miguel_López_de_Legazpi"
     ]
@@ -1198,6 +2227,9 @@
     "end": 1624,
     "event": "1588年擊退西班牙無敵艦隊；1600年成立東印度公司。",
     "src": [
+     "x056",
+     "x057",
+     "x058",
      "Spanish_Armada",
      "East_India_Company"
     ]
@@ -1210,6 +2242,9 @@
     "end": 1624,
     "event": "1572年聖巴托羅繆日大屠殺；1598年南特敕令。",
     "src": [
+     "x059",
+     "x060",
+     "x061",
      "St._Bartholomew's_Day_massacre",
      "Edict_of_Nantes"
     ]
@@ -1222,6 +2257,8 @@
     "end": 1624,
     "event": "1568年起八十年戰爭；1602年荷蘭東印度公司成立。",
     "src": [
+     "x062",
+     "x063",
      "Eighty_Years'_War",
      "Dutch_East_India_Company"
     ]
@@ -1234,6 +2271,9 @@
     "end": 1624,
     "event": "1571年勒班陀海戰；1580年葡萄牙與西班牙合併王位。",
     "src": [
+     "x064",
+     "x065",
+     "x066",
      "Iberian_Union",
      "Battle_of_Lepanto"
     ]
@@ -1246,6 +2286,9 @@
     "end": 1624,
     "event": "1565年西班牙建聖奧古斯丁；1607年英國建詹姆斯鎮。",
     "src": [
+     "x067",
+     "x068",
+     "x069",
      "Jamestown,_Virginia",
      "Viceroyalty_of_New_Spain"
     ]
@@ -1260,6 +2303,9 @@
     "end": 1662,
     "event": "1644年清軍入關，定都北京。",
     "src": [
+     "x048",
+     "x070",
+     "x071",
      "Qing_dynasty",
      "Shunzhi_Emperor"
     ]
@@ -1272,6 +2318,9 @@
     "end": 1662,
     "event": "1630年代起實施鎖國政策，限制對外往來。",
     "src": [
+     "x072",
+     "x025",
+     "x073",
      "Sakoku",
      "Shimabara_Rebellion"
     ]
@@ -1284,6 +2333,8 @@
     "end": 1662,
     "event": "1636–1637年丙子胡亂，朝鮮與清朝訂立君臣盟約。",
     "src": [
+     "x030",
+     "x074",
      "Second_Manchu_invasion_of_Korea",
      "Injo_of_Joseon"
     ]
@@ -1296,6 +2347,9 @@
     "end": 1662,
     "event": "1619年荷蘭東印度公司在雅加達建立巴達維亞。",
     "src": [
+     "x075",
+     "x076",
+     "x077",
      "Dutch_East_India_Company"
     ]
    },
@@ -1307,6 +2361,9 @@
     "end": 1662,
     "event": "1642–1651年英格蘭內戰；1649年查理一世被處死。",
     "src": [
+     "x078",
+     "x079",
+     "x080",
      "English_Civil_War",
      "Oliver_Cromwell"
     ]
@@ -1319,6 +2376,8 @@
     "end": 1662,
     "event": "1648–1653年投石黨之亂。",
     "src": [
+     "x081",
+     "x082",
      "Louis_XIII",
      "Fronde"
     ]
@@ -1331,6 +2390,8 @@
     "end": 1662,
     "event": "1624年荷蘭東印度公司在大員設據點；1648年《明斯特和約》承認荷蘭獨立。",
     "src": [
+     "x083",
+     "x084",
      "Peace_of_Münster",
      "Dutch_Golden_Age"
     ]
@@ -1343,6 +2404,9 @@
     "end": 1662,
     "event": "1626–1642年西班牙人在北台灣設據點；1640年葡萄牙脫離西班牙。",
     "src": [
+     "x085",
+     "x066",
+     "x086",
      "Spanish_Formosa",
      "Portuguese_Restoration_War"
     ]
@@ -1355,6 +2419,9 @@
     "end": 1662,
     "event": "1624年起荷蘭人在哈德遜河口建立新尼德蘭殖民地。",
     "src": [
+     "x087",
+     "x088",
+     "x089",
      "New_Netherland"
     ]
    }
@@ -1368,6 +2435,8 @@
     "end": 1683,
     "event": "1673–1681年三藩之亂；1683年清廷取得台灣。",
     "src": [
+     "x090",
+     "x091",
      "Kangxi_Emperor"
     ]
    },
@@ -1379,6 +2448,7 @@
     "end": 1683,
     "event": "1680年德川綱吉繼任第五代將軍。",
     "src": [
+     "x073",
      "Tokugawa_Tsunayoshi"
     ]
    },
@@ -1390,6 +2460,7 @@
     "end": 1683,
     "event": "1680年庚申換局，朝廷黨爭轉趨激烈。",
     "src": [
+     "x030",
      "Sukjong_of_Joseon"
     ]
    },
@@ -1401,6 +2472,7 @@
     "end": 1683,
     "event": "1674–1680年特魯諾佳雅叛亂，荷蘭介入馬打藍內政。",
     "src": [
+     "x077",
      "Trunajaya_rebellion"
     ]
    },
@@ -1412,6 +2484,9 @@
     "end": 1685,
     "event": "1665年倫敦大瘟疫；1666年倫敦大火。",
     "src": [
+     "x092",
+     "x093",
+     "x094",
      "Restoration_(England)",
      "Great_Fire_of_London"
     ]
@@ -1424,6 +2499,8 @@
     "end": 1683,
     "event": "1682年宮廷遷往凡爾賽宮。",
     "src": [
+     "x095",
+     "x081",
      "Louis_XIV",
      "Palace_of_Versailles"
     ]
@@ -1436,6 +2513,7 @@
     "end": 1683,
     "event": "1672年「災難之年」，荷蘭遭多國入侵。",
     "src": [
+     "x096",
      "Rampjaar"
     ]
    },
@@ -1447,6 +2525,8 @@
     "end": 1683,
     "event": "1668年西班牙在里斯本條約中承認葡萄牙獨立。",
     "src": [
+     "x086",
+     "x097",
      "Charles_II_of_Spain",
      "Treaty_of_Lisbon_(1668)"
     ]
@@ -1459,6 +2539,8 @@
     "end": 1683,
     "event": "1664年英國接管新阿姆斯特丹並改名紐約；1680年普韋布洛起義。",
     "src": [
+     "x098",
+     "x099",
      "New_Netherland",
      "Pueblo_Revolt"
     ]
@@ -1473,6 +2555,9 @@
     "end": 1895,
     "event": "1840–1842年鴉片戰爭；1894–1895年甲午戰爭。",
     "src": [
+     "x100",
+     "x101",
+     "x102",
      "First_Opium_War",
      "First_Sino-Japanese_War"
     ]
@@ -1485,6 +2570,8 @@
     "end": 1895,
     "event": "1853年佩里艦隊來航；1868年明治維新。",
     "src": [
+     "x103",
+     "x025",
      "Perry_Expedition",
      "Meiji_Restoration"
     ]
@@ -1497,6 +2584,9 @@
     "end": 1895,
     "event": "1876年江華島條約，朝鮮開港；1894年東學農民運動。",
     "src": [
+     "x104",
+     "x105",
+     "x030",
      "Treaty_of_Ganghwa",
      "Donghak_Peasant_Revolution"
     ]
@@ -1509,6 +2599,8 @@
     "end": 1895,
     "event": "1762–1764年英軍短暫占領馬尼拉；1830年爪哇實施強制種植制度。",
     "src": [
+     "x106",
+     "x107",
      "British_occupation_of_Manila",
      "Cultivation_System"
     ]
@@ -1521,6 +2613,10 @@
     "end": 1895,
     "event": "1688–1689年光榮革命；1707年大不列顛王國成立；1840–1842年鴉片戰爭。",
     "src": [
+     "x108",
+     "x109",
+     "x110",
+     "x111",
      "Glorious_Revolution",
      "Industrial_Revolution"
     ]
@@ -1533,6 +2629,8 @@
     "end": 1895,
     "event": "1789年法國大革命；1884–1885年中法戰爭（含基隆之役）。",
     "src": [
+     "x112",
+     "x113",
      "French_Revolution",
      "Sino-French_War"
     ]
@@ -1545,6 +2643,9 @@
     "end": 1895,
     "event": "1795年巴達維亞共和國成立；1815年荷蘭王國成立。",
     "src": [
+     "x114",
+     "x115",
+     "x116",
      "William_I_of_the_Netherlands"
     ]
    },
@@ -1556,6 +2657,8 @@
     "end": 1895,
     "event": "1700–1714年西班牙王位繼承戰爭；1755年里斯本大地震。",
     "src": [
+     "x117",
+     "x118",
      "War_of_the_Spanish_Succession",
      "1755_Lisbon_earthquake"
     ]
@@ -1568,6 +2671,10 @@
     "end": 1895,
     "event": "1776年美國獨立宣言；1861–1865年美國內戰。",
     "src": [
+     "x119",
+     "x120",
+     "x121",
+     "x122",
      "United_States_Declaration_of_Independence",
      "Spanish_American_wars_of_independence"
     ]
@@ -1582,6 +2689,9 @@
     "end": 1945,
     "event": "1912年清帝退位、中華民國成立；1937–1945年全面對日戰爭。",
     "src": [
+     "x123",
+     "x124",
+     "x125",
      "Republic_of_China_(1912–1949)",
      "Second_Sino-Japanese_War"
     ]
@@ -1594,6 +2704,8 @@
     "end": 1945,
     "event": "1904–1905年日俄戰爭；1945年8月宣布投降。",
     "src": [
+     "x126",
+     "x127",
      "Empire_of_Japan",
      "Surrender_of_Japan"
     ]
@@ -1606,6 +2718,9 @@
     "end": 1945,
     "event": "1910年日韓合併；1919年三一運動。",
     "src": [
+     "x128",
+     "x129",
+     "x030",
      "Korean_Empire",
      "March_1st_Movement"
     ]
@@ -1618,6 +2733,9 @@
     "end": 1945,
     "event": "1896年菲律賓革命；1945年8月17日印尼宣布獨立。",
     "src": [
+     "x130",
+     "x131",
+     "x132",
      "Philippine_Revolution",
      "Japanese_occupation_of_the_Dutch_East_Indies"
     ]
@@ -1630,6 +2748,9 @@
     "end": 1945,
     "event": "1914–1918年第一次世界大戰；1940年不列顛戰役。",
     "src": [
+     "x133",
+     "x134",
+     "x135",
      "World_War_I",
      "Battle_of_Britain"
     ]
@@ -1642,6 +2763,8 @@
     "end": 1945,
     "event": "1940年6月法國戰敗；1944年8月巴黎解放。",
     "src": [
+     "x136",
+     "x137",
      "Dreyfus_affair",
      "Liberation_of_Paris"
     ]
@@ -1654,6 +2777,8 @@
     "end": 1945,
     "event": "1940年5月德軍入侵並占領荷蘭；1944–1945年「饑餓之冬」。",
     "src": [
+     "x138",
+     "x139",
      "German_occupation_of_the_Netherlands",
      "Dutch_famine_of_1944–1945"
     ]
@@ -1666,6 +2791,8 @@
     "end": 1945,
     "event": "1898年美西戰爭，西班牙失去古巴與菲律賓；1936–1939年西班牙內戰。",
     "src": [
+     "x140",
+     "x131",
      "Spanish–American_War",
      "Spanish_Civil_War"
     ]
@@ -1678,6 +2805,10 @@
     "end": 1945,
     "event": "1914年巴拿馬運河通航；1941年珍珠港事件。",
     "src": [
+     "x141",
+     "x124",
+     "x142",
+     "x143",
      "Panama_Canal",
      "Attack_on_Pearl_Harbor"
     ]
@@ -1692,6 +2823,8 @@
     "end": 1987,
     "event": "1949年10月1日中華人民共和國成立；1966–1976年文化大革命。",
     "src": [
+     "x144",
+     "x145",
      "Chinese_Civil_War",
      "Cultural_Revolution"
     ]
@@ -1704,6 +2837,7 @@
     "end": 1987,
     "event": "1947年日本國憲法施行；1964年東京奧運。",
     "src": [
+     "x127",
      "Occupation_of_Japan",
      "1964_Summer_Olympics"
     ]
@@ -1716,6 +2850,8 @@
     "end": 1987,
     "event": "1950–1953年韓戰；1987年六月民主抗爭。",
     "src": [
+     "x146",
+     "x147",
      "Korean_War",
      "June_Democratic_Struggle"
     ]
@@ -1728,6 +2864,9 @@
     "end": 1987,
     "event": "1946年菲律賓獨立；1986年EDSA人民力量革命。",
     "src": [
+     "x148",
+     "x149",
+     "x150",
      "Indonesian_National_Revolution",
      "People_Power_Revolution"
     ]
@@ -1740,6 +2879,8 @@
     "end": 1987,
     "event": "1948年國民保健署（NHS）成立；1982年福克蘭戰爭。",
     "src": [
+     "x151",
+     "x152",
      "National_Health_Service",
      "Falklands_War"
     ]
@@ -1752,6 +2893,8 @@
     "end": 1987,
     "event": "1958年第五共和成立；1968年五月風暴。",
     "src": [
+     "x153",
+     "x154",
      "French_Fifth_Republic",
      "May_1968_in_France"
     ]
@@ -1764,6 +2907,8 @@
     "end": 1987,
     "event": "1949年承認印尼主權；1953年北海洪水後興建三角洲工程。",
     "src": [
+     "x155",
+     "x156",
      "North_Sea_flood_of_1953",
      "Delta_Works"
     ]
@@ -1776,6 +2921,8 @@
     "end": 1987,
     "event": "1974年葡萄牙康乃馨革命；1975年佛朗哥去世後西班牙民主轉型。",
     "src": [
+     "x157",
+     "x158",
      "Carnation_Revolution",
      "Spanish_transition_to_democracy"
     ]
@@ -1788,6 +2935,8 @@
     "end": 1987,
     "event": "1962年古巴飛彈危機；1969年阿波羅11號登月。",
     "src": [
+     "x159",
+     "x160",
      "Cuban_Missile_Crisis",
      "Apollo_11"
     ]
@@ -1802,6 +2951,9 @@
     "end": 2000,
     "event": "1989年天安門廣場抗議與軍事鎮壓；1997年香港主權移交。1999年12月20日澳門主權移交。",
     "src": [
+     "x161",
+     "x162",
+     "x163",
      "1989_Tiananmen_Square_protests_and_massacre",
      "Handover_of_Hong_Kong",
      "Handover_of_Macau"
@@ -1815,6 +2967,8 @@
     "end": 2000,
     "event": "1989年昭和天皇逝世，改元平成；1990年代初泡沫經濟破滅。1999年9月東海村JCO臨界事故。",
     "src": [
+     "x164",
+     "x165",
      "Heisei_period",
      "Japanese_asset_price_bubble",
      "Tokaimura_nuclear_accident"
@@ -1828,6 +2982,10 @@
     "end": 2000,
     "event": "1988年首爾奧運；1997年亞洲金融風暴，韓國向IMF求援。金大中推行陽光政策；2000年6月舉行首次南北韓高峰會。",
     "src": [
+     "x166",
+     "x167",
+     "x168",
+     "x169",
      "1988_Summer_Olympics",
      "1997_Asian_financial_crisis",
      "Sunshine_Policy"
@@ -1841,6 +2999,8 @@
     "end": 2000,
     "event": "1997–1998年亞洲金融風暴；1998年5月蘇哈托下台。1999年8月30日東帝汶公投。",
     "src": [
+     "x170",
+     "x171",
      "Fall_of_Suharto",
      "1999_East_Timorese_independence_referendum"
     ]
@@ -1853,6 +3013,9 @@
     "end": 2000,
     "event": "1997年7月1日香港主權移交；1998年《耶穌受難日協議》。1999年蘇格蘭議會與威爾斯議會成立（權力下放）。",
     "src": [
+     "x162",
+     "x172",
+     "x173",
      "Handover_of_Hong_Kong",
      "Good_Friday_Agreement",
      "Scottish_Parliament"
@@ -1866,6 +3029,8 @@
     "end": 2000,
     "event": "1992年《馬斯垂克條約》簽署；1998年法國主辦並奪得世界盃。1999年1月1日歐元啟用，法國為首批採用國。",
     "src": [
+     "x174",
+     "x175",
      "Maastricht_Treaty",
      "1998_FIFA_World_Cup",
      "Euro"
@@ -1879,6 +3044,8 @@
     "end": 2000,
     "event": "1992年《馬斯垂克條約》於荷蘭簽署。2000年5月恩斯赫德煙火工廠爆炸。",
     "src": [
+     "x174",
+     "x176",
      "Maastricht_Treaty",
      "Enschede_fireworks_disaster"
     ]
@@ -1891,6 +3058,8 @@
     "end": 2000,
     "event": "1992年巴塞隆納奧運。1999年12月20日葡萄牙將澳門主權移交中國。",
     "src": [
+     "x177",
+     "x163",
      "1992_Summer_Olympics",
      "Handover_of_Macau"
     ]
@@ -1903,6 +3072,8 @@
     "end": 2000,
     "event": "1994年北美自由貿易協定生效。1999年12月31日美國將巴拿馬運河交還巴拿馬。",
     "src": [
+     "x178",
+     "x179",
      "North_American_Free_Trade_Agreement",
      "Torrijos–Carter_Treaties"
     ]
@@ -1917,6 +3088,8 @@
     "end": 2030,
     "event": "2001年加入世界貿易組織；2008年北京奧運。",
     "src": [
+     "x180",
+     "x181",
      "2008_Summer_Olympics"
     ]
    },
@@ -1928,6 +3101,9 @@
     "end": 2030,
     "event": "2011年3月11日東日本大震災；2019年5月1日改元令和。",
     "src": [
+     "x182",
+     "x183",
+     "x184",
      "2011_Tōhoku_earthquake_and_tsunami",
      "Reiwa_period"
     ]
@@ -1940,6 +3116,7 @@
     "end": 2030,
     "event": "2002年韓日共同主辦世界盃；2017年朴槿惠遭彈劾去職。",
     "src": [
+     "x185",
      "2002_FIFA_World_Cup",
      "Impeachment_of_Park_Geun-hye"
     ]
@@ -1952,6 +3129,8 @@
     "end": 2030,
     "event": "2004年12月南亞大海嘯，印尼亞齊受創最重；2013年海燕颱風襲菲。",
     "src": [
+     "x186",
+     "x187",
      "2004_Indian_Ocean_earthquake_and_tsunami",
      "Typhoon_Haiyan"
     ]
@@ -1964,6 +3143,8 @@
     "end": 2030,
     "event": "2016年脫歐公投；2020年1月31日正式退出歐盟。",
     "src": [
+     "x188",
+     "x189",
      "Brexit"
     ]
    },
@@ -1975,6 +3156,8 @@
     "end": 2030,
     "event": "2002年歐元紙鈔與硬幣開始流通；2015年11月巴黎恐怖攻擊。",
     "src": [
+     "x190",
+     "x175",
      "Euro",
      "November_2015_Paris_attacks"
     ]
@@ -1987,6 +3170,7 @@
     "end": 2030,
     "event": "2001年荷蘭成為世界上第一個承認同性婚姻的國家。",
     "src": [
+     "x191",
      "Same-sex_marriage_in_the_Netherlands"
     ]
    },
@@ -1998,6 +3182,7 @@
     "end": 2030,
     "event": "2004年3月馬德里火車爆炸；2010年代歐債危機。",
     "src": [
+     "x192",
      "2004_Madrid_train_bombings",
      "European_debt_crisis"
     ]
@@ -2010,6 +3195,8 @@
     "end": 2030,
     "event": "2001年9月11日攻擊事件；2010年海地大地震。",
     "src": [
+     "x193",
+     "x194",
      "September_11_attacks",
      "2010_Haiti_earthquake"
     ]
