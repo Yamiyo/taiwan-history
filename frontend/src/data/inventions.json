@@ -23,6 +23,24 @@
    },
    "sources": [
     {
+     "title": "Linda Hall Library：The Diamond Sutra（868 年 5 月 11 日刊印，現存最早有明確日期的完整印刷書）",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/the-diamond-sutra/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "國家文化記憶庫（文化部）：台灣活版印刷興衰產業史（1880 年長老教會帶入活字印刷；1885 年聚珍堂出版《台灣府城教會報》）",
+     "url": "https://tcmb.culture.tw/zh-tw/detail?id=550702&indexCode=Culture_Invisible&recOffset=4",
+     "kind": "official",
+     "scope": "taiwan"
+    },
+    {
+     "title": "台灣宣教基金會（長老教會刊物 PDF）：巴克禮 1884 年創設聚珍堂，為台灣第一家西式印刷所；1885 年 7 月發行《台灣府城教會報》",
+     "url": "https://taiwanmissionfoundation.org/pdf/17%E9%81%87%E6%8C%AB%E6%84%88%E5%A0%85%E5%BC%B7267-272.pdf",
+     "kind": "reference",
+     "scope": "taiwan"
+    },
+    {
      "title": "Wikipedia: Diamond Sutra",
      "url": "https://en.wikipedia.org/wiki/Diamond_Sutra",
      "scope": "world"
@@ -50,6 +68,18 @@
    },
    "sources": [
     {
+     "title": "History of Information（Jeremy Norman）：The Invention of Movable Type in China, circa 1041 to 1048",
+     "url": "https://historyofinformation.com/detail.php?id=19",
+     "kind": "reference",
+     "scope": "world"
+    },
+    {
+     "title": "Encyclopedia.com（Gale）：Pi Sheng（fl. 1030s–1040s）",
+     "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/pi-sheng",
+     "kind": "reference",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Movable type",
      "url": "https://en.wikipedia.org/wiki/Movable_type",
      "scope": "world"
@@ -71,6 +101,12 @@
     "note": "到台灣的第一個年份未查到可靠資料，故不列。"
    },
    "sources": [
+    {
+     "title": "Robert C. Williams Museum of Papermaking（Georgia Tech）：The Birth of Papermaking",
+     "url": "https://paper.gatech.edu/early-papermaking",
+     "kind": "academic",
+     "scope": "world"
+    },
     {
      "title": "Wikipedia: Cai Lun",
      "url": "https://en.wikipedia.org/wiki/Cai_Lun",
@@ -94,6 +130,12 @@
    },
    "sources": [
     {
+     "title": "Needham & Yates, Science and Civilisation in China vol.5 pt.6 Military Technology: Missiles and Sieges（Cambridge Univ. Press 1994；archive.org 掃描全文）",
+     "url": "https://archive.org/download/science-and-civilisation-in-china-volume-5-chemistry-and-chemical-technology-par_20210927_1445/Science%20and%20Civilisation%20in%20China%20Volume%205,%20Chemistry%20and%20Chemical%20Technology%20Part%206,%20Military%20Technology%20Missiles%20and%20Sieges%20by%20Joseph%20Needham,%20Robin%20D.%20S.%20Yates%20(z-lib.org)_text.pdf",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Gunpowder",
      "url": "https://en.wikipedia.org/wiki/Gunpowder",
      "scope": "world"
@@ -115,6 +157,18 @@
     "note": "到台灣的第一個年份未查到可靠資料，故不列。"
    },
    "sources": [
+    {
+     "title": "IEEE Spectrum（IEEE The Institute）：History Lesson: The Magnetic Compass",
+     "url": "https://spectrum.ieee.org/history-lesson-the-magnetic-compass",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "Needham & Yates（Cambridge UP）：vol.5 pt.6 中對《武經總要》成書年代",
+     "url": "https://archive.org/download/science-and-civilisation-in-china-volume-5-chemistry-and-chemical-technology-par_20210927_1445/Science%20and%20Civilisation%20in%20China%20Volume%205,%20Chemistry%20and%20Chemical%20Technology%20Part%206,%20Military%20Technology%20Missiles%20and%20Sieges%20by%20Joseph%20Needham,%20Robin%20D.%20S.%20Yates%20(z-lib.org)_text.pdf",
+     "kind": "academic",
+     "scope": "world"
+    },
     {
      "title": "Wikipedia: Compass",
      "url": "https://en.wikipedia.org/wiki/Compass",
@@ -138,6 +192,12 @@
    },
    "sources": [
     {
+     "title": "The Mariners' Museum：Ages of Exploration — Caravel",
+     "url": "https://exploration.marinersmuseum.org/watercraft/caravel/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Caravel",
      "url": "https://en.wikipedia.org/wiki/Caravel",
      "scope": "world"
@@ -159,6 +219,12 @@
     "note": "到台灣的第一個年份未查到可靠資料，故不列。"
    },
    "sources": [
+    {
+     "title": "Rice University Galileo Project：Hans Lipperhey",
+     "url": "https://web.archive.org/web/2023/http://galileo.rice.edu/sci/lipperhey.html",
+     "kind": "academic",
+     "scope": "world"
+    },
     {
      "title": "Wikipedia: Hans Lipperhey",
      "url": "https://en.wikipedia.org/wiki/Hans_Lipperhey",
@@ -182,6 +248,18 @@
    },
    "sources": [
     {
+     "title": "U.S. National Library of Medicine：Smallpox — Vaccination",
+     "url": "https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "Harvard Countway Library：To Slay the Devouring Monster — Edward Jenner",
+     "url": "https://collections.countway.harvard.edu/onview/exhibits/show/to-slay-the-devouring-monster/edward-jenner",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Edward Jenner",
      "url": "https://en.wikipedia.org/wiki/Edward_Jenner",
      "scope": "world"
@@ -204,6 +282,18 @@
    },
    "sources": [
     {
+     "title": "Science Museum（倫敦）部落格：In Pursuit Of Power（機械工程策展人 Ben Russell）",
+     "url": "https://blog.sciencemuseum.org.uk/a-new-age/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "BBC Devon History：Newcomen's steam revolution",
+     "url": "https://www.bbc.co.uk/devon/content/articles/2008/01/30/thomas_newcomen_feature.shtml",
+     "kind": "reference",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Newcomen atmospheric engine",
      "url": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
      "scope": "world"
@@ -225,6 +315,18 @@
     "note": "台灣第一條鐵路由劉銘傳推動，基隆—台北段 1891 年完工通車。"
    },
    "sources": [
+    {
+     "title": "National Railway Museum（Science Museum Group）部落格：2025 Celebrating 200 Years of the Stockton & Darlington Railway",
+     "url": "https://blog.railwaymuseum.org.uk/2025-celebrating-200-years-of-the-stockton-darlington-railway/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "交通部臺灣鐵路管理局：臺北車站出版品（Taipei Station，PDF）",
+     "url": "https://tip.railway.gov.tw/tra-tip-web/tip/file/ef87452a-34df-4808-97c0-c74b05b969a6",
+     "kind": "official",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Stockton and Darlington Railway",
      "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
@@ -253,6 +355,12 @@
    },
    "sources": [
     {
+     "title": "Friends of Clermont（紐約州 Clermont 歷史園區友會，web.archive 存檔）：Livingston-Fulton Steamboat 1807–2007",
+     "url": "https://web.archive.org/web/20080611080535/http:/www.friendsofclermont.org/steamboat/history.html",
+     "kind": "reference",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: North River Steamboat",
      "url": "https://en.wikipedia.org/wiki/North_River_Steamboat",
      "scope": "world"
@@ -274,6 +382,18 @@
     "note": "福建巡撫丁日昌任內在台灣架設中國第一條電報線，約 1877 年；1886–88 年另建台南到淡水的電報線。"
    },
    "sources": [
+    {
+     "title": "Library of Congress：Samuel F. B. Morse Papers — Invention of the Telegraph",
+     "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/invention-of-the-telegraph/",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "哥倫比亞大學商學院 CITI：Noam 編《Telecommunications in the Pacific Basin》Taiwan 章（Tseng & Mao）",
+     "url": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/CITI/Articles/Taiwan.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Electrical telegraph",
      "url": "https://en.wikipedia.org/wiki/Electrical_telegraph",
@@ -307,6 +427,24 @@
    },
    "sources": [
     {
+     "title": "Library of Congress：The Daguerreotype Medium",
+     "url": "https://www.loc.gov/static/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "Nature World Library of Science：Science Photography Spotlight",
+     "url": "https://www.nature.com/wls/spotlight/science-photography-10285104",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "Taipei Times：Rediscovering the heritage photographed in 1871",
+     "url": "https://www.taipeitimes.com/News/feat/archives/2020/07/10/2003739669",
+     "kind": "reference",
+     "scope": "taiwan"
+    },
+    {
      "title": "Wikipedia: Daguerreotype",
      "url": "https://en.wikipedia.org/wiki/Daguerreotype",
      "scope": "world"
@@ -334,6 +472,18 @@
    },
    "sources": [
     {
+     "title": "Library of Congress Research Guides：Invention of the Telephone — Topics in Chronicling America",
+     "url": "https://guides.loc.gov/chronicling-america-telephone-invention",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "Google Patents：US174465A Improvement in telegraphy（Bell，美國專利 174,465 原文）",
+     "url": "https://patents.google.com/patent/US174465A/en",
+     "kind": "reference",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Telephone",
      "url": "https://en.wikipedia.org/wiki/Telephone",
      "scope": "world"
@@ -355,6 +505,18 @@
     "note": "巡撫劉銘傳在台北設「興市公司」，用小型蒸汽發電機供照明，約 1888 年，僅維持月餘。"
    },
    "sources": [
+    {
+     "title": "U.S. National Park Service, Thomas Edison NHP：The Electric Light System",
+     "url": "https://home.nps.gov/edis/learn/kidsyouth/the-electric-light-system-phonograph-motion-pictures.htm",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "Open-access 期刊 MOJ Civil Engineering：Neiwan hydro powerhouse（A conceptual reconstruction study）",
+     "url": "https://medcraveonline.com/MOJCE/MOJCE-05-00144.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Incandescent light bulb",
      "url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
@@ -382,6 +544,30 @@
     "note": "龜山水力發電所 1905 年完工，8 月起供電給台北三市街。"
    },
    "sources": [
+    {
+     "title": "ETHW（IEEE）：Pearl Street Station",
+     "url": "https://ethw.org/Pearl_Street_Station",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "IEEE Power & Energy Magazine：History（Pearl Street 站）",
+     "url": "https://magazine.ieee-pes.org/marchapril-2013/history-7/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "Open-access 期刊 MOJ Civil Engineering：Neiwan hydro powerhouse",
+     "url": "https://medcraveonline.com/MOJCE/MOJCE-05-00144.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
+    {
+     "title": "期刊 J. Cultural Heritage / Architecture & Urbanism：Historical development and heritage significance of hydropower plants in Taiwan（Tkáč & Deng）",
+     "url": "https://www.accscience.com/journal/JCAU/articles/online_first/5639",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Pearl Street Station",
      "url": "https://en.wikipedia.org/wiki/Pearl_Street_Station",
@@ -411,6 +597,18 @@
    },
    "sources": [
     {
+     "title": "UNESCO Memory of the World：Patent DRP 37435 \"Vehicle with gas engine operation\" submitted by Carl Benz, 1886（世界記憶名錄）",
+     "url": "https://www.unesco.org/en/memory-world/patent-drp-37435-vehicle-gas-engine-operation-submitted-carl-benz-1886",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "Mercedes-Benz Group：Pioneering spirit in the DNA since 1886",
+     "url": "https://group.mercedes-benz.com/company/tradition/company-history/pioneering-spirit-in-the-dna.html",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Benz Patent-Motorwagen",
      "url": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
      "scope": "world"
@@ -432,6 +630,18 @@
     "note": "台北捷運木柵線 1996 年 3 月 28 日開始營運。"
    },
    "sources": [
+    {
+     "title": "TfL（倫敦交通局）：Tube 160 Heritage Leaflet（FOI 公開 PDF）",
+     "url": "https://foi.tfl.gov.uk/FOI-0773-2324/TUBE160%20Heritage%20Leaflet.pdf",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "臺北市政府捷運工程局：本局29週年局慶暨工程回顧展（《捷運工程》公報 PDF）",
+     "url": "https://www-ws.gov.taipei/001/Upload/388/relfile/19519/3247144/f892239b-2907-4443-bdc6-e22b4e349940.pdf",
+     "kind": "official",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Metropolitan Railway",
      "url": "https://en.wikipedia.org/wiki/Metropolitan_Railway",
@@ -460,6 +670,12 @@
    },
    "sources": [
     {
+     "title": "美國國家航空太空博物館（Smithsonian NASM）：The Wright Brothers Made History at Kitty Hawk",
+     "url": "https://airandspace.si.edu/stories/editorial/wright-brothers-made-history-kitty-hawk",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Wright Flyer",
      "url": "https://en.wikipedia.org/wiki/Wright_Flyer",
      "scope": "world"
@@ -486,6 +702,18 @@
     "note": "1928 年台北放送局（JFAK）開始試驗性廣播。"
    },
    "sources": [
+    {
+     "title": "IEEE ETHW：Milestones: Westinghouse Radio Station KDKA, 1920",
+     "url": "https://ethw.org/Milestones:Westinghouse_Radio_Station_KDKA,_1920",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "日本ラジオ博物館：台湾の放送とラジオ",
+     "url": "https://www.japanradiomuseum.com/taiwanradio",
+     "kind": "reference",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: KDKA (AM)",
      "url": "https://en.wikipedia.org/wiki/KDKA_(AM)",
@@ -514,6 +742,24 @@
    },
    "sources": [
     {
+     "title": "英國國家科學與媒體博物館（National Science and Media Museum）：The Lumière brothers: pioneers of cinema and photography",
+     "url": "https://blog.scienceandmediamuseum.org.uk/the-lumiere-brothers-pioneers-of-cinema-and-colour-photography/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "BFI Sight & Sound：In the beginning: cinema's murky origin story",
+     "url": "https://www.bfi.org.uk/sight-and-sound/features/origins-cinema-early-inventors-pioneers",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "UC Berkeley Cinemaspace（Internet Archive 存檔）：Taiwanese Cinema – From the Beginning to the New Cinema",
+     "url": "https://web.archive.org/web/20080705014230/http:/cinemaspace.berkeley.edu/Papers/CityOfSadness/behind2.html",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
+    {
      "title": "Wikipedia: Lumière brothers",
      "url": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re",
      "scope": "world"
@@ -540,6 +786,24 @@
     "note": "台視 1962 年開播，是台灣第一家電視台。"
    },
    "sources": [
+    {
+     "title": "IEEE ETHW：Milestones: First Public Demonstration of Television, 1926",
+     "url": "https://ethw.org/Milestones:First_Public_Demonstration_of_Television,_1926",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "英國國家科學與媒體博物館：History of British television: Timeline, 1926–2017",
+     "url": "https://blog.scienceandmediamuseum.org.uk/history-of-british-television-timeline/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "University of North Texas（碩士論文，Li）：Television in Taiwan（Taiwan Television 發展史）",
+     "url": "https://digital.library.unt.edu/ark:/67531/metadc504297/m2/1/high_res_d/1002775698-Li.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: John Logie Baird",
      "url": "https://en.wikipedia.org/wiki/John_Logie_Baird",
@@ -568,6 +832,12 @@
    },
    "sources": [
     {
+     "title": "英國科學博物館（Science Museum）：How was penicillin developed?",
+     "url": "https://www.sciencemuseum.org.uk/objects-and-stories/how-was-penicillin-developed",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Penicillin",
      "url": "https://en.wikipedia.org/wiki/Penicillin",
      "scope": "world"
@@ -589,6 +859,24 @@
     "note": "台灣從未研製或使用核武，不適用「到台灣」。"
    },
    "sources": [
+    {
+     "title": "美國國家公園署（NPS）：Trinity Site, NM",
+     "url": "https://www.nps.gov/places/000/trinity-site.htm",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "美國能源部（DOE）：Trinity Site – World's First Nuclear Explosion",
+     "url": "https://www.energy.gov/lm/trinity-site-worlds-first-nuclear-explosion",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "NPS Manhattan Project NHP：Atomic Bomb Survivors",
+     "url": "https://www.nps.gov/mapr/learn/historyculture/atomic-bomb-survivors.htm",
+     "kind": "official",
+     "scope": "world"
+    },
     {
      "title": "Wikipedia: Trinity (nuclear test)",
      "url": "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)",
@@ -612,6 +900,18 @@
    },
    "sources": [
     {
+     "title": "IEEE ETHW：Bell Demonstrates Transistor",
+     "url": "https://ethw.org/Bell_Demonstrates_Transistor",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "IEEE Electron Devices Society：75th Anniversary of the Transistor",
+     "url": "https://eds.ieee.org/about-eds/75th-anniversary-of-the-transistor",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Transistor",
      "url": "https://en.wikipedia.org/wiki/Transistor",
      "scope": "world"
@@ -633,6 +933,18 @@
     "note": "到台灣的第一個年份未查到可靠資料，故不列。"
    },
    "sources": [
+    {
+     "title": "IEEE ETHW：Milestones: First Semiconductor Integrated Circuit (IC), 1958",
+     "url": "https://ethw.org/Milestones:First_Semiconductor_Integrated_Circuit_(IC),_1958",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "德國專利商標局（DPMA）：Jack Kilby & Integrated Circuit",
+     "url": "https://www.dpma.de/en/explore/milestones/computer-pioneers/jack-kilby-integrated-circuit",
+     "kind": "official",
+     "scope": "world"
+    },
     {
      "title": "Wikipedia: Integrated circuit",
      "url": "https://en.wikipedia.org/wiki/Integrated_circuit",
@@ -656,6 +968,18 @@
     "note": "1999 年 1 月 27 日福爾摩沙衛星一號發射成功，是台灣第一顆自製的科學實驗衛星。"
    },
    "sources": [
+    {
+     "title": "NASA：The Dawn of the Space Age",
+     "url": "https://www.nasa.gov/history/dawn-of-the-space-age/",
+     "kind": "official",
+     "scope": "world"
+    },
+    {
+     "title": "NASA NSSDC：SPACEWARN Bulletin 543",
+     "url": "https://nssdc.gsfc.nasa.gov/spacewarn/spx543.html",
+     "kind": "official",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Sputnik 1",
      "url": "https://en.wikipedia.org/wiki/Sputnik_1",
@@ -684,6 +1008,12 @@
    },
    "sources": [
     {
+     "title": "賓州大學工程學院（Penn Engineering）：ENIAC",
+     "url": "https://www.engineering.upenn.edu/about/history-heritage/eniac/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: ENIAC",
      "url": "https://en.wikipedia.org/wiki/ENIAC",
      "scope": "world"
@@ -705,6 +1035,30 @@
     "note": "1991 年 12 月 3 日台灣學術網路 TANet 以專線連接美國，成為台灣第一條跨國網路連線。"
    },
    "sources": [
+    {
+     "title": "IEEE ETHW：Milestones: Birthplace of the Internet, 1969",
+     "url": "https://ethw.org/Milestones:Birthplace_of_the_Internet,_1969",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "SRI International：ARPANET",
+     "url": "https://www.sri.com/hoi/arpanet/",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "教育部電子計算機中心簡報（stp.nstc.gov.tw）：TANet",
+     "url": "https://stp.nstc.gov.tw/File/147E4B7B86FCA02F",
+     "kind": "official",
+     "scope": "taiwan"
+    },
+    {
+     "title": "APNIC：Internet in Taiwan（APSTER 第 19 期）",
+     "url": "https://www.apnic.net/archive/apster-newsletter/issue-19.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: ARPANET",
      "url": "https://en.wikipedia.org/wiki/ARPANET",
@@ -733,6 +1087,12 @@
    },
    "sources": [
     {
+     "title": "IEEE ETHW：Handheld Wireless Telephone",
+     "url": "https://ethw.org/Handheld_Wireless_Telephone",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
      "title": "Wikipedia: Mobile phone",
      "url": "https://en.wikipedia.org/wiki/Mobile_phone",
      "scope": "world"
@@ -759,6 +1119,24 @@
     "note": "台灣高鐵 2007 年通車。"
    },
    "sources": [
+    {
+     "title": "IEEE ETHW：Milestones: Tokaido Shinkansen (Bullet Train), 1964",
+     "url": "https://ethw.org/Milestones:Tokaido_Shinkansen_(Bullet_Train),_1964",
+     "kind": "academic",
+     "scope": "world"
+    },
+    {
+     "title": "東日本鐵道文化財團 JRTR 48：High-Speed Railways in Asia",
+     "url": "https://www.ejrcf.or.jp/jrtr/jrtr48/pdf/f40_Shi.pdf",
+     "kind": "academic",
+     "scope": "taiwan"
+    },
+    {
+     "title": "交通部觀光署（日文站）：台湾高鉄の旅",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?sNo=0015500",
+     "kind": "official",
+     "scope": "taiwan"
+    },
     {
      "title": "Wikipedia: Tokaido Shinkansen",
      "url": "https://en.wikipedia.org/wiki/Tokaido_Shinkansen",

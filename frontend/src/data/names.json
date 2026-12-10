@@ -52,6 +52,12 @@
    "summary": "日本文獻曾稱臺灣為「高砂」或「高砂國」，一說來自「打狗山」的音轉，日本江戶時代沿用，後來也衍生出「高砂族」稱呼原住民。此詞源有不同說法，並非單一定論。",
    "sources": [
     {
+     "title": "コトバンク／ブリタニカ国際大百科事典 小項目：高山国（日本稱臺灣為「高砂國」，語源可能來自西海岸打狗山）",
+     "url": "https://kotobank.jp/word/%E9%AB%98%E5%B1%B1%E5%9B%BD-62111",
+     "kind": "reference",
+     "verified": true
+    },
+    {
      "title": "維基百科：台湾的名称（高砂）",
      "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
      "verified": true
@@ -73,11 +79,6 @@
    "summary": "「福爾摩沙」源自葡萄牙語 Ilha Formosa（美麗島），一般傳說是1544年葡萄牙水手望見而得名。但這個說法缺乏直接證據，也有學者（如中研院翁佳音）主張最初所指未必是臺灣，甚至可能是沖繩。之後西方長期以此稱臺灣。",
    "sources": [
     {
-     "title": "維基百科：台湾的名称（福爾摩沙）",
-     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
-     "verified": true
-    },
-    {
      "title": "中華民國駐墨西哥代表處：臺灣專家認為被葡萄牙人命名為Formosa的島嶼可能是沖繩（引述中研院翁佳音研究）",
      "url": "https://www.taiwanembassy.org/mx_es/post/16725.html",
      "verified": true
@@ -85,6 +86,23 @@
     {
      "title": "中華民國政府入口網 Taiwan.gov.tw：歷史時間軸（1500年代歐洲水手紀錄 Ilha Formosa）",
      "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／平凡社《世界大百科事典（旧版）》：Formosa（葡萄牙人望見島稱 Ilha Formosa「美麗島」）",
+     "url": "https://kotobank.jp/word/formosa-1232359",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "霞山会（日本公益財團）：台湾の英名「Formosa」の公的通用史（葡萄牙船員於16世紀半ば稱 Ilha Formosa）",
+     "url": "https://www.kazankai.org/media/cl/a534",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：台湾的名称（福爾摩沙）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
      "verified": true
     }
    ]
@@ -120,6 +138,35 @@
    "summary": "「大員」最早見於1603年〈東番記〉，原指今臺南安平一帶的海灣與沙洲，荷蘭人音寫為 Tayouan，是今日「臺灣」一詞的來源。詞源有數說：漢人稱「大灣」的音變、西拉雅語「交會之地」或「濱海之地」、大武壠族的自稱，以及連橫的「埋冤」說（翁佳音認為是附會）。",
    "sources": [
     {
+     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
+     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
+     "verified": true
+    },
+    {
+     "title": "台灣光華雜誌（外交部出版）：What Happened in 1624?（荷蘭東印度公司1624年登陸臺灣的『大員』，今臺南安平）",
+     "url": "https://www.taiwan-panorama.com/en/Articles/Details?CatId=10&Guid=fc99eb0d-6e9f-4d5b-be6f-6ce22cdfcbce",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "Tonio Andrade（哥倫比亞大學出版社 Gutenberg-e）：How Taiwan Became Chinese, Ch.4（Bay of Tayouan 為1610-20年代臺灣首要港口）",
+     "url": "https://web.archive.org/web/20071121160327/http:/www.gutenberg-e.org/andrade/andrade04.html",
+     "kind": "academic",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／平凡社《世界大百科事典（旧版）》：台湾府（『台湾』本指南部平埔部落，設府後成全島稱呼）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E6%B9%BE%E5%BA%9C-1360156",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "BBC Travel：Tainan, the 400-year-old cradle of Taiwanese culture（新聞/旅遊，供補充）",
+     "url": "https://www.bbc.com/travel/article/20240710-tainan-the-400-year-old-cradle-of-taiwanese-culture",
+     "kind": "reference",
+     "verified": true
+    },
+    {
      "title": "維基百科：大員",
      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
      "verified": true
@@ -127,11 +174,6 @@
     {
      "title": "維基百科：台湾的名称（臺灣名稱的由來）",
      "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
-     "verified": true
-    },
-    {
-     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
-     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
      "verified": true
     }
    ]
@@ -146,6 +188,23 @@
    "summary": "北臺灣的「雞籠」（今基隆）與「淡水」是常見的古地名。1626年西班牙人以基隆和平島為據點，並在淡水一帶建立貿易中繼基地。「淡水」得名自淡水河。〈東番記〉中已出現「小淡水」之名。這些地名後來分別演變為今日的基隆與淡水。",
    "sources": [
     {
+     "title": "コトバンク：キールン（基隆）— 17世紀スペイン人により港が開かれた",
+     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
+     "verified": true
+    },
+    {
+     "title": "Tonio Andrade（Columbia University Press, Gutenberg-e）：How Taiwan Became Chinese, Ch.4 La Isla Hermosa（西班牙1626年在雞籠灣建要塞，隨後在淡水建要塞）",
+     "url": "https://web.archive.org/web/20071121160327/http:/www.gutenberg-e.org/andrade/andrade04.html",
+     "kind": "academic",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／平凡社《世界大百科事典（旧版）》：サン・サルバドル城（1626年西班牙在淡水建聖多明哥城、在基隆建聖薩爾瓦多城）",
+     "url": "https://kotobank.jp/word/%E3%81%95%E3%82%93%E3%81%95%E3%82%8B%E3%81%B0%E3%81%A9%E3%82%8B%E5%9F%8E-1326589",
+     "kind": "reference",
+     "verified": true
+    },
+    {
      "title": "維基百科：基隆市（古名雞籠；西班牙人以和平島為基地）",
      "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E5%B8%82",
      "verified": true
@@ -153,11 +212,6 @@
     {
      "title": "維基百科：淡水區（舊稱滬尾，得名自淡水河）",
      "url": "https://zh.wikipedia.org/wiki/%E6%B7%A1%E6%B0%B4%E5%8D%80",
-     "verified": true
-    },
-    {
-     "title": "コトバンク：キールン（基隆）— 17世紀スペイン人により港が開かれた",
-     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
      "verified": true
     }
    ]
@@ -171,6 +225,24 @@
    "era_hint": "鄭氏時期",
    "summary": "1661年鄭成功攻臺，將赤崁一帶改稱「東都明京」，設一府二縣，並把原稱「臺灣」的一鯤鯓改名「安平鎮」。之後鄭經改稱「東寧」，因此鄭氏政權後來也常稱「東寧王國」。",
    "sources": [
+    {
+     "title": "コトバンク／日本大百科全書・旺文社世界史事典：ゼーランディア城（1661年鄭成功攻陷荷蘭人熱蘭遮城，改稱安平鎮）",
+     "url": "https://kotobank.jp/word/%E3%81%9C%E3%83%BC%E3%82%89%E3%82%93%E3%81%A7%E3%81%84%E3%81%82%E5%9F%8E-3157538",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／平凡社《世界大百科事典》：台南（1661年鄭成功占領普羅民遮城，設承天府為首府）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E5%8D%97-557989",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "日本科學技術振興機構（JST）研究開發戰略中心：科学技術・イノベーション動向報告 台湾編（2016年度版）",
+     "url": "https://www.jst.go.jp/crds/report/TW20170428.html",
+     "kind": "official",
+     "verified": true
+    },
     {
      "title": "維基百科：大員（鄭成功改稱東都明京、安平鎮）",
      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
@@ -193,13 +265,25 @@
    "summary": "清朝於1683年取得臺灣，1684年設置臺灣府，隸屬福建省，府治在今臺南。此後「臺灣」由一處地名逐漸成為全島的固定稱呼。臺灣府存續到1895年，其轄區在清末多次調整。",
    "sources": [
     {
-     "title": "維基百科：臺灣府",
-     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
+     "title": "Taiwan.gov.tw：歷史時間軸（1683年清朝控制臺灣）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
      "verified": true
     },
     {
-     "title": "Taiwan.gov.tw：歷史時間軸（1683年清朝控制臺灣）",
-     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "title": "コトバンク／平凡社《世界大百科事典（旧版）》：台湾府（1683入清版圖，1684年設台湾府隷屬福建省）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E6%B9%BE%E5%BA%9C-1360156",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／日本大百科全書：台南（1684年清置台湾県，為台灣政治中心200餘年）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E5%8D%97-557989",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：臺灣府",
+     "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
      "verified": true
     },
     {
@@ -221,6 +305,24 @@
     {
      "title": "Taiwan.gov.tw：歷史時間軸（1885年臺灣建省）",
      "url": "https://www.taiwan.gov.tw/content_3.php",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／ブリタニカ・世界大百科事典：劉銘伝（1885年台灣省新設，劉銘傳任巡撫）",
+     "url": "https://kotobank.jp/word/%E5%8A%89%E9%8A%98%E4%BC%9D-149794",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／平凡社《世界大百科事典》：台南（1885年省都遷臺北後，1887年改稱安平縣）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E5%8D%97-557989",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／日本大百科全書・ブリタニカ：台中（舊稱大墩；1887年設台湾県、1885年省設置時台中成省都）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E4%B8%AD-557783",
+     "kind": "reference",
      "verified": true
     },
     {
@@ -250,6 +352,24 @@
      "verified": true
     },
     {
+     "title": "アジア歴史資料センター（JACAR・國立公文書館）：描かれた日清戦争「明治28年5月29日 日本軍が台湾北部に上陸」",
+     "url": "https://jacar.go.jp/exhibition/jacarbl-fsjwar-j/main/18950529/index.html",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "アジア歴史資料センター（JACAR）辞書：台湾総督府（1895年6月台北始政式；1945年10月26日統治機能停止）",
+     "url": "https://www.jacar.archives.go.jp/das/term-en/00001842",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "アジア歴史資料センター（JACAR）辞書：樺山資紀（1895年任台湾総督）",
+     "url": "https://www.jacar.archives.go.jp/das/term/00000486",
+     "kind": "official",
+     "verified": true
+    },
+    {
      "title": "Wikipedia: Governor-General of Taiwan（1895年5月10日設置，1945年廢止）",
      "url": "https://en.wikipedia.org/wiki/Governor-General_of_Taiwan",
      "verified": true
@@ -271,6 +391,18 @@
      "verified": true
     },
     {
+     "title": "アジア歴史資料センター（JACAR）特展：第7章 台湾（1945年10月25日台北公會堂陳儀受降）",
+     "url": "https://www.jacar.go.jp/exhibition/shusen80/chapter7/",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "朝日新聞：台湾人の歴史を取り戻す（1945年10月25日台北公會堂受降照片說明）",
+     "url": "https://www.asahi.com/articles/ASTBN2FBZTBNUHBI00KM.html",
+     "kind": "reference",
+     "verified": true
+    },
+    {
      "title": "Wikipedia: Governor-General of Taiwan（1945年10月25日由臺灣省接替）",
      "url": "https://en.wikipedia.org/wiki/Governor-General_of_Taiwan",
      "verified": true
@@ -287,13 +419,13 @@
    "summary": "現今實際治理這座島的政府正式國號為「中華民國」，國際間與日常多稱「Taiwan／臺灣」。「臺」與「台」為異體字，官方文書多用「臺」，民間常用「台」；教育部自2010年起公文一律用「臺灣」。有關臺灣主權與地位，各方存在不同主張，本站只陳述名稱的使用情況。",
    "sources": [
     {
-     "title": "維基百科：台湾的名称（臺與台的用字與教育部2010年規定）",
-     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
+     "title": "Taiwan.gov.tw：歷史（中華民國政府1949年遷臺、實際管轄範圍）",
+     "url": "https://www.taiwan.gov.tw/content_3.php",
      "verified": true
     },
     {
-     "title": "Taiwan.gov.tw：歷史（中華民國政府1949年遷臺、實際管轄範圍）",
-     "url": "https://www.taiwan.gov.tw/content_3.php",
+     "title": "維基百科：台湾的名称（臺與台的用字與教育部2010年規定）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E6%B9%BE%E7%9A%84%E5%90%8D%E7%A7%B0",
      "verified": true
     }
    ]
@@ -318,13 +450,19 @@
      "verified": true
     },
     {
-     "title": "維基百科：打狗（地名由來與1920年改名）",
-     "url": "https://zh.wikipedia.org/wiki/%E6%89%93%E7%8B%97",
+     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
+     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
      "verified": true
     },
     {
-     "title": "Taipei Times 社論：Names can tell us more of Taiwan's whole story",
-     "url": "https://www.taipeitimes.com/News/editorials/archives/2025/11/30/2003848055",
+     "title": "nippon.com（日本公益財團 Nippon Communications Foundation）：「打狗」から「高雄」へ ――高雄の由来は京都？ 東京？",
+     "url": "https://www.nippon.com/ja/articles/-/6347",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：打狗（地名由來與1920年改名）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%89%93%E7%8B%97",
      "verified": true
     }
    ]
@@ -342,13 +480,13 @@
    "lng": 121.4993,
    "sources": [
     {
-     "title": "維基百科：萬華區（艋舺舊名、1920年改稱萬華）",
-     "url": "https://zh.wikipedia.org/wiki/%E8%90%AC%E8%8F%AF%E5%8D%80",
+     "title": "日本統治時代の地名、今も…（轉述教育部整理的1920年改名地名）",
+     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
      "verified": true
     },
     {
-     "title": "日本統治時代の地名、今も…（轉述教育部整理的1920年改名地名）",
-     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
+     "title": "維基百科：萬華區（艋舺舊名、1920年改稱萬華）",
+     "url": "https://zh.wikipedia.org/wiki/%E8%90%AC%E8%8F%AF%E5%8D%80",
      "verified": true
     }
    ]
@@ -365,6 +503,12 @@
    "lat": 24.1439,
    "lng": 120.6794,
    "sources": [
+    {
+     "title": "コトバンク／日本大百科全書・ブリタニカ：台中（舊稱大墩，1896年改稱台中）",
+     "url": "https://kotobank.jp/word/%E5%8F%B0%E4%B8%AD-557783",
+     "kind": "reference",
+     "verified": true
+    },
     {
      "title": "維基百科：臺中市（舊稱大墩、1887年省城規劃、1896年臺中縣）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82",
@@ -390,13 +534,25 @@
    "lng": 120.4497,
    "sources": [
     {
-     "title": "維基百科：嘉義市（諸羅山由來、1787年賜名嘉義）",
-     "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E5%B8%82",
+     "title": "交通部觀光署：嘉義市（舊名諸羅、1786年林爽文事件中諸羅守城）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003117",
      "verified": true
     },
     {
-     "title": "交通部觀光署：嘉義市（舊名諸羅、1786年林爽文事件中諸羅守城）",
-     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003117",
+     "title": "嘉義市政府文化局（嘉義市立博物館）：Looking Towards Jhuluo",
+     "url": "https://museum.chiayi.gov.tw/English/Exhibition/PermanentExhibitionEn/ProspectEn.htm",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "コトバンク／山川世界史小辞典・平凡社：林爽文の乱（1786年占領彰化、諸羅(現在の嘉義)）",
+     "url": "https://kotobank.jp/word/%E6%9E%97%E7%88%BD%E6%96%87%E3%81%AE%E4%B9%B1-1607736",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：嘉義市（諸羅山由來、1787年賜名嘉義）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E7%BE%A9%E5%B8%82",
      "verified": true
     }
    ]
@@ -414,13 +570,19 @@
    "lng": 121.7419,
    "sources": [
     {
-     "title": "維基百科：基隆市（1875年設治並更名）",
-     "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E5%B8%82",
+     "title": "コトバンク：キールン（1875年清朝政府が「基地昌隆」の意で改名）",
+     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
      "verified": true
     },
     {
-     "title": "コトバンク：キールン（1875年清朝政府が「基地昌隆」の意で改名）",
-     "url": "https://kotobank.jp/word/%E3%81%8D%E3%83%BC%E3%82%8B%E3%82%93-3149396",
+     "title": "コトバンク／平凡社《世界大百科事典》：劉銘伝（基隆―新竹鐵路，印證基隆港航運地位）",
+     "url": "https://kotobank.jp/word/%E5%8A%89%E9%8A%98%E4%BC%9D-149794",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：基隆市（1875年設治並更名）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%9F%BA%E9%9A%86%E5%B8%82",
      "verified": true
     }
    ]
@@ -438,13 +600,13 @@
    "lng": 120.9714,
    "sources": [
     {
-     "title": "維基百科：新竹市（1875年竹塹改稱新竹）",
-     "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%AB%B9%E5%B8%82",
+     "title": "交通部觀光署：新竹市（1875年竹塹改為新竹城）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003109",
      "verified": true
     },
     {
-     "title": "交通部觀光署：新竹市（1875年竹塹改為新竹城）",
-     "url": "https://jp.taiwan.net.tw/m1.aspx?sno=0003109",
+     "title": "維基百科：新竹市（1875年竹塹改稱新竹）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%AB%B9%E5%B8%82",
      "verified": true
     }
    ]
@@ -462,13 +624,19 @@
    "lng": 120.4942,
    "sources": [
     {
-     "title": "維基百科：屏東市（1920年阿緱改名屏東；屏東書院與半屏山之東兩說）",
-     "url": "https://zh.wikipedia.org/wiki/%E5%B1%8F%E6%9D%B1%E5%B8%82",
+     "title": "Taipei Times：Akauw — Pingtung（阿猴社、日治改稱屏東）",
+     "url": "https://www.taipeitimes.com/News/lang/archives/2016/02/14/2003639326",
      "verified": true
     },
     {
-     "title": "Taipei Times：Akauw — Pingtung（阿猴社、日治改稱屏東）",
-     "url": "https://www.taipeitimes.com/News/lang/archives/2016/02/14/2003639326",
+     "title": "nippon.com：「打狗」から「高雄」へ（1920年改名一覽：『阿緱→屏東』）",
+     "url": "https://www.nippon.com/ja/articles/-/6347",
+     "kind": "reference",
+     "verified": true
+    },
+    {
+     "title": "維基百科：屏東市（1920年阿緱改名屏東；屏東書院與半屏山之東兩說）",
+     "url": "https://zh.wikipedia.org/wiki/%E5%B1%8F%E6%9D%B1%E5%B8%82",
      "verified": true
     }
    ]
@@ -510,13 +678,19 @@
    "lng": 120.429,
    "sources": [
     {
-     "title": "維基百科：民雄鄉（舊稱打貓、洪雅族打貓社）",
-     "url": "https://zh.wikipedia.org/wiki/%E6%B0%91%E9%9B%84%E9%84%89",
+     "title": "日本統治時代の地名、今も…（轉述教育部：1920年打貓改為民雄）",
+     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
      "verified": true
     },
     {
-     "title": "日本統治時代の地名、今も…（轉述教育部：1920年打貓改為民雄）",
-     "url": "https://taiwanmanyi.seesaa.net/article/475532205.html",
+     "title": "嘉義縣民雄鄉公所：歷史沿革（打貓→民雄）",
+     "url": "https://minsyong.cyhg.gov.tw/cp.aspx?n=470",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "維基百科：民雄鄉（舊稱打貓、洪雅族打貓社）",
+     "url": "https://zh.wikipedia.org/wiki/%E6%B0%91%E9%9B%84%E9%84%89",
      "verified": true
     }
    ]
@@ -533,6 +707,12 @@
    "lat": 24.0514,
    "lng": 121.6083,
    "sources": [
+    {
+     "title": "Taiwan Panorama（外交部發行）：Storehouse of Memories, Xincheng Township, Hualien（舊稱）",
+     "url": "https://www.taiwan-panorama.com/en/Articles/Details?Guid=42a7f0be-f8fa-4322-bb3a-c3371cb1e5d4",
+     "kind": "reference",
+     "verified": true
+    },
     {
      "title": "維基百科：新城鄉（臺灣）（哆囉滿、新城、研海、1946年復名）",
      "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%9F%8E%E9%84%89_(%E8%87%BA%E7%81%A3)",
@@ -552,6 +732,18 @@
    "lat": 23.0011,
    "lng": 120.1645,
    "sources": [
+    {
+     "title": "交通部觀光署：安平古堡（1661年鄭成功改名安平）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?id=147&sNo=0003016",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "臺南市政府：歷史沿革（1661年鄭成功設東都、承天府、安平鎮；2010年縣市合併）",
+     "url": "https://www.tainan.gov.tw/cp.aspx?n=13291",
+     "kind": "official",
+     "verified": true
+    },
     {
      "title": "維基百科：大員（鄭成功改臺灣為安平鎮）",
      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
@@ -577,6 +769,18 @@
    "lng": 120.2028,
    "sources": [
     {
+     "title": "臺南市政府：歷史沿革（1661年鄭成功設東都、承天府、安平鎮；2010年縣市合併）",
+     "url": "https://www.tainan.gov.tw/cp.aspx?n=13291",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "交通部觀光署：赤崁樓（1661年鄭成功驅荷，以普羅民遮城為首府）",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?id=471&sNo=0003119",
+     "kind": "official",
+     "verified": true
+    },
+    {
      "title": "維基百科：大員（赤崁改稱東都明京、設一府二縣）",
      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%93%A1",
      "verified": true
@@ -600,6 +804,12 @@
    "lat": 22.9906,
    "lng": 120.2046,
    "sources": [
+    {
+     "title": "Davidson 1903《The Island of Formosa, Past and Present》p.244-245（Internet Archive全文）",
+     "url": "https://archive.org/stream/islandofformosap00davi/islandofformosap00davi_djvu.txt",
+     "kind": "academic",
+     "verified": true
+    },
     {
      "title": "維基百科：臺灣府（1887年原府治改為臺南府、安平縣）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%BA%9C",
@@ -625,6 +835,24 @@
    "lng": 121.5433,
    "sources": [
     {
+     "title": "臺北市政府觀光傳播局：陽明公園（草山→陽明山，1950年）",
+     "url": "https://travel.taipei/ja/media/audio-guide/details/97",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "新北市政府：地方沿革（1949年劃設草山管理局）",
+     "url": "https://www.ntpc.gov.tw/ch/home.jsp?id=e43920d5ba4fff7f",
+     "kind": "official",
+     "verified": true
+    },
+    {
+     "title": "交通部觀光署：陽明山國家公園",
+     "url": "https://jp.taiwan.net.tw/m1.aspx?id=738&sNo=0003090",
+     "kind": "official",
+     "verified": true
+    },
+    {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
      "verified": true
@@ -648,6 +876,12 @@
    "lat": 25.0125,
    "lng": 121.4627,
    "sources": [
+    {
+     "title": "新北市政府：地方沿革（臺北縣1945年設縣；2010年12月25日改制直轄市）",
+     "url": "https://www.ntpc.gov.tw/ch/home.jsp?id=e43920d5ba4fff7f",
+     "kind": "official",
+     "verified": true
+    },
     {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
@@ -673,6 +907,12 @@
    "lng": 120.6736,
    "sources": [
     {
+     "title": "臺中市政府：歷史沿革（2010年12月25日縣市合併升格）",
+     "url": "https://www.taichung.gov.tw/8868/9945/10011/676408/post",
+     "kind": "official",
+     "verified": true
+    },
+    {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
      "verified": true
@@ -696,6 +936,12 @@
    "lat": 22.9921,
    "lng": 120.2025,
    "sources": [
+    {
+     "title": "臺南市政府：歷史沿革（1661年鄭成功設東都、承天府、安平鎮；2010年縣市合併）",
+     "url": "https://www.tainan.gov.tw/cp.aspx?n=13291",
+     "kind": "official",
+     "verified": true
+    },
     {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
@@ -721,6 +967,12 @@
    "lng": 120.357,
    "sources": [
     {
+     "title": "高雄市政府：認識高雄（2010年12月25日縣市合併）",
+     "url": "https://www.kcg.gov.tw/cp.aspx?n=07880B28C8E3EAEA",
+     "kind": "official",
+     "verified": true
+    },
+    {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
      "verified": true
@@ -744,6 +996,12 @@
    "lat": 22.7915,
    "lng": 120.2996,
    "sources": [
+    {
+     "title": "高雄市政府：認識高雄（高雄縣的演變、1979年小港併入、2010年合併）",
+     "url": "https://www.kcg.gov.tw/cp.aspx?n=07880B28C8E3EAEA",
+     "kind": "official",
+     "verified": true
+    },
     {
      "title": "維基百科：臺灣行政區劃（戰後歷次改制年份與數字）",
      "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83",
