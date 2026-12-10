@@ -10,6 +10,7 @@ export interface LayerState {
   groups: boolean;   // 政府認定的原住民族
   pingpu: boolean;   // 平埔族群
   tribes: boolean;
+  routes: boolean;   // 部落遷徙路線
 }
 
 type Props = {
@@ -99,6 +100,7 @@ export default function LayerControl({ layers, onLayer, opacity, onOpacity, eraL
       {toggle("pingpu", "平埔族群", "sw-group")}
       {layers.pingpu && groupList(groups.filter((g) => g.category === "pingpu"))}
       {toggle("tribes", "部落", "sw-tribe")}
+      {toggle("routes", "遷徙路線（跟著時間軸年份）", "sw-route")}
       <details className="key-filter" open={tribeGroups.length + territoryTypes.length > 0}>
         <summary>篩選{tribeGroups.length + territoryTypes.length > 0 ? `（已選 ${tribeGroups.length + territoryTypes.length}）` : ""}</summary>
         <h3>依類型篩地區（目前時代）</h3>

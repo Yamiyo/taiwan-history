@@ -1,5 +1,5 @@
 "use client";
-import type { Tribe, IndigenousGroup } from "@/lib/indigenous";
+import type { Tribe, IndigenousGroup, Migration } from "@/lib/indigenous";
 import type { TribeEra } from "@/lib/tribeEra";
 import { SourceList } from "./TerritoryCard";
 
@@ -12,7 +12,10 @@ const PHASE = {
 } as const;
 
 /** 卷宗：部落 */
-export default function TribeCard({ tribe, group, onViewGroup, era, onEvent }: { tribe: Tribe; group: IndigenousGroup; onViewGroup: () => void; era?: EraInfo; onEvent?: (id: string) => void }) {
+export default function TribeCard({ tribe, group, onViewGroup, era, onEvent, routeIdx, onRoute }: { tribe: Tribe; group: IndigenousGroup; onViewGroup: () => void; era?: EraInfo; onEvent?: (id: string) => void; routeIdx?: number | null; onRoute?: (idx: number) => void }) {
+  const picked = routeIdx != null ? tribe.migrations?.[routeIdx] : undefined;
+  /** 這一段在地圖上的狀態：年代不詳的只在選到部落時畫（虛線）；還沒開始的（時間軸年份在起始年之前）不畫 */
+  const stateOf = (m: Migration) => (m.year_start == null || m.year_end == null ? "年代不詳，地圖上以虛線畫出" : era && m.year_start > era.year ? `約 ${m.year_start} 年才開始，時間軸走到那年才會畫出` : m.approximate ? "地圖上以虛線畫出（年代或位置為約略）" : "地圖上以實線畫出");
   return (
     <article className="dos" style={{ "--era": group.territory_color } as React.CSSProperties}>
       <header className="dos-head">
@@ -59,14 +62,22 @@ export default function TribeCard({ tribe, group, onViewGroup, era, onEvent }: {
       {tribe.migrations && tribe.migrations.length > 0 && (
         <section className="dos-section">
           <h3>遷徙路線</h3>
+          {picked && (
+            <div className="dos-route" role="status">
+              <p><b>{picked.period}{picked.approximate ? "（約）" : ""}</b>　{picked.from.name} → {picked.to.name}</p>
+              <p>{picked.reason}</p>
+              <p className="dos-note"><small>{stateOf(picked)}。{picked.source.url ? <a href={picked.source.url} target="_blank" rel="noopener noreferrer">{picked.source.title}</a> : picked.source.title}</small></p>
+            </div>
+          )}
           <ol className="dos-chron">
             {tribe.migrations.map((m, i) => (
-              <li key={i}>
+              <li key={i} className={i === routeIdx ? "on" : ""}>
                 <b>{m.period}{m.approximate ? "（約）" : ""}</b>
-                <span>{m.from.name} → {m.to.name}。{m.reason}</span>
+                <span>{onRoute ? <button className="link" aria-pressed={i === routeIdx} onClick={() => onRoute(i)}>{m.from.name} → {m.to.name}</button> : <>{m.from.name} → {m.to.name}</>}。{m.reason}</span>
               </li>
             ))}
           </ol>
+          <p className="dos-note"><small>地圖上的線是起點到終點的示意弧線，不是史料記載的實際路徑。實線表示年代明確，虛線表示年代或位置為約略（或年代不詳）。</small></p>
         </section>
       )}
       {tribe.location_note && <p className="dos-note"><small>{tribe.location_note}</small></p>}

@@ -25,6 +25,7 @@ import { inGeometry } from "@/lib/overlay";
 import { boundsOf, countByType, filterTerritoriesByType, filterTribesByGroup, toggleIn } from "@/lib/filters";
 import { tribeAtYear, type TribeEra } from "@/lib/tribeEra";
 import type { Hit, IndexInput } from "@/lib/search";
+import { routeSegments, parseSegId, segId, type RouteSeg } from "@/lib/migrationRoutes";
 
 const WorldPanel = dynamic(() => import("@/components/WorldPanel"), { ssr: false }); // 懶載入：開啟面板才下載對照資料
 // 角色圖鑑有自己的 3D 畫面，打開時才下載
@@ -111,7 +112,8 @@ export default function Home() {
   const [focus, setFocus] = useState<{ key: string; lat: number; lng: number; zoom?: number } | null>(null);
   const [cmd, setCmd] = useState<CameraCmd>({ kind: "home", n: 0 });
   const [view, setView] = useState<View>({ kind: "event" });
-  const [layers, setLayers] = useState<LayerState>({ events: true, territories: true, groups: false, pingpu: false, tribes: false });
+  const [layers, setLayers] = useState<LayerState>({ events: true, territories: true, groups: false, pingpu: false, tribes: false, routes: false });
+  const [routeId, setRouteId] = useState<string | null>(null); // 選到的遷徙段落：`部落 id#序號`
   const [opacity, setOpacity] = useState(0.8);
   const [pulse, setPulse] = useState<{ id: DioramaKind | null; n: number }>({ id: null, n: 0 });
 
@@ -203,6 +205,16 @@ export default function Home() {
   );
   const activeTribeIds = useMemo(() => new Set(mapTribes.filter((t) => tribeStates.get(t.id)?.active).map((t) => t.id)), [mapTribes, tribeStates]);
 
+  // 遷徙路線：圖層打開時畫全部（依族群篩選），選到部落時一律畫該部落；只畫時間軸年份以前已開始的段
+  const viewTribeObj = view.kind === "tribe" ? TRIBES.find((t) => t.id === view.id) : undefined;
+  const routes = useMemo<RouteSeg[]>(() => {
+    if (!layers.routes && !viewTribeObj) return NONE;
+    const base = layers.routes ? filterTribesByGroup(TRIBES, tribeFilter) : NONE;
+    const list = viewTribeObj && !base.includes(viewTribeObj) ? [...base, viewTribeObj] : base;
+    return routeSegments(list, mapYear, layers.routes, viewTribeObj?.id ?? null);
+  }, [layers.routes, viewTribeObj, TRIBES, tribeFilter, mapYear]);
+  const pickedRoute = routeId && viewTribeObj && parseSegId(routeId).tribeId === viewTribeObj.id ? parseSegId(routeId).index : null;
+
   useEffect(() => {
     if (view.kind === "territory" && !eraTerritories.some((t) => t.id === view.id)) setView({ kind: "event" });
     if (view.kind === "diorama" && !eraDioramas.some((d) => d.id === view.id)) setView({ kind: "event" });
@@ -233,11 +245,19 @@ export default function Home() {
   };
   const openTribe = (id: string) => {
     show({ kind: "tribe", id });
+    setRouteId(null);
     setLayers((l) => ({ ...l, tribes: true }));
     setTribeFilter((f) => (f.length && !f.includes(TRIBES.find((x) => x.id === id)?.group_id ?? "") ? [] : f));
     const t = TRIBES.find((x) => x.id === id);
     const p = tribeStates.get(id)?.pos ?? t?.location;
     if (t && p) setFocus({ key: `tribe:${id}`, lat: p.lat, lng: p.lng });
+  };
+  /** 選一段遷徙路線：打開該部落的卡片（顯示這一段的年份與說明），鏡頭移到這一段的中間 */
+  const openRoute = (tribeId: string, index: number) => {
+    openTribe(tribeId);
+    setRouteId(segId(tribeId, index));
+    const m = TRIBES.find((t) => t.id === tribeId)?.migrations?.[index];
+    if (m) setFocus({ key: `route:${tribeId}#${index}:${Date.now()}`, lat: (m.from.lat + m.to.lat) / 2, lng: (m.from.lng + m.to.lng) / 2, zoom: 7 });
   };
   /** 搜尋結果：切到對應時代、鏡頭置中、打開對應的卡片 */
   const pickHit = (h: Hit) => {
@@ -294,7 +314,7 @@ export default function Home() {
   let card;
   let cardTitle = ev.title;
   if (viewTerritory) { card = <TerritoryCard territory={viewTerritory} />; cardTitle = viewTerritory.name; }
-  else if (viewTribe && viewGroup) { card = <TribeCard tribe={viewTribe} group={viewGroup} onViewGroup={() => openGroup(viewGroup.id)} era={tribeEra(viewTribe.id)} onEvent={(id) => { select(id); setSheetOpen(true); }} />; cardTitle = viewTribe.name; }
+  else if (viewTribe && viewGroup) { card = <TribeCard tribe={viewTribe} group={viewGroup} onViewGroup={() => openGroup(viewGroup.id)} era={tribeEra(viewTribe.id)} routeIdx={pickedRoute} onRoute={(i) => openRoute(viewTribe.id, i)} onEvent={(id) => { select(id); setSheetOpen(true); }} />; cardTitle = viewTribe.name; }
   else if (view.kind === "group" && viewGroup) { card = <GroupCard group={viewGroup} tribes={getTribesByGroup(TRIBES, viewGroup.id)} onSelectTribe={openTribe} />; cardTitle = viewGroup.name; }
   else if (viewDiorama) { card = <DioramaCard d={viewDiorama} onEvent={viewDiorama.event_id ? () => select(viewDiorama.event_id!) : undefined} />; cardTitle = viewDiorama.name; }
   else card = <EventCard ev={ev} eraColor={eraColor} diorama={evDiorama && eraDioramas.includes(evDiorama) ? evDiorama : undefined} onDiorama={openDiorama} onOpenWorld={() => { setWorldOpen(true); setNamesOpen(false); setPlaceId(null); }} />;
@@ -323,6 +343,9 @@ export default function Home() {
           selectedTribeId={viewTribe?.id ?? null}
           activeTribeIds={activeTribeIds}
           onSelectTribe={openTribe}
+          routes={routes}
+          selectedRouteId={routeId}
+          onPickRoute={(s) => openRoute(s.tribeId, s.index)}
           onPickArea={pickArea}
           layerOpacity={opacity}
           dioramas={eraDioramas}

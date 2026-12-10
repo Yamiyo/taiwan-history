@@ -9,7 +9,7 @@ export const HM = heightmap;
 type Ring = [number, number][];
 type Grid = { width: number; height: number; bbox: Bbox; data: number[] };
 type Bbox = { lngMin: number; lngMax: number; latMin: number; latMax: number };
-export type IslandId = "taiwan" | "penghu" | "green" | "lanyu" | "kinmen" | "matsu";
+export type IslandId = "taiwan" | "penghu" | "green" | "lanyu" | "xiaoliuqiu" | "guishan" | "kinmen" | "matsu";
 const ISLANDS = islandsRaw.islands as unknown as { id: Exclude<IslandId, "taiwan">; name: string; bbox: Bbox; polygons: Ring[] }[];
 const RINGS: { id: IslandId; ring: Ring; box: [number, number, number, number] }[] = [
   { id: "taiwan", ring: POLYGON, box: bboxOf(POLYGON) },
@@ -25,7 +25,7 @@ export const SCALE = 2.2;
 export const CENTER = { lat: 23.6, lng: 121.0 };
 /** Q 版高度誇張倍率（相對真實比例） */
 export const HEIGHT_EXAG = 3;
-/** 離島（澎湖、綠島、蘭嶼、金門、馬祖）相對本島再放大的倍率，否則比例尺下幾乎是平的 */
+/** 離島（澎湖、綠島、蘭嶼、小琉球、龜山島、金門、馬祖）相對本島再放大的倍率，否則比例尺下幾乎是平的 */
 export const ISLAND_BOOST = 8;
 const COS = Math.cos((CENTER.lat * Math.PI) / 180);
 const M_TO_UNIT = SCALE / 111_000; // 1 公尺 = 多少場景單位（真實比例）
@@ -49,7 +49,7 @@ function makePatch(id: Patch["id"], bbox: Bbox, grid: Grid, polygons: Ring[], ta
 const isl = (id: string) => ISLANDS.find((i) => i.id === id)!;
 const ih = insetHeights as unknown as Record<string, Grid>;
 export const PATCHES: Patch[] = [
-  makePatch("main", HM.bbox, HM as unknown as Grid, [POLYGON, ...ISLANDS.filter((i) => ["penghu", "green", "lanyu"].includes(i.id)).flatMap((i) => i.polygons)], null, 192, 512),
+  makePatch("main", HM.bbox, HM as unknown as Grid, [POLYGON, ...ISLANDS.filter((i) => ["penghu", "green", "lanyu", "xiaoliuqiu", "guishan"].includes(i.id)).flatMap((i) => i.polygons)], null, 192, 512),
   // 金門、馬祖放在真實經緯度（target = null，不再搬到插圖位置）
   makePatch("kinmen", isl("kinmen").bbox, ih.kinmen, isl("kinmen").polygons, null, 96, 512, "金門"),
   makePatch("matsu", isl("matsu").bbox, ih.matsu, isl("matsu").polygons, null, 96, 512, "馬祖"),

@@ -17,6 +17,8 @@ import type { Diorama, DioramaKind } from "@/lib/dioramas";
 import { labelPoint, paintOverlay } from "@/lib/overlay";
 import { Dioramas, clay, inkClay } from "./Clay";
 import TribeMarker from "./TribeMarker";
+import MigrationRoutes from "./MigrationRoutes";
+import type { RouteSeg } from "@/lib/migrationRoutes";
 
 type Mode = "normal" | "solemn";
 const COS = Math.cos((CENTER.lat * Math.PI) / 180);
@@ -55,10 +57,12 @@ const RES: Record<Patch["id"], { sx: number; sxWide: number; tex: number; texNar
  */
 const ISLAND_NAMES = [
   { zh: "澎湖", en: "Penghu", lat: 23.1, lng: 119.49 },
-  { zh: "金門", en: "Kinmen", lat: 24.3, lng: 118.34 },
+  { zh: "金門", en: "Kinmen", lat: 24.22, lng: 118.34 },
   { zh: "馬祖", en: "Matsu", lat: 26.06, lng: 120.2 },
   { zh: "綠島", en: "Green Island", lat: 22.55, lng: 121.48 },
   { zh: "蘭嶼", en: "Orchid Island", lat: 21.87, lng: 121.55 },
+  { zh: "小琉球", en: "Xiaoliuqiu", lat: 22.25, lng: 120.37 },
+  { zh: "龜山島", en: "Guishan Island", lat: 24.70, lng: 121.98 },
 ];
 
 function labelTexture(text: string, w = 256) {
@@ -92,6 +96,10 @@ interface IslandProps {
   selectedTribeId: string | null;
   activeTribeIds?: ReadonlySet<string>;
   onSelectTribe: (id: string) => void;
+  /** 遷徙路線（空陣列 = 不畫，也不建幾何） */
+  routes: RouteSeg[];
+  selectedRouteId: string | null;
+  onPickRoute: (seg: RouteSeg) => void;
   onPickArea: (lat: number, lng: number) => void;
   dioramas: Diorama[];
   selectedDiorama: DioramaKind | null;
@@ -101,7 +109,7 @@ interface IslandProps {
 
 /** 黏土地形（本島、金門、馬祖）+ 標點 + 黏土場景。ink（0 原色 ~ 1 水墨）由 useFrame 依模式在約 1 秒內推進 */
 function Island(props: IslandProps) {
-  const { mode, narrow, selectedId, pinEvents, reg, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, activeTribeIds, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama } = props;
+  const { mode, narrow, selectedId, pinEvents, reg, places, placeId, onPlace, onSelect, onReady, overlay, groupColors, tribes, selectedTribeId, activeTribeIds, onSelectTribe, onPickArea, dioramas, selectedDiorama, pulse, onPickDiorama, routes, selectedRouteId, onPickRoute } = props;
   const ink = useRef(mode === "solemn" ? 1 : 0);
   const reduce = useRef(false);
   const uni = useRef({ uInk: { value: ink.current } });
@@ -145,6 +153,8 @@ function Island(props: IslandProps) {
       })}
 
       {pins && tribes.length > 0 && <TribeMarker tribes={tribes} groupColors={groupColors} selectedId={selectedTribeId} activeIds={activeTribeIds} onSelect={onSelectTribe} />}
+
+      {pins && routes.length > 0 && <MigrationRoutes segs={routes} groupColors={groupColors} selectedTribeId={selectedTribeId} selectedSegId={selectedRouteId} onPick={onPickRoute} />}
 
       {places.map((p) => {
         const [x, y, z] = latLngToScene(p.lat, p.lng);
@@ -524,6 +534,10 @@ export interface TaiwanProps {
   selectedTribeId: string | null;
   activeTribeIds?: ReadonlySet<string>;
   onSelectTribe: (id: string) => void;
+  /** 遷徙路線（空陣列 = 不畫，也不建幾何） */
+  routes: RouteSeg[];
+  selectedRouteId: string | null;
+  onPickRoute: (seg: RouteSeg) => void;
   onPickArea: (lat: number, lng: number) => void;
   layerOpacity: number;
   dioramas: Diorama[];

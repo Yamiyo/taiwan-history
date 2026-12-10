@@ -45,7 +45,13 @@ export function buildIndex(d: IndexInput): Entry[] {
     const era = d.eraNameOf(t.era_id) ?? t.era_id;
     const k = `${t.era_id}|${normalize(t.name)}`;
     const prev = seen.get(k);
-    if (prev) { prev.y1 = Math.max(prev.y1, t.year_end); prev.sub = `${era}・${prev.year}–${prev.y1}`; continue; }
+    if (prev) {
+      // 資料裡的順序不一定依年份（花蓮港廳：1920–1945 排在 1909–1919 前面），要指向年份最早的一筆
+      if (t.year_start < (prev.year ?? Infinity)) { prev.id = t.id; prev.year = t.year_start; }
+      prev.y1 = Math.max(prev.y1, t.year_end);
+      prev.sub = `${era}・${prev.year}–${prev.y1}`;
+      continue;
+    }
     const en: Entry & { y1: number } = { kind: "territory", id: t.id, title: t.name, sub: `${era}・${t.year_start}–${t.year_end}`, eraName: t.era_id, year: t.year_start, y1: t.year_end, keys: keysOf(t.name, t.name_local, t.name_en) };
     seen.set(k, en);
     out.push(en);
