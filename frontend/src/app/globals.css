@@ -130,7 +130,8 @@ a { color: var(--link); text-underline-offset: 3px; }
 .hero-guide { pointer-events: auto; margin-top: 14px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--ink); color: var(--card); box-shadow: var(--clay-sm); cursor: pointer; font-size: var(--t-s); font-weight: 700; transition: transform .15s; }
 .hero-guide:hover { transform: translateY(-2px); }
 .hero-guide:active { transform: translateY(1px); }
-.cast { margin-top: 18px; pointer-events: auto; }
+.cast { margin-top: 18px; pointer-events: none; }
+.cast button { pointer-events: auto; }
 .cast-label { display: block; margin-bottom: 8px; font-size: var(--t-xs); color: var(--ink-2); }
 .cast ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cast button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--clay-sm); cursor: pointer; font-size: var(--t-s); font-weight: 500; transition: transform .15s; }
