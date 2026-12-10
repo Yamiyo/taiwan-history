@@ -355,16 +355,16 @@
           },
           "reason": "族人搬遷到隘寮南溪旁的新好茶村。舊好茶原址座標取好茶村附近，兩點相近。",
           "source": {
-            "title": "好茶村（維基百科）",
-            "url": "https://zh.wikipedia.org/wiki/好茶村",
+            "title": "The Journey to Kucapungane（臺灣傅爾布萊特期刊）",
+            "url": "https://journal.fulbright.org.tw/the-journey-to-kucapungane/",
             "strength": "reference"
           }
         },
         {
-          "period": "2010 年",
-          "year_start": 2010,
-          "year_end": 2010,
-          "approximate": false,
+          "period": "2009 年",
+          "year_start": 2009,
+          "year_end": 2009,
+          "approximate": true,
           "from": {
             "name": "新好茶",
             "lat": 22.6767,
@@ -375,10 +375,10 @@
             "lat": 22.7023,
             "lng": 120.6458
           },
-          "reason": "2009 年莫拉克（八八）風災淹沒新好茶，2010 年與三地門鄉大社村、瑪家鄉瑪家村的居民一同遷到禮納里。",
+          "reason": "2009 年莫拉克（八八）風災淹沒新好茶，風災後與三地門鄉大社村、瑪家鄉瑪家村的居民一同遷到禮納里（各資料寫的入住年份不同）。",
           "source": {
-            "title": "好茶村（維基百科）",
-            "url": "https://zh.wikipedia.org/wiki/好茶村",
+            "title": "The Journey to Kucapungane（臺灣傅爾布萊特期刊）",
+            "url": "https://journal.fulbright.org.tw/the-journey-to-kucapungane/",
             "strength": "reference"
           }
         }
@@ -760,7 +760,7 @@
       },
       "region": "新竹",
       "still_exists": false,
-      "description": "道卡斯族人口最多的社，新竹舊名「竹塹」即由此而來，舊時分布在頭前溪南岸今新竹市中心一帶。1733 年淡水廳移駐竹塹，竹塹社人被遷到北門外的舊社，舊社因頭前溪常氾濫，又往北遷到新社。族人協助清軍有功，清廷訂屯番制。日治時期土地租權喪失，傳統文化逐漸失傳。",
+      "description": "道卡斯族人口最多的社，新竹舊名「竹塹」即由此而來，舊時分布在頭前溪南岸今新竹市中心一帶。1733 年清廷在竹塹環植荊竹為城，社人被遷到北門外的舊社；1749 年舊社因頭前溪氾濫，再往北遷到新社。族人協助清軍有功，清廷訂屯番制。日治時期土地租權喪失，傳統文化逐漸失傳。",
       "events": [],
       "related_tribes": [
         "taokas-auran",
@@ -1027,7 +1027,7 @@
       "id": "atayal-pinsbukan",
       "group_id": "atayal",
       "name": "瑞岩（Pinsbukan）",
-      "name_native": "Pinsbukan",
+      "name_native": "Piasebukan",
       "name_en": "Pinsbukan (Ruiyan)",
       "location": {
         "lat": 24.1248,
@@ -1035,7 +1035,7 @@
       },
       "region": "南投仁愛鄉發祥村",
       "still_exists": true,
-      "description": "泰雅族賽考列克群認為這裡是祖先從大石頭裂開走出的起源地，稱為賓斯布干（Pinsbukan）；澤敖列群則認為起源地在新竹五峰的大霸尖山。十八世紀起，泰雅族從這一帶沿北港溪上游往大甲溪移動，再向北擴散。",
+      "description": "泰雅族賽考列克群認為這裡是祖先從大石頭裂開走出的起源地，稱為賓斯布干（Piasebukan）；澤敖列群則認為起源地在新竹五峰的大霸尖山。十八世紀起，泰雅族從這一帶沿北港溪上游往大甲溪移動，再向北擴散。",
       "events": [],
       "related_tribes": [
         "atayal-smangus",
@@ -1116,6 +1116,9 @@
             "strength": "official"
           }
         }
+      ],
+      "name_historic": [
+        "Pinsbukan"
       ]
     },
     {
@@ -1854,7 +1857,7 @@
         "lat": 24.1051,
         "lng": 121.2616
       },
-      "region": "南投仁愛鄉（今德鹿谷村一帶）",
+      "region": "今南投縣仁愛鄉合作村一帶",
       "still_exists": true,
       "description": "太魯閣族與賽德克族共同的歷史根源地，由三個溪谷構成的台地，傳統說法稱 Tru Ruku（三個居住的地方）。族人在這裡發展出共同的歷史記憶後，部分人往東越過中央山脈到花蓮。",
       "events": [],
@@ -2228,9 +2231,9 @@
       "location_note": "座標為現今對應地名（村、里或鄉鎮）的中心點，取自 OpenStreetMap，不是舊社的精確位置。",
       "migrations": [
         {
-          "period": "2009–2010 年",
+          "period": "2009 年",
           "year_start": 2009,
-          "year_end": 2010,
+          "year_end": 2009,
           "approximate": true,
           "from": {
             "name": "那瑪夏達卡努瓦",
@@ -2242,7 +2245,7 @@
             "lat": 22.9648,
             "lng": 120.5443
           },
-          "reason": "2009 年莫拉克風災（八八風災），楠梓仙溪重創，數戶卡那卡那富族人受災，被安置到杉林區的大愛園區。",
+          "reason": "2009 年莫拉克風災後遷往大愛園區：楠梓仙溪重創，數戶卡那卡那富族人受災，被安置到杉林區的大愛園區。",
           "source": {
             "title": "卡那卡那富族（原住民族委員會 族群介紹）",
             "url": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/91A2A514F76BAEACD0636733C6861689/info.html?cumid=D0636733C6861689",
@@ -2289,7 +2292,7 @@
       },
       "region": "台南麻豆",
       "still_exists": false,
-      "description": "西拉雅四大社之一，分布範圍在急水溪上游以南到曾文溪之間，以麻豆為中心。荷蘭時代的人口調查約有一千三百人。",
+      "description": "西拉雅四大社之一，分布範圍在急水溪上游以南到曾文溪之間，以麻豆為中心。荷蘭時期的紀錄：1648 年約 1,494 人。",
       "events": [],
       "related_tribes": [
         "sinkan-tribe",
@@ -2331,9 +2334,9 @@
         "lat": 23.1531,
         "lng": 120.2825
       },
-      "region": "台南善化溪美里",
+      "region": "今台南安定、善化一帶",
       "still_exists": false,
-      "description": "西拉雅四大社之一，位在今台南善化區溪美里一帶，荷蘭人用羅馬字拼成 Backloun。分布範圍在曾文溪到鹽水溪之間，荷蘭時代的人口約八、九百人。",
+      "description": "西拉雅四大社之一，位在今台南安定、善化一帶，荷蘭人用羅馬字拼成 Backloun。分布範圍在曾文溪到鹽水溪之間，荷蘭時代的人口約一千人上下。",
       "events": [],
       "related_tribes": [
         "sinkan-tribe",
@@ -2477,7 +2480,7 @@
       },
       "region": "新北八里",
       "still_exists": false,
-      "description": "新北市八里區的十三行遺址是目前最大的凱達格蘭族考古發現，由遺物推定族人可能在相當於漢朝的時間就已進入台灣。八里的地名被認為源自凱達格蘭語。",
+      "description": "新北市八里區的十三行遺址是目前最大的凱達格蘭族考古發現，遺址的居民生活在距今約 1,800 至 500 年前，很可能與凱達格蘭族有關。八里的地名被認為源自凱達格蘭語。",
       "events": [],
       "related_tribes": [
         "ketagalan-pattow",
@@ -2553,7 +2556,7 @@
       },
       "region": "苗栗通霄",
       "still_exists": false,
-      "description": "1699 年吞霄社因漢人通事黃申徵派勞役太多而起事，殺通事，清軍調南部西拉雅四社為前鋒，並請岸裡社從後山夾攻，土官被擒後處死，史稱吞霄社事變。",
+      "description": "1699 年吞霄社因漢人通事黃申徵派勞役太多而起事，殺通事，清軍聯合南部西拉雅四社出兵，最後由岸裡社人擒獲首領，事件平息，史稱吞霄社事變。",
       "events": [],
       "related_tribes": [
         "taokas-teckcham",
@@ -3135,7 +3138,7 @@
       },
       "region": "台南玉井",
       "still_exists": false,
-      "description": "大武壠族傳統四大社之一，位於今台南市玉井區，是大武壠族名的由來。1636 年荷蘭軍隊攻擊後，族人從台南大內遷到玉井；約 1744 年受西拉雅族壓迫，再遷往楠梓仙溪流域。",
+      "description": "大武壠族傳統四大社之一，位於今台南市玉井區，是大武壠族名的由來。1636 年荷蘭軍隊攻擊後，族人從台南大內遷到玉井；約 18 世紀（一說 1744 年前後）受西拉雅族壓迫，再遷往楠梓仙溪流域。",
       "events": [],
       "related_tribes": [
         "taivoan-siaolin",
@@ -3218,7 +3221,7 @@
       },
       "region": "高雄甲仙區小林里",
       "still_exists": false,
-      "description": "2009 年八八風災前，高雄小林村是大武壠族人口最多的部落，近二千人。2009 年莫拉克颱風造成獻肚山崩塌，部落被土石掩埋，近 500 名村民罹難；倖存者分別在甲仙五里埔、杉林日光小林與小林大愛三處重建。",
+      "description": "2009 年八八風災前，高雄小林村是大武壠族人口最多的部落，近二千人。2009 年莫拉克颱風造成獻肚山崩塌，部落被土石掩埋，近 500 名村民罹難；倖存者分別在甲仙五里埔（小林一村）、杉林（小愛小林）、杉林日光小林（小林二村）三處重建。",
       "events": [],
       "related_tribes": [
         "taivoan-tevorang",
