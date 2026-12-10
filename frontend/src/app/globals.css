@@ -212,6 +212,12 @@ a { color: var(--link); text-underline-offset: 3px; }
 .dos-links { list-style: none; margin: 0; padding: 0; font-size: var(--t-s); }
 .dos-links li { padding: 4px 0; }
 .dos-photo { margin: 20px 0 0; }
+.dos-photo-box { position: relative; overflow: hidden; width: fit-content; max-width: 100%; border-radius: 18px; }
+.dos-photo-box.blurred img { filter: blur(32px) saturate(.6); transform: scale(1.15); }
+.dos-photo-warn { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; text-align: center; background: rgba(20, 16, 12, .55); color: #fff; }
+.dos-photo-warn p { margin: 0; font-size: var(--t-xs); line-height: 1.5; }
+.dos-photo-warn button { font: inherit; font-weight: 700; padding: 8px 16px; min-height: 44px; border: 2px solid #fff; border-radius: 999px; background: #fff; color: #222; cursor: pointer; }
+.dos-photo-warn button:focus-visible { outline: 3px solid #ffd45a; outline-offset: 2px; }
 .dos-photo img { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 18px; background: var(--card-2); }
 .dos-photo figcaption { margin-top: 6px; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
 .dos-sources { margin-top: 22px; }

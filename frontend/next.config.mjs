@@ -7,13 +7,14 @@ const isDev = process.env.NODE_ENV === "development";
  *   此站沒有使用者輸入、沒有登入、不渲染外部 HTML，行內 script 的風險低。
  *   shortcut: 若之後有使用者內容，改用 nonce 或 hash（見 Next.js 文件 content-security-policy）。
  * style-src 'unsafe-inline'：React 的 style 屬性與 Next.js 行內樣式；另加 Google Fonts 樣式表。
+ * img-src：照片網址在 commons.wikimedia.org，會轉址到 thumb.wikimedia.org（實測；轉址經過的每個主機都要列入），upload.wikimedia.org 保留給原圖。
  * connect-src 'self'：目前只有同源的資料與 Worker；沒有其他連線。
  */
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org",
+  "img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org",
   "font-src 'self' https://fonts.gstatic.com",
   "worker-src 'self' blob:",
   "connect-src 'self'",

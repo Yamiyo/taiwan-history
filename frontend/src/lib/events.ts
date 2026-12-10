@@ -4,6 +4,8 @@ import round3 from "@/data/events.round3.json";
 
 export type EventPhoto = {
   url: string; file_page: string; attribution: string; license: string; license_url: string; imagined?: boolean;
+  /** 傷亡現場等較沉重的照片：預設模糊，點一下才顯示；warning 是模糊時顯示的說明 */
+  sensitive?: boolean; warning?: string;
 };
 export type HistoryEvent = {
   id: string; era: string; /** 子時期（中華民國時期才有） */ sub_era?: string; year: number; year_label: string; title: string; title_en: string;
