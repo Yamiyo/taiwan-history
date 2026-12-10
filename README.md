@@ -16,7 +16,7 @@ docker compose up --build
 - `frontend/src/app/globals.css` 主題 token；`data-mode="normal|solemn"` 切換
 
 ## 資料與圖片授權
-本專案沒有 LICENSE 檔，程式碼授權尚未決定。以下只說明資料與圖片的來源。
+程式碼採用 [Apache License 2.0](LICENSE)。這個授權只涵蓋本 repo 的程式碼；下列資料與圖片各有自己的授權，不在 Apache 2.0 的範圍內。
 
 - **地形輪廓**：[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)。該站使用條款寫明資料屬公有領域，使用不需許可，也不需署名；建議引用寫法為「Made with Natural Earth.」。
 - **地形高程**：[AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)（Terrarium 編碼）。各來源資料集的署名要求見 [Tilezen 的 attribution 說明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)；其中 SRTM 一項寫「courtesy of the U.S. Geological Survey」。本站未逐一核對 Tile 實際混用了哪些資料集，細節請見原網站。
